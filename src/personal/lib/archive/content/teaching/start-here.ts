@@ -121,6 +121,76 @@ const guide: Guide = {
       ],
     },
     {
+      id: 'ed-psych-path',
+      title: 'Educational psychology, in order',
+      lead: 'The constructs that explain most classroom behaviour, built up from the machinery.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/theories/memory', note: 'Encoding, storage and retrieval, and how each fails separately.' },
+            { path: 'teaching/theories/executive-function', note: 'What looks like disorganisation, and how to externalise it.' },
+            { path: 'teaching/theories/intelligence', note: 'What ability tests measure, and the only uses that help.' },
+            { path: 'teaching/theories/emotion-and-learning', note: 'Control-value theory, anxiety and four kinds of boredom.' },
+            { path: 'teaching/theories/self-concept', note: 'Why the class a student is in changes what they believe about themselves.' },
+            { path: 'teaching/theories/dual-process', note: 'Why knowing a rule does not mean using it.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'methodologies-path',
+      title: 'Named methodologies, compared',
+      lead: 'What each model actually prescribes, and what to borrow without adopting the whole thing.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/techniques/methodologies/direct-instruction', note: 'The most evidenced curriculum programme, and the least adopted.' },
+            { path: 'teaching/techniques/methodologies/mastery-approach', note: 'Coherence, variation and depth instead of acceleration.' },
+            { path: 'teaching/techniques/methodologies/problem-based-learning', note: 'The medical model, and what happens when schools import it.' },
+            { path: 'teaching/techniques/methodologies/reciprocal-teaching', note: 'Four strategies, and the handover that is the real intervention.' },
+            { path: 'teaching/techniques/methodologies/kagan-structures', note: 'Why “discuss in your groups” is not an instruction.' },
+            { path: 'teaching/techniques/methodologies/critique-and-redrafting', note: 'Models, critique and drafts until the work is genuinely good.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'ideologies-path',
+      title: 'Arguments about what school is for',
+      lead: 'The ideological disputes underneath most staffroom disagreements.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/philosophies/traditional-progressive', note: 'Four separate arguments disguised as one.' },
+            { path: 'teaching/philosophies/capability-approach', note: 'Education as real freedom, against human capital theory.' },
+            { path: 'teaching/philosophies/deschooling', note: 'Illich on what the institution teaches regardless of the curriculum.' },
+            { path: 'teaching/philosophies/neoliberalism', note: 'League tables, inspection and what measurement does to behaviour.' },
+            { path: 'teaching/philosophies/decolonising', note: 'On what grounds was this content selected?' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'leading-path',
+      title: 'If you are leading something',
+      lead: 'The four things that decide whether an initiative changes anything.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/concepts/implementation', note: 'Why good ideas fail: explore, prepare, deliver, sustain.' },
+            { path: 'teaching/concepts/professional-learning', note: 'Why most CPD changes nothing, and what does.' },
+            { path: 'teaching/concepts/reading-research', note: 'Reading an effect size without being pushed around by it.' },
+            { path: 'teaching/concepts/accountability', note: 'What each measure measures, and what it distorts.' },
+            { path: 'teaching/concepts/school-effectiveness', note: 'How much difference a school makes, honestly.' },
+          ],
+        },
+      ],
+    },
+    {
       id: 'how-learning-works',
       title: 'How learning works',
       lead: 'The science behind the techniques.',
