@@ -491,7 +491,11 @@ function makeTrain(dir: 'up' | 'down', missing: number) {
 
 /** A set train: `seq` with the cars at `hidden` (never the first) left empty. */
 function fixedTrain(seq: number[], hidden: number[]) {
-  const decoys = shuffle([...Array(11).keys()].filter((n) => !seq.includes(n))).slice(0, 2)
+  // Wrong tiles close to the real numbers, so they make pupils think.
+  const lo = Math.max(0, Math.min(...seq) - 3)
+  const hi = Math.min(20, Math.max(...seq) + 3)
+  const near = [...Array(hi - lo + 1).keys()].map((k) => lo + k).filter((n) => !seq.includes(n))
+  const decoys = shuffle(near.length >= 2 ? near : [...Array(21).keys()].filter((n) => !seq.includes(n))).slice(0, 2)
   const tiles = shuffle([...hidden.map((h) => seq[h]), ...decoys]).map((v, k) => ({ id: `t${k}`, v }))
   return { seq, hidden, tiles }
 }
@@ -536,8 +540,14 @@ export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden }: { di
       misses.current++
       setFlash(zone)
       sfx.no()
-      const before = train.seq[idx - 1]
-      setHint(dir === 'up' ? `What is 1 more than ${before}?` : `What is 1 less than ${before}?`)
+      // The first car has no car before it: ask from the car after instead.
+      if (idx === 0) {
+        const after = train.seq[1]
+        setHint(dir === 'up' ? `What is 1 less than ${after}?` : `What is 1 more than ${after}?`)
+      } else {
+        const before = train.seq[idx - 1]
+        setHint(dir === 'up' ? `What is 1 more than ${before}?` : `What is 1 less than ${before}?`)
+      }
     }
   }
 

@@ -347,10 +347,11 @@ export function Confetti({ n = 36 }: { n?: number }) {
 }
 
 /** Big on-screen keypad for "write the number" in student packages. */
-export function NumberPad({ value, onChange, max = 10 }: { value: number | null; onChange: (n: number | null) => void; max?: number }) {
+/** Big number keys from `min` to `max`; each key shows the number it answers. */
+export function NumberPad({ value, onChange, max = 10, min = 0 }: { value: number | null; onChange: (n: number | null) => void; max?: number; min?: number }) {
   return (
-    <div className="lx-pad">
-      {[...Array(max + 1).keys()].map((n) => (
+    <div className={`lx-pad ${max - min > 11 ? 'is-wrap' : ''}`}>
+      {[...Array(max - min + 1).keys()].map((k) => min + k).map((n) => (
         <button
           type="button"
           key={n}

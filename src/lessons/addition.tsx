@@ -8,6 +8,8 @@ const WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'ei
 
 /** A second colour for the "other" group, so two parts read as two sets. */
 const TINT: CSSProperties = { filter: 'hue-rotate(115deg) saturate(1.1)' }
+/** The other part of a set in a generated part-whole story: always grey, so the words can say "grey". */
+const GREY: CSSProperties = { filter: 'grayscale(1) brightness(1.08)' }
 
 // ---------------------------------------------------------------------------
 // Number bond builder: split a whole into two parts, find every way.
@@ -654,9 +656,17 @@ function newEq(op: Op) {
   return { a, b: rand(a === 0 ? 1 : 0, Math.min(5, 10 - a)), sprite }
 }
 
-export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind0 = 'away', labels = ['green', 'not green'], basePal, partPal, text, sprite2 }: { text?: string; sprite2?: SpriteName; a?: number; b?: number; sprite?: SpriteName; op?: Op; kind?: SubKind; labels?: [string, string]; basePal?: Record<string, string>; partPal?: Record<string, string> }) {
+export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind0 = 'away', labels: bookLabels, basePal: bookBase, partPal: bookPart, text: bookText, sprite2: bookSprite2 }: { text?: string; sprite2?: SpriteName; a?: number; b?: number; sprite?: SpriteName; op?: Op; kind?: SubKind; labels?: [string, string]; basePal?: Record<string, string>; partPal?: Record<string, string> }) {
   const [q, setQ] = useState(() => (a0 !== undefined && b0 !== undefined && s0 ? { a: a0, b: b0, sprite: s0 } : newEq(op)))
   const [kind, setKind] = useState<SubKind>(kind0)
+  // After "new story" the picture is random, so the book's wording and colours no longer apply.
+  const [fresh, setFresh] = useState(false)
+  const own = !fresh
+  const text = own && kind === kind0 ? bookText : undefined
+  const sprite2 = own ? bookSprite2 : undefined
+  const basePal = own ? bookBase : undefined
+  const partPal = own ? bookPart : undefined
+  const labels: [string, string] = own && bookLabels ? bookLabels : ['grey', 'not grey']
   const [slots, setSlots] = useState<(number | null)[]>([null, null, null])
   const [flash, setFlash] = useFlash()
   const chk = useCheck()
@@ -731,6 +741,7 @@ export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind
             tone="pink"
             onClick={() => {
               setQ(newEq(op))
+              setFresh(true)
               setSlots([null, null, null])
               chk.reset()
             }}
@@ -748,7 +759,7 @@ export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind
                 const gone = i >= q.a - q.b
                 return (
                   <span key={i} className={`lx-set-thing ${gone && kind === 'away' ? 'lx-gone' : ''}`}>
-                    <Sprite name={q.sprite} size={2.8} pal={gone && kind === 'part' ? partPal : basePal} style={gone && kind === 'part' && !partPal ? TINT : undefined} />
+                    <Sprite name={q.sprite} size={2.8} pal={gone && kind === 'part' ? partPal : basePal} style={gone && kind === 'part' && !partPal ? GREY : undefined} />
                   </span>
                 )
               })}
@@ -979,8 +990,7 @@ export function StoryMaker({ kinds = ['together', 'more'] }: { kinds?: StoryKind
         </div>
         <div className="lx-sm-story">
           <p>
-            There {n1 === 1 ? 'is' : 'are'} {step(n1, (v) => (setN1(v), setN2((m) => Math.min(m, away ? v : 10 - v))), away ? 1 : 0, 10)} {kind === 'together' ? 'yellow ' : ''}
-            {nm(n1)}.
+            There {n1 === 1 ? 'is' : 'are'} {step(n1, (v) => (setN1(v), setN2((m) => Math.min(m, away ? v : 10 - v))), away ? 1 : 0, 10)}             {nm(n1)}.
           </p>
           {kind === 'together' && (
             <p>

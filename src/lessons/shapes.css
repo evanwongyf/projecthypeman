@@ -1,0 +1,298 @@
+/* ===========================================================================
+   Chapter 4 (Shapes), Chapter 5 (Ordinal Numbers), Chapter 6 (Numbers to 20).
+   =========================================================================== */
+
+.lx-shape-num {
+  font-family: var(--lx-display);
+  font-size: 9px;
+  fill: #fff;
+  paint-order: stroke;
+  stroke: #1d2238;
+  stroke-width: 3px;
+}
+
+.lx-shape-num-sm { font-size: 7px; fill: #1d2238; stroke: none; }
+
+/* shape hunt */
+.lx-hunt { width: 100%; height: 100%; display: grid; place-items: center; }
+.lx-hunt-pic { width: 70%; max-height: 100%; background: #fff; border: 0.22em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); }
+.lx-hunt-part { cursor: pointer; }
+.lx-hunt-part:hover path { filter: brightness(1.12); }
+.lx-hunt-part.is-found path { stroke: #ff2e88; stroke-width: 4; }
+
+.lx-hunt-label {
+  font-family: var(--lx-body);
+  font-weight: 700;
+  font-size: 3px;
+  fill: #1d2238;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 1px;
+  pointer-events: none;
+}
+
+/* anatomy */
+.lx-anatomy { display: flex; align-items: center; gap: 3em; }
+.lx-anatomy-key { display: grid; gap: 0.6em; font-size: 1.4em; font-weight: 700; padding: 0.6em 1em; background: #fff; border: 0.16em solid var(--lx-ink); }
+.lx-anatomy-key span { display: flex; align-items: center; gap: 0.5em; }
+.lx-key-side { width: 2em; height: 0.4em; background: #ff2e88; border-radius: 0.2em; }
+.lx-key-vertex { width: 1em; height: 1em; background: #ffd23f; border: 0.14em solid var(--lx-ink); border-radius: 50%; }
+
+/* shape sort */
+.lx-ssort { display: flex; flex-direction: column; align-items: center; gap: 1.2em; width: 100%; }
+.lx-ssort-tray { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1em; min-height: 6em; padding: 0.6em 1.2em; background: #fff3c8; border: 0.2em solid var(--lx-ink); }
+.lx-ssort-item { padding: 0.2em; }
+.lx-ssort-bins { display: grid; gap: 1em; width: 94%; }
+.lx-ssort-bin { min-height: 11em; padding: 0.6em; background: rgb(255 255 255 / 0.9); border: 0.22em dashed var(--lx-ink); }
+.lx-ssort-label { display: inline-block; margin-bottom: 0.4em; padding: 0.15em 0.5em; background: var(--lx-ink); color: var(--lx-yellow); font-family: var(--lx-display); font-size: 0.7em; }
+.lx-ssort-in { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+.lx-ssort-new { animation: lx-pop-in 0.3s; outline: 0.15em solid var(--lx-green); outline-offset: 0.1em; }
+
+/* circle cut */
+.lx-cut { display: flex; align-items: center; gap: 3em; }
+.lx-cut-svg { width: 20em; height: 20em; }
+.lx-cut-count { display: flex; flex-direction: column; align-items: center; gap: 0.6em; }
+.lx-cut-count .lx-plate-count { font-size: 2.6em; }
+
+/* figures */
+.lx-fig { display: flex; align-items: center; gap: 2.4em; }
+.lx-fig-svg { width: 21em; height: 21em; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); }
+.lx-fig-picks { display: grid; gap: 0.5em; }
+
+.lx-fig-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.35em 0.8em;
+  background: #fff;
+  border: 0.18em solid var(--lx-ink);
+  box-shadow: 0 0.2em 0 var(--lx-ink);
+  font-family: var(--lx-body);
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--lx-ink);
+  cursor: pointer;
+}
+
+.lx-fig-pick.is-on { background: var(--lx-yellow); }
+
+/* grid copy */
+.lx-gridcopy { display: flex; align-items: center; gap: 1.6em; }
+.lx-gridcopy-side { display: flex; flex-direction: column; align-items: center; gap: 0.4em; padding: 0.6em; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); }
+.lx-grid-svg { width: 24em; }
+.lx-grid-line { stroke: #9aa3b5; stroke-width: 0.4; }
+.lx-grid-fig { fill: #2fa3e0; stroke: #1d2238; stroke-width: 0.8; }
+.lx-grid-dot { fill: #1d2238; cursor: pointer; }
+.lx-grid-dot.is-on { fill: #ff2e88; }
+.lx-grid-pen { fill: none; stroke: #ff2e88; stroke-width: 1; }
+.lx-grid-done { fill: rgb(47 163 224 / 0.35); stroke: #ff2e88; stroke-width: 1; }
+.lx-grid-done.is-right { fill: rgb(79 195 90 / 0.45); stroke: #1d8a33; }
+
+.lx-claim-visual { display: grid; place-items: center; padding: 1em; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); }
+
+/* ---------- ordinal numbers ---------- */
+
+.lx-line { display: flex; flex-direction: column; align-items: center; gap: 0.8em; width: 100%; }
+.lx-line-row { display: flex; align-items: flex-end; justify-content: center; gap: 0.7em; padding: 0 1em; }
+
+.lx-line-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.3em;
+  background: none;
+  border: 0.16em solid transparent;
+  border-radius: 0.4em;
+  cursor: pointer;
+  color: var(--lx-ink);
+}
+
+.lx-line-item:hover { background: rgb(255 255 255 / 0.5); }
+.lx-line-item.is-right { background: #c8f7c5; border-color: var(--lx-ink); }
+.lx-line-item.is-wrong { background: #ffd4d4; border-color: var(--lx-ink); }
+
+.lx-line-name {
+  padding: 0.05em 0.4em;
+  background: #fff;
+  border: 0.12em solid var(--lx-ink);
+  font-size: 0.95em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lx-line-pos {
+  position: absolute;
+  top: -1.4em;
+  padding: 0.1em 0.35em;
+  background: var(--lx-ink);
+  color: var(--lx-yellow);
+  font-family: var(--lx-display);
+  font-size: 0.75em;
+  animation: lx-pop-in 0.25s;
+}
+
+.lx-line-ends { display: flex; justify-content: space-between; width: 100%; padding: 0 1em; }
+
+.lx-side-sign {
+  padding: 0.2em 0.6em;
+  background: #8a5a32;
+  color: #fff;
+  border: 0.14em solid var(--lx-ink);
+  font-weight: 700;
+}
+
+.lx-q {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.4em 0.9em;
+  background: #fff;
+  border: 0.18em solid var(--lx-ink);
+  box-shadow: 0 0.2em 0 var(--lx-ink);
+  font-size: 1.3em;
+}
+
+.lx-q .lx-option { font-size: 0.75em; min-width: 4em; }
+
+/* podium */
+.lx-podium { display: flex; align-items: flex-end; gap: 0.4em; }
+.lx-podium-col { display: flex; flex-direction: column; align-items: center; gap: 0.3em; }
+
+.lx-podium-step {
+  width: 8em;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 0.22em solid var(--lx-ink);
+  font-family: var(--lx-display);
+  font-size: 1.1em;
+  cursor: pointer;
+  color: var(--lx-ink);
+}
+
+/* floors */
+.lx-floors { display: flex; gap: 1.6em; align-items: stretch; height: 100%; }
+.lx-building { display: flex; flex-direction: column-reverse; width: 20em; background: #d9cbb4; border: 0.22em solid var(--lx-ink); }
+
+.lx-floor {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0 0.5em;
+  border-top: 0.12em solid #8a7a60;
+  min-height: 2.1em;
+}
+
+.lx-floor-n { width: 3.6em; font-family: var(--lx-display); font-size: 0.6em; color: var(--lx-ink); }
+.lx-floor-deco { width: 1.6em; display: grid; place-items: center; }
+.lx-floor-who { display: flex; gap: 0.3em; flex-wrap: wrap; }
+
+.lx-residents { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5em; align-content: start; flex: 1; }
+
+.lx-resident {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+  padding: 0.3em 0.5em;
+  background: #fff;
+  border: 0.16em solid var(--lx-ink);
+  box-shadow: 0 0.18em 0 var(--lx-ink);
+  font-size: 0.95em;
+}
+
+.lx-resident b { display: block; }
+
+.lx-chip-name {
+  padding: 0.1em 0.45em;
+  background: var(--lx-cyan);
+  border: 0.14em solid var(--lx-ink);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.lx-chip-name.is-right { background: var(--lx-green); }
+
+/* ---------- numbers to 20 ---------- */
+
+.lx-two-frames { display: flex; gap: 0.8em; }
+
+.lx-rods { display: flex; align-items: flex-end; gap: 0.6em; }
+.lx-rod { display: grid; grid-template-rows: repeat(10, 0.95em); width: 1.2em; border: 0.14em solid var(--lx-ink); }
+.lx-rod i { display: block; border-bottom: 0.08em solid rgb(0 0 0 / 0.25); }
+.lx-ones { display: grid; grid-template-columns: repeat(2, 0.95em); gap: 0.15em; }
+.lx-ones i { width: 0.95em; height: 0.95em; border: 0.12em solid var(--lx-ink); }
+
+.lx-track { display: grid; grid-template-columns: repeat(10, 4.2em); border: 0.22em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); }
+
+.lx-track-cell {
+  position: relative;
+  height: 4.2em;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 0.1em solid var(--lx-ink);
+  font-family: var(--lx-display);
+  font-size: 1em;
+  cursor: pointer;
+  color: var(--lx-ink);
+}
+
+.lx-track-cell:nth-child(odd) { background: #fff7d6; }
+.lx-track-cell.is-hidden { background: var(--lx-purple) !important; color: #fff; }
+
+.lx-track-token { position: absolute; bottom: 60%; animation: lx-frog 0.45s ease-out; }
+
+.lx-group10 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  max-width: 22em;
+  padding: 0.5em;
+  border: 0.2em dashed transparent;
+  border-radius: 1em;
+  transition: border-color 0.3s;
+}
+
+.lx-group10.is-on { border-color: #ff2e88; background: rgb(255 46 136 / 0.06); }
+
+.lx-pack {
+  width: 6em;
+  height: 7em;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: #c8a7e8;
+  border: 0.2em solid var(--lx-ink);
+  box-shadow: 0 0.25em 0 var(--lx-ink);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.lx-rows2 { display: grid; gap: 0.5em; padding: 0.8em 1em; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); }
+.lx-rows2-row { display: flex; align-items: center; gap: 0.3em; }
+.lx-rows2-label { width: 7em; font-weight: 700; }
+.lx-rows2-cell { position: relative; display: grid; place-items: center; width: 2.2em; }
+.lx-rows2-cell.is-extra { background: rgb(255 46 136 / 0.15); outline: 0.14em dashed #ff2e88; border-radius: 0.3em; }
+
+.lx-order-slots { display: flex; align-items: center; gap: 0.6em; }
+
+.lx-lift { display: flex; gap: 2em; align-items: stretch; height: 100%; }
+.lx-shaft { position: relative; width: 7em; display: flex; flex-direction: column-reverse; background: #d9e3ef; border: 0.22em solid var(--lx-ink); }
+.lx-shaft-floor { flex: 1; border-top: 0.08em solid #9aa3b5; font-family: var(--lx-display); font-size: 0.5em; padding-left: 0.4em; display: flex; align-items: center; color: var(--lx-ink); }
+
+.lx-car-lift {
+  position: absolute;
+  left: 3.6em;
+  width: 2.6em;
+  display: grid;
+  place-items: center;
+  background: var(--lx-yellow);
+  border: 0.16em solid var(--lx-ink);
+  transition: bottom 1s ease-in-out;
+}
+
+.lx-lift-steps { display: grid; gap: 0.6em; align-content: center; }

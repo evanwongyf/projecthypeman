@@ -33,7 +33,7 @@ const BASE: Palette = {
   V: '#a565f0',
 }
 
-export type SpriteDef = { rows: string[]; pal?: Palette }
+export type SpriteDef = { rows: string[]; pal?: Palette; outline?: boolean }
 
 export const SPRITES = {
   pip: {
@@ -252,6 +252,22 @@ export const SPRITES = {
   mushroom: { rows: ['.RRRR.', 'RWRRWR', 'RRRRRR', '..EE..', '..EE..', '.EEEE.'], pal: { E: '#f2e6d0' } },
   egg: { rows: ['.EE.', 'EEEE', 'EWEE', 'EEEE', '.EE.'], pal: { E: '#fff3dc' } },
   umbrella: { rows: ['...R...', '.RRRRR.', 'RRRRRRR', 'R.R.R.R', '...K...', '...K...', '.K.K...', '..K....'] },
+  lion: { rows: ['.FFFFFF...', 'FFyyyyFF..', 'FyKyyKyF..', 'FyyTTyyF..', 'FFyyyyFF..', '.FFFFFFyyy', '...yyyyyyy', '...yyyyyyT', '...y.y.y.y'], pal: { F: '#c0621a', y: '#f2b84b', T: '#7a3a10' } },
+  croc: { rows: ['.......GKG..', 'GGGGGGGGGGGG', 'GgGgGgGGGWWW', 'GGGGGGGGGGGG', '.G..G...G..G'], pal: { G: '#4f9a3a', g: '#2e6a22' } },
+  giraffe: { rows: ['....YY', '....YK', '....YY', '....Y.', '....T.', '....Y.', '.YYYY.', 'YTYTYY', 'YYYTYY', 'Y.Y.Y.'], pal: { Y: '#f2c14b', T: '#a8622a' } },
+  elephant: { rows: ['..AAAA...', '.AAAAAA..', 'AAKAAAAAA', 'AAAAAAAAA', '.AA.AAAAA', '.A..AAAAA', '....A.A.A'], pal: { A: '#9aa3b5' } },
+  hippo: { rows: ['.V..V.....', 'VVVVVVVVV.', 'VKVVVVVVVV', 'VVVVVVVVVV', 'PVVVVVVVVV', '.VV.VV.VV.'], pal: { V: '#8a7ca8' } },
+  zebra: { rows: ['WK.......', 'KWK......', 'WKWWKWKWK', 'WKWKWKWKW', 'KWKWKWKWK', '.W.K..W.K'], pal: { W: '#f4f4f8' } },
+  fox: { rows: ['F...F...', 'FF.FF...', 'FWFFWF..', 'FFKFKF.F', '.FFWF.FF', '..FFFFFW', '..F.F...'] },
+  deer: { rows: ['T.T.....', '.T......', 'TTT.....', 'TKT.....', '.TTTTTT.', '.TWTTTT.', '.T.T.T.T'], pal: { T: '#b07a3a' } },
+  skunk: { rows: ['......KK', '.....KWK', 'KK..KWK.', 'KWK.KWK.', 'KKKKWKK.', 'KKKKKK..', '.K..K...'] },
+  tiger: { rows: ['F...F...', 'FFFFF...', 'FKFKF...', 'FFWFF..F', '.FKFKFKF', '.FFKFFKF', '.F.F.F.F'] },
+  pumpkin: { rows: ['...g..', '.FFFF.', 'FyFFyF', 'FyFFyF', 'FyFFyF', '.FFFF.'], pal: { y: '#d9701a' } },
+  chilli: { rows: ['....g', '...gR', '..RR.', '.RR..', 'RR...', 'R....'] },
+  corn: { rows: ['..Y..', '.YYYg', 'YYYYg', 'YyYYg', 'YYYgg', '.YYg.', '..gg.'] },
+  burger: { rows: ['.TTTT.', 'TyTyTT', 'GGGGGG', 'RRRRRR', 'TTTTTT'], pal: { T: '#d9a05b', y: '#fff3c0' } },
+  bag: { rows: ['TTTTTT', 'TyyyyT', 'TyyyyT', 'TyyyyT', 'TyyyyT', 'TTTTTT'], pal: { T: '#8a5a2a', y: '#d9b27a' } },
+  seat: { rows: ['.BB.', '.BB.', 'BBBB', 'B..B'], pal: { B: '#c98d55' } },
   counterYellow: { rows: ['.YYYY.', 'YYWYYY', 'YYYYYY', 'YYYYYY', 'yYYYYy', '.yyyy.'] },
 } satisfies Record<string, SpriteDef>
 
@@ -325,6 +341,22 @@ export const THINGS: { sprite: SpriteName; one: string; many: string }[] = [
   { sprite: 'mushroom', one: 'mushroom', many: 'mushrooms' },
   { sprite: 'egg', one: 'egg', many: 'eggs' },
   { sprite: 'umbrella', one: 'umbrella', many: 'umbrellas' },
+  { sprite: 'lion', one: 'lion', many: 'lions' },
+  { sprite: 'croc', one: 'crocodile', many: 'crocodiles' },
+  { sprite: 'giraffe', one: 'giraffe', many: 'giraffes' },
+  { sprite: 'elephant', one: 'elephant', many: 'elephants' },
+  { sprite: 'hippo', one: 'hippo', many: 'hippos' },
+  { sprite: 'zebra', one: 'zebra', many: 'zebras' },
+  { sprite: 'fox', one: 'fox', many: 'foxes' },
+  { sprite: 'deer', one: 'deer', many: 'deer' },
+  { sprite: 'skunk', one: 'skunk', many: 'skunks' },
+  { sprite: 'tiger', one: 'tiger', many: 'tigers' },
+  { sprite: 'pumpkin', one: 'pumpkin', many: 'pumpkins' },
+  { sprite: 'chilli', one: 'red chilli', many: 'red chillies' },
+  { sprite: 'corn', one: 'corn', many: 'corn' },
+  { sprite: 'burger', one: 'burger', many: 'burgers' },
+  { sprite: 'bag', one: 'bag', many: 'bags' },
+  { sprite: 'seat', one: 'seat', many: 'seats' },
 ]
 
 /** Things that make good sets to count and compare, for random activities. */
@@ -334,7 +366,28 @@ export function thing(sprite: SpriteName) {
   return THINGS.find((t) => t.sprite === sprite) ?? { sprite, one: sprite, many: `${sprite}s` }
 }
 
-function build(def: SpriteDef, pal?: Palette) {
+/** Pale sprites get a one-pixel dark outline so they never vanish on white. */
+const OUTLINED = new Set(['zebra', 'corn', 'giraffe', 'egg', 'sheep', 'swan', 'chick', 'star', 'banana', 'sandwich', 'mushroom', 'shell', 'bee', 'hamster', 'duck', 'pear', 'tart', 'biscuit', 'starfish', 'lily', 'leaf', 'cupcake', 'juice', 'icecream'])
+
+function withOutline(rows: string[]): string[] {
+  const w = Math.max(...rows.map((r) => r.length))
+  const grid = [Array(w + 2).fill('.'), ...rows.map((r) => ['.', ...r.padEnd(w, '.').split(''), '.']), Array(w + 2).fill('.')]
+  const out = grid.map((r) => [...r])
+  for (let y = 0; y < grid.length; y++) {
+    for (let x = 0; x < grid[y].length; x++) {
+      if (grid[y][x] !== '.') continue
+      const near = [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dy, dx]) => {
+        const c = grid[y + dy]?.[x + dx]
+        return c !== undefined && c !== '.' && c !== 'O'
+      })
+      if (near) out[y][x] = 'O'
+    }
+  }
+  return out.map((r) => r.join(''))
+}
+
+function build(def0: SpriteDef, pal?: Palette, name?: string) {
+  const def = def0.outline || (name && OUTLINED.has(name)) ? { ...def0, rows: withOutline(def0.rows) } : def0
   const p = { ...BASE, ...def.pal, ...pal }
   const w = Math.max(...def.rows.map((r) => r.length))
   const rects: { x: number; y: number; w: number; c: string }[] = []
@@ -379,7 +432,7 @@ export const Sprite = memo(function Sprite({
   const key = pal ? `${name}:${JSON.stringify(pal)}` : name
   let art = cache.get(key)
   if (!art) {
-    art = build(SPRITES[name], pal)
+    art = build(SPRITES[name], pal, name)
     cache.set(key, art)
   }
   return (

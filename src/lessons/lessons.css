@@ -32,6 +32,8 @@
 
 .lx-root {
   --lx-ink: #1d2238;
+  /* Lines around the stage, outside it: the app's ink, so they show in dark mode too. */
+  --lx-frame: var(--ink, #1d2238);
   --lx-paper: #fff8e6;
   --lx-yellow: #ffd23f;
   --lx-pink: #ff8fb8;
@@ -176,8 +178,8 @@
   aspect-ratio: 16 / 9;
   container-type: inline-size;
   overflow: hidden;
-  border: 4px solid var(--lx-ink);
-  box-shadow: 0 6px 0 var(--lx-ink), 0 14px 30px rgb(0 0 0 / 0.25);
+  border: 4px solid var(--lx-frame);
+  box-shadow: 0 6px 0 var(--lx-frame), 0 14px 30px rgb(0 0 0 / 0.25);
   background: var(--lx-paper);
   color: var(--lx-ink);
   font-family: var(--lx-body);
@@ -243,12 +245,12 @@
 .lx-nav-btn {
   width: 44px;
   height: 36px;
-  border: 3px solid var(--lx-ink);
+  border: 3px solid var(--lx-frame);
   background: var(--lx-yellow);
   color: var(--lx-ink);
   font-size: 14px;
   cursor: pointer;
-  box-shadow: 0 3px 0 var(--lx-ink);
+  box-shadow: 0 3px 0 var(--lx-frame);
 }
 
 .lx-nav-btn:active:not(:disabled) {
@@ -274,7 +276,7 @@
 .lx-progress-seg {
   flex: 1;
   height: 10px;
-  border: 2px solid var(--lx-ink);
+  border: 2px solid var(--lx-frame);
   background: var(--panel-2);
   cursor: pointer;
   padding: 0;
@@ -857,6 +859,9 @@
 
 .lx-bg-night ~ .lx-title-block .lx-sub,
 .lx-bg-night ~ .lx-title-block .lx-press,
+.lx-bg-space ~ .lx-title-block .lx-sub,
+.lx-bg-space ~ .lx-title-block .lx-press,
+.lx-bg-sea ~ .lx-title-block .lx-press,
 .lx-summary .lx-sub {
   color: #fff;
   text-shadow: none;
@@ -1270,6 +1275,12 @@
   gap: 0.3em;
 }
 
+.lx-pad.is-wrap {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 28em;
+}
+
 .lx-pad-key {
   width: 2.4em;
   height: 2.4em;
@@ -1658,7 +1669,7 @@
   background: #fff7c2;
   border-style: dashed;
   font-size: 1.6em;
-  color: #c3a000;
+  color: #7a5c00;
 }
 
 .lx-car-num.is-new {
@@ -2365,4 +2376,34 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Words drawn straight onto a setting get a soft paper backing, so they read
+   on every scene: shelves, counters, hedges and water alike. */
+.lx-eqb-text,
+.lx-put-and,
+.lx-eq > span,
+.lx-onemore-eq > span,
+.lx-target-label,
+.lx-pile-label,
+.lx-mango-col small,
+.lx-tape-arrow span,
+.lx-bignum em,
+.lx-cmp-sentences .lx-sentence > span {
+  background: rgb(255 253 245 / 0.88);
+  padding: 0.05em 0.3em;
+  border-radius: 0.2em;
+}
+
+.lx-bignum-light em {
+  background: rgb(11 16 34 / 0.6);
+}
+
+/* On the dark settings, a sprite's dark outline would vanish into the sky:
+   give pictures standing on the scene a soft light edge. */
+.lx-scene-night > .lx-play > :not(.lx-flash) svg,
+.lx-scene-space > .lx-play svg,
+:is(.lx-title-slide, .lx-story, .lx-summary):has(> .lx-bg-night, > .lx-bg-space) :is(.lx-char, .lx-prop) svg,
+.lx-summary .lx-stars-row svg {
+  filter: drop-shadow(0 0 0.1em rgb(220 235 255 / 0.95)) drop-shadow(0 0 0.04em rgb(255 255 255 / 0.9));
 }

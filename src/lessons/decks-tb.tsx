@@ -30,7 +30,7 @@ const BROWN_EGG = { E: '#d9a05b' }
 
 type Sec = [id: string, name: string, pages: string]
 
-function chapter(n: number, title: string, pages: string, sections: Sec[]): Chapter {
+export function chapter(n: number, title: string, pages: string, sections: Sec[]): Chapter {
   return {
     id: `p1-tb1a-c${n}`,
     level: 'p1',
@@ -74,7 +74,7 @@ export const TB_CHAPTERS: Chapter[] = [
 
 const [C1, C2, C3] = TB_CHAPTERS
 
-const s = (id: string, title: string, ref: string, render: () => ReactNode, notes?: string[], ask?: string[], scene?: Scene): SlideDef => ({ id, title, ref, render, notes, ask, scene })
+export const s = (id: string, title: string, ref: string, render: () => ReactNode, notes?: string[], ask?: string[], scene?: Scene): SlideDef => ({ id, title, ref, render, notes, ask, scene })
 
 const CASTS: CastSpot[][] = [
   [{ who: 'pip', x: 22 }, { who: 'jessie', x: 74, flip: true }],
@@ -84,7 +84,7 @@ const CASTS: CastSpot[][] = [
 ]
 
 /** One deck per textbook section, opening with a title slide. */
-function section(ch: Chapter, sid: string, blurb: string, cover: { scene: Scene; sprites: SpriteName[] }, slides: SlideDef[], minutes = 15): Deck {
+export function section(ch: Chapter, sid: string, blurb: string, cover: { scene: Scene; sprites: SpriteName[] }, slides: SlideDef[], minutes = 15): Deck {
   const sec = ch.sections.find((x) => x.id === sid)!
   const pages = sec.label!.split(' · ').pop()!
   const i = ch.sections.indexOf(sec)
@@ -106,7 +106,7 @@ function section(ch: Chapter, sid: string, blurb: string, cover: { scene: Scene;
 }
 
 /** One deck per Let's Try: the book's questions, then more like them. All scored. */
-function letsTry(ch: Chapter, n: number, sid: string, page: string, name: string, cover: { scene: Scene; sprites: SpriteName[] }, book: SlideDef[], more: SlideDef[]): Deck {
+export function letsTry(ch: Chapter, n: number, sid: string, page: string, name: string, cover: { scene: Scene; sprites: SpriteName[] }, book: SlideDef[], more: SlideDef[]): Deck {
   return {
     id: `tb1a-c${ch.number}-lt${n}`,
     chapter: ch.id,
@@ -126,7 +126,7 @@ function letsTry(ch: Chapter, n: number, sid: string, page: string, name: string
   }
 }
 
-function tool(ch: Chapter, id: string, title: string, blurb: string, sid: string, scene: Scene, sprites: SpriteName[], el: () => ReactNode): Deck {
+export function tool(ch: Chapter, id: string, title: string, blurb: string, sid: string, scene: Scene, sprites: SpriteName[], el: () => ReactNode): Deck {
   return { id: `tb-tool-${id}`, chapter: ch.id, kind: 'tool', title, blurb, sections: [sid], refs: [], minutes: 0, cover: { scene, sprites }, slides: [{ id: 'tool', title, render: el }] }
 }
 
@@ -195,8 +195,8 @@ const GARDEN: Picture = {
     { id: 'bf', sprite: 'butterfly', n: 4, name: 'butterflies', x: 8, y: 6, size: 2.2, part: { n: 1, name: 'flying away', verb: 'is', rest: 'left', style: 'gone' } },
     { id: 'lb', sprite: 'ladybug', n: 5, name: 'ladybirds', x: 54, y: 8, size: 2 },
     { id: 'ms', sprite: 'mushroom', n: 3, name: 'mushrooms', x: 60, y: 64, size: 2.2 },
-    { id: 'lf', sprite: 'leaf', n: 6, name: 'leaves', x: 40, y: 32, size: 2, part: { n: 2, name: 'falling', rest: 'on the tree', style: 'gone' } },
-    { id: 'be', sprite: 'bee', n: 2, name: 'bees', x: 78, y: 34, size: 2 },
+    { id: 'lf', sprite: 'leaf', n: 6, name: 'leaves', x: 34, y: 12, size: 2, part: { n: 2, name: 'falling', rest: 'on the tree', style: 'gone' } },
+    { id: 'be', sprite: 'bee', n: 2, name: 'bees', x: 80, y: 14, size: 2 },
   ],
 }
 

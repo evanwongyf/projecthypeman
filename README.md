@@ -211,8 +211,9 @@ a path: Lessons → level (P1) → **TB-based** or **TLG-based** (a toggle on th
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
-- **TB-based** follows Primary Mathematics Textbook 1A (Chapters 1–3:
-  Numbers to 10, Addition, Subtraction), split the way the book is. Each
+- **TB-based** follows Primary Mathematics Textbook 1A (Chapters 1–6:
+  Numbers to 10, Addition, Subtraction, Shapes, Ordinal Numbers and Numbers
+  to 20), split the way the book is. Each
   chapter has a deck per section (Chapter Opener, then Counting to 10,
   Comparing Numbers, … What Have I Learnt?), with the worked examples and
   extra "more" slides in new settings; a separate deck for every Let's Try
@@ -221,6 +222,13 @@ level page) → chapter → deck. The address follows it, e.g.
   random sets and several pictures. Each slide names its textbook page. A
   slide can set its own `scene` (farm, garden, kitchen, toy shop, …) over its
   activity's.
+
+Generated stories always match their picture: a textbook question keeps the
+book's wording and colours, but after "new story" the sentence is built from
+the picture on screen (part-whole stories turn the other part grey and say
+"grey"). Pale sprites get a dark pixel outline, words drawn straight onto a
+setting get a light backing, and pictures on the dark night and space
+settings get a light edge, so nothing disappears into its background.
 - **TLG-based** holds the Teaching and Learning Guide lessons: Chapter 1,
   Numbers to 10 (C1.1–C1.5), Chapter 2, Addition within 10, and Chapter 3,
   Subtraction within 10.
@@ -251,10 +259,12 @@ last slide per deck and student stars are kept in `localStorage`
 
 Decks are plain data: `src/lessons/decks.tsx` (TLG Chapter 1, and the
 `LEVELS`, `SOURCES` and `CHAPTERS` lists), `decks-c2.tsx` and `decks-c3.tsx`
-(TLG Chapters 2 and 3) and `decks-tb.tsx` (TB 1A Chapters 1–3). A deck belongs to a chapter and is a
+(TLG Chapters 2 and 3), `decks-tb.tsx` (TB 1A Chapters 1–3 and the deck
+helpers) and `decks-tb2.tsx` (TB 1A Chapters 4–6). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
-`subtraction.tsx` or `scenes.tsx` or `tb.tsx`. Add a deck to its chapter's file (a new chapter
+`subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`
+(Chapters 5 and 6) or `scenes.tsx`. Add a deck to its chapter's file (a new chapter
 goes in `CHAPTERS`), and add its short name, and any new chapter's name, to
 `src/lessons/titles.ts`, which the tab strip and path bar read.
 
