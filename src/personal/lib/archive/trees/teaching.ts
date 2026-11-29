@@ -173,6 +173,23 @@ export const TEACHING: ArchiveNode = {
           ],
         },
         {
+          slug: 'methodologies',
+          title: 'Named methodologies',
+          blurb: 'Whole teaching models with a name, a protocol and a literature: what each one actually prescribes, what the evidence says, and what to borrow.',
+          glyph: '✧',
+          tags: ['methodology', 'models', 'programmes', 'approaches'],
+          children: [
+            { slug: 'direct-instruction', title: 'Direct Instruction (Engelmann)', blurb: 'Faultless communication, scripts, high response rates and mastery: the best-evidenced curriculum programme and the least adopted.', minutes: 11, tags: ['direct instruction', 'engelmann', 'distar', 'scripted', 'stockard', 'explicit', 'mastery'] },
+            { slug: 'problem-based-learning', title: 'Problem-based learning', blurb: 'The McMaster medical model, the seven jumps, what the evidence shows, and how to make it work in a school.', minutes: 11, tags: ['pbl', 'problem-based', 'barrows', 'maastricht', 'seven jump', 'medical education', 'tutorial'] },
+            { slug: 'reciprocal-teaching', title: 'Reciprocal teaching', blurb: 'Predict, question, clarify, summarise — and the handover of the dialogue that is the actual intervention.', minutes: 10, tags: ['reciprocal teaching', 'palincsar', 'brown', 'comprehension', 'strategies', 'dialogue', 'reading'] },
+            { slug: 'peer-tutoring', title: 'Peer tutoring', blurb: 'PALS, cross-age and class-wide tutoring: why the tutor gains too, and why structure is the whole difference.', minutes: 10, tags: ['peer tutoring', 'pals', 'cross-age', 'paired reading', 'topping', 'fuchs', 'tutoring'] },
+            { slug: 'kagan-structures', title: 'Kagan structures and cooperative learning', blurb: 'PIES, the structures worth knowing, and why “discuss in your groups” is not an instruction.', minutes: 10, tags: ['kagan', 'cooperative learning', 'pies', 'rally coach', 'numbered heads', 'quiz quiz trade', 'participation'] },
+            { slug: 'philosophy-for-children', title: 'Philosophy for Children', blurb: 'The community of enquiry: stimulus, student questions, facilitation that only asks for reasons, and what the trials found.', minutes: 10, tags: ['p4c', 'lipman', 'community of enquiry', 'sapere', 'dialogue', 'reasoning', 'eef'] },
+            { slug: 'outdoor-learning', title: 'Outdoor, field and place-based learning', blurb: 'Fieldwork, residentials, Forest School and place-based projects: what the evidence supports, and designing a trip that teaches.', minutes: 11, tags: ['outdoor learning', 'fieldwork', 'forest school', 'residential', 'adventure', 'place-based', 'novelty effect'] },
+            { slug: 'service-learning', title: 'Service learning', blurb: 'Community service joined to curriculum: the four non-negotiables, the IPARD cycle, reflection prompts and the ethics of reciprocity.', minutes: 10, tags: ['service learning', 'values in action', 'via', 'cas', 'ib', 'community', 'civic', 'reflection'] },
+          ],
+        },
+        {
           slug: 'questioning',
           title: 'Questioning and checking',
           blurb: 'Find out what everyone is thinking, not just the keenest hand.',
