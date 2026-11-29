@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import './shapes.css'
+import './ch789.css'
 import { Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, TenFrame, Zone, rand, shuffle, useCheck, useFlash, useSlide, type Scene } from './kit'
 import { sfx } from './sfx'
@@ -733,11 +734,12 @@ export function MoreFewer({ a, b, names, random = false }: { a?: { sprite: Sprit
 }
 
 /** Which number is greater / smaller? With ten rods (TB p. 85). */
-export function CompareNumbers({ a: a0, b: b0, rel: rel0, random = false }: { a?: number; b?: number; rel?: 'greater' | 'smaller'; random?: boolean }) {
+export function CompareNumbers({ a: a0, b: b0, rel: rel0, random = false, max = 20 }: { a?: number; b?: number; rel?: 'greater' | 'smaller'; random?: boolean; max?: number }) {
+  const lo = max > 20 ? 11 : 10
   const fresh = () => {
-    const x = rand(10, 20)
-    let y = rand(10, 20)
-    while (y === x) y = rand(10, 20)
+    const x = rand(lo, max)
+    let y = rand(lo, max)
+    while (y === x) y = rand(lo, max)
     return { a: x, b: y, rel: (Math.random() < 0.5 ? 'greater' : 'smaller') as 'greater' | 'smaller' }
   }
   const [q, setQ] = useState(() => (a0 && b0 && rel0 && !random ? { a: a0, b: b0, rel: rel0 } : fresh()))
@@ -765,7 +767,10 @@ export function CompareNumbers({ a: a0, b: b0, rel: rel0, random = false }: { a?
           Which number is <b>{q.rel}</b>, {q.a} or {q.b}?
         </>
       }
-      status={<Feedback state={chk.v} right="Yes! Compare the ones: both have 1 ten." wrong="Both have 1 ten. Compare the ones." />}
+      status={(() => {
+        const sameTens = Math.floor(q.a / 10) === Math.floor(q.b / 10)
+        return <Feedback state={chk.v} right={sameTens ? `Yes! Both have ${Math.floor(q.a / 10)} ${Math.floor(q.a / 10) === 1 ? 'ten' : 'tens'}, so we compare the ones.` : 'Yes! We compare the tens first.'} wrong={sameTens ? 'The tens are the same. Compare the ones.' : 'Compare the tens first.'} />
+      })()}
       tools={
         <>
           <Btn
@@ -791,29 +796,34 @@ export function CompareNumbers({ a: a0, b: b0, rel: rel0, random = false }: { a?
       <div className="lx-cc">
         <div className="lx-cc-cards">
           {[q.a, q.b].map((n, i) => (
-            <div key={i} className="lx-set" style={{ width: '14em', minHeight: '11em', marginTop: '1em', cursor: 'default' }}>
+            <div key={i} className="lx-set" style={{ width: max > 20 ? '20em' : '14em', minHeight: '9em', marginTop: '1.2em', padding: '1.2em 0.8em 0.6em', cursor: 'default', display: 'flex', flexDirection: 'column', gap: '0.4em' }}>
               <span className="lx-set-name">{n}</span>
               <Rods n={n} colour={i ? '#ff8a3d' : '#3d7be0'} />
+              <span className="lx-tensones">
+                <b>{Math.floor(n / 10)}</b> tens <b>{n % 10}</b> ones
+              </span>
             </div>
           ))}
         </div>
-        <div className={`lx-sentence ${flash ? 'is-wrong' : ''}`}>
-          <Zone id="x0" className="lx-slot">
-            {slots[0] ?? ''}
-          </Zone>
-          <span>
-            is <b className={q.rel === 'greater' ? 'lx-hl-go' : 'lx-hl-warn'}>{q.rel}</b> than
-          </span>
-          <Zone id="x1" className="lx-slot">
-            {slots[1] ?? ''}
-          </Zone>
-        </div>
-        <div className="lx-tiles">
-          {[q.a, q.b].map((v, i) => (
-            <Draggable key={i} id={`t${i}:${v}`} onDrop={onDrop}>
-              <div className="lx-tile">{v}</div>
-            </Draggable>
-          ))}
+        <div className="lx-cc-row">
+          <div className={`lx-sentence ${flash ? 'is-wrong' : ''}`}>
+            <Zone id="x0" className="lx-slot">
+              {slots[0] ?? ''}
+            </Zone>
+            <span>
+              is <b className={q.rel === 'greater' ? 'lx-hl-go' : 'lx-hl-warn'}>{q.rel}</b> than
+            </span>
+            <Zone id="x1" className="lx-slot">
+              {slots[1] ?? ''}
+            </Zone>
+          </div>
+          <div className="lx-tiles">
+            {[q.a, q.b].map((v, i) => (
+              <Draggable key={i} id={`t${i}:${v}`} onDrop={onDrop}>
+                <div className="lx-tile">{v}</div>
+              </Draggable>
+            ))}
+          </div>
         </div>
       </div>
     </Act>
@@ -821,9 +831,9 @@ export function CompareNumbers({ a: a0, b: b0, rel: rel0, random = false }: { a?
 }
 
 /** Greatest, smallest, and putting in order (TB pp. 86–89). */
-export function OrderNumbers({ numbers: n0, sets, begin = 'smallest', labels, random = false }: { numbers?: number[]; sets?: { sprite: SpriteName; n: number }[]; begin?: 'smallest' | 'greatest'; labels?: string[]; random?: boolean }) {
+export function OrderNumbers({ numbers: n0, sets, begin = 'smallest', labels, random = false, max = 20 }: { numbers?: number[]; sets?: { sprite: SpriteName; n: number }[]; begin?: 'smallest' | 'greatest'; labels?: string[]; random?: boolean; max?: number }) {
   const { report } = useSlide()
-  const fresh = () => shuffle([...Array(20).keys()].map((k) => k + 1)).slice(0, rand(3, 4))
+  const fresh = () => shuffle([...Array(max).keys()].map((k) => k + 1)).slice(0, rand(3, 4))
   const [nums, setNums] = useState(() => (sets ? sets.map((s) => s.n) : n0 && !random ? n0 : fresh()))
   const [phase, setPhase] = useState<'greatest' | 'smallest' | 'order' | 'done'>('greatest')
   const [slots, setSlots] = useState<(number | null)[]>(() => nums.map(() => null))

@@ -493,9 +493,9 @@ function makeTrain(dir: 'up' | 'down', missing: number) {
 function fixedTrain(seq: number[], hidden: number[]) {
   // Wrong tiles close to the real numbers, so they make pupils think.
   const lo = Math.max(0, Math.min(...seq) - 3)
-  const hi = Math.min(20, Math.max(...seq) + 3)
+  const hi = Math.min(100, Math.max(...seq) + 3)
   const near = [...Array(hi - lo + 1).keys()].map((k) => lo + k).filter((n) => !seq.includes(n))
-  const decoys = shuffle(near.length >= 2 ? near : [...Array(21).keys()].filter((n) => !seq.includes(n))).slice(0, 2)
+  const decoys = shuffle(near.length >= 2 ? near : [...Array(101).keys()].filter((n) => !seq.includes(n))).slice(0, 2)
   const tiles = shuffle([...hidden.map((h) => seq[h]), ...decoys]).map((v, k) => ({ id: `t${k}`, v }))
   return { seq, hidden, tiles }
 }

@@ -211,9 +211,10 @@ a path: Lessons → level (P1) → **TB-based** or **TLG-based** (a toggle on th
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
-- **TB-based** follows Primary Mathematics Textbook 1A (Chapters 1–6:
-  Numbers to 10, Addition, Subtraction, Shapes, Ordinal Numbers and Numbers
-  to 20), split the way the book is. Each
+- **TB-based** follows Primary Mathematics Textbook 1A, all nine chapters
+  (Numbers to 10, Addition, Subtraction, Shapes, Ordinal Numbers, Numbers to
+  20, Addition and Subtraction, Picture Graphs, Numbers to 100), split the way
+  the book is. Each
   chapter has a deck per section (Chapter Opener, then Counting to 10,
   Comparing Numbers, … What Have I Learnt?), with the worked examples and
   extra "more" slides in new settings; a separate deck for every Let's Try
@@ -260,11 +261,13 @@ last slide per deck and student stars are kept in `localStorage`
 Decks are plain data: `src/lessons/decks.tsx` (TLG Chapter 1, and the
 `LEVELS`, `SOURCES` and `CHAPTERS` lists), `decks-c2.tsx` and `decks-c3.tsx`
 (TLG Chapters 2 and 3), `decks-tb.tsx` (TB 1A Chapters 1–3 and the deck
-helpers) and `decks-tb2.tsx` (TB 1A Chapters 4–6). A deck belongs to a chapter and is a
+helpers), `decks-tb2.tsx` (TB 1A Chapters 4–6) and `decks-tb3.tsx` (TB 1A
+Chapters 7–9). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 `subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`
-(Chapters 5 and 6) or `scenes.tsx`. Add a deck to its chapter's file (a new chapter
+(Chapters 5 and 6), `methods.tsx` (Chapter 7), `graphs.tsx` (Chapter 8),
+`hundred.tsx` (Chapter 9) or `scenes.tsx`. Add a deck to its chapter's file (a new chapter
 goes in `CHAPTERS`), and add its short name, and any new chapter's name, to
 `src/lessons/titles.ts`, which the tab strip and path bar read.
 

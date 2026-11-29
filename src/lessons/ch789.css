@@ -1,0 +1,101 @@
+/* ===========================================================================
+   Chapter 7 (methods), 8 (picture graphs), 9 (numbers to 100).
+   =========================================================================== */
+
+/* methods */
+.lx-method { display: flex; align-items: center; gap: 2.4em; }
+.lx-method-frames { display: grid; gap: 0.8em; }
+.lx-method-side { display: flex; flex-direction: column; align-items: center; gap: 0.8em; }
+.lx-method-eq { padding: 0.2em 0.6em; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); font-family: var(--lx-display); font-size: 1.8em; }
+.lx-method-steps { display: grid; gap: 0.4em; min-width: 12em; padding: 0.6em 1em; background: #fff; border: 0.16em solid var(--lx-ink); font-family: var(--lx-display); font-size: 1.05em; list-style: decimal inside; }
+.lx-method-steps li { color: #5a6478; }
+.lx-method-steps li.is-on { color: var(--lx-ink); animation: lx-pop-in 0.3s; }
+
+.lx-counter-gone {
+  position: relative;
+  display: block;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0.14em dashed #9aa3b5;
+  background: linear-gradient(45deg, transparent 44%, var(--lx-red) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--lx-red) 44% 56%, transparent 56%);
+}
+
+/* bus */
+.lx-bus { display: flex; align-items: center; gap: 2em; }
+.lx-bus-body { display: flex; flex-direction: column; align-items: center; gap: 0.6em; width: 30em; padding: 0.8em 1em 1.2em; background: #4fc35a; border: 0.25em solid var(--lx-ink); border-radius: 1.2em 1.2em 0.4em 0.4em; box-shadow: 0 0.35em 0 var(--lx-ink); }
+.lx-bus-seats { display: flex; flex-wrap: wrap; gap: 0.25em; min-height: 6em; width: 100%; padding: 0.5em; background: #d7f6ff; border: 0.16em solid var(--lx-ink); }
+
+/* picture graphs */
+.lx-graph-wrap { display: flex; align-items: center; justify-content: center; gap: 2em; width: 100%; }
+.lx-graph { min-width: 22em; background: #fff; border: 0.22em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); }
+.lx-graph-title { padding: 0.3em 0.6em; background: #ffd9a0; border-bottom: 0.16em solid var(--lx-ink); font-weight: 700; font-size: 1.2em; text-align: center; }
+.lx-graph-hrow { display: flex; align-items: center; gap: 0.6em; padding: 0.25em 0.6em; border-bottom: 0.1em solid #d7dbe5; }
+.lx-graph-hrow.is-hi, .lx-graph-col.is-hi { background: #fff5c8; }
+.lx-graph-label { display: inline-flex; align-items: center; gap: 0.3em; min-width: 6.5em; font-weight: 700; }
+.lx-graph-label-col { justify-content: center; min-width: 0; padding: 0.2em; border-top: 0.16em solid var(--lx-ink); background: #fff1e0; font-size: 0.95em; }
+.lx-graph-icons { display: flex; flex-wrap: wrap; gap: 0.15em; flex: 1; min-height: 1.8em; align-items: center; }
+.lx-graph-cols { display: grid; column-gap: 0; }
+.lx-graph-col { display: flex; flex-direction: column-reverse; align-items: center; gap: 0.25em; padding: 0.4em 0.6em; border-right: 0.1em solid #d7dbe5; }
+.lx-graph-q { font-family: var(--lx-display); font-size: 1.6em; margin: auto; }
+.lx-graph-scale { display: flex; align-items: center; gap: 0.3em; padding: 0.3em 0.6em; background: #e3f6ff; border-top: 0.16em solid var(--lx-ink); font-size: 0.95em; }
+.lx-graph-qs { display: flex; flex-direction: column; align-items: center; gap: 0.6em; max-width: 22em; }
+.lx-graph-qs .lx-option { min-width: 9em; font-size: 1.1em; }
+.lx-graph-field { position: relative; width: 26em; height: 18em; background: rgb(255 255 255 / 0.85); border: 0.22em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); }
+
+.lx-sweet-zones { position: absolute; left: 0; right: 0; top: 2.4em; bottom: 2.4em; display: grid; }
+.lx-sweet-zone { border: 0.12em dashed transparent; }
+.lx-sweet-zone[data-over] { border-color: var(--lx-blue); }
+
+/* tens and ones */
+.lx-tensones { font-size: 1.05em; }
+.lx-topad { display: grid; gap: 0.4em; justify-items: center; }
+.lx-topad-row { display: flex; align-items: center; gap: 0.25em; }
+.lx-topad-head { width: 3.2em; font-family: var(--lx-display); font-size: 0.6em; text-align: right; padding-right: 0.4em; }
+.lx-topad .lx-pad-key { width: 2.1em; height: 2.1em; font-size: 0.85em; }
+
+.lx-place { display: flex; border: 0.2em solid var(--lx-ink); background: #fff; }
+.lx-place span { display: flex; flex-direction: column; align-items: center; min-width: 5em; border-right: 0.12em solid var(--lx-ink); }
+.lx-place span:last-child { border-right: 0; }
+.lx-place i { width: 100%; padding: 0.15em; background: #ffa53a; font-style: normal; font-weight: 700; text-align: center; }
+.lx-place b { padding: 0.3em; font-family: var(--lx-display); font-size: 1.6em; }
+
+.lx-tens { display: flex; align-items: center; gap: 2em; }
+.lx-tens-groups { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5em; max-width: 34em; padding: 0.8em; background: rgb(255 255 255 / 0.85); border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); cursor: pointer; }
+.lx-tens-rods { display: flex; align-items: flex-end; gap: 0.4em; }
+.lx-rod.is-counted { outline: 0.2em solid var(--lx-green); }
+.lx-pack-sm { position: relative; width: 5.6em; height: 4.4em; font-size: 0.8em; transition: transform 0.2s; }
+.lx-pack-sm.is-counted { background: #b5e8a5; transform: translateY(-0.2em); }
+.lx-tens-ones { display: flex; flex-wrap: wrap; gap: 0.3em; max-width: 12em; }
+
+/* hundred chart */
+.lx-hundred { display: grid; grid-template-columns: repeat(10, 3.1em); grid-auto-rows: 2.15em; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); background: var(--lx-ink); gap: 0.1em; }
+.lx-hundred-cell { display: grid; place-items: center; background: #fff; border: 0; font-family: var(--lx-display); font-size: 0.75em; color: var(--lx-ink); cursor: pointer; }
+.lx-hundred-cell:nth-child(20n + 11), .lx-hundred-cell:nth-child(20n + 12), .lx-hundred-cell:nth-child(20n + 13), .lx-hundred-cell:nth-child(20n + 14), .lx-hundred-cell:nth-child(20n + 15), .lx-hundred-cell:nth-child(20n + 16), .lx-hundred-cell:nth-child(20n + 17), .lx-hundred-cell:nth-child(20n + 18), .lx-hundred-cell:nth-child(20n + 19), .lx-hundred-cell:nth-child(20n + 20) { background: #fff7d6; }
+.lx-hundred-cell.is-marked { background: #c8f7c5 !important; }
+.lx-hundred-cell.is-on { background: var(--lx-yellow) !important; outline: 0.18em solid var(--lx-ink); position: relative; z-index: 1; }
+.lx-hundred-cell.is-hidden { background: var(--lx-purple) !important; color: #fff; }
+
+/* sequences */
+.lx-seqfill { display: flex; flex-direction: column; align-items: center; gap: 1.6em; }
+.lx-seq { display: flex; gap: 0.4em; flex-wrap: wrap; justify-content: center; max-width: 60em; }
+.lx-seq-cell { width: 4.2em; height: 4.2em; display: grid; place-items: center; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.2em 0 var(--lx-ink); font-family: var(--lx-display); font-size: 1em; }
+.lx-seq-gap { background: #fff7c2; border-style: dashed; color: #7a5c00; }
+.lx-seq-cell.is-new { background: #c8f7c5; animation: lx-pop-in 0.3s; }
+
+/* cake */
+.lx-cake-wrap { display: flex; flex-direction: column; align-items: center; gap: 1em; }
+.lx-cake { display: flex; flex-direction: column; align-items: center; }
+.lx-cake-candles { display: flex; align-items: flex-end; gap: 0.3em; min-height: 4em; padding: 0 1em; }
+.lx-cake-body { width: 26em; height: 8em; background: repeating-linear-gradient(90deg, #ff8fb8 0 2em, #ffb3cf 2em 4em); border: 0.25em solid var(--lx-ink); border-top: 0.8em solid #fff3dc; border-radius: 0.6em; box-shadow: 0 0.35em 0 var(--lx-ink); }
+
+/* calendar */
+.lx-cal-wrap { display: flex; align-items: center; gap: 2em; }
+.lx-cal { display: grid; grid-template-columns: repeat(7, 3.6em); gap: 0.25em; padding: 0.6em; background: #fff; border: 0.22em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); }
+.lx-cal-head { text-align: center; padding: 0.2em; background: #e8423f; color: #fff; font-weight: 700; font-size: 0.9em; }
+.lx-cal-cell { height: 2.6em; background: #f6f7fb; border: 0.12em solid #d7dbe5; font-family: var(--lx-display); font-size: 0.85em; color: var(--lx-ink); cursor: pointer; }
+.lx-cal-cell.is-sun { color: #b0141c; }
+.lx-cal-cell.is-on { background: var(--lx-yellow); border-color: var(--lx-ink); }
+
+.lx-cc-row { display: flex; align-items: center; gap: 1.4em; }
+.lx-cc-row .lx-sentence { font-size: 1.5em; }

@@ -268,6 +268,20 @@ export const SPRITES = {
   burger: { rows: ['.TTTT.', 'TyTyTT', 'GGGGGG', 'RRRRRR', 'TTTTTT'], pal: { T: '#d9a05b', y: '#fff3c0' } },
   bag: { rows: ['TTTTTT', 'TyyyyT', 'TyyyyT', 'TyyyyT', 'TyyyyT', 'TTTTTT'], pal: { T: '#8a5a2a', y: '#d9b27a' } },
   seat: { rows: ['.BB.', '.BB.', 'BBBB', 'B..B'], pal: { B: '#c98d55' } },
+  shuttle: { rows: ['W.W.W', 'WWWWW', '.WWW.', '.WWW.', '..R..', '.RRR.'] },
+  soccer: { rows: ['.KWWK.', 'KWWWWK', 'WWKKWW', 'WWKKWW', 'KWWWWK', '.KWWK.'] },
+  basketball: { rows: ['.FKFF.', 'FFKFFF', 'KKKKKK', 'FFKFFF', 'FFKFFF', '.FKFF.'] },
+  pingpong: { rows: ['.FF.', 'FWFF', 'FFFF', '.FF.'] },
+  smiley: { rows: ['.YYYY.', 'YKYYKY', 'YYYYYY', 'YKYYKY', 'YYKKYY', '.YYYY.'] },
+  sweet: { rows: ['g.......g', 'gg.YYY.gg', 'ggYYWYYgg', 'gg.YYY.gg', 'g.......g'], pal: { Y: '#8cd36a', g: '#3f8a2a' } },
+  hen: { rows: ['..R.....', '.TTT....', 'TKTTF...', '.TTT..TT', '.TTTTTTT', '.TTTTTT.', '..TTTT..', '..F..F..'], pal: { T: '#a8622a' } },
+  cow: { rows: ['K.......K', 'WWWWWWWWK', 'WKKWWWKKW', 'WKKWWWWWW', 'WWWWWKKWW', '.WW.WW.WW', '.KK.KK.KK'], pal: { W: '#f4f4f8' } },
+  mangosteen: { rows: ['.ggg.', 'VVVVV', 'VWVVV', 'VVVVV', '.VVV.'], pal: { V: '#6a2a6a' } },
+  peach: { rows: ['..g.', '.PPF', 'PPWFF', 'PPPFF', '.PFF.'], pal: { P: '#ffb38a', F: '#ff8a7a' } },
+  candle: { rows: ['.Y.', '.F.', '.K.', 'BBB', 'BWB', 'BBB', 'BWB', 'BBB'] },
+  candlesm: { rows: ['.Y.', '.K.', 'PPP', 'PWP', 'PPP'] },
+  bread: { rows: ['.TTTTTT.', 'TyyyyyyT', 'TyyyyyyT', 'TyyyyyyT', 'TTTTTTTT'], pal: { T: '#c98d55', y: '#f5deb3' } },
+  kiwi: { rows: ['.TTTT.', 'TGGGGT', 'TGKKGT', 'TGKKGT', 'TGGGGT', '.TTTT.'], pal: { G: '#8cc63f', T: '#8a5a2a' } },
   counterYellow: { rows: ['.YYYY.', 'YYWYYY', 'YYYYYY', 'YYYYYY', 'yYYYYy', '.yyyy.'] },
 } satisfies Record<string, SpriteDef>
 
@@ -357,6 +371,15 @@ export const THINGS: { sprite: SpriteName; one: string; many: string }[] = [
   { sprite: 'burger', one: 'burger', many: 'burgers' },
   { sprite: 'bag', one: 'bag', many: 'bags' },
   { sprite: 'seat', one: 'seat', many: 'seats' },
+  { sprite: 'kiwi', one: 'kiwifruit', many: 'kiwifruits' },
+  { sprite: 'hen', one: 'chicken', many: 'chickens' },
+  { sprite: 'cow', one: 'cow', many: 'cows' },
+  { sprite: 'mangosteen', one: 'mangosteen', many: 'mangosteens' },
+  { sprite: 'peach', one: 'peach', many: 'peaches' },
+  { sprite: 'sweet', one: 'sweet', many: 'sweets' },
+  { sprite: 'bread', one: 'slice of bread', many: 'slices of bread' },
+  { sprite: 'candle', one: 'big candle', many: 'big candles' },
+  { sprite: 'candlesm', one: 'small candle', many: 'small candles' },
 ]
 
 /** Things that make good sets to count and compare, for random activities. */
@@ -367,7 +390,7 @@ export function thing(sprite: SpriteName) {
 }
 
 /** Pale sprites get a one-pixel dark outline so they never vanish on white. */
-const OUTLINED = new Set(['zebra', 'corn', 'giraffe', 'egg', 'sheep', 'swan', 'chick', 'star', 'banana', 'sandwich', 'mushroom', 'shell', 'bee', 'hamster', 'duck', 'pear', 'tart', 'biscuit', 'starfish', 'lily', 'leaf', 'cupcake', 'juice', 'icecream'])
+const OUTLINED = new Set(['shuttle', 'soccer', 'smiley', 'cow', 'peach', 'bread', 'pingpong', 'zebra', 'corn', 'giraffe', 'egg', 'sheep', 'swan', 'chick', 'star', 'banana', 'sandwich', 'mushroom', 'shell', 'bee', 'hamster', 'duck', 'pear', 'tart', 'biscuit', 'starfish', 'lily', 'leaf', 'cupcake', 'juice', 'icecream'])
 
 function withOutline(rows: string[]): string[] {
   const w = Math.max(...rows.map((r) => r.length))
