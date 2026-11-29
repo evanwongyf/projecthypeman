@@ -139,9 +139,9 @@ function pickPair() {
     ['owl', 'acorn'],
     ['panda', 'hat'],
     ['dog', 'sock'],
-    ['chick', 'bell'],
+    ['chick', 'whistle'],
     ['ravi', 'umbrella'],
-    ['jessie', 'icecream'],
+    ['jessie', 'popsicle'],
     ['rocket', 'drum'],
     ['pig', 'lemon'],
     ['octopus', 'gem'],
@@ -605,7 +605,7 @@ export const AROUND_US_MORE: SortItem[] = [
 /** Numbers around us for the TB lessons: none of these are in the book. */
 export const AROUND_US_TB: SortItem[] = [
   { id: 'tram', label: 'Tram 2', kind: 'label', art: <span className="lx-art"><Sprite name="tram" size={2.6} />{plate(2)}</span> },
-  { id: 'jersey', label: 'Jersey 7', kind: 'label', art: <span className="lx-art"><Sprite name="shirt" size={2.8} />{plate(7)}</span> },
+  { id: 'locker', label: 'Locker 7', kind: 'label', art: <span className="lx-art"><Sprite name="locker" size={2.8} />{plate(7)}</span> },
   { id: 'rocket', label: 'Ride 5', kind: 'label', art: <span className="lx-art"><Sprite name="rocket" size={2.8} />{plate(5)}</span> },
   { id: 'owls', label: '4 owls', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3].map((i) => <Sprite key={i} name="owl" size={2.2} />)}</span> },
   { id: 'marbles', label: '6 marbles', kind: 'count', art: <span className="lx-art">{['#e8423f', '#ffd23f', '#4fc35a', '#3d7be0', '#a565f0', '#ff9a2e'].map((c) => <Sprite key={c} name="marble" size={2} pal={{ B: c, b: '#1d2238' }} />)}</span> },
@@ -616,7 +616,7 @@ export const AROUND_US_TB_MORE: SortItem[] = [
   { id: 'acorns', label: '7 acorns', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Sprite key={i} name="acorn" size={1.8} />)}</span> },
   { id: 'tram8', label: 'Tram 8', kind: 'label', art: <span className="lx-art"><Sprite name="tram" size={2.4} />{plate(8)}</span> },
   { id: 'socks', label: '5 socks', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3, 4].map((i) => <Sprite key={i} name="sock" size={2} />)}</span> },
-  { id: 'jersey3', label: 'Jersey 3', kind: 'label', art: <span className="lx-art"><Sprite name="shirt" size={2.6} pal={{ R: '#3d7be0' }} />{plate(3)}</span> },
+  { id: 'locker3', label: 'Locker 3', kind: 'label', art: <span className="lx-art"><Sprite name="locker" size={2.6} pal={{ A: '#2f6fb8' }} />{plate(3)}</span> },
   { id: 'drums', label: '2 drums', kind: 'count', art: <span className="lx-art">{[0, 1].map((i) => <Sprite key={i} name="drum" size={2.2} />)}</span> },
   { id: 'kite9', label: 'Kite 9', kind: 'label', art: <span className="lx-art"><Sprite name="kite" size={2.6} />{plate(9)}</span> },
 ]

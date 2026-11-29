@@ -102,7 +102,7 @@ export function TossTen() {
 // Take away: tap things to take them away, counting back. (E4, E5)
 // ---------------------------------------------------------------------------
 
-const AWAY_THINGS: SpriteName[] = ['kite', 'dumpling', 'lemon', 'whale', 'plum', 'gem', 'owl', 'popcorn', 'chick', 'lollipop', 'icecream', 'rocket', 'marble', 'acorn', 'butterfly', 'banana']
+const AWAY_THINGS: SpriteName[] = ['kite', 'dumpling', 'lemon', 'whale', 'plum', 'gem', 'owl', 'pretzel', 'chick', 'jelly', 'popsicle', 'rocket', 'marble', 'acorn', 'butterfly', 'starfruit']
 
 export function TakeAway({ n: n0, k: k0, sprite: s0, random = false }: { n?: number; k?: number; sprite?: SpriteName; random?: boolean }) {
   const { student } = useSlide()
@@ -631,7 +631,7 @@ export function FactFlash({ ops = 'sub' }: { ops?: 'sub' | 'mixed' }) {
 // Make 10 tray: how many more to fill the tray? (M15)
 // ---------------------------------------------------------------------------
 
-const TRAY_THINGS: SpriteName[] = ['dumpling', 'popcorn', 'lemon', 'plum', 'acorn', 'gem', 'marble', 'bell', 'sock', 'icecream']
+const TRAY_THINGS: SpriteName[] = ['dumpling', 'pretzel', 'lemon', 'plum', 'acorn', 'gem', 'marble', 'whistle', 'sock', 'popsicle']
 
 export function MakeTenTray({ items, holder = 'bakery tray', short = 'tray' }: { items?: { sprite: SpriteName; n: number }[]; holder?: string; short?: string }) {
   const { student } = useSlide()

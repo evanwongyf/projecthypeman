@@ -309,6 +309,23 @@ export const SPRITES = {
   tram: { rows: ['....K.K....', '...KKKKK...', 'RRRRRRRRRRR', 'RCCRCCRCCRR', 'RCCRCCRCCRR', 'RRRRRRRRRRR', 'YYYYYYYYYYY', '.KK.....KK.'] },
   cushion: { rows: ['P.PPPP.P', '.PPPPPP.', 'PPWPPPPP', 'PPPPPPPP', 'PPPPPPPP', '.PPPPPP.', 'P.PPPP.P'], pal: { P: '#ff7aa8' } },
   sticker: { rows: ['.PPPP.', 'PPWPPP', 'PPPPPP', 'PKPPKP', 'PPKKPP', '.PPPP.'] },
+  // More of our own, in neither Textbook 1A nor 1B.
+  pretzel: { rows: ['.TTT.TTT.', 'T..TTT..T', 'T.W.T.W.T', '.T.T.T.T.', '..T...T..', '..TT.TT..'], pal: { T: '#b5651d' } },
+  popsicle: { rows: ['.RRRR.', 'RRWRRR', 'RRRRRR', 'RRRRRR', 'RRRRRR', '.RRRR.', '..TT..', '..TT..'], pal: { R: '#ff6fa0', T: '#d9a05b' } },
+  jelly: { rows: ['.PPPP.', 'PWPPVP', 'PPPPPP', 'PPVPPP', 'EEEEEE', '.EEEE.'], pal: { E: '#d7dbe5' } },
+  stamp: { rows: ['W.W.W.W', '.RRRRR.', 'WRYYYRW', '.RYBYR.', 'WRYYYRW', '.RRRRR.', 'W.W.W.W'] },
+  stool: { rows: ['TTTTTT', 'yyyyyy', '.T..T.', '.TTTT.', '.T..T.', '.T..T.'], pal: { T: '#8a5a32', y: '#c98a3a' } },
+  paintbrush: { rows: ['.......BB', '......BBB', '.....EB..', '....TT...', '...TT....', '..TT.....', '.TT......', 'TT.......'], pal: { T: '#a8622a' } },
+  locker: { rows: ['AAAAAA', 'AEEEEA', 'AEKKEA', 'AEEEEA', 'AEEEKA', 'AEEEEA', 'AEKKEA', 'AEEEEA', 'AAAAAA'], pal: { A: '#5f6c84', E: '#b9c3d6' } },
+  whistle: { rows: ['..YYYYY', '.YYYYYY', 'YYWYYY.', 'YYYKY..', '.YYY...'] },
+  starfruit: { rows: ['...Y...', '..YYY..', 'YYYWYYY', '.YYYYY.', '.YY.YY.', '.Y...Y.'], pal: { Y: '#e8d23f' } },
+  yoyo: { rows: ['...K...', '...K...', '.RRRRR.', 'RRWRRRR', 'RRRKRRR', 'RRRRRRR', '.RRRRR.'] },
+  key: { rows: ['.YYY.......', 'Y...Y......', 'Y...YYYYYYY', 'Y...Y...Y.Y', '.YYY.......'], pal: { Y: '#e0a400' } },
+  feather: { rows: ['.....CC', '....CCC', '...CCC.', '..CCC..', '.CCC...', 'K......'], pal: { C: '#4ec9ff' } },
+  mitten: { rows: ['..RR...', '.RRRR..', '.RRRR.R', '.RRRRRR', '.RRRRR.', '.WWWW..'] },
+  koala: { rows: ['AA....AA', 'AEA..AEA', '.AAAAAA.', '.AKAAKA.', '.AAKKAA.', '..AAAA..', '.AAAAAA.'], pal: { A: '#9aa3b5', E: '#f0c0c8' } },
+  parrot: { rows: ['..GGG.', '.GKGGY', '.GGGYY', '.RRGG.', 'RRRGG.', '.RBBG.', '..BB..', '..YY..'] },
+  dolphin: { rows: ['.....B....', '....BBB...', '..BBBBBBB.', '.BKBBBBBBB', 'BBWWWWBB.B', '.WWW....BB'] },
   counterYellow: { rows: ['.YYYY.', 'YYWYYY', 'YYYYYY', 'YYYYYY', 'yYYYYy', '.yyyy.'] },
 } satisfies Record<string, SpriteDef>
 
@@ -432,6 +449,22 @@ export const THINGS: { sprite: SpriteName; one: string; many: string }[] = [
   { sprite: 'lanternsm', one: 'small lantern', many: 'small lanterns' },
   { sprite: 'sticker', one: 'sticker', many: 'stickers' },
   { sprite: 'cushion', one: 'cushion', many: 'cushions' },
+  { sprite: 'pretzel', one: 'pretzel', many: 'pretzels' },
+  { sprite: 'popsicle', one: 'popsicle', many: 'popsicles' },
+  { sprite: 'jelly', one: 'jelly', many: 'jellies' },
+  { sprite: 'stamp', one: 'stamp', many: 'stamps' },
+  { sprite: 'stool', one: 'stool', many: 'stools' },
+  { sprite: 'paintbrush', one: 'paintbrush', many: 'paintbrushes' },
+  { sprite: 'locker', one: 'locker', many: 'lockers' },
+  { sprite: 'whistle', one: 'whistle', many: 'whistles' },
+  { sprite: 'starfruit', one: 'starfruit', many: 'starfruits' },
+  { sprite: 'yoyo', one: 'yo-yo', many: 'yo-yos' },
+  { sprite: 'key', one: 'key', many: 'keys' },
+  { sprite: 'feather', one: 'feather', many: 'feathers' },
+  { sprite: 'mitten', one: 'mitten', many: 'mittens' },
+  { sprite: 'koala', one: 'koala', many: 'koalas' },
+  { sprite: 'parrot', one: 'parrot', many: 'parrots' },
+  { sprite: 'dolphin', one: 'dolphin', many: 'dolphins' },
   { sprite: 'tram', one: 'tram', many: 'trams' },
 ]
 
@@ -439,10 +472,10 @@ export const THINGS: { sprite: SpriteName; one: string; many: string }[] = [
 export const COUNTABLE: SpriteName[] = ['duck', 'fish', 'flower', 'ladybug', 'apple', 'star', 'cupcake', 'carrot', 'dog', 'chick', 'pig', 'banana', 'orange', 'pencil', 'book', 'ball', 'car', 'boat', 'teddy', 'lollipop', 'icecream', 'leaf', 'mushroom', 'egg', 'umbrella', 'shell', 'balloon', 'kite', 'bee', 'pear']
 
 /**
- * Things that appear nowhere in Textbook 1A, for the TB lessons' random
+ * Things that appear nowhere in Textbook 1A or 1B, for the TB lessons' random
  * activities and stories. Our own objects, so the lessons never copy the book.
  */
-export const FRESH: SpriteName[] = ['owl', 'snail', 'octopus', 'rocket', 'lemon', 'acorn', 'gem', 'bell', 'plum', 'cactus', 'crown', 'drum', 'whale', 'panda', 'tulip', 'popcorn', 'dumpling', 'dice', 'hat', 'sock', 'marble', 'dog', 'chick', 'pig', 'sheep', 'banana', 'grapes', 'pencil', 'cushion', 'lollipop', 'icecream', 'umbrella', 'kite', 'butterfly']
+export const FRESH: SpriteName[] = ['owl', 'snail', 'octopus', 'rocket', 'lemon', 'acorn', 'gem', 'whistle', 'plum', 'cactus', 'crown', 'drum', 'whale', 'panda', 'tulip', 'pretzel', 'dumpling', 'dice', 'hat', 'sock', 'marble', 'dog', 'chick', 'pig', 'sheep', 'starfruit', 'grapes', 'paintbrush', 'stool', 'jelly', 'popsicle', 'umbrella', 'kite', 'butterfly', 'yoyo', 'key', 'feather', 'mitten', 'koala', 'parrot', 'dolphin']
 
 export function thing(sprite: SpriteName) {
   return THINGS.find((t) => t.sprite === sprite) ?? { sprite, one: sprite, many: `${sprite}s` }

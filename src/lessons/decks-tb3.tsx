@@ -206,19 +206,19 @@ const c7Tools: Deck[] = [
 
 const SNACKS: Graph = {
   title: 'Our Favourite Snacks',
-  icon: 'popcorn',
+  icon: 'pretzel',
   per: 'pupil',
   cats: [
-    { label: 'Popcorn', n: 4, icon: 'popcorn' },
+    { label: 'Pretzels', n: 4, icon: 'pretzel' },
     { label: 'Dumplings', n: 8, icon: 'dumpling' },
-    { label: 'Ice cream', n: 11, icon: 'icecream' },
-    { label: 'Lollipops', n: 8, icon: 'lollipop' },
+    { label: 'Popsicles', n: 11, icon: 'popsicle' },
+    { label: 'Jellies', n: 8, icon: 'jelly' },
   ],
 }
-const WEATHER: Graph = { title: 'The Weather in June', icon: 'sun', per: 'day', horizontal: true, cats: [{ label: 'Sunny', n: 7, icon: 'sun' }, { label: 'Rainy', n: 10, icon: 'umbrella' }, { label: 'Windy', n: 8, icon: 'kite' }] }
+const ZOO: Graph = { title: 'Animals We Saw at the Zoo', icon: 'panda', per: 'animal', horizontal: true, cats: [{ label: 'Pandas', n: 7, icon: 'panda' }, { label: 'Owls', n: 10, icon: 'owl' }, { label: 'Koalas', n: 8, icon: 'koala' }] }
 const DUMPLINGS: Graph = { title: 'Number of Dumplings Eaten', icon: 'dumpling', per: 'dumpling', cats: ['Faris', 'Aisha', 'Owen', 'Yuna'].map((n, k) => ({ label: n, n: [6, 5, 4, 9][k], face: face(n, k) })) }
 const COLOURS: Graph = { title: 'Favourite Colours', icon: 'heart', per: 'pupil', horizontal: true, cats: [{ label: 'Red', n: 6 }, { label: 'Blue', n: 4, pal: { R: '#3d7be0' } }, { label: 'Green', n: 2, pal: { R: '#4fc35a' } }, { label: 'Yellow', n: 4, pal: { R: '#ffd23f' } }] }
-const SPELLING: Graph = { title: 'Spelling Game Stickers', icon: 'sticker', per: 'sticker', cats: ['A', 'B', 'C', 'D'].map((l, k) => ({ label: `Group ${l}`, n: [4, 4, 5, 6][k] })) }
+const SPELLING: Graph = { title: 'Spelling Game Stamps', icon: 'stamp', per: 'stamp', cats: ['A', 'B', 'C', 'D'].map((l, k) => ({ label: `Group ${l}`, n: [4, 4, 5, 6][k] })) }
 const ACORNS: Graph = { title: 'Number of Acorns Collected', icon: 'acorn', per: 'acorn', horizontal: true, cats: ['Nora', 'Aisha', 'Faris', 'Owen'].map((n, k) => ({ label: n, n: [7, 9, 7, 2][k], face: face(n, k) })) }
 const NURUL_PETS: Graph = { title: 'Nurul’s Picture Graph', icon: 'dog', per: 'animal', horizontal: true, cats: [{ label: 'Dog', n: 4, icon: 'dog' }, { label: 'Pig', n: 5, icon: 'pig' }, { label: 'Sheep', n: 3, icon: 'sheep' }] }
 const NORA_PETS: Graph = { title: 'Nora’s Picture Graph', icon: 'dog', per: 'animal', horizontal: true, cats: [{ label: 'Dog', n: 4, icon: 'dog' }, { label: 'Pig', n: 6, icon: 'pig' }, { label: 'Sheep', n: 2, icon: 'sheep' }] }
@@ -248,9 +248,9 @@ const Marbles = () => (
 /** A random graph with questions, for the toolkit. Press R for another. */
 function randomGraph(): { graph: Graph; qs: GraphQ[] } {
   const sets = [
-    { title: 'Favourite Fruits', icon: 'lemon' as const, per: 'pupil', labels: ['Lemon', 'Banana', 'Plum', 'Grapes'] },
+    { title: 'Favourite Fruits', icon: 'lemon' as const, per: 'pupil', labels: ['Lemon', 'Starfruit', 'Plum', 'Grapes'] },
     { title: 'Toys We Like', icon: 'smiley' as const, per: 'pupil', labels: ['Kite', 'Drum', 'Dice', 'Rocket'] },
-    { title: 'Stickers Collected', icon: 'sticker' as const, per: 'sticker', labels: ['Mei', 'Ravi', 'Omar', 'Sara'] },
+    { title: 'Stamps Collected', icon: 'stamp' as const, per: 'stamp', labels: ['Mei', 'Ravi', 'Omar', 'Lina'] },
   ]
   const set = sets[rand(0, sets.length - 1)]
   const ns = shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4)
@@ -271,13 +271,13 @@ function randomGraph(): { graph: Graph; qs: GraphQ[] } {
 }
 
 const c8: Deck[] = [
-  section(C8, 'opener', 'Which snack is liked by most pupils in the class? What is your favourite snack?', { scene: 'park', sprites: ['popcorn', 'icecream', 'dumpling'] }, [
+  section(C8, 'opener', 'Which snack is liked by most pupils in the class? What is your favourite snack?', { scene: 'park', sprites: ['pretzel', 'popsicle', 'dumpling'] }, [
     s('story', 'Our favourite snacks', 'TB pp. 110–111', () => (
       <Story
         scene="park"
         cast={[{ who: 'ravi', x: 16 }, { who: 'jessie', x: 78, flip: true }]}
         lines={[
-          { who: 'ravi', text: 'Which snack is liked by *most* pupils in the class?', show: row(<><Sprite name="popcorn" size={3} /><Sprite name="dumpling" size={2.6} /><Sprite name="icecream" size={3} /><Sprite name="lollipop" size={3} /></>) },
+          { who: 'ravi', text: 'Which snack is liked by *most* pupils in the class?', show: row(<><Sprite name="pretzel" size={3} /><Sprite name="dumpling" size={2.6} /><Sprite name="popsicle" size={3} /><Sprite name="jelly" size={3} /></>) },
           { who: 'jessie', text: 'Let’s ask everyone and make a *picture graph*. What is your favourite snack?' },
         ]}
       />
@@ -285,12 +285,12 @@ const c8: Deck[] = [
     s('make', 'Make a picture graph', 'TB p. 111 · more', () => <GraphBuild kinds={[{ sprite: 'butterfly', n: 5 }, { sprite: 'snail', n: 3 }, { sprite: 'tulip', n: 6 }, { sprite: 'acorn', n: 4 }]} />, ['Count each kind of thing in the garden, then build the graph.']),
   ], 10),
   section(C8, 'graphs', 'The title and the scale; greatest, smallest, the same, how many more and fewer.', { scene: 'class', sprites: ['smiley', 'smiley', 'smiley'] }, [
-    s('sports', 'Our favourite snacks', 'TB p. 112', () => <PictureGraph graph={SNACKS} intro="The title tells us what the picture graph is about." questions={[q('Which snack is liked by the greatest number of pupils?', ['Popcorn', 'Dumplings', 'Ice cream', 'Lollipops'], 'Ice cream'), q('Which snack is liked by the smallest number?', ['Popcorn', 'Dumplings', 'Ice cream', 'Lollipops'], 'Popcorn'), q('Which two snacks are liked by the same number?', ['Dumplings and Lollipops', 'Ice cream and Dumplings', 'Popcorn and Ice cream'], 'Dumplings and Lollipops')]} />),
-    s('transport', 'The weather in June', 'TB p. 113', () => <PictureGraph graph={WEATHER} intro="The scale tells us what each picture stands for." questions={[q('How many days were rainy?', [8, 10, 7], 10), q('What was the weather on most days?', ['Sunny', 'Rainy', 'Windy'], 'Rainy'), q('What was the weather on the least number of days?', ['Sunny', 'Rainy', 'Windy'], 'Sunny'), q('How many more rainy days than sunny days?', [2, 3, 4], 3), q('How many fewer sunny days than windy days?', [1, 2, 3], 1), q('How many days are in the graph?', [24, 25, 26], 25)]} />, ['“Most” means greatest number. “Least” means smallest number.']),
+    s('sports', 'Our favourite snacks', 'TB p. 112', () => <PictureGraph graph={SNACKS} intro="The title tells us what the picture graph is about." questions={[q('Which snack is liked by the greatest number of pupils?', ['Pretzels', 'Dumplings', 'Popsicles', 'Jellies'], 'Popsicles'), q('Which snack is liked by the smallest number?', ['Pretzels', 'Dumplings', 'Popsicles', 'Jellies'], 'Pretzels'), q('Which two snacks are liked by the same number?', ['Dumplings and Jellies', 'Popsicles and Dumplings', 'Pretzels and Popsicles'], 'Dumplings and Jellies')]} />),
+    s('transport', 'Animals at the zoo', 'TB p. 113', () => <PictureGraph graph={ZOO} intro="The scale tells us what each picture stands for." questions={[q('How many owls did we see?', [8, 10, 7], 10), q('Which animal did we see the most?', ['Pandas', 'Owls', 'Koalas'], 'Owls'), q('Which animal did we see the fewest?', ['Pandas', 'Owls', 'Koalas'], 'Pandas'), q('How many more owls than pandas?', [2, 3, 4], 3), q('How many fewer pandas than koalas?', [1, 2, 3], 1), q('How many animals did we see in all?', [24, 25, 26], 25)]} />, ['“Most” means greatest number. “Fewest” means smallest number.']),
     s('make', 'More: make your own graph', 'TB pp. 112–115 · more', () => <GraphBuild random />),
   ]),
-  section(C8, 'around', 'Stickers for the Spelling Game: what can you tell from the graph?', { scene: 'class', sprites: ['sticker', 'sticker', 'sticker'] }, [
-    s('quiz', 'The spelling stickers', 'TB p. 116', () => <PictureGraph graph={SPELLING} bonus={{ cat: 0, label: 'Group A spelled a word correctly: +1 sticker' }} intro="Press the pink button first: Group A gets 1 more sticker." questions={[q('Which group has the most stickers?', ['Group A', 'Group B', 'Group C', 'Group D'], 'Group D'), q('How many stickers does Group A have now?', [4, 5, 6], 5), q('Which two groups have the same number now?', ['A and C', 'A and B', 'B and D'], 'A and C'), q('Which group has the fewest stickers?', ['Group A', 'Group B', 'Group C'], 'Group B')]} />),
+  section(C8, 'around', 'Stamps for the Spelling Game: what can you tell from the graph?', { scene: 'class', sprites: ['stamp', 'stamp', 'stamp'] }, [
+    s('quiz', 'The spelling stamps', 'TB p. 116', () => <PictureGraph graph={SPELLING} bonus={{ cat: 0, label: 'Group A spelled a word correctly: +1 stamp' }} intro="Press the pink button first: Group A gets 1 more stamp." questions={[q('Which group has the most stamps?', ['Group A', 'Group B', 'Group C', 'Group D'], 'Group D'), q('How many stamps does Group A have now?', [4, 5, 6], 5), q('Which two groups have the same number now?', ['A and C', 'A and B', 'B and D'], 'A and C'), q('Which group has the fewest stamps?', ['Group A', 'Group B', 'Group C'], 'Group B')]} />),
   ]),
   section(C8, 'think', 'Whose marbles are whose? Whose pet graph is correct?', { scene: 'farm', sprites: ['dog', 'pig', 'sheep'] }, [
     s('sweets', 'Number of marbles', 'TB p. 117', () => <Marbles />, ['Owen: most (9). Aisha: fewest (5). Faris: 1 more than Aisha (6). Nurul is left: 7. Nora has 1 more than Nurul: 8.']),
@@ -323,7 +323,7 @@ const c8Tries: Deck[] = [
 
 const c8Tools: Deck[] = [
   tool(C8, 'graphbuild', 'Make a picture graph', 'Count things in a picture and build the graph.', 'graphs', 'garden', ['snail', 'tulip'], () => <GraphBuild random />),
-  tool(C8, 'graphread', 'Read a picture graph', 'A random graph with questions. Press R for another.', 'graphs', 'class', ['smiley', 'sticker'], () => { const r = randomGraph(); return <PictureGraph graph={r.graph} questions={r.qs} /> }),
+  tool(C8, 'graphread', 'Read a picture graph', 'A random graph with questions. Press R for another.', 'graphs', 'class', ['smiley', 'stamp'], () => { const r = randomGraph(); return <PictureGraph graph={r.graph} questions={r.qs} /> }),
   tool(C8, 'sweets', 'Marbles puzzle', 'Use the clues to name each column.', 'think', 'class', ['marble', 'marble'], () => <Marbles />),
 ]
 
@@ -354,7 +354,7 @@ const randomSeq = () => {
 }
 
 const c9: Deck[] = [
-  section(C9, 'opener', 'Plums, lemons and bananas at the market: 20 and 3 make 23.', { scene: 'market', sprites: ['plum', 'lemon', 'banana'] }, [
+  section(C9, 'opener', 'Plums, lemons and starfruits at the market: 20 and 3 make 23.', { scene: 'market', sprites: ['plum', 'lemon', 'starfruit'] }, [
     s('market', 'At the fruit stall', 'TB pp. 120–121', () => (
       <Story
         scene="market"
@@ -362,7 +362,7 @@ const c9: Deck[] = [
         lines={[
           { who: 'ravi', text: 'Each crate has *10* plums. 10, 20, 30, 40, 50: *50* plums!', show: <SpriteRow name="plum" n={10} size={2} /> },
           { who: 'jessie', text: 'A net of *20* lemons and *3* more: 20 and 3 make *23*. There are 23 lemons.', show: row(<><div className="lx-pack">20 lemons</div><SpriteRow name="lemon" n={3} size={2.4} /></>) },
-          { who: 'ravi', text: 'There are *22* bananas and *24* bunches of grapes. There are more bunches of grapes than bananas. What can we count?' },
+          { who: 'ravi', text: 'There are *22* starfruits and *24* bunches of grapes. There are more bunches of grapes than starfruits. What can we count?' },
         ]}
       />
     )),
@@ -456,8 +456,8 @@ const c9Tries: Deck[] = [
   letsTry(C9, 4, 'patterns', '130', 'Missing numbers', { scene: 'garden', sprites: ['bolt', 'heart'] },
     Object.entries(seqs).map(([k, seq]) => s(k, `Let’s Try 4(${k})`, 'TB p. 130', () => <SeqFill seq={seq} hidden={{ a: [2, 6], b: [4, 9], c: [0, 4], d: [1, 7], e: [2, 8], f: [0, 5], g: [2, 7], h: [2, 5, 6] }[k as keyof typeof seqs]} />)),
     [s('m1', 'a new pattern', 'more', randomSeq)]),
-  letsTry(C9, 5, 'compare', '131', 'How many more?', { scene: 'market', sprites: ['banana', 'lemon'] },
-    [s('a', 'Let’s Try 5', 'TB p. 131', () => <MoreFewer a={{ sprite: 'banana', n: 10 }} b={{ sprite: 'lemon', n: 3 }} names={['bananas', 'lemons']} />, ['10 − 3 = 7. There are 7 more bananas than lemons.'])],
+  letsTry(C9, 5, 'compare', '131', 'How many more?', { scene: 'market', sprites: ['starfruit', 'lemon'] },
+    [s('a', 'Let’s Try 5', 'TB p. 131', () => <MoreFewer a={{ sprite: 'starfruit', n: 10 }} b={{ sprite: 'lemon', n: 3 }} names={['starfruits', 'lemons']} />, ['10 − 3 = 7. There are 7 more starfruits than lemons.'])],
     [s('m1', 'more sets', 'more', () => <MoreFewer random />)]),
   letsTry(C9, 6, 'compare', '132', 'How many fewer?', { scene: 'market', sprites: ['plum', 'acorn'] },
     [s('a', 'Let’s Try 6', 'TB p. 132', () => <MoreFewer a={{ sprite: 'plum', n: 8 }} b={{ sprite: 'acorn', n: 17 }} names={['plums', 'acorns']} />, ['17 − 8 = 9. There are 9 fewer plums than acorns.'])],

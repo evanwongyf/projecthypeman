@@ -186,7 +186,7 @@ export function CountTap({ groups, scene = 'pond' }: { groups: { sprite: SpriteN
 // Number gallery: 0 to 10 as things, a ten-frame, dots, numeral and word.
 // ---------------------------------------------------------------------------
 
-const GALLERY: SpriteName[] = ['owl', 'sun', 'tulip', 'owl', 'snail', 'butterfly', 'lemon', 'acorn', 'gem', 'bell', 'plum']
+const GALLERY: SpriteName[] = ['owl', 'kite', 'tulip', 'owl', 'snail', 'butterfly', 'lemon', 'acorn', 'gem', 'whistle', 'plum']
 
 export function Gallery({ start = 0 }: { start?: number }) {
   const { active, onStep } = useSlide()

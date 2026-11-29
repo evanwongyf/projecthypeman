@@ -211,10 +211,14 @@ a path: Lessons → level (P1) → **TB-based** or **TLG-based** (a toggle on th
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
-- **TB-based** follows Primary Mathematics Textbook 1A, all nine chapters
-  (Numbers to 10, Addition, Subtraction, Shapes, Ordinal Numbers, Numbers to
-  20, Addition and Subtraction, Picture Graphs, Numbers to 100), split the way
-  the book is. Each
+- **TB-based** follows Primary Mathematics Textbooks 1A and 1B, all fifteen
+  chapters: 1A (Numbers to 10, Addition, Subtraction, Shapes, Ordinal
+  Numbers, Numbers to 20, Addition and Subtraction, Picture Graphs, Numbers to
+  100) and 1B (Addition and Subtraction Within 100, Length, Multiplication,
+  Division, Time, Money), split the way the book is. The 1B activities live in
+  `src/lessons/b1b.tsx`: the column method with renaming, bar models, a
+  ruler, curves and routes, skip counting and equal groups, sharing and
+  grouping, a clock, and coins, notes and a shop. Each
   chapter has a deck per section (Chapter Opener, then Counting to 10,
   Comparing Numbers, … What Have I Learnt?), with the worked examples and
   extra "more" slides in new settings; a separate deck for every Let's Try
@@ -225,7 +229,7 @@ level page) → chapter → deck. The address follows it, e.g.
   activity's.
 
   The maths and the numbers are the book's, but the people, things and
-  stories are our own: no character name or object from Textbook 1A appears
+  stories are our own: no character name or object from Textbook 1A or 1B appears
   (Nora, Owen, Aisha, Yuna, Faris, Arjun, Zhiwei, Nurul…; lemons, plums,
   dumplings, gems, marbles, owls, pandas, a tram, a number caterpillar…).
   `FRESH` in `pixel.tsx` is the book-free pool the random activities draw

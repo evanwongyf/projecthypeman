@@ -42,7 +42,7 @@ export function OrdinalGallery({ people }: { people: Person[] }) {
           Ordinal numbers tell us about <b>order</b> and <b>position</b>. Press → to name each one.
         </>
       }
-      status={n > 0 ? <span className="lx-say">The {ORD[n - 1]} child is <b>{ordShort(n)}</b>.</span> : <span className="lx-dim">the line starts at the flag</span>}
+      status={n > 0 ? <span className="lx-say">The {ORD[n - 1]} child is <b>{ordShort(n)}</b>.</span> : <span className="lx-dim">the line starts at the front</span>}
       tools={
         <>
           <Btn onClick={() => setN(people.length)}>show all</Btn>
@@ -549,7 +549,7 @@ export function Track20() {
 /** Make a group of 10 and count on (TB pp. 80–81). */
 export function GroupTen({ sprite, n, pack, random = false }: { sprite?: SpriteName; n?: number; pack?: string; random?: boolean }) {
   const { student } = useSlide()
-  const POOL: SpriteName[] = ['dumpling', 'lemon', 'acorn', 'gem', 'plum', 'marble', 'bell', 'sock', 'chick', 'pencil']
+  const POOL: SpriteName[] = ['dumpling', 'lemon', 'acorn', 'gem', 'plum', 'marble', 'whistle', 'sock', 'chick', 'paintbrush']
   const [q, setQ] = useState(() => (random || !sprite || !n ? { sprite: POOL[rand(0, POOL.length - 1)], n: rand(11, 20) } : { sprite, n }))
   const [grouped, setGrouped] = useState(false)
   const [k, setK] = useState(0)

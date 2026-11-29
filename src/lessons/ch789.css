@@ -51,7 +51,7 @@
 .lx-tensones { font-size: 1.05em; }
 .lx-topad { display: grid; gap: 0.4em; justify-items: center; }
 .lx-topad-row { display: flex; align-items: center; gap: 0.25em; }
-.lx-topad-head { width: 3.2em; font-family: var(--lx-display); font-size: 0.6em; text-align: right; padding-right: 0.4em; }
+.lx-topad-head { width: 4.6em; font-family: var(--lx-display); font-size: 0.6em; text-align: right; padding-right: 0.4em; }
 .lx-topad .lx-pad-key { width: 2.1em; height: 2.1em; font-size: 0.85em; }
 
 .lx-place { display: flex; border: 0.2em solid var(--lx-ink); background: #fff; }

@@ -33,13 +33,14 @@ const YELLOW_LOLLY = { P: '#ffd23f', V: '#ff9a2e' }
 
 type Sec = [id: string, name: string, pages: string]
 
-export function chapter(n: number, title: string, pages: string, sections: Sec[]): Chapter {
+export function chapter(n: number, title: string, pages: string, sections: Sec[], book = '1A'): Chapter {
+  const b = book.toLowerCase()
   return {
-    id: `p1-tb1a-c${n}`,
+    id: `p1-tb${b}-c${n}`,
     level: 'p1',
     source: 'tb',
-    slug: `1a-c${n}`,
-    book: '1A',
+    slug: `${b}-c${n}`,
+    book,
     pages,
     number: n,
     title,
@@ -92,17 +93,17 @@ export function section(ch: Chapter, sid: string, blurb: string, cover: { scene:
   const pages = sec.label!.split(' · ').pop()!
   const i = ch.sections.indexOf(sec)
   return {
-    id: `tb1a-c${ch.number}-${sid}`,
+    id: `tb${ch.book!.toLowerCase()}-c${ch.number}-${sid}`,
     chapter: ch.id,
     kind: 'class',
     title: sec.name,
     blurb,
     sections: [sid],
-    refs: [`TB 1A ${pages}`],
+    refs: [`TB ${ch.book} ${pages}`],
     minutes,
     cover,
     slides: [
-      s('title', sec.name, `TB ${pages}`, () => <Title kicker={`Textbook 1A · Chapter ${ch.number} · ${pages}`} title={sec.name} sub={ch.title} scene={cover.scene} cast={CASTS[(ch.number + i) % CASTS.length]} />),
+      s('title', sec.name, `TB ${pages}`, () => <Title kicker={`Textbook ${ch.book} · Chapter ${ch.number} · ${pages}`} title={sec.name} sub={ch.title} scene={cover.scene} cast={CASTS[(ch.number + i) % CASTS.length]} />),
       ...slides,
     ],
   }
@@ -111,17 +112,17 @@ export function section(ch: Chapter, sid: string, blurb: string, cover: { scene:
 /** One deck per Let's Try: the book's questions, then more like them. All scored. */
 export function letsTry(ch: Chapter, n: number, sid: string, page: string, name: string, cover: { scene: Scene; sprites: SpriteName[] }, book: SlideDef[], more: SlideDef[]): Deck {
   return {
-    id: `tb1a-c${ch.number}-lt${n}`,
+    id: `tb${ch.book!.toLowerCase()}-c${ch.number}-lt${n}`,
     chapter: ch.id,
     kind: 'student',
     title: `Let’s Try ${n} · ${name}`,
-    blurb: `TB 1A p. ${page}: the ${book.length === 1 ? 'question' : `${book.length} questions`} from the book, then ${more.length} more to try with new things and places.`,
+    blurb: `TB ${ch.book} p. ${page}: the ${book.length === 1 ? 'question' : `${book.length} questions`} from the book, then ${more.length} more to try with new things and places.`,
     sections: [sid],
     refs: [`TB p. ${page}`, `${book.length} + ${more.length} more`],
     minutes: 10,
     cover,
     slides: [
-      { id: 'title', title: 'Start', render: () => <Title kicker={`Textbook 1A · Chapter ${ch.number} · p. ${page}`} title={`Let’s Try ${n}`} sub={name} scene={cover.scene} cast={CASTS[n % CASTS.length]} /> },
+      { id: 'title', title: 'Start', render: () => <Title kicker={`Textbook ${ch.book} · Chapter ${ch.number} · p. ${page}`} title={`Let’s Try ${n}`} sub={name} scene={cover.scene} cast={CASTS[n % CASTS.length]} /> },
       ...book.map((x) => ({ ...x, scored: true })),
       { id: 'more', title: 'Try more!', render: () => <Title kicker={`Let’s Try ${n}`} title="Try more!" sub="New things, new places." scene="space" cast={[{ who: 'bolt', x: 30 }, { who: 'pip', x: 68, flip: true }]} /> },
       ...more.map((x, i) => ({ ...x, id: `more-${i}`, title: `More: ${x.title}`, scored: true })),
@@ -169,8 +170,8 @@ const KITCHEN: Picture = {
   groups: [
     { id: 'dp', sprite: 'dumpling', n: 8, name: 'dumplings', x: 4, y: 72, size: 1.8, part: { n: 3, name: 'eaten', rest: 'left', style: 'gone' } },
     { id: 'lm', sprite: 'lemon', n: 4, name: 'lemons', x: 40, y: 72, size: 2.2 },
-    { id: 'bn', sprite: 'banana', n: 3, name: 'bananas', x: 66, y: 72, size: 2.2 },
-    { id: 'pc', sprite: 'popcorn', n: 7, name: 'tubs of popcorn', x: 6, y: 10, size: 2.2, part: { n: 2, name: 'eaten', rest: 'left', style: 'gone' } },
+    { id: 'bn', sprite: 'starfruit', n: 3, name: 'starfruits', x: 66, y: 72, size: 2.2 },
+    { id: 'pc', sprite: 'pretzel', n: 7, name: 'pretzels', x: 6, y: 10, size: 2.2, part: { n: 2, name: 'eaten', rest: 'left', style: 'gone' } },
     { id: 'gr', sprite: 'grapes', n: 2, name: 'bunches of grapes', x: 50, y: 12, size: 2.2 },
     { id: 'pl', sprite: 'plum', n: 6, name: 'plums', x: 50, y: 38, size: 2, part: { n: 2, name: 'green', rest: 'purple', style: 'tint', pal: GREEN_PLUM } },
   ],
@@ -185,7 +186,7 @@ const TOYSHOP: Picture = {
     { id: 'dc', sprite: 'dice', n: 3, name: 'dice', x: 6, y: 40, size: 2.2 },
     { id: 'dr', sprite: 'drum', n: 4, name: 'drums', x: 44, y: 40, size: 2.2 },
     { id: 'ht', sprite: 'hat', n: 5, name: 'hats', x: 8, y: 74, size: 2 },
-    { id: 'lp', sprite: 'lollipop', n: 4, name: 'lollipops', x: 54, y: 72, size: 2.2, part: { n: 1, name: 'eaten', verb: 'is', rest: 'left', style: 'gone' } },
+    { id: 'lp', sprite: 'jelly', n: 4, name: 'jellies', x: 54, y: 72, size: 2.2, part: { n: 1, name: 'eaten', verb: 'is', rest: 'left', style: 'gone' } },
   ],
 }
 
@@ -287,9 +288,9 @@ const c1Compare = section(C1, 'compare', 'Match and compare, more and fewer, and
   s('flip', 'More: flip and compare', 'TB p. 13 · more', () => <CardCompare />, undefined, undefined, 'toyshop'),
 ])
 
-const c1Around = section(C1, 'around', 'How are numbers used? Numbers that count, and numbers that are names.', { scene: 'market', sprites: ['tram', 'shirt'] }, [
-  s('around', 'Which numbers are used in counting?', 'TB p. 14', () => <SortBins items={AROUND_US_TB} />, ['Tram 2, Jersey 7 and Ride 5 are names, not counts. 4 owls, 6 marbles and 3 lemons are counts.'], ['Can you give more examples of numbers used in counting and not used in counting?']),
-  s('around-more', 'More: around the neighbourhood', 'TB p. 14 · more', () => <SortBins items={AROUND_US_TB_MORE} />, ['Tram 8, Jersey 3 and Kite 9 are names. 7 acorns, 5 socks and 2 drums are counts.'], undefined, 'park'),
+const c1Around = section(C1, 'around', 'How are numbers used? Numbers that count, and numbers that are names.', { scene: 'market', sprites: ['tram', 'locker'] }, [
+  s('around', 'Which numbers are used in counting?', 'TB p. 14', () => <SortBins items={AROUND_US_TB} />, ['Tram 2, Locker 7 and Ride 5 are names, not counts. 4 owls, 6 marbles and 3 lemons are counts.'], ['Can you give more examples of numbers used in counting and not used in counting?']),
+  s('around-more', 'More: around the neighbourhood', 'TB p. 14 · more', () => <SortBins items={AROUND_US_TB_MORE} />, ['Tram 8, Locker 3 and Kite 9 are names. 7 acorns, 5 socks and 2 drums are counts.'], undefined, 'park'),
 ])
 
 const c1Think = section(C1, 'think', 'Who is correct? Spreading out and size do not change how many.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
@@ -335,16 +336,16 @@ const c1Tries: Deck[] = [
     [s('m1', 'up to 10', 'more', () => <NumberTrain look="caterpillar" seq={[6, 7, 8, 9, 10]} hidden={[4]} />), s('m2', 'down to 0', 'more', () => <NumberTrain look="caterpillar" seq={[3, 2, 1, 0]} hidden={[3]} />)]),
   letsTry(C1, 3, 'compare', '8', 'Do they have the same number?', { scene: 'garden', sprites: ['panda', 'drum', 'owl', 'acorn'] },
     [s('a', 'Let’s Try 3(a)', 'TB p. 8', () => <MatchPairs a={{ sprite: 'panda', n: 4 }} b={{ sprite: 'drum', n: 5 }} />, ['Give each panda one drum. One drum is left: not the same number.'], undefined, 'park'), s('b', 'Let’s Try 3(b)', 'TB p. 8', () => <MatchPairs a={{ sprite: 'owl', n: 6 }} b={{ sprite: 'acorn', n: 6 }} />, ['Every owl has an acorn partner: the same number.'], undefined, 'garden')],
-    [s('m1', 'dogs and hats', 'more', () => <MatchPairs a={{ sprite: 'dog', n: 5 }} b={{ sprite: 'hat', n: 5 }} />, undefined, undefined, 'park'), s('m2', 'chicks and bells', 'more', () => <MatchPairs a={{ sprite: 'chick', n: 6 }} b={{ sprite: 'bell', n: 4 }} />, undefined, undefined, 'farm')]),
+    [s('m1', 'dogs and hats', 'more', () => <MatchPairs a={{ sprite: 'dog', n: 5 }} b={{ sprite: 'hat', n: 5 }} />, undefined, undefined, 'park'), s('m2', 'chicks and whistles', 'more', () => <MatchPairs a={{ sprite: 'chick', n: 6 }} b={{ sprite: 'whistle', n: 4 }} />, undefined, undefined, 'farm')]),
   letsTry(C1, 4, 'compare', '9', 'More and fewer', { scene: 'field', sprites: ['kite', 'ravi', 'kite'] },
     [s('a', 'Let’s Try 4', 'TB p. 9', () => <MatchPairs a={{ sprite: 'kite', n: 6 }} b={{ sprite: 'ravi', n: 5 }} />, ['There are more kites than children. There are fewer children than kites.'], undefined, 'field')],
-    [s('m1', 'socks', 'more', () => <MatchPairs a={{ sprite: 'jessie', n: 6 }} b={{ sprite: 'sock', n: 4 }} />, undefined, undefined, 'class'), s('m2', 'ice creams', 'more', () => <MatchPairs a={{ sprite: 'ravi', n: 3 }} b={{ sprite: 'icecream', n: 5 }} />, undefined, undefined, 'beach')]),
+    [s('m1', 'socks', 'more', () => <MatchPairs a={{ sprite: 'jessie', n: 6 }} b={{ sprite: 'sock', n: 4 }} />, undefined, undefined, 'class'), s('m2', 'popsicles', 'more', () => <MatchPairs a={{ sprite: 'ravi', n: 3 }} b={{ sprite: 'popsicle', n: 5 }} />, undefined, undefined, 'beach')]),
   letsTry(C1, 5, 'compare', '11', 'Which set has more or fewer?', { scene: 'garden', sprites: ['tulip', 'tulip', 'whale'] },
     [s('a', 'Let’s Try 5(a)', 'TB p. 11', () => <WhichSet fixed={{ a: { sprite: 'tulip', n: 7, size: 2.8 }, b: { sprite: 'tulip', n: 6, size: 2.8, pal: YELLOW_TULIP }, ask: 'more' }} />, undefined, undefined, 'garden'), s('b', 'Let’s Try 5(b)', 'TB p. 11', () => <WhichSet fixed={{ a: { sprite: 'whale', n: 2, size: 4.4 }, b: { sprite: 'whale', n: 4, size: 2.2 }, ask: 'fewer' }} />, ['Set C has big whales, but only 2.'], undefined, 'sea')],
-    [s('m1', 'ice creams and lollipops', 'more', () => <WhichSet fixed={{ a: { sprite: 'icecream', n: 3, size: 4.4 }, b: { sprite: 'lollipop', n: 7, size: 2.2 }, ask: 'more' }} />, undefined, undefined, 'market'), s('m2', 'acorns and cactus plants', 'more', () => <WhichSet fixed={{ a: { sprite: 'acorn', n: 8, size: 2.2 }, b: { sprite: 'cactus', n: 5, size: 3.4 }, ask: 'fewer' }} />, undefined, undefined, 'garden')]),
+    [s('m1', 'popsicles and jellies', 'more', () => <WhichSet fixed={{ a: { sprite: 'popsicle', n: 3, size: 4.4 }, b: { sprite: 'jelly', n: 7, size: 2.2 }, ask: 'more' }} />, undefined, undefined, 'market'), s('m2', 'acorns and cactus plants', 'more', () => <WhichSet fixed={{ a: { sprite: 'acorn', n: 8, size: 2.2 }, b: { sprite: 'cactus', n: 5, size: 3.4 }, ask: 'fewer' }} />, undefined, undefined, 'garden')]),
   letsTry(C1, 6, 'compare', '12', 'Count and compare', { scene: 'toyshop', sprites: ['brick', 'brick', 'brick'] },
     [s('a', 'Let’s Try 6', 'TB p. 12', () => <CountCompare a={{ sprite: 'brick', n: 6, size: 2.2 }} b={{ sprite: 'brick', n: 4, size: 2.2, pal: ORANGE_BRICK }} labels={['Set E', 'Set F']} rel="both" />)],
-    [s('m1', 'dogs and chicks', 'more', () => <CountCompare a={{ sprite: 'dog', n: 7, size: 2.2 }} b={{ sprite: 'chick', n: 4, size: 2.2 }} rel="both" />, undefined, undefined, 'farm'), s('m2', 'socks and pencils', 'more', () => <CountCompare a={{ sprite: 'sock', n: 2, size: 2.4 }} b={{ sprite: 'pencil', n: 9, size: 2.6 }} rel="both" />, undefined, undefined, 'class')]),
+    [s('m1', 'dogs and chicks', 'more', () => <CountCompare a={{ sprite: 'dog', n: 7, size: 2.2 }} b={{ sprite: 'chick', n: 4, size: 2.2 }} rel="both" />, undefined, undefined, 'farm'), s('m2', 'socks and paintbrushes', 'more', () => <CountCompare a={{ sprite: 'sock', n: 2, size: 2.4 }} b={{ sprite: 'paintbrush', n: 9, size: 2.6 }} rel="both" />, undefined, undefined, 'class')]),
   letsTry(C1, 7, 'compare', '13', 'Greater than, smaller than', { scene: 'kitchen', sprites: ['plum', 'dumpling', 'plum'] },
     [s('a', 'Let’s Try 7(a)', 'TB p. 13', () => <CountCompare a={{ sprite: 'plum', n: 2, size: 2.8 }} b={{ sprite: 'plum', n: 8, size: 2.8 }} rel="greater" />), s('b', 'Let’s Try 7(b)', 'TB p. 13', () => <CountCompare a={{ sprite: 'dumpling', n: 9, size: 2.4 }} b={{ sprite: 'dumpling', n: 7, size: 2.4, pal: GOLD_DUMPLING }} rel="smaller" />)],
     [s('m1', 'rockets and kites', 'more', () => <CountCompare a={{ sprite: 'rocket', n: 6, size: 2.4 }} b={{ sprite: 'kite', n: 3, size: 2.2 }} rel="greater" />, undefined, undefined, 'park'), s('m2', 'gems', 'more', () => <CountCompare a={{ sprite: 'gem', n: 4, size: 2.2 }} b={{ sprite: 'gem', n: 10, size: 2.2, pal: PINK_GEM }} rel="smaller" />, undefined, undefined, 'toyshop')]),
@@ -355,7 +356,7 @@ const c1Tools: Deck[] = [
   tool(C1, 'train', 'Number caterpillar', 'Missing numbers, counting on or back.', 'count', 'garden', ['bolt'], () => <NumberTrain look="caterpillar" dir="up" missing={2} />),
   tool(C1, 'tape', 'Number tape', '1 more and 1 less; hide numbers to ask what is missing.', 'count', 'sky', ['pip'], () => <NumberTape mode="hop" />),
   tool(C1, 'match', 'Match and compare', 'Random pairs: give each one a partner, then more, fewer or the same.', 'compare', 'garden', ['dog', 'hat'], () => <MatchPairs />),
-  tool(C1, 'which', 'Which set has more?', 'Random sets, sometimes with bigger pictures for the smaller set.', 'compare', 'market', ['icecream', 'lollipop'], () => <WhichSet />),
+  tool(C1, 'which', 'Which set has more?', 'Random sets, sometimes with bigger pictures for the smaller set.', 'compare', 'market', ['popsicle', 'jelly'], () => <WhichSet />),
   tool(C1, 'cc', 'Count and compare', 'Random sets; finish “__ is greater / smaller than __”.', 'compare', 'toyshop', ['panda', 'rocket'], () => <CountCompare random rel="both" />),
   tool(C1, 'around', 'Numbers around us', 'Sort numbers that count from numbers that are names.', 'around', 'park', ['tram', 'kite'], () => <SortBins items={AROUND_US_TB_MORE} />),
 ]
@@ -364,13 +365,13 @@ const c1Tools: Deck[] = [
 // Chapter 2: Addition (TB pp. 18–31)
 // ===========================================================================
 
-const c2Opener = section(C2, 'opener', 'Addition stories around us: lollipops and butterflies. Can you make other addition stories?', { scene: 'beach', sprites: ['lollipop', 'lollipop', 'butterfly'] }, [
+const c2Opener = section(C2, 'opener', 'Addition stories around us: jellies and butterflies. Can you make other addition stories?', { scene: 'beach', sprites: ['jelly', 'jelly', 'butterfly'] }, [
   s('opener', 'Addition stories around us', 'TB pp. 18–19', () => (
     <Story
       scene="beach"
       cast={[{ who: 'ravi', x: 16 }, { who: 'bolt', x: 76, flip: true }]}
       lines={[
-        { who: 'ravi', text: 'There are *5* lollipops. *3* are pink. *2* are yellow.', show: row(<><SpriteRow name="lollipop" n={3} size={3} /><SpriteRow name="lollipop" n={2} size={3} pal={YELLOW_LOLLY} /></>) },
+        { who: 'ravi', text: 'There are *5* jellies. *3* are pink. *2* are yellow.', show: row(<><SpriteRow name="jelly" n={3} size={3} /><SpriteRow name="jelly" n={2} size={3} pal={YELLOW_LOLLY} /></>) },
         { who: 'bolt', text: '*4* butterflies are flying. *2* butterflies are joining them.', show: row(<><SpriteRow name="butterfly" n={4} size={2.6} /><SpriteRow name="butterfly" n={2} size={2.6} /></>) },
         { who: 'ravi', text: 'There are *6* butterflies altogether! Can you make other addition stories?' },
       ]}
@@ -412,27 +413,27 @@ const c2Stories = section(C2, 'stories', 'Put together and count, + and =, count
     />
   )),
   s('write-apples', 'Write the equation', 'TB p. 22', () => <EquationBuilder a={4} b={3} sprite="tulip" basePal={YELLOW_TULIP} text="There are 4 tulips in one pot. There are 3 tulips in another pot. How many tulips are there altogether?" />),
-  s('juice', 'Count on from 3', 'TB p. 23', () => <PutTogether sprite="lollipop" a={3} b={2} />, ['3 lollipops and 2 more lollipops. Count on from 3: 3, 4, 5.']),
+  s('juice', 'Count on from 3', 'TB p. 23', () => <PutTogether sprite="jelly" a={3} b={2} />, ['3 jellies and 2 more jellies. Count on from 3: 3, 4, 5.']),
   s('sandwiches', 'Adding on: 1 more', 'TB p. 24', () => <EquationBuilder a={3} b={1} sprite="dumpling" text="There are 3 dumplings in a steamer. Aisha makes 1 more dumpling. How many dumplings are there altogether?" />, ['We add on when we are putting in more.'], undefined, 'kitchen'),
   s('sea', 'Make addition stories', 'TB p. 25', () => <PictureStories pictures={[SEA, KITCHEN, TOYSHOP, GARDEN]} mode="add" title="Make as many addition stories as you can." />, ['Start with the sea (the book’s page), then “next picture” for the kitchen, toy shop and garden.']),
-  s('buns', 'Count on from 2 or 6?', 'TB p. 26', () => <PutTogether sprite="bell" a={2} b={6} />, ['2 + 6 = 8. Should I count on from 2 or 6? Press “swap” and try both.'], ['Which is faster? Why?']),
+  s('buns', 'Count on from 2 or 6?', 'TB p. 26', () => <PutTogether sprite="whistle" a={2} b={6} />, ['2 + 6 = 8. Should I count on from 2 or 6? Press “swap” and try both.'], ['Which is faster? Why?']),
   s('machine', 'More: the adding machine', 'TB pp. 22–27 · more', () => <AddMachine k={2} />, undefined, undefined, 'space'),
 ])
 
-const c2Around = section(C2, 'around', 'Sticker savings: giving and keeping stickers every week.', { scene: 'class', sprites: ['sticker', 'sticker', 'sticker'] }, [
-  s('pocket', 'Sticker savings', 'TB p. 28', () => (
+const c2Around = section(C2, 'around', 'Stamp savings: giving and keeping stamps every week.', { scene: 'class', sprites: ['stamp', 'stamp', 'stamp'] }, [
+  s('pocket', 'Stamp savings', 'TB p. 28', () => (
     <Story
       scene="class"
       cast={[{ who: 'jessie', x: 18 }, { who: 'ravi', x: 76, flip: true }]}
       lines={[
-        { who: 'jessie', text: 'Yuna gets *6* stickers every week.', show: <SpriteRow name="sticker" n={6} size={2.6} /> },
-        { who: 'ravi', text: 'She gives *1* sticker to a friend at school every day. How many stickers does she give away every week?', show: <SpriteRow name="sticker" n={5} size={2.6} /> },
-        { who: 'jessie', text: '*5* school days: *5* stickers. She keeps *1* sticker each week.', show: <BondDiagram a={5} b={1} whole={6} size={1.2} /> },
-        { who: 'ravi', text: 'How many stickers can she keep in *7* weeks?' },
+        { who: 'jessie', text: 'Yuna gets *6* stamps every week.', show: <SpriteRow name="stamp" n={6} size={2.6} /> },
+        { who: 'ravi', text: 'She gives *1* stamp to a friend at school every day. How many stamps does she give away every week?', show: <SpriteRow name="stamp" n={5} size={2.6} /> },
+        { who: 'jessie', text: '*5* school days: *5* stamps. She keeps *1* stamp each week.', show: <BondDiagram a={5} b={1} whole={6} size={1.2} /> },
+        { who: 'ravi', text: 'How many stamps can she keep in *7* weeks?' },
       ]}
     />
   ), ['Talk about giving and keeping. Accept answers that think about holidays.']),
-  s('shop', 'More: at the shop', 'TB p. 28 · more', () => <EquationBuilder a={4} b={3} sprite="lollipop" sprite2="icecream" text="Ravi buys 4 lollipops and 3 ice creams for a party. How many treats does he buy altogether?" />, undefined, undefined, 'market'),
+  s('shop', 'More: at the shop', 'TB p. 28 · more', () => <EquationBuilder a={4} b={3} sprite="jelly" sprite2="popsicle" text="Ravi buys 4 jellies and 3 popsicles for a party. How many treats does he buy altogether?" />, undefined, undefined, 'market'),
 ])
 
 const c2Think = section(C2, 'think', 'Are the 3 equations correct? And the marble puzzle.', { scene: 'class', sprites: ['marble', 'marble'] }, [
@@ -473,7 +474,7 @@ const c2Tries: Deck[] = [
     [s('m1', 'make 7', 'more', () => <NumberBond wholes={[7]} start={7} />, undefined, undefined, 'garden'), s('m2', 'make 10', 'more', () => <NumberBond wholes={[10]} start={10} />, undefined, undefined, 'farm')]),
   letsTry(C2, 2, 'stories', '23', 'Fruits altogether', { scene: 'kitchen', sprites: ['lemon', 'plum', 'lemon'] },
     [s('a', 'Let’s Try 2', 'TB p. 23', () => <EquationBuilder a={2} b={2} sprite="lemon" sprite2="plum" text="There are 2 lemons. There are 2 plums. How many fruits are there altogether?" />)],
-    [s('m1', 'bananas and plums', 'more', () => <EquationBuilder a={3} b={4} sprite="banana" sprite2="plum" text="There are 3 bananas. There are 4 plums. How many fruits are there altogether?" />, undefined, undefined, 'kitchen'), s('m2', 'pencils and stickers', 'more', () => <EquationBuilder a={5} b={2} sprite="pencil" sprite2="sticker" text="There are 5 pencils and 2 stickers on the shelf. How many things are there altogether?" />, undefined, undefined, 'class')]),
+    [s('m1', 'starfruits and plums', 'more', () => <EquationBuilder a={3} b={4} sprite="starfruit" sprite2="plum" text="There are 3 starfruits. There are 4 plums. How many fruits are there altogether?" />, undefined, undefined, 'kitchen'), s('m2', 'paintbrushes and stamps', 'more', () => <EquationBuilder a={5} b={2} sprite="paintbrush" sprite2="stamp" text="There are 5 paintbrushes and 2 stamps on the shelf. How many things are there altogether?" />, undefined, undefined, 'class')]),
   letsTry(C2, 3, 'stories', '24', 'Putting in more', { scene: 'park', sprites: ['ravi', 'kite', 'ravi'] },
     [s('a', 'Let’s Try 3', 'TB p. 24', () => <EquationBuilder a={1} b={2} sprite="ravi" text="Arjun is flying a kite. 2 more boys join him. How many boys are there in all?" />, undefined, undefined, 'park')],
     [s('m1', 'chicks', 'more', () => <EquationBuilder a={4} b={2} sprite="chick" text="There are 4 chicks in the yard. 2 more chicks join them. How many chicks are there in all?" />, undefined, undefined, 'farm'), s('m2', 'toy rockets', 'more', () => <EquationBuilder a={6} b={1} sprite="rocket" text="Owen has 6 toy rockets. He gets 1 more toy rocket. How many toy rockets does he have now?" />, undefined, undefined, 'toyshop')]),
@@ -554,9 +555,9 @@ const c3Family = section(C3, 'family', 'One bond, four facts: butterflies, kites
   s('hunt', 'More: same value hunt', 'TB pp. 41–42 · more', () => <FactHunt mixed />),
 ])
 
-const c3Around = section(C3, 'around', 'How many more of each item to fill a shelf of 10?', { scene: 'market', sprites: ['dumpling', 'popcorn', 'lemon'] }, [
-  s('trays', 'Shelves of 10', 'TB p. 43', () => <MakeTenTray holder="shop shelf" short="shelf" items={[{ sprite: 'dumpling', n: 8 }, { sprite: 'popcorn', n: 2 }, { sprite: 'lemon', n: 9 }, { sprite: 'plum', n: 6 }]} />, ['Press “new shelf” for the next item.']),
-  s('trays-more', 'More: acorns, gems, marbles and bells', 'TB p. 43 · more', () => <MakeTenTray holder="shop shelf" short="shelf" items={[{ sprite: 'acorn', n: 7 }, { sprite: 'gem', n: 4 }, { sprite: 'marble', n: 5 }, { sprite: 'bell', n: 3 }]} />, undefined, undefined, 'toyshop'),
+const c3Around = section(C3, 'around', 'How many more of each item to fill a shelf of 10?', { scene: 'market', sprites: ['dumpling', 'pretzel', 'lemon'] }, [
+  s('trays', 'Shelves of 10', 'TB p. 43', () => <MakeTenTray holder="shop shelf" short="shelf" items={[{ sprite: 'dumpling', n: 8 }, { sprite: 'pretzel', n: 2 }, { sprite: 'lemon', n: 9 }, { sprite: 'plum', n: 6 }]} />, ['Press “new shelf” for the next item.']),
+  s('trays-more', 'More: acorns, gems, marbles and whistles', 'TB p. 43 · more', () => <MakeTenTray holder="shop shelf" short="shelf" items={[{ sprite: 'acorn', n: 7 }, { sprite: 'gem', n: 4 }, { sprite: 'marble', n: 5 }, { sprite: 'whistle', n: 3 }]} />, undefined, undefined, 'toyshop'),
 ])
 
 const c3Think = section(C3, 'think', '1 fewer and 1 more: what do you know about the lemons?', { scene: 'market', sprites: ['lemon', 'lemon', 'lemon'] }, [
@@ -581,7 +582,7 @@ const c3Learnt = section(C3, 'learnt', 'Taking away, counting back, the missing 
     <Quiz
       title="review"
       qs={[
-        { prompt: '8 − 3 = ?', visual: <SpriteRow name="lollipop" n={8} size={2.6} />, options: [4, 5, 6], answer: 5 },
+        { prompt: '8 − 3 = ?', visual: <SpriteRow name="jelly" n={8} size={2.6} />, options: [4, 5, 6], answer: 5 },
         { prompt: 'Count back from 10: 10 − 3 = ?', visual: <NumCard n={10} size={6} />, options: [6, 7, 8], answer: 7 },
         { prompt: '6 sheep, 2 are black. How many are white?', visual: <SpriteRow name="sheep" n={6} size={2.4} />, options: [3, 4, 8], answer: 4 },
         { prompt: 'Which is in the family of 3, 6, 9?', visual: <BondDiagram a={3} b={6} whole={9} size={1.1} />, options: ['9 − 6 = 3', '6 − 3 = 3', '9 + 3 = 12'], answer: '9 − 6 = 3' },
@@ -596,7 +597,7 @@ const c3Tries: Deck[] = [
     [s('m1', 'make 6', 'more', () => <NumberBond wholes={[6]} start={6} />, undefined, undefined, 'farm'), s('m2', 'make 10', 'more', () => <NumberBond wholes={[10]} start={10} />, undefined, undefined, 'garden')]),
   letsTry(C3, 2, 'stories', '38', 'How many are left?', { scene: 'garden', sprites: ['butterfly', 'butterfly', 'tulip'] },
     [s('a', 'Let’s Try 2: butterflies', 'TB p. 38', () => <EquationBuilder op="-" kind="away" a={7} b={2} sprite="butterfly" text="There are 7 butterflies. 2 butterflies fly away. How many butterflies are left?" />, undefined, undefined, 'garden')],
-    [s('m1', 'lollipops', 'more', () => <EquationBuilder op="-" kind="away" a={8} b={3} sprite="lollipop" text="There are 8 lollipops. 3 are eaten. How many lollipops are left?" />, undefined, undefined, 'market'), s('m2', 'rockets', 'more', () => <EquationBuilder op="-" kind="away" a={5} b={5} sprite="rocket" text="There are 5 toy rockets on the mat. All 5 rockets blast off. How many rockets are left?" />, ['Taking away all leaves 0.'], undefined, 'park'), s('m3', 'take away', 'more', () => <TakeAway random />, undefined, undefined, 'kitchen')]),
+    [s('m1', 'jellies', 'more', () => <EquationBuilder op="-" kind="away" a={8} b={3} sprite="jelly" text="There are 8 jellies. 3 are eaten. How many jellies are left?" />, undefined, undefined, 'market'), s('m2', 'rockets', 'more', () => <EquationBuilder op="-" kind="away" a={5} b={5} sprite="rocket" text="There are 5 toy rockets on the mat. All 5 rockets blast off. How many rockets are left?" />, ['Taking away all leaves 0.'], undefined, 'park'), s('m3', 'take away', 'more', () => <TakeAway random />, undefined, undefined, 'kitchen')]),
   letsTry(C3, 3, 'stories', '39', 'Find the missing part', { scene: 'class', sprites: ['sock', 'sock', 'sock'] },
     [s('a', 'Let’s Try 3: blue socks', 'TB p. 39', () => <EquationBuilder op="-" kind="part" a={8} b={4} sprite="sock" basePal={BLUE_SOCK} partPal={RED_SOCK} labels={['red', 'blue']} />, undefined, undefined, 'class')],
     [s('m1', 'gems', 'more', () => <EquationBuilder op="-" kind="part" a={9} b={3} sprite="gem" partPal={PINK_GEM} labels={['pink', 'blue']} />, undefined, undefined, 'toyshop'), s('m2', 'toy rockets', 'more', () => <EquationBuilder op="-" kind="part" a={7} b={2} sprite="rocket" partPal={BLUE_ROCKET} labels={['blue', 'red']} />, undefined, undefined, 'toyshop')]),
@@ -611,7 +612,7 @@ const c3Tools: Deck[] = [
   tool(C3, 'subequation', 'Subtraction equations', 'Random take-away and part-whole stories to write.', 'stories', 'paper', ['kite', 'rocket'], () => <EquationBuilder op="-" />),
   tool(C3, 'subpictures', 'Picture stories: − and families', 'Busy pictures for subtraction stories and families of facts.', 'family', 'park', ['hat', 'chick', 'kite'], () => <PictureStories pictures={[PARK, KITES, FARM, KITCHEN, TOYSHOP, GARDEN]} mode="sub" title="Make subtraction stories." />),
   tool(C3, 'family', 'Fact families', 'Any bond: its two addition and two subtraction facts.', 'family', 'sky', ['butterfly', 'butterfly'], () => <FactFamily sprite="drum" />),
-  tool(C3, 'tray', 'Make 10 shelf', 'How many more to make 10? Random shelves.', 'around', 'market', ['popcorn', 'lemon'], () => <MakeTenTray holder="shop shelf" short="shelf" />),
+  tool(C3, 'tray', 'Make 10 shelf', 'How many more to make 10? Random shelves.', 'around', 'market', ['pretzel', 'lemon'], () => <MakeTenTray holder="shop shelf" short="shelf" />),
   tool(C3, 'cards', 'Fact cards', 'Team flash cards, subtraction or mixed.', 'learnt', 'space', ['heart'], () => <FactFlash ops="mixed" />),
 ]
 

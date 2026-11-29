@@ -8,6 +8,8 @@ import { CHAPTER_3, CHAPTER_3_DECKS } from './decks-c3'
 import { TB_CHAPTERS, TB_DECKS } from './decks-tb'
 import { TB_CHAPTERS_2, TB_DECKS_2 } from './decks-tb2'
 import { TB_CHAPTERS_3, TB_DECKS_3 } from './decks-tb3'
+import { TB_CHAPTERS_4, TB_DECKS_4 } from './decks-tb4'
+import { TB_CHAPTERS_5, TB_DECKS_5 } from './decks-tb5'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
 export type SlideDef = {
@@ -729,9 +731,9 @@ const tools: Deck[] = [
   tool('tool-memory', 'Memory pairs', 'Team game: match dot cards to numerals.', 'space', ['trophy'], () => <MemoryPairs />, ['C1.3']),
 ]
 
-export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3]
+export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5]
 
-export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3]
+export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5]
 
 export function findDeck(id: string | undefined) {
   return DECKS.find((d) => d.id === id)

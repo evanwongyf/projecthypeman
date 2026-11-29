@@ -2420,3 +2420,6 @@
 .lx-train.is-cat .lx-chimney, .lx-train.is-cat .lx-smoke, .lx-train.is-cat .lx-loco-cab { display: none; }
 .lx-train.is-cat .lx-loco::before { content: ''; position: absolute; top: 1.7em; left: 1.4em; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--lx-ink); box-shadow: 2.6em 0 0 var(--lx-ink), 1.3em 2.2em 0 -0.2em #e8423f; }
 .lx-train.is-cat .lx-loco::after { top: -1.8em; bottom: auto; left: 1.8em; width: 0.35em; height: 2em; border-radius: 0.2em; background: var(--lx-ink); border: 0; box-shadow: 2.6em 0 0 var(--lx-ink); }
+
+/* Pixelify Sans draws "fi" as a ligature that reads like "A": spell it out. */
+.lx-root, .lx-root * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }

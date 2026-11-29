@@ -55,16 +55,17 @@ const [C4, C5, C6] = TB_CHAPTERS_2
 
 const P = (kind: ShapeItem['kind'], colour: ShapeItem['colour'], big: boolean, rot = 0): ShapeItem => ({ kind, colour, big, rot })
 
-const TRUCK: ShapePicture = {
-  name: 'truck',
+const LIGHTHOUSE: ShapePicture = {
+  name: 'lighthouse',
   parts: [
-    { kind: 'rectangle', x: 4, y: 12, w: 58, h: 34, colour: COLOURS.blue },
-    { kind: 'rectangle', x: 10, y: 22, w: 46, h: 6, colour: COLOURS.yellow },
-    { kind: 'square', x: 62, y: 20, w: 26, h: 26, colour: COLOURS.red },
-    { kind: 'square', x: 68, y: 24, w: 12, h: 12, colour: '#9ee8ff' },
-    { kind: 'triangle', x: 30, y: 32, w: 10, h: 10, colour: '#fff' },
-    { kind: 'circle', x: 12, y: 42, w: 16, h: 16, colour: '#1d2238' },
-    { kind: 'circle', x: 66, y: 42, w: 16, h: 16, colour: '#1d2238' },
+    { kind: 'triangle', x: 36, y: 0, w: 28, h: 14, colour: COLOURS.red },
+    { kind: 'square', x: 40, y: 14, w: 20, h: 12, colour: '#9ee8ff' },
+    { kind: 'circle', x: 45, y: 16, w: 10, h: 8, colour: COLOURS.yellow },
+    { kind: 'rectangle', x: 38, y: 26, w: 24, h: 36, colour: '#f2f2f2' },
+    { kind: 'rectangle', x: 38, y: 34, w: 24, h: 6, colour: COLOURS.red },
+    { kind: 'rectangle', x: 38, y: 48, w: 24, h: 6, colour: COLOURS.red },
+    { kind: 'rectangle', x: 46, y: 54, w: 8, h: 8, colour: '#8a5a32' },
+    { kind: 'circle', x: 78, y: 4, w: 12, h: 12, colour: COLOURS.yellow },
   ],
 }
 const CASTLE: ShapePicture = {
@@ -213,7 +214,7 @@ const DOTS: GridFigure[] = [
 ]
 
 const c4: Deck[] = [
-  section(C4, 'opener', 'Pancakes, cheese slices and crackers: what shapes can you see?', { scene: 'kitchen', sprites: ['coin', 'dice', 'coin'] }, [
+  section(C4, 'opener', 'Pancakes, cheese slices and crackers: what shapes can you see?', { scene: 'kitchen', sprites: ['gem', 'dice', 'gem'] }, [
     s('opener', 'Shapes at teatime', 'TB pp. 46–47', () => (
       <Story
         scene="kitchen"
@@ -226,14 +227,14 @@ const c4: Deck[] = [
       />
     )),
   ], 10),
-  section(C4, 'common', 'Circle, triangle, square and rectangle in objects around us.', { scene: 'kitchen', sprites: ['coin', 'dice', 'gem'] }, [
+  section(C4, 'common', 'Circle, triangle, square and rectangle in objects around us.', { scene: 'kitchen', sprites: ['gem', 'dice', 'drum'] }, [
     s('common', 'Shapes around us', 'TB pp. 48–49', () => (
       <Teach
         title="Common shapes"
         scene="sky"
         guide={{ who: 'bolt', text: 'Can you find these shapes around you?' }}
         cards={[
-          { head: 'circle', body: 'a clock, a coin, a wheel', visual: <ShapeSvg kind="circle" colour={COLOURS.blue} size={6} /> },
+          { head: 'circle', body: 'a ring, a round lamp, a drum top', visual: <ShapeSvg kind="circle" colour={COLOURS.blue} size={6} /> },
           { head: 'triangle', body: 'a cheese slice, a road sign', visual: <ShapeSvg kind="triangle" colour={COLOURS.green} size={6} /> },
           { head: 'square', body: 'a cracker, a dice face', visual: <ShapeSvg kind="square" colour={COLOURS.red} size={6} /> },
           { head: 'rectangle', body: 'a microwave, a door', visual: <ShapeSvg kind="rectangle" colour={COLOURS.yellow} size={6} /> },
@@ -263,7 +264,7 @@ const c4: Deck[] = [
     s('by-size', 'Group by size', 'TB p. 53', () => <ShapeSort rule="size" examples={[P('square', 'orange', true), P('circle', 'blue', true), P('rectangle', 'red', true), P('circle', 'purple', false), P('square', 'green', false), P('triangle', 'yellow', false)]} items={[P('triangle', 'red', true), P('rectangle', 'blue', false)]} />),
     s('by-colour', 'Group by colour', 'TB p. 54', () => <ShapeSort rule="colour" examples={[P('triangle', 'red', true), P('circle', 'red', true), P('triangle', 'blue', false), P('square', 'blue', true, 45), P('circle', 'yellow', true), P('square', 'yellow', true)]} items={[P('rectangle', 'red', false), P('rectangle', 'blue', true), P('triangle', 'yellow', false)]} />),
   ]),
-  section(C4, 'halfq', 'Cut a circle into half circles and quarter circles.', { scene: 'kitchen', sprites: ['coin', 'lemon'] }, [
+  section(C4, 'halfq', 'Cut a circle into half circles and quarter circles.', { scene: 'kitchen', sprites: ['drum', 'lemon'] }, [
     s('cut', 'Half circle and quarter circle', 'TB p. 55', () => <CircleCut />, ['Ask the three questions on the page, then check by cutting.']),
     s('quiz', 'How many?', 'TB p. 55', () => (
       <Quiz
@@ -278,7 +279,7 @@ const c4: Deck[] = [
   section(C4, 'form', 'Shapes can be cut into pieces and put together to form other shapes.', { scene: 'paper', sprites: ['gem', 'gem'] }, [
     s('formed', 'Forming shapes', 'TB pp. 56–57', () => <FigureParts figures={FORMED} ask="which" />, ['A square and two triangles make the first two figures. The third is a square and a quarter circle.']),
   ]),
-  section(C4, 'copy', 'Copy figures onto square grid paper and dot grid paper: mark the vertices, then join them.', { scene: 'paper', sprites: ['pencil', 'sticker'] }, [
+  section(C4, 'copy', 'Copy figures onto square grid paper and dot grid paper: mark the vertices, then join them.', { scene: 'paper', sprites: ['paintbrush', 'stamp'] }, [
     s('square-grid', 'Copying onto square grid paper', 'TB p. 59', () => <GridCopy figures={GRIDS} />, ['First mark out the vertices. Then join them. Count the squares from a corner.']),
     s('dot-grid', 'Copying onto dot grid paper', 'TB p. 60', () => <GridCopy figures={DOTS} dots />),
   ]),
@@ -329,7 +330,7 @@ const c4: Deck[] = [
 
 const c4Tries: Deck[] = [
   letsTry(C4, 1, 'common', '49', 'What shapes can you see?', { scene: 'park', sprites: ['dice'] },
-    [s('a', 'Let’s Try 1(a): truck', 'TB p. 49', () => <ShapeHunt pictures={[TRUCK]} />), s('b', 'Let’s Try 1(b): castle', 'TB p. 49', () => <ShapeHunt pictures={[CASTLE]} />)],
+    [s('a', 'Let’s Try 1(a): lighthouse', 'TB p. 49', () => <ShapeHunt pictures={[LIGHTHOUSE]} />), s('b', 'Let’s Try 1(b): castle', 'TB p. 49', () => <ShapeHunt pictures={[CASTLE]} />)],
     [s('m1', 'a house', 'more', () => <ShapeHunt pictures={[HOUSE]} />), s('m2', 'a rocket', 'more', () => <ShapeHunt pictures={[ROCKET]} />)]),
   letsTry(C4, 2, 'group', '52', 'Group by shape', { scene: 'paper', sprites: ['gem'] },
     [s('a', 'Let’s Try 2', 'TB p. 52', () => <ShapeSort rule="shape" items={[P('square', 'red', true, 45), P('triangle', 'green', true, 15), P('rectangle', 'blue', true, 90), P('circle', 'purple', true)]} />)],
@@ -349,14 +350,14 @@ const c4Tries: Deck[] = [
 ]
 
 const c4Tools: Deck[] = [
-  tool(C4, 'shapehunt', 'Shape hunt', 'Tap the shapes in four pictures.', 'common', 'park', ['dice'], () => <ShapeHunt pictures={[TRUCK, CASTLE, HOUSE, ROCKET]} />),
+  tool(C4, 'shapehunt', 'Shape hunt', 'Tap the shapes in four pictures.', 'common', 'park', ['dice'], () => <ShapeHunt pictures={[LIGHTHOUSE, CASTLE, HOUSE, ROCKET]} />),
   tool(C4, 'anatomy', 'Sides and vertices', 'Count the sides and vertices of each shape.', 'know', 'sky', ['heart'], () => <ShapeAnatomy />),
   tool(C4, 'sortshape', 'Sort by shape', 'Random shapes to group by shape.', 'group', 'paper', ['dice'], () => <ShapeSort rule="shape" random />),
   tool(C4, 'sortsize', 'Sort by size', 'Random shapes to group by size.', 'group', 'paper', ['dice'], () => <ShapeSort rule="size" random />),
   tool(C4, 'sortcolour', 'Sort by colour', 'Random shapes to group by colour.', 'group', 'paper', ['dice'], () => <ShapeSort rule="colour" random />),
-  tool(C4, 'cut', 'Cut a circle', 'Whole, halves and quarters.', 'halfq', 'kitchen', ['coin'], () => <CircleCut />),
+  tool(C4, 'cut', 'Cut a circle', 'Whole, halves and quarters.', 'halfq', 'kitchen', ['drum'], () => <CircleCut />),
   tool(C4, 'figures', 'Forming shapes', 'Every figure from the chapter: pull apart and name the pieces.', 'form', 'paper', ['heart'], () => <FigureParts figures={[...FORMED, ...TWO_SHAPES, ...TRIANGLES4]} ask="which" />),
-  tool(C4, 'grid', 'Copy on a grid', 'Square grid and dot grid figures to copy.', 'copy', 'paper', ['pencil'], () => <GridCopy figures={[...GRIDS, ...DOTS]} />),
+  tool(C4, 'grid', 'Copy on a grid', 'Square grid and dot grid figures to copy.', 'copy', 'paper', ['paintbrush'], () => <GridCopy figures={[...GRIDS, ...DOTS]} />),
 ]
 
 // ===========================================================================
@@ -375,7 +376,7 @@ const animal = (sprite: Person['sprite'], name: string): Person => ({ sprite, na
 const RACE = [animal('panda', 'panda'), animal('dog', 'dog'), animal('owl', 'owl'), animal('pig', 'pig'), animal('snail', 'snail')]
 const QUEUE = people(['Nora', 'Owen', 'Grace', 'Nurul', 'Aisha', 'Zhiwei', 'Arjun', 'Yuna', 'Faris'])
 const ROW = [animal('sheep', 'sheep'), animal('owl', 'owl'), animal('panda', 'panda'), animal('chick', 'chick'), animal('dog', 'dog'), animal('pig', 'pig'), animal('snail', 'snail')]
-const FOOD = [animal('lemon', 'lemon'), animal('banana', 'banana'), animal('grapes', 'bunch of grapes'), animal('plum', 'plum'), animal('popcorn', 'tub of popcorn'), animal('dumpling', 'dumpling')]
+const FOOD = [animal('lemon', 'lemon'), animal('starfruit', 'starfruit'), animal('grapes', 'bunch of grapes'), animal('plum', 'plum'), animal('pretzel', 'pretzel'), animal('dumpling', 'dumpling')]
 const TICKETS = people(['Zhiwei', 'Arjun', 'Owen', 'Aisha', 'Nora'])
 
 const tap = (ask: string, answer: number, from: PosQ['from']): PosQ => ({ ask, answer, kind: 'tap', from })
@@ -447,10 +448,10 @@ const c5: Deck[] = [
 ]
 
 const c5Tries: Deck[] = [
-  letsTry(C5, 1, 'naming', '66', 'The ice cream queue', { scene: 'park', sprites: ['jessie', 'ravi', 'jessie'] },
-    [s('a', 'Let’s Try 1', 'TB pp. 66–67', () => <Positions items={QUEUE} front="right" frontLabel="ice cream cart" scene="park" title={<>The children are queuing to buy an ice cream.</>} questions={[pos('(a) In which position is Zhiwei?', 5, 'front'), pos('(b) In which position is Aisha?', 4, 'front'), tap('(c) Who is in the eighth position?', 8, 'front')]} />)],
+  letsTry(C5, 1, 'naming', '66', 'The popsicle queue', { scene: 'park', sprites: ['jessie', 'ravi', 'jessie'] },
+    [s('a', 'Let’s Try 1', 'TB pp. 66–67', () => <Positions items={QUEUE} front="right" frontLabel="popsicle cart" scene="park" title={<>The children are queuing to buy a popsicle.</>} questions={[pos('(a) In which position is Zhiwei?', 5, 'front'), pos('(b) In which position is Aisha?', 4, 'front'), tap('(c) Who is in the eighth position?', 8, 'front')]} />)],
     [s('m1', 'the race', 'more', () => <Positions items={RACE} front="left" frontLabel="finish" scene="field" title={<>The animal race.</>} questions={[pos('In which position is the snail?', 4, 'front'), tap('Who is second?', 2, 'front'), pos('In which position is the owl?', 2, 'front')]} />)]),
-  letsTry(C5, 2, 'naming', '68', 'From the left, from the right', { scene: 'kitchen', sprites: ['lemon', 'banana', 'dumpling'] },
+  letsTry(C5, 2, 'naming', '68', 'From the left, from the right', { scene: 'kitchen', sprites: ['lemon', 'starfruit', 'dumpling'] },
     [s('a', 'Let’s Try 2', 'TB p. 68', () => <Positions items={FOOD} front="left" scene="kitchen" title={<>Food on the table.</>} questions={[tap('(a) What is 4th from the left?', 4, 'left'), tap('(b) What is 5th from the right?', 5, 'right'), pos('What is the position of the dumpling from the right?', 5, 'right'), pos('What is its position from the left?', 5, 'left')]} />)],
     [s('m1', 'animals in a row', 'more', () => <Positions items={ROW} front="left" scene="sky" title={<>Animals in a row.</>} questions={[tap('What is 1st from the right?', 1, 'right'), pos('What is the position of the panda from the right?', 2, 'right'), tap('What is 7th from the left?', 7, 'left')]} />)]),
 ]
@@ -459,7 +460,7 @@ const c5Tools: Deck[] = [
   tool(C5, 'gallery', '1st to 10th', 'Name each position in a line of 10.', 'opener', 'park', ['jessie', 'ravi'], () => <OrdinalGallery people={people(['Clara', 'Owen', 'Nurul', 'Arjun', 'Aisha', 'Faris', 'Nora', 'Sam', 'Yuna', 'Leo'])} />),
   tool(C5, 'race', 'Positions: animals', 'Random questions about animals in a row. Press R for new ones.', 'naming', 'sky', ['panda', 'owl'], () => <Positions items={ROW} front="left" scene="sky" title={<>Count from the left or the right.</>} questions={randomQs(ROW)} />),
   tool(C5, 'veg', 'Positions: food', 'Random questions about food in a row. Press R for new ones.', 'naming', 'kitchen', ['lemon', 'dumpling'], () => <Positions items={FOOD} front="left" scene="kitchen" title={<>Count from the left or the right.</>} questions={randomQs(FOOD)} />),
-  tool(C5, 'queue', 'Positions: a queue', 'The ice cream queue with random questions.', 'naming', 'park', ['ravi', 'jessie'], () => <Positions items={QUEUE} front="right" frontLabel="ice cream cart" scene="park" title={<>Count from the front of the queue.</>} questions={shuffle([...Array(QUEUE.length).keys()]).slice(0, 4).map((i) => pos(`In which position is ${QUEUE[i].name}?`, i, 'front'))} />),
+  tool(C5, 'queue', 'Positions: a queue', 'The popsicle queue with random questions.', 'naming', 'park', ['ravi', 'jessie'], () => <Positions items={QUEUE} front="right" frontLabel="popsicle cart" scene="park" title={<>Count from the front of the queue.</>} questions={shuffle([...Array(QUEUE.length).keys()]).slice(0, 4).map((i) => pos(`In which position is ${QUEUE[i].name}?`, i, 'front'))} />),
   tool(C5, 'floors', 'Floors puzzle', 'Which floor do they live on?', 'think', 'sky', ['heart'], () => (
     <FloorsPuzzle
       decor={{ 3: <Sprite name="heart" size={1.2} />, 6: <Sprite name="cactus" size={1.3} /> }}
@@ -505,12 +506,12 @@ const c6: Deck[] = [
     )),
     s('count', 'Count the dumplings', 'TB p. 74', () => <GroupTen sprite="dumpling" n={14} />),
   ], 10),
-  section(C6, 'count', 'Numbers 11 to 20 as 10 and some more, counting on and back, and making a group of 10.', { scene: 'sky', sprites: ['acorn', 'bell', 'gem'] }, [
+  section(C6, 'count', 'Numbers 11 to 20 as 10 and some more, counting on and back, and making a group of 10.', { scene: 'sky', sprites: ['acorn', 'whistle', 'gem'] }, [
     s('gallery', '11 to 20', 'TB pp. 76–77', () => <Gallery20 />, ['10 and 3 make 13: 1 ten 3 ones. Read the numeral and the word.']),
     s('build', 'Show it on two ten-frames', 'TB pp. 76–77 · more', () => <TensOnesBuild />),
     s('track', 'Count on and back to 20', 'TB p. 78', () => <Track20 />, ['1 more than 10 is 11. 1 less than 18 is 17.'], ['What is 1 more than 15?', 'What is 1 less than 20?']),
     s('tarts', 'Make a group of 10 and count on', 'TB p. 80', () => <GroupTen sprite="acorn" n={13} />, ['10, 11, 12, 13. There are 13 acorns.']),
-    s('cakes', '10 in a pack', 'TB p. 81', () => <GroupTen sprite="bell" n={15} pack="10 bells" />, ['10 and 5 make 15. 10 + 5 = 15.']),
+    s('cakes', '10 in a pack', 'TB p. 81', () => <GroupTen sprite="whistle" n={15} pack="10 whistles" />, ['10 and 5 make 15. 10 + 5 = 15.']),
   ]),
   section(C6, 'compare', 'How many more, how many fewer; greater and smaller; greatest and smallest; putting numbers in order.', { scene: 'toyshop', sprites: ['gem', 'gem', 'gem'] }, [
     s('bags', 'Count and compare: 1 more', 'TB p. 82', () => <MoreFewer a={{ sprite: 'hat', n: 3 }} b={{ sprite: 'sock', n: 4 }} />, ['There is 1 more sock than hats. There is 1 fewer hat than socks.']),
@@ -528,7 +529,7 @@ const c6: Deck[] = [
         scene="park"
         cast={[{ who: 'jessie', x: 16 }, { who: 'ravi', x: 78, flip: true }]}
         lines={[
-          { who: 'jessie', text: 'Look at the tram from the top. How many places are there to sit?', show: <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 2.4em)', gap: '0.4em' }}>{[...Array(24)].map((_, i) => <Sprite key={i} name="cushion" size={2} />)}</div> },
+          { who: 'jessie', text: 'Look at the tram from the top. How many places are there to sit?', show: <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 2.4em)', gap: '0.4em' }}>{[...Array(24)].map((_, i) => <Sprite key={i} name="stool" size={2} />)}</div> },
           { who: 'jessie', text: 'Can this tram take *more than 10* people?' },
           { who: 'ravi', text: 'Can it take *more than 20* people? Make groups of 10 and count on!' },
           { who: 'ravi', text: 'Look around you. Do you see things where the numbers are from *11 to 20*?' },
@@ -555,7 +556,7 @@ const c6: Deck[] = [
         guide={{ who: 'bolt', text: 'Make a group of 10 first!' }}
         cards={[
           { head: 'count to 20', body: '16 is 1 ten 6 ones: sixteen.', visual: <Rods n={16} /> },
-          { head: 'group of 10', body: '10 + 2 = 12 bells.', visual: <BondDiagram a={10} b={2} whole={12} size={0.85} /> },
+          { head: 'group of 10', body: '10 + 2 = 12 whistles.', visual: <BondDiagram a={10} b={2} whole={12} size={0.85} /> },
           { head: 'compare', body: '8 fewer yellow than purple: 10 and 18.', visual: row(<><Rods n={10} colour="#ffd23f" /><Rods n={18} colour="#a565f0" /></>) },
           { head: 'order', body: '19, 15, 10, 7 or 7, 10, 15, 19', visual: row([7, 10, 15, 19].map((n) => <NumCard key={n} n={n} size={3.2} />)) },
         ]}
@@ -585,8 +586,8 @@ const c6Tries: Deck[] = [
   letsTry(C6, 3, 'count', '80', 'How many lemons?', { scene: 'kitchen', sprites: ['lemon', 'lemon'] },
     [s('a', 'Let’s Try 3', 'TB p. 80', () => <GroupTen sprite="lemon" n={14} />)],
     [s('m1', 'acorns', 'more', () => <GroupTen sprite="acorn" n={18} />, undefined, undefined, 'garden'), s('m2', 'gems', 'more', () => <GroupTen sprite="gem" n={12} />, undefined, undefined, 'night')]),
-  letsTry(C6, 4, 'count', '81', 'How many bells?', { scene: 'class', sprites: ['bell', 'bell'] },
-    [s('a', 'Let’s Try 4', 'TB p. 81', () => <GroupTen sprite="bell" n={17} pack="10 bells" />, ['10 + 7 = 17.'])],
+  letsTry(C6, 4, 'count', '81', 'How many whistles?', { scene: 'class', sprites: ['whistle', 'whistle'] },
+    [s('a', 'Let’s Try 4', 'TB p. 81', () => <GroupTen sprite="whistle" n={17} pack="10 whistles" />, ['10 + 7 = 17.'])],
     [s('m1', 'plums', 'more', () => <GroupTen sprite="plum" n={13} pack="10 plums" />)]),
   letsTry(C6, 5, 'compare', '82', 'Boys and hats', { scene: 'class', sprites: ['ravi', 'hat'] },
     [s('a', 'Let’s Try 5', 'TB p. 82', () => <MoreFewer a={{ sprite: 'ravi', n: 5 }} b={{ sprite: 'hat', n: 7 }} names={['boys', 'hats']} />)],
@@ -596,7 +597,7 @@ const c6Tries: Deck[] = [
     [s('m1', 'more sets', 'more', () => <MoreFewer random />)]),
   letsTry(C6, 7, 'compare', '84', 'Dice', { scene: 'toyshop', sprites: ['dice', 'dice'] },
     [s('a', 'Let’s Try 7', 'TB p. 84', () => <MoreFewer a={{ sprite: 'dice', n: 12 }} b={{ sprite: 'dice', n: 7, pal: RED_DICE }} names={['dice in Set C', 'dice in Set D']} />)],
-    [s('m1', 'lollipops and ice creams', 'more', () => <MoreFewer a={{ sprite: 'lollipop', n: 8 }} b={{ sprite: 'icecream', n: 15 }} />)]),
+    [s('m1', 'jellies and popsicles', 'more', () => <MoreFewer a={{ sprite: 'jelly', n: 8 }} b={{ sprite: 'popsicle', n: 15 }} />)]),
   letsTry(C6, 8, 'compare', '85', 'Greater or smaller?', { scene: 'paper', sprites: ['gem', 'gem'] },
     [s('a', 'Let’s Try 8(a)', 'TB p. 85', () => <CompareNumbers a={18} b={11} rel="smaller" />), s('b', 'Let’s Try 8(b)', 'TB p. 85', () => <CompareNumbers a={14} b={17} rel="greater" />)],
     [s('m1', 'more numbers', 'more', () => <CompareNumbers random />)]),
