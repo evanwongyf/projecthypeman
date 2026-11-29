@@ -247,9 +247,44 @@ settings get a light edge, so nothing disappears into its background.
   Subtraction within 10.
 
 Everything is
-drawn in code: pixel-art characters (Pip, Bolt, Jessie, Ravi) and objects are
-text grids rendered as SVG (`src/lessons/pixel.tsx`), and the 8-bit sounds are
-generated with WebAudio (`src/lessons/sfx.ts`).
+drawn in code: the characters (Pip, Bolt, Jessie, Ravi) and every object come
+in **two asset sets**, and the 8-bit sounds are generated with WebAudio
+(`src/lessons/sfx.ts`).
+
+### Asset sets: Retro and Cartoon
+
+The Lessons landing page carries an **Assets** toggle, and it re-draws every
+deck, cover and tool in P1 Textbook 1A and 1B at once:
+
+- **Retro** — the original: pixel art built from text grids and rendered as
+  SVG (`src/lessons/pixel.tsx`), typeset in Press Start 2P and Pixelify Sans.
+- **Cartoon** — the same 150 things drawn as smooth vector shapes with one
+  bold outline each (`cartoon-life.ts` for the cast, animals and plants,
+  `cartoon-things.ts` for the food and objects, both written in the small
+  shape vocabulary in `cartoon-kit.tsx`), typeset in Inter. Clearer on a
+  projector and from the back of a room.
+
+Two things make the toggle cost nothing per deck:
+
+- **One choke point.** Every slide draws objects through `Sprite`, which picks
+  the set (`src/lessons/art.ts` holds the choice, outside React, so a cover on
+  a list page and a slide in a player always agree). No deck, activity or tool
+  mentions a set, and a name the cartoon set has not been drawn for falls back
+  to its pixel art rather than disappearing.
+- **The skin is CSS.** The choice is written to `data-lx-art` on `<html>`, and
+  `lessons.css` takes it from there: type, corners, shadows and scenery. The
+  two typefaces are loaded on demand, the way the design axes load theirs.
+
+Activities recolour sprites to carry meaning — comparing draws one set red and
+another blue, and a part-whole story greys out the part it is not talking
+about and then says "grey". The pixel set does that by overriding palette
+letters; the cartoon set reads which letter covers most of the pixel sprite,
+takes the colour the override asked for, and shifts its own fills by that much
+in hue, saturation and lightness. Shading stays shading, white stays white,
+and a target with no colour in it fades the whole sprite. So a recolour means
+the same thing in both sets.
+
+The choice is remembered per device (`hypeman.lessons.art.v1`).
 
 - **Class slides**: three decks to present on the board (counting all;
   order, 1 more / 1 less and number words; comparing). They mix story beats,

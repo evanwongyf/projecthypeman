@@ -6,6 +6,8 @@ import { CHAPTERS, DECKS, LEVELS, SOURCES, chapterOf, findDeck, lessonPath, type
 import { Player, deckStars, lastSlide, useLessonFonts } from '../lessons/Player'
 import { Backdrop } from '../lessons/scenes'
 import { Sprite } from '../lessons/pixel'
+import { ArtToggle } from '../lessons/ArtToggle'
+import { useArtStyle } from '../lessons/art'
 import '../lessons/lessons.css'
 
 const SOURCE_KEY = 'hypeman.lessons.source'
@@ -76,7 +78,9 @@ function LevelPicker() {
             <MetaItem label="slides">{DECKS.reduce((n, d) => n + d.slides.length, 0)}</MetaItem>
           </>
         }
+        actions={<ArtToggle />}
       />
+      <AssetBand />
       <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8 xl:grid-cols-3">
         {LEVELS.map((l) => {
           const tb = CHAPTERS.filter((c) => c.level === l.id && c.source === 'tb')
@@ -110,6 +114,38 @@ function LevelPicker() {
   )
 }
 
+/**
+ * What the Assets toggle actually changes, on the page that carries it: the
+ * same handful of lesson objects, drawn in whichever set is on. Every deck
+ * cover below it redraws at the same time, which is the real preview.
+ */
+function AssetBand() {
+  const art = useArtStyle()
+  const retro = art === 'retro'
+  return (
+    <section className="panel mx-5 mt-5 p-5 sm:mx-8 sm:mt-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-xl">
+          <p className="label">Assets · {retro ? 'Retro' : 'Cartoon'}</p>
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-soft)' }}>
+            {retro
+              ? 'Pixel art drawn from text grids, with arcade type. The original look: small, sharp and chunky.'
+              : 'The same lessons drawn as smooth vector shapes with a bold outline, typeset in Inter. Clearer on a projector and from the back of a room.'}
+          </p>
+          <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-soft)' }}>
+            The choice covers every deck, cover and tool in P1 Textbook 1A and 1B, and it is remembered on this device.
+          </p>
+        </div>
+        <div className="lx-assetband">
+          {(['pip', 'duck', 'apple', 'star', 'bus', 'cupcake', 'owl', 'kite'] as const).map((s) => (
+            <Sprite key={s} name={s} size={2.6} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 // ---------------------------------------------------------------------------
 
 function LevelHeader({ level, source }: { level: string; source: Source }) {
@@ -128,7 +164,9 @@ function LevelHeader({ level, source }: { level: string; source: Source }) {
         </>
       }
       actions={
-        <div className="flex border hairline" role="tablist" aria-label="Material type">
+        <div className="flex flex-wrap items-center gap-3">
+          <ArtToggle compact />
+          <div className="flex border hairline" role="tablist" aria-label="Material type">
           {(['tb', 'tlg'] as Source[]).map((s) => (
             <Link
               key={s}
@@ -140,7 +178,8 @@ function LevelHeader({ level, source }: { level: string; source: Source }) {
             >
               {SOURCES[s].name}
             </Link>
-          ))}
+            ))}
+          </div>
         </div>
       }
     />

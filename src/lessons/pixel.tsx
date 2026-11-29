@@ -1,4 +1,6 @@
 import { memo, type CSSProperties } from 'react'
+import { useArtStyle } from './art'
+import { CARTOON, CartoonSprite, tintDef } from './cartoon'
 
 /**
  * Pixel art drawn from text grids. Each character is one pixel; '.' is
@@ -526,15 +528,7 @@ function build(def0: SpriteDef, pal?: Palette, name?: string) {
 
 const cache = new Map<string, ReturnType<typeof build>>()
 
-export const Sprite = memo(function Sprite({
-  name,
-  size = 3,
-  pal,
-  flip,
-  className,
-  style,
-  title,
-}: {
+export type SpriteProps = {
   name: SpriteName
   /** Height in em. */
   size?: number
@@ -543,7 +537,46 @@ export const Sprite = memo(function Sprite({
   className?: string
   style?: CSSProperties
   title?: string
-}) {
+}
+
+/**
+ * One lesson object, drawn in whichever asset set is on: the pixel grid above,
+ * or the cartoon set's vector shapes. Every deck, cover and tool draws through
+ * here, which is why the toggle needs no change anywhere else.
+ *
+ * A name the cartoon set has not been drawn for falls back to its pixel art
+ * rather than disappearing, so adding a sprite never breaks cartoon mode.
+ */
+export const Sprite = memo(function Sprite(props: SpriteProps) {
+  const art = useArtStyle()
+  const def = art === 'cartoon' ? CARTOON[props.name] : undefined
+  if (def) {
+    const { name, size, pal, flip, className, style, title } = props
+    const target = pal && recolour(name, pal)
+    return <CartoonSprite def={target ? tintDef(name, def, target) : def} size={size} flip={flip} className={className} style={style} title={title} />
+  }
+  return <PixelSprite {...props} />
+})
+
+/**
+ * Which colour a pixel-palette override was really asking for: the new colour
+ * of whichever letter covers most of the pixel sprite. A set drawn
+ * `pal={{ R: blue, r: darkblue }}` is a blue one, however many letters the
+ * override happens to mention.
+ */
+function recolour(name: SpriteName, pal: Palette): string | undefined {
+  const counts = new Map<string, number>()
+  for (const row of SPRITES[name].rows) for (const ch of row) if (ch !== '.' && ch !== 'O') counts.set(ch, (counts.get(ch) ?? 0) + 1)
+  let best: string | undefined
+  let most = 0
+  for (const [ch, colour] of Object.entries(pal)) {
+    const n = counts.get(ch) ?? 0
+    if (n > most) [best, most] = [colour, n]
+  }
+  return best
+}
+
+export const PixelSprite = memo(function PixelSprite({ name, size = 3, pal, flip, className, style, title }: SpriteProps) {
   const key = pal ? `${name}:${JSON.stringify(pal)}` : name
   let art = cache.get(key)
   if (!art) {

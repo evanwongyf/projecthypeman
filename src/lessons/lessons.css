@@ -2423,3 +2423,90 @@
 
 /* Pixelify Sans draws "fi" as a ligature that reads like "A": spell it out. */
 .lx-root, .lx-root * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+
+/* ---------- the cartoon asset set ----------------------------------------
+   Lessons → the landing page → Assets switches `data-lx-art` on <html>, and
+   everything below is what that changes beyond the sprites themselves: the
+   type goes to Inter, and the stage stops imitating a console. Arcade faces
+   and pixel-grid scenery are the retro set's job; here the same lessons are
+   drawn with round corners, soft shadows and smooth scenery, so a slide reads
+   from the back of a room as a picture book rather than a screen.
+   Nothing here changes a layout or a size the slides depend on. */
+
+:root[data-lx-art='cartoon'] .lx-root,
+:root[data-lx-art='cartoon'] .lx-cover {
+  --lx-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --lx-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --lx-paper: #fffdf6;
+  letter-spacing: -0.015em;
+}
+
+/* Inter carries far less ink per em than Press Start 2P, so the display sizes
+   the pixel set was tuned around come back up in weight rather than size. */
+:root[data-lx-art='cartoon'] .lx-root :is(.lx-title, .lx-teach-title, .lx-bignum, .lx-bignum-inline, .lx-result-num, .lx-numcard, .lx-slot-num, .lx-count, .lx-badge, .lx-kicker, .lx-sub) {
+  font-weight: 800;
+}
+:root[data-lx-art='cartoon'] .lx-root :is(.lx-btn, .lx-tile, .lx-option, .lx-pad-key, .lx-card, .lx-wordcard, .lx-dialogue, .lx-bubble, .lx-teach-card h3, .lx-prompt, .lx-act) {
+  font-weight: 600;
+}
+
+/* One flat drop shadow instead of the four-way pixel outline. */
+:root[data-lx-art='cartoon'] .lx-title {
+  font-size: 3.4em;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0.06em 0 var(--lx-ink), 0.05em 0.1em 0 rgb(21 33 59 / 0.25);
+}
+
+/* Round corners and softer edges across the furniture. */
+:root[data-lx-art='cartoon'] .lx-root :is(.lx-btn, .lx-card, .lx-numcard, .lx-wordcard, .lx-dotcard, .lx-tile, .lx-slot, .lx-option, .lx-pad-key, .lx-teach-card, .lx-showcard, .lx-dialogue, .lx-bubble, .lx-tf-cell, .lx-mcard-front, .lx-mcard-back, .lx-flipcard-front, .lx-flipcard-back, .lx-sortcard, .lx-bin, .lx-set, .lx-strip-cell, .lx-tape-cell, .lx-quiz-visual, .lx-tools, .lx-overview-item) {
+  border-radius: 0.7em;
+}
+:root[data-lx-art='cartoon'] .lx-root :is(.lx-teach-card, .lx-showcard, .lx-card, .lx-tile, .lx-option, .lx-sortcard) {
+  box-shadow: 0 0.18em 0.5em rgb(21 33 59 / 0.18);
+}
+:root[data-lx-art='cartoon'] .lx-root .lx-btn {
+  border-radius: 999px;
+  box-shadow: 0 0.2em 0 rgb(21 33 59 / 0.35);
+}
+
+/* Scenery: rounded clouds and a softer pond, instead of stepped pixel edges. */
+:root[data-lx-art='cartoon'] .lx-cloud {
+  height: 2.6em;
+  border-radius: 999px;
+  box-shadow: 1.6em -1.1em 0 0.3em #fff, 4.2em -0.9em 0 0.1em #fff, 2.6em -2.1em 0 0.2em #fff;
+}
+:root[data-lx-art='cartoon'] .lx-pond {
+  border-width: 0.3em;
+  box-shadow: inset 0 0.8em 0 #7fcff8;
+}
+:root[data-lx-art='cartoon'] .lx-char .lx-shadow {
+  filter: blur(1px);
+}
+
+/* The cover art on the Lessons pages, which is the first thing the toggle
+   should visibly change. */
+:root[data-lx-art='cartoon'] .lx-cover .lx-cover-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* The Retro / Cartoon control and its sample row on the Lessons landing page. */
+.lx-arttoggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.lx-arttoggle-label {
+  opacity: 0.7;
+}
+.lx-arttoggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.lx-assetband {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.9em;
+}

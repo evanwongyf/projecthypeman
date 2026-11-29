@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTabVisible } from '../lib/tabs-context'
+import { useArtStyle, type ArtStyle } from './art'
 import { Sprite } from './pixel'
 import { Btn, Confetti, SlideCtx, type SlideApi } from './kit'
 import { Backdrop } from './scenes'
@@ -41,19 +42,30 @@ function starsFor(score: number | undefined) {
   return score >= 0.95 ? 3 : score >= 0.55 ? 2 : 1
 }
 
-const FONT_HREF = 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap'
+const FONTS: Record<ArtStyle, string> = {
+  retro: 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap',
+  cartoon: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+}
+
+/**
+ * Pull in the face the chosen asset set is typeset in. Both can end up loaded
+ * in a visit, which is the point: switching sets mid-lesson should not leave
+ * the slide in a fallback face while a stylesheet downloads.
+ */
 export function useLessonFonts() {
+  const art = useArtStyle()
   useEffect(() => {
-    if (document.querySelector(`link[data-lessons-font]`)) return
+    if (document.querySelector(`link[data-lessons-font='${art}']`)) return
     const l = document.createElement('link')
     l.rel = 'stylesheet'
-    l.href = FONT_HREF
-    l.dataset.lessonsFont = ''
+    l.href = FONTS[art]
+    l.dataset.lessonsFont = art
     document.head.appendChild(l)
-  }, [])
+  }, [art])
 }
 
 export function Player({ deck }: { deck: Deck }) {
+  const art = useArtStyle()
   useLessonFonts()
   const visible = useTabVisible()
   const student = deck.kind === 'student'
@@ -160,7 +172,7 @@ export function Player({ deck }: { deck: Deck }) {
   const maxStars = deck.slides.filter((s) => s.scored).length * 3
 
   return (
-    <div ref={root} className={`lx-root ${full ? 'is-full' : ''}`}>
+    <div ref={root} className={`lx-root ${full ? 'is-full' : ''}`} data-art={art}>
       <div className="lx-topbar">
         <Link to={lessonPath(chapterOf(deck))} className="lx-top-back">
           ← chapter {chapterOf(deck).number}
