@@ -10,7 +10,9 @@ import { CupCountBack, FactFamily, FactFlash, FlyAway, MakeTenTray, Mangoes, Tak
 export const CHAPTER_3: Chapter = {
   id: 'p1-c3',
   number: 3,
-  level: 'Primary 1',
+  level: 'p1',
+  source: 'tlg',
+  slug: 'c3',
   title: 'Subtraction within 10',
   sections: [
     { id: 'C2.1', name: 'Concepts of subtraction and number bonds' },

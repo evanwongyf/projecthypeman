@@ -3,9 +3,9 @@ import { useData } from '../../lib/data-context'
 import { hasDraft } from '../../lib/drafts'
 import { useTabs, type Tab } from '../../lib/tabs-context'
 import { IconClose, IconPlus } from '../Icons'
-import { LESSON_TITLES } from '../../lessons/titles'
+import { LESSON_CHAPTERS, LESSON_LEVELS, LESSON_SOURCES, LESSON_TITLES } from '../../lessons/titles'
 
-function humanise(slug: string): string {
+export function humanise(slug: string): string {
   const s = decodeURIComponent(slug).replace(/[-_]+/g, ' ').trim()
   return s ? s[0].toUpperCase() + s.slice(1) : s
 }
@@ -26,7 +26,13 @@ export function tabTitle(path: string, data: TerminalData): string {
     return c ? `${name} · ${humanise(c)}` : name
   }
   if (a === 'homework') return b ? (data.homework.find((x) => x.id === b)?.title ?? 'Homework') : 'Homework'
-  if (a === 'lessons') return b ? (LESSON_TITLES[b] ?? 'Lesson') : 'Lessons'
+  if (a === 'lessons') {
+    const [, , source, slug, deck] = parts
+    if (deck) return LESSON_TITLES[deck] ?? 'Lesson'
+    if (slug) return LESSON_CHAPTERS[`${b}/${source}/${slug}`] ?? 'Chapter'
+    if (source) return `${LESSON_LEVELS[b] ?? b} · ${LESSON_SOURCES[source] ?? source}`
+    return b ? (LESSON_TITLES[b] ?? LESSON_LEVELS[b] ?? 'Lessons') : 'Lessons'
+  }
   if (a === 'documents') return b ? 'Document' : 'Documents'
   if (a === 'running') return b === 'race-lab' ? 'Race Lab' : b === 'archive' ? 'Running archive' : 'Runs'
   if (a === 'personal') return parts.length > 2 ? humanise(parts[parts.length - 1]) : 'Archive'
@@ -41,7 +47,7 @@ export function TabBar() {
   const { tabs, activeId } = state[mode]
 
   return (
-    <div className="tabbar sticky top-0 z-30 flex items-end gap-0.5 overflow-x-auto border-b px-2 pt-2 hairline" role="tablist" aria-label="Open pages">
+    <div className="tabbar flex items-end gap-0.5 overflow-x-auto border-b px-2 pt-2 hairline" role="tablist" aria-label="Open pages">
       {tabs.map((t: Tab) => {
         const active = t.id === activeId
         const title = tabTitle(t.path, data)

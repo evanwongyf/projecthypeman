@@ -654,7 +654,7 @@ function newEq(op: Op) {
   return { a, b: rand(a === 0 ? 1 : 0, Math.min(5, 10 - a)), sprite }
 }
 
-export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind0 = 'away' }: { a?: number; b?: number; sprite?: SpriteName; op?: Op; kind?: SubKind }) {
+export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind0 = 'away', labels = ['green', 'not green'], basePal, partPal, text, sprite2 }: { text?: string; sprite2?: SpriteName; a?: number; b?: number; sprite?: SpriteName; op?: Op; kind?: SubKind; labels?: [string, string]; basePal?: Record<string, string>; partPal?: Record<string, string> }) {
   const [q, setQ] = useState(() => (a0 !== undefined && b0 !== undefined && s0 ? { a: a0, b: b0, sprite: s0 } : newEq(op)))
   const [kind, setKind] = useState<SubKind>(kind0)
   const [slots, setSlots] = useState<(number | null)[]>([null, null, null])
@@ -685,11 +685,11 @@ export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind
     if (!ok) setFlash('eq')
   }
 
-  const story = sub
+  const story = text ?? (sub
     ? kind === 'away'
       ? `There ${q.a === 1 ? 'is' : 'are'} ${q.a} ${nm(q.a)}. ${q.b} ${q.b === 1 ? 'goes' : 'go'} away. How many are left?`
-      : `There are ${q.a} ${nm(q.a)}. ${q.b} ${q.b === 1 ? 'is' : 'are'} green. How many are not green?`
-    : `There ${q.a === 1 ? 'is' : 'are'} ${q.a} ${nm(q.a)} here and ${q.b} there. How many altogether?`
+      : `There are ${q.a} ${nm(q.a)}. ${q.b} ${q.b === 1 ? 'is' : 'are'} ${labels[0]}. How many are ${labels[1]}?`
+    : `There ${q.a === 1 ? 'is' : 'are'} ${q.a} ${nm(q.a)} here and ${q.b} there. How many altogether?`)
 
   return (
     <Act
@@ -748,7 +748,7 @@ export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind
                 const gone = i >= q.a - q.b
                 return (
                   <span key={i} className={`lx-set-thing ${gone && kind === 'away' ? 'lx-gone' : ''}`}>
-                    <Sprite name={q.sprite} size={2.8} style={gone && kind === 'part' ? TINT : undefined} />
+                    <Sprite name={q.sprite} size={2.8} pal={gone && kind === 'part' ? partPal : basePal} style={gone && kind === 'part' && !partPal ? TINT : undefined} />
                   </span>
                 )
               })}
@@ -764,7 +764,7 @@ export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind
             </div>
             <div className="lx-eqb-group">
               {[...Array(q.b)].map((_, i) => (
-                <Sprite key={i} name={q.sprite} size={2.8} style={TINT} />
+                <Sprite key={i} name={sprite2 ?? q.sprite} size={2.8} pal={sprite2 ? undefined : basePal} style={sprite2 || basePal ? undefined : TINT} />
               ))}
               {q.b === 0 && <span className="lx-dim">none</span>}
             </div>

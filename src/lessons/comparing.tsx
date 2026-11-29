@@ -245,8 +245,10 @@ function newSets() {
   return { a: { sprite: p.sprite, n: na, size: trick && big === 'a' ? 4.4 : 2.6 }, b: { sprite: q.sprite, n: nb, size: trick && big === 'b' ? 4.4 : 2.6 }, ask: Math.random() < 0.5 ? ('more' as const) : ('fewer' as const) }
 }
 
-export function WhichSet() {
-  const [s, setS] = useState(newSets)
+type SetSpec = { sprite: SpriteName; n: number; size: number; pal?: Record<string, string> }
+
+export function WhichSet({ fixed }: { fixed?: { a: SetSpec; b: SetSpec; ask: 'more' | 'fewer' } }) {
+  const [s, setS] = useState(() => fixed ?? newSets())
   const [counted, setCounted] = useState(false)
   const chk = useCheck()
   const right: 'a' | 'b' = s.ask === 'more' ? (s.a.n > s.b.n ? 'a' : 'b') : s.a.n < s.b.n ? 'a' : 'b'
@@ -296,7 +298,7 @@ export function WhichSet() {
               <div className="lx-set-things">
                 {[...Array(set.n)].map((_, i) => (
                   <span key={i} className="lx-set-thing">
-                    <Sprite name={set.sprite} size={set.size} />
+                    <Sprite name={set.sprite} size={set.size} pal={'pal' in set ? (set as SetSpec).pal : undefined} />
                     {counted && <span className="lx-badge">{i + 1}</span>}
                   </span>
                 ))}
@@ -433,14 +435,32 @@ export function CardCompare() {
 
 type Claim = { who: CastId; text: string; right: boolean }
 
-export function Conservation({ variant = 'spread' }: { variant?: 'spread' | 'size' }) {
+export function Conservation({ variant = 'spread' }: { variant?: 'spread' | 'size' | 'apples' }) {
   const [squeezed, setSqueezed] = useState(false)
   const [counted, setCounted] = useState(false)
   const [vote, setVote] = useState<CastId | null>(null)
   const chk = useCheck()
 
-  const cfg =
-    variant === 'spread'
+  const cfg: { prompt: ReactNode; rows: { label: string; sprite: SpriteName; n: number; size: number; gap: number; pal?: Record<string, string> }[]; claims: Claim[]; why: string } =
+    variant === 'apples'
+      ? {
+          prompt: (
+            <>
+              Compare the green apples and the red apples. <b>Who is correct?</b>
+            </>
+          ),
+          rows: [
+            { label: 'green apples', sprite: 'apple', n: 9, size: 3, gap: squeezed ? 0.3 : 1.6, pal: { R: '#7cc242', r: '#4f8a22', W: '#d9f2b8' } },
+            { label: 'red apples', sprite: 'apple', n: 9, size: 2.4, gap: 0.3 },
+          ],
+          claims: [
+            { who: 'ravi', text: 'There are more red apples than green apples.', right: false },
+            { who: 'jessie', text: 'There are fewer red apples than green apples.', right: false },
+            { who: 'bolt', text: 'There are the same number of red and green apples.', right: true },
+          ],
+          why: 'Both have 9 apples. Spreading out or size does not change how many.',
+        }
+      : variant === 'spread'
       ? {
           prompt: (
             <>
@@ -484,7 +504,7 @@ export function Conservation({ variant = 'spread' }: { variant?: 'spread' | 'siz
       status={<Feedback state={chk.v} right={cfg.why} wrong="Explain your thinking. How can we check?" />}
       tools={
         <>
-          {variant === 'spread' && <Btn onClick={() => setSqueezed((v) => !v)}>{squeezed ? 'spread out' : 'push together'}</Btn>}
+          {variant !== 'size' && <Btn onClick={() => setSqueezed((v) => !v)}>{squeezed ? 'spread out' : 'push together'}</Btn>}
           <Btn onClick={() => setCounted((v) => !v)}>{counted ? 'hide count' : 'count'}</Btn>
           <Btn
             tone="warn"
@@ -508,7 +528,7 @@ export function Conservation({ variant = 'spread' }: { variant?: 'spread' | 'siz
               <div className="lx-cons-things" style={{ gap: `${r.gap}em` }}>
                 {[...Array(r.n)].map((_, i) => (
                   <span key={i} className="lx-set-thing">
-                    <Sprite name={r.sprite} size={r.size} />
+                    <Sprite name={r.sprite} size={r.size} pal={r.pal} />
                     {counted && <span className="lx-badge">{i + 1}</span>}
                   </span>
                 ))}

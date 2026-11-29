@@ -489,9 +489,16 @@ function makeTrain(dir: 'up' | 'down', missing: number) {
   return { seq, hidden, tiles }
 }
 
-export function NumberTrain({ dir: dir0 = 'up', missing = 2 }: { dir?: 'up' | 'down'; missing?: number }) {
-  const [dir, setDir] = useState(dir0)
-  const [train, setTrain] = useState(() => makeTrain(dir0, missing))
+/** A set train: `seq` with the cars at `hidden` (never the first) left empty. */
+function fixedTrain(seq: number[], hidden: number[]) {
+  const decoys = shuffle([...Array(11).keys()].filter((n) => !seq.includes(n))).slice(0, 2)
+  const tiles = shuffle([...hidden.map((h) => seq[h]), ...decoys]).map((v, k) => ({ id: `t${k}`, v }))
+  return { seq, hidden, tiles }
+}
+
+export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden }: { dir?: 'up' | 'down'; missing?: number; seq?: number[]; hidden?: number[] }) {
+  const [dir, setDir] = useState(seq ? (seq[1] > seq[0] ? 'up' : 'down') : dir0)
+  const [train, setTrain] = useState(() => (seq && hidden ? fixedTrain(seq, hidden) : makeTrain(dir0, missing)))
   const [placed, setPlaced] = useState<Record<number, boolean>>({})
   const [hint, setHint] = useState<string | null>(null)
   const [flash, setFlash] = useFlash()

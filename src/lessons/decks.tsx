@@ -5,6 +5,7 @@ import { Story, Teach, Title } from './scenes'
 import { CountTap, FlashDots, Gallery, MatchUp, MemoryPairs, MoneyMake, NumberTape, NumberTrain, TenFrameBuild } from './counting'
 import { CHAPTER_2, CHAPTER_2_DECKS } from './decks-c2'
 import { CHAPTER_3, CHAPTER_3_DECKS } from './decks-c3'
+import { TB_CHAPTERS, TB_DECKS } from './decks-tb'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
 export type SlideDef = {
@@ -35,12 +36,36 @@ export type Deck = {
   slides: SlideDef[]
 }
 
-export type Chapter = { id: string; level: string; number: number; title: string; sections: { id: string; name: string }[] }
+export type Source = 'tb' | 'tlg'
+
+export type Chapter = {
+  id: string
+  /** Level slug, e.g. "p1". */
+  level: string
+  source: Source
+  /** URL slug inside the level and source, e.g. "c1" or "1a-c1". */
+  slug: string
+  /** Textbook volume for TB chapters, e.g. "1A". */
+  book?: string
+  pages?: string
+  number: number
+  title: string
+  sections: { id: string; name: string; label?: string }[]
+}
+
+export const LEVELS = [{ id: 'p1', name: 'Primary 1', short: 'P1' }]
+
+export const SOURCES: Record<Source, { name: string; blurb: string }> = {
+  tb: { name: 'TB-based', blurb: 'Follows the textbook page by page: every worked example and Let’s Try, as slides and student practice.' },
+  tlg: { name: 'TLG-based', blurb: 'Lessons built from the Teaching and Learning Guide activities: stories, games and thinking-aloud tasks.' },
+}
 
 export const CHAPTER: Chapter = {
   id: 'p1-c1',
   number: 1,
-  level: 'Primary 1',
+  level: 'p1',
+  source: 'tlg',
+  slug: 'c1',
   title: 'Numbers to 10',
   sections: [
     { id: 'C1.1', name: 'Counting to tell how many (up to 10)' },
@@ -700,10 +725,19 @@ const tools: Deck[] = [
   tool('tool-memory', 'Memory pairs', 'Team game: match dot cards to numerals.', 'space', ['trophy'], () => <MemoryPairs />, ['C1.3']),
 ]
 
-export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3]
+export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS]
 
-export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS]
+export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS]
 
 export function findDeck(id: string | undefined) {
   return DECKS.find((d) => d.id === id)
+}
+
+export function chapterOf(deck: Deck) {
+  return CHAPTERS.find((c) => c.id === deck.chapter)!
+}
+
+/** The address of a chapter page or a deck inside it. */
+export function lessonPath(c: Chapter, deck?: Deck) {
+  return `/lessons/${c.level}/${c.source}/${c.slug}${deck ? `/${deck.id}` : ''}`
 }

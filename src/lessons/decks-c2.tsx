@@ -10,7 +10,9 @@ import { AddMachine, BeanBags, EqualsThink, EquationBuilder, FactHunt, HiddenCub
 export const CHAPTER_2: Chapter = {
   id: 'p1-c2',
   number: 2,
-  level: 'Primary 1',
+  level: 'p1',
+  source: 'tlg',
+  slug: 'c2',
   title: 'Addition within 10',
   sections: [
     { id: 'C2.1', name: 'Concepts of addition and number bonds' },

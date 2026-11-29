@@ -42,4 +42,22 @@ export const LESSON_TITLES: Record<string, string> = {
   'tool-family': 'Fact families',
   'tool-factcards': 'Fact cards',
   'tool-tray': 'Make 10 tray',
+  'tb1a-c1': 'Numbers to 10 · TB',
+  'tb1a-c1-try': 'Let’s Try · Ch 1',
+  'tb1a-c2': 'Addition · TB',
+  'tb1a-c2-try': 'Let’s Try · Ch 2',
+  'tb1a-c3': 'Subtraction · TB',
+  'tb1a-c3-try': 'Let’s Try · Ch 3',
+}
+
+/** Names for each step of a lessons address, for tab titles and the path bar. */
+export const LESSON_LEVELS: Record<string, string> = { p1: 'P1' }
+export const LESSON_SOURCES: Record<string, string> = { tb: 'TB-based', tlg: 'TLG-based' }
+export const LESSON_CHAPTERS: Record<string, string> = {
+  'p1/tb/1a-c1': '1A · Ch 1 Numbers to 10',
+  'p1/tb/1a-c2': '1A · Ch 2 Addition',
+  'p1/tb/1a-c3': '1A · Ch 3 Subtraction',
+  'p1/tlg/c1': 'Ch 1 · Numbers to 10',
+  'p1/tlg/c2': 'Ch 2 · Addition within 10',
+  'p1/tlg/c3': 'Ch 3 · Subtraction within 10',
 }

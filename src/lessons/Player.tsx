@@ -4,7 +4,7 @@ import { useTabVisible } from '../lib/tabs-context'
 import { Sprite } from './pixel'
 import { Btn, Confetti, SlideCtx, type SlideApi } from './kit'
 import { Backdrop } from './scenes'
-import type { Deck } from './decks'
+import { chapterOf, lessonPath, type Deck } from './decks'
 import { isMuted, setMuted, sfx } from './sfx'
 import './lessons.css'
 
@@ -162,8 +162,8 @@ export function Player({ deck }: { deck: Deck }) {
   return (
     <div ref={root} className={`lx-root ${full ? 'is-full' : ''}`}>
       <div className="lx-topbar">
-        <Link to="/lessons" className="lx-top-back">
-          ← lessons
+        <Link to={lessonPath(chapterOf(deck))} className="lx-top-back">
+          ← chapter {chapterOf(deck).number}
         </Link>
         <div className="lx-top-title">
           <span className={`lx-kind lx-kind-${deck.kind}`}>{deck.kind === 'class' ? 'class slides' : deck.kind === 'student' ? 'student package' : deck.kind === 'story' ? 'story' : 'tool'}</span>

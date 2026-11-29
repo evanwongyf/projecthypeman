@@ -633,9 +633,10 @@ export function FactFlash({ ops = 'sub' }: { ops?: 'sub' | 'mixed' }) {
 
 const TRAY_THINGS: SpriteName[] = ['bun', 'cupcake', 'apple', 'mango']
 
-export function MakeTenTray() {
+export function MakeTenTray({ items }: { items?: { sprite: SpriteName; n: number }[] }) {
   const { student } = useSlide()
-  const [q, setQ] = useState(() => ({ n: rand(2, 8), sprite: TRAY_THINGS[rand(0, TRAY_THINGS.length - 1)] }))
+  const [ti, setTi] = useState(0)
+  const [q, setQ] = useState(() => items?.[0] ?? { n: rand(2, 8), sprite: TRAY_THINGS[rand(0, TRAY_THINGS.length - 1)] })
   const [added, setAdded] = useState(0)
   const [ans, setAns] = useState<number | null>(null)
   const chk = useCheck()
@@ -648,7 +649,7 @@ export function MakeTenTray() {
       scene="market"
       prompt={
         <>
-          The bakery tray holds <b>10</b>. There {q.n === 1 ? 'is' : 'are'} {q.n} on it. <b>How many more</b> to fill it?
+          The bakery tray holds <b>10</b> {thing(q.sprite).many}. There {q.n === 1 ? 'is' : 'are'} {q.n} on it. <b>How many more</b> to fill it?
         </>
       }
       status={
@@ -668,7 +669,10 @@ export function MakeTenTray() {
           <Btn
             tone="pink"
             onClick={() => {
-              setQ({ n: rand(2, 8), sprite: TRAY_THINGS[rand(0, TRAY_THINGS.length - 1)] })
+              if (items) {
+                setTi((ti + 1) % items.length)
+                setQ(items[(ti + 1) % items.length])
+              } else setQ({ n: rand(2, 8), sprite: TRAY_THINGS[rand(0, TRAY_THINGS.length - 1)] })
               setAdded(0)
               setAns(null)
               chk.reset()

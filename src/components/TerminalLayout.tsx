@@ -9,6 +9,7 @@ import { IconArchive, IconBook, IconClass, IconDocument, IconHomework, IconLab, 
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
+import { PathBar } from './tabs/PathBar'
 import { TabPane } from './tabs/TabPane'
 
 const NAV = {
@@ -176,7 +177,10 @@ function Workspace() {
 
   return (
     <>
-      <TabBar />
+      <div className="sticky top-0 z-30">
+        <TabBar />
+        <PathBar />
+      </div>
       {(Object.keys(state) as (keyof typeof state)[]).flatMap((m) =>
         state[m].tabs
           .filter((t) => mounted.has(t.id))

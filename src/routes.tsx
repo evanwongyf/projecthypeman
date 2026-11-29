@@ -43,7 +43,7 @@ export const pageRoutes = (
     <Route path="/documents" element={<DocumentsPage />} />
     <Route path="/documents/:documentId" element={<DocumentLabPage />} />
     <Route
-      path="/lessons/:deckId?"
+      path="/lessons/*"
       element={
         <Suspense fallback={<p className="label p-8">loading lessons…</p>}>
           <LessonsPage />

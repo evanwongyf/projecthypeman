@@ -206,11 +206,20 @@ switches mode and brings that mode's tabs back as they were.
 
 ## Lessons
 
-Teaching → Lessons is a library of interactive teaching assets for Primary 1,
-chosen by chapter at the top of the page: Chapter 1, Numbers to 10 (C1.1 to
-C1.5), Chapter 2, Addition within 10 (number bonds, putting together and
-counting on, + and =, addition stories), and Chapter 3, Subtraction within 10
-(taking away and counting back, one less, − and =, families of facts).
+Teaching → Lessons is a library of interactive teaching assets, organised as
+a path: Lessons → level (P1) → **TB-based** or **TLG-based** (a toggle on the
+level page) → chapter → deck. The address follows it, e.g.
+`/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
+
+- **TB-based** follows Primary Mathematics Textbook 1A page by page (Chapters
+  1–3: Numbers to 10, Addition, Subtraction). Each chapter has a walkthrough
+  deck with every worked example, Let's Try, Mathematics Around Us, Thinking
+  Aloud and What Have I Learnt? (each slide names its textbook page), and a
+  Let's Try package with every Let's Try, scored with stars.
+- **TLG-based** holds the Teaching and Learning Guide lessons: Chapter 1,
+  Numbers to 10 (C1.1–C1.5), Chapter 2, Addition within 10, and Chapter 3,
+  Subtraction within 10.
+
 Everything is
 drawn in code: pixel-art characters (Pip, Bolt, Jessie, Ravi) and objects are
 text grids rendered as SVG (`src/lessons/pixel.tsx`), and the 8-bit sounds are
@@ -235,13 +244,21 @@ line or a concept card takes the "next" press before the slide changes. The
 last slide per deck and student stars are kept in `localStorage`
 (`hypeman.lessons.pos.v1`, `hypeman.lessons.scores.v1`).
 
-Decks are plain data: `src/lessons/decks.tsx` (Chapter 1),
-`src/lessons/decks-c2.tsx` (Chapter 2) and `src/lessons/decks-c3.tsx`
-(Chapter 3). A deck belongs to a chapter and is a
+Decks are plain data: `src/lessons/decks.tsx` (TLG Chapter 1, and the
+`LEVELS`, `SOURCES` and `CHAPTERS` lists), `decks-c2.tsx` and `decks-c3.tsx`
+(TLG Chapters 2 and 3) and `decks-tb.tsx` (TB 1A Chapters 1–3). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
-`subtraction.tsx` or `scenes.tsx`. Add a deck to its chapter's file (a new chapter goes in
-`CHAPTERS`), and add its short tab name to `src/lessons/titles.ts`.
+`subtraction.tsx` or `scenes.tsx` or `tb.tsx`. Add a deck to its chapter's file (a new chapter
+goes in `CHAPTERS`), and add its short name, and any new chapter's name, to
+`src/lessons/titles.ts`, which the tab strip and path bar read.
+
+## Path bar
+
+Under the tab strip, the path bar names each step of the page in front, such
+as `Lessons / P1 / TB-based / 1A · Ch 1 Numbers to 10`. Each earlier step is a
+link; the current page is last, bold and highlighted.
+(`src/components/tabs/PathBar.tsx`.)
 
 ## Document Lab
 

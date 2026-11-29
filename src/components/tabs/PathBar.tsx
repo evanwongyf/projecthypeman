@@ -1,0 +1,95 @@
+import { Fragment } from 'react'
+import { Link } from 'react-router-dom'
+import type { TerminalData } from '../../lib/types'
+import { useData } from '../../lib/data-context'
+import { useTabs } from '../../lib/tabs-context'
+import { LESSON_CHAPTERS, LESSON_LEVELS, LESSON_SOURCES, LESSON_TITLES } from '../../lessons/titles'
+import { humanise } from './TabBar'
+
+export type Crumb = { label: string; to: string }
+
+/** Each step of an address, named: "Lessons / P1 / TB-based / 1A · Ch 1 Numbers to 10". */
+export function crumbsFor(path: string, data: TerminalData): Crumb[] {
+  const [pathname] = path.split('?')
+  const parts = pathname.split('/').filter(Boolean)
+  const to = (n: number) => `/${parts.slice(0, n).join('/')}`
+  const [a, b, c, d, e] = parts
+  const out: Crumb[] = []
+
+  switch (a) {
+    case 'students':
+      out.push({ label: 'Students', to: to(1) })
+      if (b) {
+        const s = data.students.find((x) => x.id === b)
+        out.push({ label: s ? s.preferredName || s.fullName : 'Student', to: to(2) })
+      }
+      break
+    case 'classes':
+      out.push({ label: 'Classes', to: to(1) })
+      if (b) out.push({ label: data.classes.find((x) => x.id === b)?.name ?? 'Class', to: to(2) })
+      if (c) out.push({ label: humanise(c), to: to(3) })
+      if (d) out.push({ label: 'Plan', to: to(4) })
+      break
+    case 'homework':
+      out.push({ label: 'Homework', to: to(1) })
+      if (b) out.push({ label: data.homework.find((x) => x.id === b)?.title ?? 'Homework', to: to(2) })
+      break
+    case 'documents':
+      out.push({ label: 'Documents', to: to(1) })
+      if (b) out.push({ label: 'Document', to: to(2) })
+      break
+    case 'lessons':
+      out.push({ label: 'Lessons', to: to(1) })
+      if (b) out.push({ label: LESSON_LEVELS[b] ?? LESSON_TITLES[b] ?? humanise(b), to: to(2) })
+      if (c) out.push({ label: LESSON_SOURCES[c] ?? humanise(c), to: to(3) })
+      if (d) out.push({ label: LESSON_CHAPTERS[`${b}/${c}/${d}`] ?? humanise(d), to: to(4) })
+      if (e) out.push({ label: LESSON_TITLES[e] ?? humanise(e), to: to(5) })
+      break
+    case 'running':
+      out.push({ label: 'Runs', to: to(1) })
+      if (b) out.push({ label: b === 'race-lab' ? 'Race Lab' : humanise(b), to: to(2) })
+      break
+    case 'personal':
+      parts.slice(1).forEach((p, i) => out.push({ label: humanise(p), to: to(i + 2) }))
+      break
+    case 'settings':
+      out.push({ label: 'Settings', to: to(1) })
+      break
+    default:
+      if (a) out.push({ label: humanise(a), to: to(1) })
+  }
+  return out
+}
+
+/** The path of the page in front, under the tab strip. The current page is last, bold and highlighted. */
+export function PathBar() {
+  const { activeTab } = useTabs()
+  const { data } = useData()
+  const crumbs = activeTab ? crumbsFor(activeTab.path, data) : []
+  if (!crumbs.length) return null
+  return (
+    <nav className="pathbar flex items-center gap-1 overflow-x-auto border-b px-4 py-1.5 font-mono text-[11px] hairline" aria-label="Path">
+      {crumbs.map((c, i) => {
+        const last = i === crumbs.length - 1
+        return (
+          <Fragment key={c.to}>
+            {i > 0 && (
+              <span className="pathbar-sep" aria-hidden>
+                /
+              </span>
+            )}
+            {last ? (
+              <span className="pathbar-current" aria-current="page">
+                {c.label}
+              </span>
+            ) : (
+              <Link to={c.to} className="pathbar-link">
+                {c.label}
+              </Link>
+            )}
+          </Fragment>
+        )
+      })}
+    </nav>
+  )
+}

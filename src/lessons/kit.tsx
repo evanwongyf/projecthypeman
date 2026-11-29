@@ -298,7 +298,7 @@ export function Act({
   )
 }
 
-export type Scene = 'pond' | 'sky' | 'class' | 'rail' | 'night' | 'market' | 'paper' | 'space' | 'beach'
+export type Scene = 'pond' | 'sky' | 'class' | 'rail' | 'night' | 'market' | 'paper' | 'space' | 'beach' | 'sea' | 'field' | 'park'
 
 export function Bubble({ who, children, side = 'left', style }: { who?: CastId; children: ReactNode; side?: 'left' | 'right'; style?: CSSProperties }) {
   return (
