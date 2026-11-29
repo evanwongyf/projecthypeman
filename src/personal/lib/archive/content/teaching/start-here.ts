@@ -49,6 +49,78 @@ const guide: Guide = {
       ],
     },
     {
+      id: 'behaviour-path',
+      title: 'Getting behaviour right',
+      lead: 'In order: prevent, respond, repair, and then the harder cases.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/classroom-management/routines-and-procedures', note: 'The twenty routines that run a class.' },
+            { path: 'teaching/classroom-management/proactive-strategies', note: 'The habits that stop most problems arising.' },
+            { path: 'teaching/classroom-management/scripts-bank', note: 'What to say, word for word, when it does happen.' },
+            { path: 'teaching/classroom-management/escalation-and-consequences', note: 'A graded response and a good consequence.' },
+            { path: 'teaching/classroom-management/de-escalation', note: 'The seven phases of an escalating incident.' },
+            { path: 'teaching/classroom-management/restorative-practices', note: 'Repair that keeps the boundary.' },
+            { path: 'teaching/classroom-management/sen-aware-behaviour', note: 'Can’t or won’t, and the adjustments that prevent incidents.' },
+            { path: 'teaching/classroom-management/self-audit', note: 'When a class is not working, find the part that slipped.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'cognitive-science-path',
+      title: 'The cognitive science a teacher can use',
+      lead: 'The findings that change planning, in the order they build.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/theories/cognitive-load', note: 'Working memory as the bottleneck.' },
+            { path: 'teaching/theories/expertise', note: 'Why your clearest explanation can still fail.' },
+            { path: 'teaching/theories/desirable-difficulties', note: 'Performance is not learning.' },
+            { path: 'teaching/theories/multimedia-learning', note: 'Twelve tested principles for words and pictures.' },
+            { path: 'teaching/theories/conceptual-change', note: 'Why intuitive theories survive teaching.' },
+            { path: 'teaching/theories/transfer-of-learning', note: 'Making knowledge travel.' },
+            { path: 'teaching/theories/neuroscience-of-learning', note: 'What holds up, and what is a neuromyth.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'motivation-path',
+      title: 'When students have stopped trying',
+      lead: 'Four guides that explain most of what looks like laziness.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/theories/attribution-theory', note: 'The explanation a student gives decides what they do next.' },
+            { path: 'teaching/theories/learned-helplessness', note: 'What repeated uncontrollable failure does.' },
+            { path: 'teaching/theories/self-efficacy', note: 'Engineering the successes that rebuild belief.' },
+            { path: 'teaching/theories/interest-development', note: 'From a momentary trigger to a durable interest.' },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'evidence-path',
+      title: 'Reading the evidence like a sceptic',
+      lead: 'Five cases that teach how educational claims rise, spread and shrink.',
+      blocks: [
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/case-studies/growth-mindset-replication', note: 'A large early effect becomes a small replicated one.' },
+            { path: 'teaching/case-studies/project-follow-through', note: 'A clear result that was ignored for decades.' },
+            { path: 'teaching/case-studies/reading-wars', note: 'Fifty years between the evidence and the practice.' },
+            { path: 'teaching/case-studies/one-laptop-per-child', note: 'Technology as the intervention rather than the tool.' },
+            { path: 'teaching/case-studies/ai-tutors', note: 'The two-sigma claim, and what tutoring systems really do.' },
+          ],
+        },
+      ],
+    },
+    {
       id: 'how-learning-works',
       title: 'How learning works',
       lead: 'The science behind the techniques.',
