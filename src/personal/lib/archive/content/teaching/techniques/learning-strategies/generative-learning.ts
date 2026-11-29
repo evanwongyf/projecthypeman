@@ -69,8 +69,9 @@ const guide: Guide = {
         { t: 'p', text: 'Surveys of study habits find rereading and highlighting at the top of almost every list, and self-testing and self-explanation near the bottom. Dunlosky’s review rated the popular strategies as low utility and the unpopular ones as high utility — which means the single most useful thing a school can do is change what students do when they revise, not how long they do it for.' },
         {
           t: 'bars',
-          title: 'Utility ratings, after Dunlosky and colleagues',
-          unit: 'relative utility',
+          title: 'Utility ratings, after Dunlosky and colleagues (indexed, not effect sizes)',
+          unit: '',
+          decimals: 0,
           items: [
             { label: 'Practice testing', value: 100, note: 'High utility' },
             { label: 'Distributed practice', value: 100, note: 'High utility' },

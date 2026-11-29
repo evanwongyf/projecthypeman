@@ -36,7 +36,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Rough trajectory of effect estimates',
-          unit: 'effect size (d)',
+          unit: ' d',
           zero: true,
           items: [
             { label: 'Early laboratory studies, as published', value: 0.5, lo: 0.3, hi: 0.8 },

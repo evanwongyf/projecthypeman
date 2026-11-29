@@ -19,7 +19,8 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'ASER-type findings, indicative',
-          unit: '% of grade 5 children',
+          decimals: 0,
+          unit: '%',
           items: [
             { label: 'Can read a grade 2 level text', value: 50, note: 'Roughly half, and lower in some states and years' },
             { label: 'Can do simple division', value: 28, note: 'Around a quarter to a third across surveys' },

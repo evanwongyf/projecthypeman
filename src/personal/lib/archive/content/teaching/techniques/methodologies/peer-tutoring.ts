@@ -69,7 +69,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Indicative effects',
-          unit: 'effect size (d)',
+          unit: ' d',
           refs: [{ at: 0.4, label: 'large for education' }],
           items: [
             { label: 'Structured peer tutoring, tutee outcomes', value: 0.4, lo: 0.25, hi: 0.55 },

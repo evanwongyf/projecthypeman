@@ -18,7 +18,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Estimated learning deficit, first phase of the pandemic',
-          unit: 'standard deviations',
+          unit: ' SD',
           items: [
             { label: 'Global average (Betthäuser meta-analysis)', value: 0.14, lo: 0.1, hi: 0.19, note: 'Roughly 35 per cent of a school year' },
             { label: 'Maths (typically larger than reading)', value: 0.19, lo: 0.13, hi: 0.25 },

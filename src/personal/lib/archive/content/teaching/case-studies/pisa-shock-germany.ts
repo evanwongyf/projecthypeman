@@ -45,8 +45,9 @@ const guide: Guide = {
         },
         {
           t: 'bars',
-          title: 'Germany’s PISA reading score, selected cycles',
-          unit: 'score points',
+          title: 'Germany’s PISA reading score (points), selected cycles',
+          decimals: 0,
+          unit: '',
           min: 450,
           max: 520,
           refs: [{ at: 487, label: 'approx. OECD average' }],

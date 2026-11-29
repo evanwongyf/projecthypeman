@@ -35,7 +35,8 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Typical MOOC funnel, indicative',
-          unit: '% of registrants',
+          decimals: 0,
+          unit: '%',
           items: [
             { label: 'Registered', value: 100 },
             { label: 'Viewed any content', value: 55, lo: 40, hi: 70 },

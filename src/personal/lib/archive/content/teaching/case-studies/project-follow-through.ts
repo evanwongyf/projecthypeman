@@ -33,8 +33,9 @@ const guide: Guide = {
       blocks: [
         {
           t: 'bars',
-          title: 'Abt 1977: models above or below the comparison group, across outcome domains',
-          unit: 'relative standing',
+          title: 'Abt 1977: models above (+1) or below (−1) the comparison group, by outcome domain',
+          decimals: 0,
+          unit: '',
           zero: true,
           items: [
             { label: 'Direct Instruction — basic skills', value: 1 },

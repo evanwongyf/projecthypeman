@@ -34,8 +34,9 @@ const guide: Guide = {
       blocks: [
         {
           t: 'bars',
-          title: 'Rough share of variance in student attainment',
-          unit: '% of variance',
+          title: 'Rough share of variance in student attainment (%)',
+          decimals: 0,
+          unit: '%',
           items: [
             { label: 'Student and family background', value: 60, lo: 50, hi: 75, note: 'Prior attainment, home, community' },
             { label: 'Between schools', value: 15, lo: 8, hi: 21, note: 'Larger in strongly tracked systems' },

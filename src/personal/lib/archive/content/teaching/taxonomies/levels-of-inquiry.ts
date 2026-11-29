@@ -37,7 +37,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Rough pattern across meta-analyses of inquiry and discovery',
-          unit: 'effect size (d)',
+          unit: ' d',
           zero: true,
           refs: [{ at: 0.4, label: 'typical education effect' }],
           items: [

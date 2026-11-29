@@ -35,7 +35,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Approximate effects on attainment, by study type',
-          unit: 'standard deviations',
+          unit: ' SD',
           zero: true,
           refs: [{ at: 0.2, label: 'conventional small effect' }],
           items: [

@@ -46,7 +46,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Direct Instruction effects, broad pattern',
-          unit: 'effect size (d)',
+          unit: ' d',
           refs: [{ at: 0.4, label: 'large for education' }],
           items: [
             { label: 'Stockard et al. (2018), overall across 328 studies', value: 0.6, lo: 0.5, hi: 0.7, note: 'Across reading, maths, language and spelling' },

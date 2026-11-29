@@ -91,7 +91,8 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Anti-bullying programme effects, indicative',
-          unit: '% reduction',
+          decimals: 0,
+          unit: '%',
           items: [
             { label: 'Whole-school programmes: bullying perpetration', value: 20, lo: 15, hi: 25, note: 'Gaffney, Ttofi and Farrington meta-analyses' },
             { label: 'Whole-school programmes: victimisation', value: 16, lo: 12, hi: 20 },

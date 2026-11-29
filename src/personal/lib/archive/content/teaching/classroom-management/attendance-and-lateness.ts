@@ -18,8 +18,9 @@ const guide: Guide = {
         { t: 'p', text: 'English Department for Education analyses have repeatedly shown a steep gradient: pupils with the highest attendance are far more likely to reach expected standards than those who are persistently absent, and the relationship holds after controlling for prior attainment and disadvantage. US research finds similar patterns for chronic absenteeism, with effects visible from kindergarten onwards.' },
         {
           t: 'bars',
-          title: 'Indicative relationship between attendance and attainment',
-          unit: 'relative likelihood of reaching expected standards',
+          title: 'Attendance and attainment: likelihood of reaching expected standards, indexed to 100',
+          decimals: 0,
+          unit: '',
           items: [
             { label: 'Attendance 99–100%', value: 100 },
             { label: 'Attendance 95–97%', value: 88 },

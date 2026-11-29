@@ -19,7 +19,7 @@ const guide: Guide = {
         {
           t: 'bars',
           title: 'Effect sizes for tutoring and tutoring-like interventions',
-          unit: 'standard deviations',
+          unit: ' SD',
           refs: [{ at: 0.4, label: 'large for education' }],
           items: [
             { label: 'Bloom (1984), reported', value: 2.0, note: 'Rarely replicated at this magnitude' },
