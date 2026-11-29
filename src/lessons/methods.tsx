@@ -203,7 +203,7 @@ export function MethodSteps({ a: a0, b: b0, method: m0, text, random = false, ch
 }
 
 /** A running count with steps: the tour bus picks up and drops off passengers (TB p. 106). */
-export function StepCounter({ start, steps, sprite, title, place }: { start: number; steps: { label: string; delta: number }[]; sprite: SpriteName; title: ReactNode; place: string }) {
+export function StepCounter({ start, steps, sprite, title, place, vehicle = 'bus' }: { start: number; steps: { label: string; delta: number }[]; sprite: SpriteName; title: ReactNode; place: string; vehicle?: string }) {
   const { report } = useSlide()
   const [k, setK] = useState(0)
   const [ans, setAns] = useState<number | null>(null)
@@ -235,7 +235,7 @@ export function StepCounter({ start, steps, sprite, title, place }: { start: num
               <Sprite key={i} name={sprite} size={1.9} />
             ))}
           </div>
-          <span className="lx-plate-count">{now} on the bus</span>
+          <span className="lx-plate-count">{now} on the {vehicle}</span>
         </div>
         <div className="lx-answer-col">
           <span className="lx-say">How many at the end?</span>

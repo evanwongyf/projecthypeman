@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import './addition.css'
-import { Sprite, thing, type SpriteName } from './pixel'
+import { FRESH, Sprite, thing, type SpriteName } from './pixel'
 import { Act, BondDiagram, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, NumberPad, Zone, rand, shuffle, useCheck, useFlash, useSlide } from './kit'
 import { sfx } from './sfx'
 
@@ -167,7 +167,7 @@ function newHide(max = 10) {
   return { n, show: rand(0, n - 1) }
 }
 
-export function HiddenCubes({ max = 10 }: { max?: number }) {
+export function HiddenCubes({ max = 10, sprite = 'cube', name = 'cubes', cover = 'cup' }: { max?: number; sprite?: SpriteName; name?: string; cover?: string }) {
   const { student } = useSlide()
   const [g, setG] = useState(() => newHide(max))
   const [phase, setPhase] = useState<'count' | 'hidden' | 'shown'>('count')
@@ -177,16 +177,16 @@ export function HiddenCubes({ max = 10 }: { max?: number }) {
 
   return (
     <Act
-      tag="hidden cubes"
+      tag={`hidden ${name}`}
       scene="class"
       prompt={
         phase === 'count' ? (
           <>
-            Bolt has some cubes. <b>How many</b> are there?
+            Bolt has some {name}. <b>How many</b> are there?
           </>
         ) : (
           <>
-            Bolt hid some cubes under the cup. <b>How many are hiding?</b>
+            Bolt hid some {name} under the {cover}. <b>How many are hiding?</b>
           </>
         )
       }
@@ -208,7 +208,7 @@ export function HiddenCubes({ max = 10 }: { max?: number }) {
           )}
           {phase === 'hidden' && !student && (
             <Btn tone="go" onClick={() => (setPhase('shown'), sfx.flip())}>
-              lift the cup
+              lift the {cover}
             </Btn>
           )}
           <Btn
@@ -228,7 +228,7 @@ export function HiddenCubes({ max = 10 }: { max?: number }) {
         {phase === 'count' ? (
           <div className="lx-hide-all">
             {[...Array(g.n)].map((_, i) => (
-              <Sprite key={i} name="cube" size={3} />
+              <Sprite key={i} name={sprite} size={3} />
             ))}
           </div>
         ) : (
@@ -236,14 +236,14 @@ export function HiddenCubes({ max = 10 }: { max?: number }) {
             <div className="lx-hide-stage">
               <div className="lx-hide-shown">
                 {[...Array(g.show)].map((_, i) => (
-                  <Sprite key={i} name="cube" size={3} />
+                  <Sprite key={i} name={sprite} size={3} />
                 ))}
                 {g.show === 0 && <span className="lx-dim">none here!</span>}
               </div>
               <div className={`lx-hide-cupwrap ${phase === 'shown' ? 'is-up' : ''}`}>
                 <div className="lx-hide-under">
                   {[...Array(hid)].map((_, i) => (
-                    <Sprite key={i} name="cube" size={3} style={TINT} />
+                    <Sprite key={i} name={sprite} size={3} style={TINT} />
                   ))}
                 </div>
                 <div className="lx-hide-cup">?</div>
@@ -285,7 +285,7 @@ function newSets(maxTotal = 10) {
 export function PutTogether({ sprite: sprite0 = 'apple', a: a0, b: b0, card, random = false }: { sprite?: SpriteName; a?: number; b?: number; card?: boolean; random?: boolean }) {
   const { student } = useSlide()
   const [sets, setSets] = useState(() => (a0 && b0 && !random ? { a: a0, b: b0 } : newSets()))
-  const [sprite, setSprite] = useState<SpriteName>(sprite0)
+  const [sprite, setSprite] = useState<SpriteName>(() => (random ? FRESH[rand(0, FRESH.length - 1)] : sprite0))
   const [swapped, setSwapped] = useState(false)
   const [mode, setMode] = useState<'none' | 'all' | 'on'>('none')
   const [k, setK] = useState(0)
@@ -421,7 +421,7 @@ export function PutTogether({ sprite: sprite0 = 'apple', a: a0, b: b0, card, ran
               reset()
               setSets(newSets())
               setSwapped(false)
-              if (!card) setSprite((['apple', 'tomato', 'cupcake', 'fish', 'duck', 'star', 'bun', 'shell'] as SpriteName[])[rand(0, 7)])
+              if (!card) setSprite(FRESH[rand(0, FRESH.length - 1)])
             }}
           >
             new
@@ -644,7 +644,7 @@ export function AddMachine({ k: k0 = 3 }: { k?: number }) {
 type Op = '+' | '-'
 type SubKind = 'away' | 'part'
 
-const EQ_THINGS: SpriteName[] = ['apple', 'duck', 'fish', 'star', 'flower', 'cupcake', 'tomato', 'shell', 'balloon', 'butterfly', 'dog', 'chick', 'banana', 'orange', 'pencil', 'book', 'ball', 'car', 'boat', 'teddy', 'lollipop', 'egg', 'leaf']
+const EQ_THINGS: SpriteName[] = FRESH
 
 function newEq(op: Op) {
   const sprite = EQ_THINGS[rand(0, EQ_THINGS.length - 1)]
@@ -904,7 +904,7 @@ export function FactHunt({ mixed = false }: { mixed?: boolean }) {
 // Story maker: build an addition or subtraction story, then the equation.
 // ---------------------------------------------------------------------------
 
-const STORY_THINGS: SpriteName[] = ['duck', 'apple', 'fish', 'butterfly', 'cupcake', 'balloon', 'rabbit', 'shell', 'chick', 'car', 'boat', 'teddy']
+const STORY_THINGS: SpriteName[] = ['owl', 'lemon', 'whale', 'butterfly', 'dumpling', 'kite', 'panda', 'gem', 'chick', 'rocket', 'drum', 'teddy']
 type StoryKind = 'together' | 'more' | 'away'
 
 export function StoryMaker({ kinds = ['together', 'more'] }: { kinds?: StoryKind[] }) {
@@ -1104,7 +1104,7 @@ export function EqualsThink() {
 // Thinking aloud: take 7 bean bags from 5 blue and 5 green. Find every way.
 // ---------------------------------------------------------------------------
 
-export function BeanBags({ take = 7 }: { take?: number }) {
+export function BeanBags({ take = 7, sprite = 'beanbag', name = 'bean bags', who = 'Ravi', pile = 'basket' }: { take?: number; sprite?: SpriteName; name?: string; who?: string; pile?: string }) {
   const { report } = useSlide()
   const [out, setOut] = useState<Record<string, boolean>>({})
   const [found, setFound] = useState<string[]>([])
@@ -1139,7 +1139,7 @@ export function BeanBags({ take = 7 }: { take?: number }) {
 
   const bag = (id: string, colour: 'b' | 'g') => (
     <button type="button" key={id} className="lx-bag" onClick={(e) => (e.stopPropagation(), tap(id))}>
-      <Sprite name="beanbag" size={2.6} pal={colour === 'g' ? { B: '#4fc35a', b: '#2e8a3c' } : undefined} />
+      <Sprite name={sprite} size={2.6} pal={colour === 'g' ? { B: '#4fc35a', b: '#2e8a3c' } : undefined} />
     </button>
   )
 
@@ -1149,7 +1149,7 @@ export function BeanBags({ take = 7 }: { take?: number }) {
       scene="class"
       prompt={
         <>
-          5 blue and 5 green bean bags. Ravi takes out <b>{take}</b>. How many are blue and how many are green? <b>Find every way!</b>
+          5 blue and 5 green {name}. {who} takes out <b>{take}</b>. How many are blue and how many are green? <b>Find every way!</b>
         </>
       }
       status={
@@ -1170,12 +1170,12 @@ export function BeanBags({ take = 7 }: { take?: number }) {
     >
       <div className="lx-bags">
         <div className="lx-bags-basket">
-          <span className="lx-pile-label">basket</span>
+          <span className="lx-pile-label">{pile}</span>
           <div className="lx-nb-row">{['b0', 'b1', 'b2', 'b3', 'b4'].filter((id) => !out[id]).map((id) => bag(id, 'b'))}</div>
           <div className="lx-nb-row">{['g0', 'g1', 'g2', 'g3', 'g4'].filter((id) => !out[id]).map((id) => bag(id, 'g'))}</div>
         </div>
         <div className="lx-bags-hands">
-          <span className="lx-pile-label">Ravi’s {take}</span>
+          <span className="lx-pile-label">{who}’s {take}</span>
           <div className="lx-nb-row">{['b0', 'b1', 'b2', 'b3', 'b4'].filter((id) => out[id]).map((id) => bag(id, 'b'))}</div>
           <div className="lx-nb-row">{['g0', 'g1', 'g2', 'g3', 'g4'].filter((id) => out[id]).map((id) => bag(id, 'g'))}</div>
         </div>

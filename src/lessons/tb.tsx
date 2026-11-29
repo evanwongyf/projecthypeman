@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import './tb.css'
-import { COUNTABLE, Sprite, thing, type SpriteName } from './pixel'
+import { FRESH, Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, Confetti, Draggable, Feedback, Zone, rand, shuffle, useCheck, useFlash, type Scene } from './kit'
 import { CountTap } from './counting'
 import { sfx } from './sfx'
@@ -14,7 +14,7 @@ type SetDef = { sprite: SpriteName; n: number; pal?: Pal; name?: string; size?: 
 // ---------------------------------------------------------------------------
 
 function randomSets(): [SetDef, SetDef] {
-  const [p, q] = shuffle(COUNTABLE).slice(0, 2)
+  const [p, q] = shuffle(FRESH).slice(0, 2)
   const same = Math.random() < 0.4
   const na = rand(1, 10)
   let nb = rand(1, 10)
@@ -298,7 +298,7 @@ export function PictureStories({ groups: g0, mode, scene: s0, title, pictures }:
   )
 }
 
-/** "3 swans", "9 water lilies": a count label with the right plural. */
+/** "3 owls", "9 tulips": a count label with the right plural. */
 export function many(sprite: SpriteName, n: number) {
   const t = thing(sprite)
   return `${n} ${n === 1 ? t.one : t.many}`
@@ -306,6 +306,6 @@ export function many(sprite: SpriteName, n: number) {
 
 /** Count anything: four random sets to tap and count. Press R for new things. */
 export function CountAnything() {
-  const [groups] = useState(() => shuffle(COUNTABLE).slice(0, 4).map((sprite) => ({ sprite, n: rand(1, 10) })))
+  const [groups] = useState(() => shuffle(FRESH).slice(0, 4).map((sprite) => ({ sprite, n: rand(1, 10) })))
   return <CountTap groups={groups} scene="farm" />
 }

@@ -138,7 +138,7 @@ export function PictureGraph({ graph, questions, bonus, scene = 'class', intro }
 /** Count the things in a picture, then make the picture graph (TB p. 112). */
 export function GraphBuild({ kinds: k0, random = false, title = 'Things in the Garden' }: { kinds?: { sprite: SpriteName; n: number }[]; random?: boolean; title?: string }) {
   const { report } = useSlide()
-  const POOL: SpriteName[] = ['butterfly', 'flower', 'ladybug', 'bee', 'mushroom', 'leaf', 'duck', 'chick']
+  const POOL: SpriteName[] = ['butterfly', 'snail', 'tulip', 'acorn', 'owl', 'cactus', 'chick', 'lemon']
   const fresh = () => shuffle(POOL).slice(0, 4).map((sprite) => ({ sprite, n: rand(2, 8) }))
   const [kinds, setKinds] = useState(() => (k0 && !random ? k0 : fresh()))
   const [seed, setSeed] = useState(1)
@@ -212,7 +212,7 @@ export function GraphBuild({ kinds: k0, random = false, title = 'Things in the G
 }
 
 /** Thinking Aloud (TB p. 117): whose column is whose? Then, how many sweets does Anna have? */
-export function SweetsPuzzle({ counts, known, names, answer, clues }: { counts: number[]; known: { index: number; name: string; face: Person }; names: { name: string; index: number; face: Person }[]; answer: number; clues: string[] }) {
+export function SweetsPuzzle({ counts, known, names, answer, clues, icon = 'sweet', one = 'sweet', many = 'sweets', hint }: { counts: number[]; known: { index: number; name: string; face: Person }; names: { name: string; index: number; face: Person }[]; answer: number; clues: string[]; icon?: SpriteName; one?: string; many?: string; hint?: string }) {
   const { report } = useSlide()
   const [at, setAt] = useState<Record<string, number>>({})
   const [ans, setAns] = useState<number | null>(null)
@@ -234,9 +234,9 @@ export function SweetsPuzzle({ counts, known, names, answer, clues }: { counts: 
   }
 
   const g: Graph = {
-    title: 'Number of Sweets',
-    icon: 'sweet',
-    per: 'sweet',
+    title: `Number of ${many[0].toUpperCase()}${many.slice(1)}`,
+    icon,
+    per: one,
     cats: counts.map((n, i) => {
       const who = i === known.index ? known : names.find((x) => at[x.name] === i)
       return { n, label: who ? who.name : '?', face: who?.face }
@@ -244,7 +244,7 @@ export function SweetsPuzzle({ counts, known, names, answer, clues }: { counts: 
   }
 
   return (
-    <Act tag="thinking aloud" scene="class" prompt={<>Read the clues. Drag each name to a column. <b>How many sweets does Anna have?</b></>} status={<Feedback state={chk.v} right={`Yes! Anna has ${answer} sweets.`} wrong="Siti has 1 fewer than Anna. Which column is Siti’s?" />}>
+    <Act tag="thinking aloud" scene="class" prompt={<>Read the clues. Drag each name to a column. <b>How many {many} does {known.name} have?</b></>} status={<Feedback state={chk.v} right={`Yes! ${known.name} has ${answer} ${many}.`} wrong={hint ?? 'Read the clues again, one at a time.'} />}>
       <div className="lx-graph-wrap">
         <div style={{ position: 'relative' }}>
           <GraphView g={g} hideCounts={new Set([known.index])} />
@@ -271,7 +271,7 @@ export function SweetsPuzzle({ counts, known, names, answer, clues }: { counts: 
           </div>
           {placed && (
             <div className="lx-answer-col">
-              <Bubble who="ravi">How many sweets does Anna have?</Bubble>
+              <Bubble who="ravi">How many {many} does {known.name} have?</Bubble>
               <NumberPad value={ans} onChange={(v) => (setAns(v), chk.reset())} min={0} max={10} />
               <Btn tone="go" disabled={ans === null} onClick={() => chk.check(ans === answer) && report(1)}>
                 check

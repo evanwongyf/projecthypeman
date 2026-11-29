@@ -224,8 +224,16 @@ level page) → chapter → deck. The address follows it, e.g.
   slide can set its own `scene` (farm, garden, kitchen, toy shop, …) over its
   activity's.
 
-Generated stories always match their picture: a textbook question keeps the
-book's wording and colours, but after "new story" the sentence is built from
+  The maths and the numbers are the book's, but the people, things and
+  stories are our own: no character name or object from Textbook 1A appears
+  (Nora, Owen, Aisha, Yuna, Faris, Arjun, Zhiwei, Nurul…; lemons, plums,
+  dumplings, gems, marbles, owls, pandas, a tram, a number caterpillar…).
+  `FRESH` in `pixel.tsx` is the book-free pool the random activities draw
+  from, and the shared activities take props (things, names, wording) so the
+  TB decks can pass their own while the TLG decks keep the defaults.
+
+Generated stories always match their picture: a textbook question keeps its
+own wording and colours, but after "new story" the sentence is built from
 the picture on screen (part-whole stories turn the other part grey and say
 "grey"). Pale sprites get a dark pixel outline, words drawn straight onto a
 setting get a light backing, and pictures on the dark night and space

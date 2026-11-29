@@ -208,7 +208,7 @@ function sideIdxPos(q: PosQ, line: Person[], front: 'left' | 'right') {
 }
 
 /** The podium (TB p. 70): 2nd, 1st, 3rd. Tap a step to reveal. */
-export function Podium({ people }: { people: [Person, Person, Person] }) {
+export function Podium({ people, stand = 'podium' }: { people: [Person, Person, Person]; stand?: string }) {
   const [shown, setShown] = useState<boolean[]>([false, false, false])
   const order = [1, 0, 2] // left to right: 2nd, 1st, 3rd
   const heights = [6, 9, 4]
@@ -218,7 +218,7 @@ export function Podium({ people }: { people: [Person, Person, Person] }) {
       scene="park"
       prompt={
         <>
-          The top 3 winners stand on the podium. Why do they stand in this order: <b>2nd, 1st, 3rd</b>?
+          The top 3 winners stand on the {stand}. Why do they stand in this order: <b>2nd, 1st, 3rd</b>?
         </>
       }
       status={shown.every(Boolean) ? <Bubble who="ravi">The winner stands in the middle, on the highest step. The runners-up are 2nd and 3rd.</Bubble> : <span className="lx-dim">tap each step</span>}
@@ -549,7 +549,7 @@ export function Track20() {
 /** Make a group of 10 and count on (TB pp. 80–81). */
 export function GroupTen({ sprite, n, pack, random = false }: { sprite?: SpriteName; n?: number; pack?: string; random?: boolean }) {
   const { student } = useSlide()
-  const POOL: SpriteName[] = ['tart', 'cupcake', 'biscuit', 'egg', 'orange', 'apple', 'ball', 'star', 'chick', 'pencil']
+  const POOL: SpriteName[] = ['dumpling', 'lemon', 'acorn', 'gem', 'plum', 'marble', 'bell', 'sock', 'chick', 'pencil']
   const [q, setQ] = useState(() => (random || !sprite || !n ? { sprite: POOL[rand(0, POOL.length - 1)], n: rand(11, 20) } : { sprite, n }))
   const [grouped, setGrouped] = useState(false)
   const [k, setK] = useState(0)
@@ -565,7 +565,7 @@ export function GroupTen({ sprite, n, pack, random = false }: { sprite?: SpriteN
       scene="kitchen"
       prompt={
         <>
-          How many {t.many} are there? {pack ? <>There are <b>10</b> in the box.</> : <>Make a group of <b>10</b> and count on.</>}
+          How many {t.many} are there? {pack ? <>There are <b>10</b> in each pack.</> : <>Make a group of <b>10</b> and count on.</>}
         </>
       }
       status={
@@ -651,7 +651,7 @@ export function GroupTen({ sprite, n, pack, random = false }: { sprite?: SpriteN
 export function MoreFewer({ a, b, names, random = false }: { a?: { sprite: SpriteName; n: number; pal?: Record<string, string> }; b?: { sprite: SpriteName; n: number; pal?: Record<string, string> }; names?: [string, string]; random?: boolean }) {
   const { report } = useSlide()
   const fresh = () => {
-    const s = shuffle(['cube', 'apple', 'star', 'ball', 'egg', 'chick', 'teddy', 'car'] as SpriteName[])
+    const s = shuffle(['gem', 'lemon', 'marble', 'hat', 'acorn', 'chick', 'crown', 'rocket'] as SpriteName[])
     const x = rand(3, 18)
     let y = rand(3, 18)
     while (y === x) y = rand(3, 18)
@@ -959,7 +959,7 @@ export function OrderNumbers({ numbers: n0, sets, begin = 'smallest', labels, ra
 }
 
 /** The lift puzzle (TB p. 91). */
-export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20 }: { start?: number; moves?: number[]; floors?: number }) {
+export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20, prompt, unit = 'floor', mover = 'lift', who = 'ravi' }: { start?: number; moves?: number[]; floors?: number; prompt?: ReactNode; unit?: string; mover?: string; who?: SpriteName }) {
   const { report } = useSlide()
   const [at, setAt] = useState(start)
   const [step, setStep] = useState(0)
@@ -974,10 +974,14 @@ export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20 }: { start
       scene="class"
       prompt={
         <>
-          Hassan enters the lift at Floor {start}. It goes up {moves[0]} floors, then down {Math.abs(moves[1])} floors, then down to the 1st floor. <b>Which floor was he on just before the lift went down to the 1st floor?</b>
+          {prompt ?? (
+            <>
+              Ravi enters the lift at Floor {start}. It goes up {moves[0]} floors, then down {Math.abs(moves[1])} floors, then down to the 1st floor. <b>Which floor was he on just before the lift went down to the 1st floor?</b>
+            </>
+          )}
         </>
       }
-      status={<Feedback state={chk.v} right={`Yes! ${start} → ${start + moves[0]} → ${before}.`} wrong="Move the lift one step at a time and watch." />}
+      status={<Feedback state={chk.v} right={`Yes! ${start} → ${start + moves[0]} → ${before}.`} wrong={`Move the ${mover} one step at a time and watch.`} />}
       tools={
         <>
           <Btn
@@ -989,7 +993,7 @@ export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20 }: { start
               sfx.whoosh()
             }}
           >
-            {done ? 'lift stopped' : moves[step] > 0 ? `up ${moves[step]}` : `down ${-moves[step]}`}
+            {done ? `${mover} stopped` : moves[step] > 0 ? `up ${moves[step]}` : `down ${-moves[step]}`}
           </Btn>
           <Btn tone="warn" onClick={() => (setAt(start), setStep(0), chk.reset())}>
             start again
@@ -1005,14 +1009,14 @@ export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20 }: { start
             </div>
           ))}
           <div className="lx-car-lift" style={{ bottom: `${((at - 1) / floors) * 100}%`, height: `${100 / floors}%` }}>
-            <Sprite name="ravi" size={1.4} />
+            <Sprite name={who} size={1.4} />
           </div>
         </div>
         <div className="lx-lift-steps">
           <span className="lx-say">
-            Floor now: <b>{at}</b>
+            {unit[0].toUpperCase() + unit.slice(1)} now: <b>{at}</b>
           </span>
-          <span className="lx-say">Which floor? Tap it:</span>
+          <span className="lx-say">Which {unit}? Tap it:</span>
           <NumberPad value={ans} onChange={(v) => (setAns(v), chk.reset())} min={1} max={floors} />
           <Btn tone="go" big disabled={ans === null} onClick={() => chk.check(ans === before) && report(1)}>
             check

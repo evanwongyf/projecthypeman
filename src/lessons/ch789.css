@@ -99,3 +99,5 @@
 
 .lx-cc-row { display: flex; align-items: center; gap: 1.4em; }
 .lx-cc-row .lx-sentence { font-size: 1.5em; }
+.lx-cake-rope { width: 34em; height: 0.3em; background: var(--lx-ink); border-radius: 0.2em; }
+.lx-cake.is-hanging .lx-cake-candles { align-items: flex-start; min-height: 6em; margin-top: -0.15em; gap: 0.6em; }

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { CAST, COUNTABLE, Sprite, thing, type CastId, type SpriteName } from './pixel'
+import { CAST, FRESH, Sprite, thing, type CastId, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, Zone, rand, seeded, shuffle, useFlash, useSlide } from './kit'
 import { sfx } from './sfx'
 
@@ -136,16 +136,16 @@ export function SpillCompare({ total = 10 }: { total?: number }) {
 
 function pickPair() {
   const pairs: [SpriteName, SpriteName][] = [
-    ['rabbit', 'carrot'],
-    ['duck', 'fish'],
-    ['dog', 'ball'],
-    ['chick', 'egg'],
+    ['owl', 'acorn'],
+    ['panda', 'hat'],
+    ['dog', 'sock'],
+    ['chick', 'bell'],
     ['ravi', 'umbrella'],
     ['jessie', 'icecream'],
-    ['teddy', 'book'],
-    ['pig', 'mushroom'],
-    ['cupcake', 'cherry'],
-    ['flower', 'ladybug'],
+    ['rocket', 'drum'],
+    ['pig', 'lemon'],
+    ['octopus', 'gem'],
+    ['snail', 'tulip'],
   ]
   const [a, b] = pairs[rand(0, pairs.length - 1)]
   const na = rand(3, 7)
@@ -240,7 +240,7 @@ export function MatchPairs({ a: a0, b: b0 }: { a?: { sprite: SpriteName; n: numb
 // ---------------------------------------------------------------------------
 
 function newSets() {
-  const [p, q] = shuffle(COUNTABLE).slice(0, 2).map((sprite) => ({ sprite }))
+  const [p, q] = shuffle(FRESH).slice(0, 2).map((sprite) => ({ sprite }))
   let na = rand(2, 9)
   let nb = rand(2, 9)
   while (na === nb) nb = rand(2, 9)
@@ -441,7 +441,19 @@ export function CardCompare() {
 
 type Claim = { who: CastId; text: string; right: boolean }
 
-export function Conservation({ variant = 'spread' }: { variant?: 'spread' | 'size' | 'apples' }) {
+type Thing = { sprite: SpriteName; many: string }
+
+export function Conservation({
+  variant = 'spread',
+  spread = { sprite: 'choc', many: 'chocolate bars' },
+  pair = { sprite: 'apple', many: 'apples', colours: ['green', 'red'], pal: { R: '#7cc242', r: '#4f8a22', W: '#d9f2b8' } },
+  sizes = { big: { sprite: 'melon', many: 'melons' }, small: { sprite: 'cherry', many: 'cherries' } },
+}: {
+  variant?: 'spread' | 'size' | 'apples'
+  spread?: Thing
+  pair?: Thing & { colours: [string, string]; pal: Record<string, string> }
+  sizes?: { big: Thing; small: Thing }
+}) {
   const [squeezed, setSqueezed] = useState(false)
   const [counted, setCounted] = useState(false)
   const [vote, setVote] = useState<CastId | null>(null)
@@ -452,51 +464,51 @@ export function Conservation({ variant = 'spread' }: { variant?: 'spread' | 'siz
       ? {
           prompt: (
             <>
-              Compare the green apples and the red apples. <b>Who is correct?</b>
+              Compare the {pair.colours[0]} {pair.many} and the {pair.colours[1]} {pair.many}. <b>Who is correct?</b>
             </>
           ),
           rows: [
-            { label: 'green apples', sprite: 'apple', n: 9, size: 3, gap: squeezed ? 0.3 : 1.6, pal: { R: '#7cc242', r: '#4f8a22', W: '#d9f2b8' } },
-            { label: 'red apples', sprite: 'apple', n: 9, size: 2.4, gap: 0.3 },
+            { label: `${pair.colours[0]} ${pair.many}`, sprite: pair.sprite, n: 9, size: 3, gap: squeezed ? 0.3 : 1.6, pal: pair.pal },
+            { label: `${pair.colours[1]} ${pair.many}`, sprite: pair.sprite, n: 9, size: 2.4, gap: 0.3 },
           ],
           claims: [
-            { who: 'ravi', text: 'There are more red apples than green apples.', right: false },
-            { who: 'jessie', text: 'There are fewer red apples than green apples.', right: false },
-            { who: 'bolt', text: 'There are the same number of red and green apples.', right: true },
+            { who: 'ravi', text: `There are more ${pair.colours[1]} ${pair.many} than ${pair.colours[0]} ${pair.many}.`, right: false },
+            { who: 'jessie', text: `There are fewer ${pair.colours[1]} ${pair.many} than ${pair.colours[0]} ${pair.many}.`, right: false },
+            { who: 'bolt', text: `There are the same number of ${pair.colours[1]} and ${pair.colours[0]} ${pair.many}.`, right: true },
           ],
-          why: 'Both have 9 apples. Spreading out or size does not change how many.',
+          why: `Both have 9 ${pair.many}. Spreading out or size does not change how many.`,
         }
       : variant === 'spread'
       ? {
           prompt: (
             <>
-              Ravi’s bars are close together. Jessie’s bars are spread out. <b>Who is correct?</b>
+              Ravi’s {spread.many} are close together. Jessie’s {spread.many} are spread out. <b>Who is correct?</b>
             </>
           ),
           rows: [
-            { label: 'Ravi’s chocolate bars', sprite: 'choc' as SpriteName, n: 4, size: 2.6, gap: squeezed ? 0.3 : 0.3 },
-            { label: 'Jessie’s chocolate bars', sprite: 'choc' as SpriteName, n: 4, size: 2.6, gap: squeezed ? 0.3 : 4.5 },
+            { label: `Ravi’s ${spread.many}`, sprite: spread.sprite, n: 4, size: 2.6, gap: squeezed ? 0.3 : 0.3 },
+            { label: `Jessie’s ${spread.many}`, sprite: spread.sprite, n: 4, size: 2.6, gap: squeezed ? 0.3 : 4.5 },
           ],
           claims: [
-            { who: 'pip', text: 'Ravi has fewer chocolate bars.', right: false },
-            { who: 'jessie', text: 'I have more chocolate bars!', right: false },
-            { who: 'bolt', text: 'They have the same number of bars.', right: true },
+            { who: 'pip', text: `Ravi has fewer ${spread.many}.`, right: false },
+            { who: 'jessie', text: `I have more ${spread.many}!`, right: false },
+            { who: 'bolt', text: `They have the same number of ${spread.many}.`, right: true },
           ] as Claim[],
           why: 'Spreading things out does not change how many there are.',
         }
       : {
           prompt: (
             <>
-              Look at the melons and the cherries. <b>Who is correct?</b>
+              Look at the {sizes.big.many} and the {sizes.small.many}. <b>Who is correct?</b>
             </>
           ),
           rows: [
-            { label: 'melons', sprite: 'melon' as SpriteName, n: 5, size: 4.4, gap: 0.4 },
-            { label: 'cherries', sprite: 'cherry' as SpriteName, n: 8, size: 2.2, gap: 0.5 },
+            { label: sizes.big.many, sprite: sizes.big.sprite, n: 5, size: 4.4, gap: 0.4 },
+            { label: sizes.small.many, sprite: sizes.small.sprite, n: 8, size: 2.2, gap: 0.5 },
           ],
           claims: [
-            { who: 'ravi', text: 'There are more melons. They are bigger!', right: false },
-            { who: 'jessie', text: 'There are more cherries.', right: true },
+            { who: 'ravi', text: `There are more ${sizes.big.many}. They are bigger!`, right: false },
+            { who: 'jessie', text: `There are more ${sizes.small.many}.`, right: true },
             { who: 'pip', text: 'There are the same number.', right: false },
           ] as Claim[],
           why: 'Bigger things do not mean more things. Count to check!',
@@ -588,6 +600,25 @@ export const AROUND_US_MORE: SortItem[] = [
   { id: 'boat', label: 'Boat 3', kind: 'label', art: <span className="lx-art"><Sprite name="boat" size={2.6} />{plate(3)}</span> },
   { id: 'balls', label: '2 balls', kind: 'count', art: <span className="lx-art">{[0, 1].map((i) => <Sprite key={i} name="ball" size={2.2} />)}</span> },
   { id: 'locker', label: 'Locker 9', kind: 'label', art: <span className="lx-art"><Sprite name="block" size={2.8} pal={{ E: '#cfd6e6', C: '#9aa3b5' }} />{plate(9)}</span> },
+]
+
+/** Numbers around us for the TB lessons: none of these are in the book. */
+export const AROUND_US_TB: SortItem[] = [
+  { id: 'tram', label: 'Tram 2', kind: 'label', art: <span className="lx-art"><Sprite name="tram" size={2.6} />{plate(2)}</span> },
+  { id: 'jersey', label: 'Jersey 7', kind: 'label', art: <span className="lx-art"><Sprite name="shirt" size={2.8} />{plate(7)}</span> },
+  { id: 'rocket', label: 'Ride 5', kind: 'label', art: <span className="lx-art"><Sprite name="rocket" size={2.8} />{plate(5)}</span> },
+  { id: 'owls', label: '4 owls', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3].map((i) => <Sprite key={i} name="owl" size={2.2} />)}</span> },
+  { id: 'marbles', label: '6 marbles', kind: 'count', art: <span className="lx-art">{['#e8423f', '#ffd23f', '#4fc35a', '#3d7be0', '#a565f0', '#ff9a2e'].map((c) => <Sprite key={c} name="marble" size={2} pal={{ B: c, b: '#1d2238' }} />)}</span> },
+  { id: 'lemons', label: '3 lemons', kind: 'count', art: <span className="lx-art">{[0, 1, 2].map((i) => <Sprite key={i} name="lemon" size={2.2} />)}</span> },
+]
+
+export const AROUND_US_TB_MORE: SortItem[] = [
+  { id: 'acorns', label: '7 acorns', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Sprite key={i} name="acorn" size={1.8} />)}</span> },
+  { id: 'tram8', label: 'Tram 8', kind: 'label', art: <span className="lx-art"><Sprite name="tram" size={2.4} />{plate(8)}</span> },
+  { id: 'socks', label: '5 socks', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3, 4].map((i) => <Sprite key={i} name="sock" size={2} />)}</span> },
+  { id: 'jersey3', label: 'Jersey 3', kind: 'label', art: <span className="lx-art"><Sprite name="shirt" size={2.6} pal={{ R: '#3d7be0' }} />{plate(3)}</span> },
+  { id: 'drums', label: '2 drums', kind: 'count', art: <span className="lx-art">{[0, 1].map((i) => <Sprite key={i} name="drum" size={2.2} />)}</span> },
+  { id: 'kite9', label: 'Kite 9', kind: 'label', art: <span className="lx-art"><Sprite name="kite" size={2.6} />{plate(9)}</span> },
 ]
 
 export function SortBins({ items = AROUND_US }: { items?: SortItem[] }) {

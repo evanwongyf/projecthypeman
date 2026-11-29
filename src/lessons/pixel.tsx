@@ -282,6 +282,33 @@ export const SPRITES = {
   candlesm: { rows: ['.Y.', '.K.', 'PPP', 'PWP', 'PPP'] },
   bread: { rows: ['.TTTTTT.', 'TyyyyyyT', 'TyyyyyyT', 'TyyyyyyT', 'TTTTTTTT'], pal: { T: '#c98d55', y: '#f5deb3' } },
   kiwi: { rows: ['.TTTT.', 'TGGGGT', 'TGKKGT', 'TGKKGT', 'TGGGGT', '.TTTT.'], pal: { G: '#8cc63f', T: '#8a5a2a' } },
+  // Objects of our own, none of them in Textbook 1A.
+  owl: { rows: ['T......T', 'TTTTTTTT', 'TWWTTWWT', 'TWKTTKWT', 'TTTFFTTT', 'TyTTTTyT', 'TyyTTyyT', '.TTTTTT.', '..F..F..'], pal: { T: '#8a5a32', y: '#e8b06a' } },
+  snail: { rows: ['K.K.......', 'S.S..TTTT.', 'SSS.TyyyyT', 'SSS.TyTTyT', 'SSS.TyTyyT', 'SSSSSTyyTS', 'SSSSSSSSSS'], pal: { S: '#b7c98a', T: '#a8622a', y: '#f2b46a' } },
+  octopus: { rows: ['..VVVV..', '.VVVVVV.', 'VWKVVWKV', 'VVVVVVVV', '.VVVVVV.', 'V.V..V.V', 'V.V..V.V', '.V.VV.V.'], pal: { V: '#ff7a4d' } },
+  rocket: { rows: ['...R...', '..RRR..', '..WWW..', '..WBW..', '..WWW..', '..WWW..', '.RWWWR.', 'RRWWWRR', '..FYF..', '...F...'] },
+  lemon: { rows: ['....g..', '..YYYg.', '.YYYYYY', 'YYWYYYY', 'YYYYYYY', '.YYYYYY', '..YYYY.'] },
+  acorn: { rows: ['...T...', '.TTTTT.', 'TTTTTTT', '.yyyyy.', '.yWyyy.', '.yyyyy.', '..yyy..', '...y...'], pal: { T: '#6b3e1f', y: '#c98a3a' } },
+  gem: { rows: ['.CCCCC.', 'CWCCCbC', 'CCCCCCC', '.CCCbC.', '..CCC..', '...C...'], pal: { C: '#4ec9ff', b: '#1f8fd0' } },
+  bell: { rows: ['...y...', '..YYY..', '.YWYYY.', '.YYYYY.', '.YYYYY.', 'YYYYYYY', 'yyyyyyy', '...y...'] },
+  plum: { rows: ['....g.', '...g..', '.VVVV.', 'VWVVVV', 'VVVVVV', 'VVVVVV', '.VVVV.'], pal: { V: '#8b3a9e' } },
+  cactus: { rows: ['...G...', '..GGG..', 'G.GLG..', 'G.GGG.G', 'GGGGG.G', '..GGGGG', '..GLG..', '.FFFFF.', '.FFFFF.', '..FFF..'], pal: { F: '#e0763a' } },
+  crown: { rows: ['Y..Y..Y', 'YY.Y.YY', 'YYYYYYY', 'YRYBYRY', 'YYYYYYY', 'yyyyyyy'] },
+  drum: { rows: ['T.....T', '.T...T.', 'EEEEEEE', 'RWRWRWR', 'RWRWRWR', 'RWRWRWR', 'EEEEEEE'] },
+  whale: { rows: ['.........B.B', '..........B.', '...BBBBB..B.', '.BBBBBBBBBB.', 'BBKBBBBBBB..', 'BWWWWWWWB...', '.WWWWWWW....'] },
+  panda: { rows: ['K......K', 'KWWWWWWK', 'WWWWWWWW', 'WKKWWKKW', 'WKWWWWKW', 'WWWKKWWW', '.WWWWWW.', 'KKWWWWKK', '.KK..KK.'] },
+  tulip: { rows: ['R.R.R', 'RRRRR', 'RWRRR', '.RRR.', '..G..', 'G.G.G', '.GGG.', '..G..'] },
+  popcorn: { rows: ['.W.W.W.', 'WWWWWWW', 'WWYWWYW', 'RWRWRWR', 'RWRWRWR', 'RWRWRWR', '.RWRWR.'] },
+  dumpling: { rows: ['..W.W.W..', '.WWWWWWW.', 'WWEWEWEWW', 'WWWWWWWWW', '.WWWWWWW.'] },
+  dice: { rows: ['WWWWWWW', 'WKWWWKW', 'WWWWWWW', 'WWWKWWW', 'WWWWWWW', 'WKWWWKW', 'WWWWWWW'] },
+  hat: { rows: ['..BBB..', '.BBBBB.', '.BBBBB.', '.RRRRR.', 'BBBBBBB'] },
+  sock: { rows: ['.RRR...', '.WWW...', '.RRR...', '.WWW...', '.RRRR..', '.RRRRRR', '..RRRRR'] },
+  marble: { rows: ['.BBBB.', 'BWWBBB', 'BWBBbB', 'BBBbBB', 'BbBBbB', '.bbbb.'] },
+  lantern: { rows: ['..K..', '.YYY.', 'RRRRR', 'RWRRR', 'RRRRR', 'RWRRR', 'RRRRR', '.YYY.', '..Y..'] },
+  lanternsm: { rows: ['.K.', 'yyy', 'YYY', 'YWY', 'YYY', 'yyy'] },
+  tram: { rows: ['....K.K....', '...KKKKK...', 'RRRRRRRRRRR', 'RCCRCCRCCRR', 'RCCRCCRCCRR', 'RRRRRRRRRRR', 'YYYYYYYYYYY', '.KK.....KK.'] },
+  cushion: { rows: ['P.PPPP.P', '.PPPPPP.', 'PPWPPPPP', 'PPPPPPPP', 'PPPPPPPP', '.PPPPPP.', 'P.PPPP.P'], pal: { P: '#ff7aa8' } },
+  sticker: { rows: ['.PPPP.', 'PPWPPP', 'PPPPPP', 'PKPPKP', 'PPKKPP', '.PPPP.'] },
   counterYellow: { rows: ['.YYYY.', 'YYWYYY', 'YYYYYY', 'YYYYYY', 'yYYYYy', '.yyyy.'] },
 } satisfies Record<string, SpriteDef>
 
@@ -380,17 +407,49 @@ export const THINGS: { sprite: SpriteName; one: string; many: string }[] = [
   { sprite: 'bread', one: 'slice of bread', many: 'slices of bread' },
   { sprite: 'candle', one: 'big candle', many: 'big candles' },
   { sprite: 'candlesm', one: 'small candle', many: 'small candles' },
+  { sprite: 'owl', one: 'owl', many: 'owls' },
+  { sprite: 'snail', one: 'snail', many: 'snails' },
+  { sprite: 'octopus', one: 'octopus', many: 'octopuses' },
+  { sprite: 'rocket', one: 'toy rocket', many: 'toy rockets' },
+  { sprite: 'lemon', one: 'lemon', many: 'lemons' },
+  { sprite: 'acorn', one: 'acorn', many: 'acorns' },
+  { sprite: 'gem', one: 'gem', many: 'gems' },
+  { sprite: 'bell', one: 'bell', many: 'bells' },
+  { sprite: 'plum', one: 'plum', many: 'plums' },
+  { sprite: 'cactus', one: 'cactus', many: 'cactus plants' },
+  { sprite: 'crown', one: 'crown', many: 'crowns' },
+  { sprite: 'drum', one: 'drum', many: 'drums' },
+  { sprite: 'whale', one: 'whale', many: 'whales' },
+  { sprite: 'panda', one: 'panda', many: 'pandas' },
+  { sprite: 'tulip', one: 'tulip', many: 'tulips' },
+  { sprite: 'popcorn', one: 'tub of popcorn', many: 'tubs of popcorn' },
+  { sprite: 'dumpling', one: 'dumpling', many: 'dumplings' },
+  { sprite: 'dice', one: 'dice', many: 'dice' },
+  { sprite: 'hat', one: 'hat', many: 'hats' },
+  { sprite: 'sock', one: 'sock', many: 'socks' },
+  { sprite: 'marble', one: 'marble', many: 'marbles' },
+  { sprite: 'lantern', one: 'big lantern', many: 'big lanterns' },
+  { sprite: 'lanternsm', one: 'small lantern', many: 'small lanterns' },
+  { sprite: 'sticker', one: 'sticker', many: 'stickers' },
+  { sprite: 'cushion', one: 'cushion', many: 'cushions' },
+  { sprite: 'tram', one: 'tram', many: 'trams' },
 ]
 
 /** Things that make good sets to count and compare, for random activities. */
 export const COUNTABLE: SpriteName[] = ['duck', 'fish', 'flower', 'ladybug', 'apple', 'star', 'cupcake', 'carrot', 'dog', 'chick', 'pig', 'banana', 'orange', 'pencil', 'book', 'ball', 'car', 'boat', 'teddy', 'lollipop', 'icecream', 'leaf', 'mushroom', 'egg', 'umbrella', 'shell', 'balloon', 'kite', 'bee', 'pear']
+
+/**
+ * Things that appear nowhere in Textbook 1A, for the TB lessons' random
+ * activities and stories. Our own objects, so the lessons never copy the book.
+ */
+export const FRESH: SpriteName[] = ['owl', 'snail', 'octopus', 'rocket', 'lemon', 'acorn', 'gem', 'bell', 'plum', 'cactus', 'crown', 'drum', 'whale', 'panda', 'tulip', 'popcorn', 'dumpling', 'dice', 'hat', 'sock', 'marble', 'dog', 'chick', 'pig', 'sheep', 'banana', 'grapes', 'pencil', 'cushion', 'lollipop', 'icecream', 'umbrella', 'kite', 'butterfly']
 
 export function thing(sprite: SpriteName) {
   return THINGS.find((t) => t.sprite === sprite) ?? { sprite, one: sprite, many: `${sprite}s` }
 }
 
 /** Pale sprites get a one-pixel dark outline so they never vanish on white. */
-const OUTLINED = new Set(['shuttle', 'soccer', 'smiley', 'cow', 'peach', 'bread', 'pingpong', 'zebra', 'corn', 'giraffe', 'egg', 'sheep', 'swan', 'chick', 'star', 'banana', 'sandwich', 'mushroom', 'shell', 'bee', 'hamster', 'duck', 'pear', 'tart', 'biscuit', 'starfish', 'lily', 'leaf', 'cupcake', 'juice', 'icecream'])
+const OUTLINED = new Set(['panda', 'dice', 'dumpling', 'popcorn', 'lemon', 'bell', 'crown', 'sock', 'rocket', 'whale', 'shuttle', 'soccer', 'smiley', 'cow', 'peach', 'bread', 'pingpong', 'zebra', 'corn', 'giraffe', 'egg', 'sheep', 'swan', 'chick', 'star', 'banana', 'sandwich', 'mushroom', 'shell', 'bee', 'hamster', 'duck', 'pear', 'tart', 'biscuit', 'starfish', 'lily', 'leaf', 'cupcake', 'juice', 'icecream'])
 
 function withOutline(rows: string[]): string[] {
   const w = Math.max(...rows.map((r) => r.length))

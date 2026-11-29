@@ -102,7 +102,7 @@ export function TossTen() {
 // Take away: tap things to take them away, counting back. (E4, E5)
 // ---------------------------------------------------------------------------
 
-const AWAY_THINGS: SpriteName[] = ['balloon', 'cupcake', 'apple', 'fish', 'cherry', 'star', 'duck', 'bun', 'chick', 'lollipop', 'icecream', 'boat', 'car', 'egg', 'leaf', 'banana']
+const AWAY_THINGS: SpriteName[] = ['kite', 'dumpling', 'lemon', 'whale', 'plum', 'gem', 'owl', 'popcorn', 'chick', 'lollipop', 'icecream', 'rocket', 'marble', 'acorn', 'butterfly', 'banana']
 
 export function TakeAway({ n: n0, k: k0, sprite: s0, random = false }: { n?: number; k?: number; sprite?: SpriteName; random?: boolean }) {
   const { student } = useSlide()
@@ -631,9 +631,9 @@ export function FactFlash({ ops = 'sub' }: { ops?: 'sub' | 'mixed' }) {
 // Make 10 tray: how many more to fill the tray? (M15)
 // ---------------------------------------------------------------------------
 
-const TRAY_THINGS: SpriteName[] = ['bun', 'cupcake', 'apple', 'mango', 'donut', 'tart', 'egg', 'orange', 'sandwich', 'biscuit']
+const TRAY_THINGS: SpriteName[] = ['dumpling', 'popcorn', 'lemon', 'plum', 'acorn', 'gem', 'marble', 'bell', 'sock', 'icecream']
 
-export function MakeTenTray({ items }: { items?: { sprite: SpriteName; n: number }[] }) {
+export function MakeTenTray({ items, holder = 'bakery tray', short = 'tray' }: { items?: { sprite: SpriteName; n: number }[]; holder?: string; short?: string }) {
   const { student } = useSlide()
   const [ti, setTi] = useState(0)
   const [q, setQ] = useState(() => items?.[0] ?? { n: rand(2, 8), sprite: TRAY_THINGS[rand(0, TRAY_THINGS.length - 1)] })
@@ -649,7 +649,7 @@ export function MakeTenTray({ items }: { items?: { sprite: SpriteName; n: number
       scene="market"
       prompt={
         <>
-          The bakery tray holds <b>10</b> {thing(q.sprite).many}. There {q.n === 1 ? 'is' : 'are'} {q.n} on it. <b>How many more</b> to fill it?
+          The {holder} holds <b>10</b> {thing(q.sprite).many}. There {q.n === 1 ? 'is' : 'are'} {q.n} on it. <b>How many more</b> to fill it?
         </>
       }
       status={
@@ -678,7 +678,7 @@ export function MakeTenTray({ items }: { items?: { sprite: SpriteName; n: number
               chk.reset()
             }}
           >
-            new tray
+            new {short}
           </Btn>
         </>
       }
@@ -724,7 +724,7 @@ export function MakeTenTray({ items }: { items?: { sprite: SpriteName; n: number
 // Jessie has 1 fewer mango than Ravi. Ravi has 1 more mango than Pip.
 // ---------------------------------------------------------------------------
 
-export function Mangoes() {
+export function Mangoes({ item = { sprite: 'mango', one: 'mango', many: 'mangoes' } }: { item?: { sprite: SpriteName; one: string; many: string } }) {
   const [r, setR] = useState(5)
   const [shown, setShown] = useState(false)
   const people: { who: CastId; n: number; rule: string }[] = [
@@ -739,10 +739,10 @@ export function Mangoes() {
       scene="market"
       prompt={
         <>
-          Jessie has <b>1 fewer</b> mango than Ravi. Ravi has <b>1 more</b> mango than Pip. What do you know?
+          Jessie has <b>1 fewer</b> {item.one} than Ravi. Ravi has <b>1 more</b> {item.one} than Pip. What do you know?
         </>
       }
-      status={shown ? <span className="lx-say">Jessie and Pip always have <b>the same number</b>, whatever Ravi has!</span> : <span className="lx-dim">change Ravi’s mangoes and watch</span>}
+      status={shown ? <span className="lx-say">Jessie and Pip always have <b>the same number</b>, whatever Ravi has!</span> : <span className="lx-dim">change Ravi’s {item.many} and watch</span>}
       tools={
         <>
           <Btn onClick={() => (setR(Math.max(1, r - 1)), sfx.blip())}>Ravi − 1</Btn>
@@ -762,7 +762,7 @@ export function Mangoes() {
             </span>
             <div className="lx-mango-basket">
               {[...Array(p.n)].map((_, i) => (
-                <Sprite key={i} name="mango" size={2} />
+                <Sprite key={i} name={item.sprite} size={2} />
               ))}
               {p.n === 0 && <span className="lx-dim">none</span>}
             </div>

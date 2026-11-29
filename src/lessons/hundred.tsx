@@ -113,11 +113,11 @@ export function TensGallery() {
 export function CountTens({ sprite, n, pack, rods = false, random = false }: { sprite?: SpriteName; n?: number; pack?: string; rods?: boolean; random?: boolean }) {
   const { student, report } = useSlide()
   const POOL: { sprite: SpriteName; pack: string }[] = [
-    { sprite: 'egg', pack: '10 eggs' },
-    { sprite: 'apple', pack: '10 apples' },
-    { sprite: 'mangosteen', pack: '10 mangosteens' },
-    { sprite: 'peach', pack: '10 peaches' },
-    { sprite: 'orange', pack: '10 oranges' },
+    { sprite: 'lemon', pack: '10 lemons' },
+    { sprite: 'plum', pack: '10 plums' },
+    { sprite: 'acorn', pack: '10 acorns' },
+    { sprite: 'marble', pack: '10 marbles' },
+    { sprite: 'dumpling', pack: '10 dumplings' },
   ]
   const fresh = () => {
     const p = POOL[Math.floor(Math.random() * POOL.length)]
@@ -377,7 +377,21 @@ export function SeqFill({ seq, hidden, title }: { seq: number[]; hidden: number[
 }
 
 /** Birthday candles (TB p. 138): big candles are tens, small candles are ones. */
-export function Candles({ age, who }: { age: number; who: string }) {
+export function Candles({
+  age,
+  who,
+  big: bigT = { sprite: 'candle', name: 'big candle' },
+  small: smallT = { sprite: 'candlesm', name: 'small candle' },
+  where = 'on the cake',
+  cake = true,
+}: {
+  age: number
+  who: string
+  big?: { sprite: SpriteName; name: string }
+  small?: { sprite: SpriteName; name: string }
+  where?: string
+  cake?: boolean
+}) {
   const { report } = useSlide()
   const [big, setBig] = useState(0)
   const [small, setSmall] = useState(0)
@@ -386,8 +400,8 @@ export function Candles({ age, who }: { age: number; who: string }) {
     <Act
       tag="mathematics around us"
       scene="kitchen"
-      prompt={<>{who} is <b>{age}</b> years old. How many big and small candles go on the cake?</>}
-      status={<Feedback state={chk.v} right={`Yes! ${Math.floor(age / 10)} big candles (tens) and ${age % 10} small candles (ones) make ${age}.`} wrong="Each big candle stands for 10 years. Each small candle stands for 1 year." />}
+      prompt={<>{who} is <b>{age}</b> years old. How many {bigT.name}s and {smallT.name}s go {where}?</>}
+      status={<Feedback state={chk.v} right={`Yes! ${Math.floor(age / 10)} ${bigT.name}s (tens) and ${age % 10} ${smallT.name}s (ones) make ${age}.`} wrong={`Each ${bigT.name} stands for 10 years. Each ${smallT.name} stands for 1 year.`} />}
       tools={
         <>
           <Btn onClick={() => (setBig(Math.max(0, big - 1)), chk.reset())}>− big</Btn>
@@ -405,16 +419,17 @@ export function Candles({ age, who }: { age: number; who: string }) {
       }
     >
       <div className="lx-cake-wrap">
-        <div className="lx-cake">
+        <div className={`lx-cake ${cake ? '' : 'is-hanging'}`}>
+          {!cake && <div className="lx-cake-rope" />}
           <div className="lx-cake-candles">
             {[...Array(big)].map((_, i) => (
-              <Sprite key={`b${i}`} name="candle" size={3.4} />
+              <Sprite key={`b${i}`} name={bigT.sprite} size={cake ? 3.4 : 4.6} />
             ))}
             {[...Array(small)].map((_, i) => (
-              <Sprite key={`s${i}`} name="candlesm" size={2.2} />
+              <Sprite key={`s${i}`} name={smallT.sprite} size={cake ? 2.2 : 3.2} />
             ))}
           </div>
-          <div className="lx-cake-body" />
+          {cake && <div className="lx-cake-body" />}
         </div>
         <span className="lx-say">
           {big} big + {small} small = <b>{big * 10 + small}</b>

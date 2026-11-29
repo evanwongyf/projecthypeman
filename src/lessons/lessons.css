@@ -2408,3 +2408,15 @@
 .lx-summary .lx-stars-row svg {
   filter: drop-shadow(0 0 0.1em rgb(220 235 255 / 0.95)) drop-shadow(0 0 0.04em rgb(255 255 255 / 0.9));
 }
+
+/* the number caterpillar: the same train, drawn as a caterpillar */
+.lx-train.is-cat { gap: 0; }
+.lx-train.is-cat .lx-car { width: 6em; height: 6em; margin-left: -0.6em; border-radius: 50%; background: #6cc644; }
+.lx-train.is-cat .lx-car:first-child { margin-left: 0; }
+.lx-train.is-cat .lx-car::before { display: none; }
+.lx-train.is-cat .lx-car::after { left: 1.5em; bottom: -1em; width: 0.6em; height: 1.2em; border-radius: 0.3em; background: var(--lx-ink); border: 0; box-shadow: 2.2em 0 0 var(--lx-ink); }
+.lx-train.is-cat .lx-car-num, .lx-train.is-cat .lx-car-slot { width: 3.6em; height: 3.6em; border-radius: 50%; }
+.lx-train.is-cat .lx-loco { width: 6.8em; height: 6.8em; margin-left: -0.6em; border-radius: 50%; background: #8cd36a; }
+.lx-train.is-cat .lx-chimney, .lx-train.is-cat .lx-smoke, .lx-train.is-cat .lx-loco-cab { display: none; }
+.lx-train.is-cat .lx-loco::before { content: ''; position: absolute; top: 1.7em; left: 1.4em; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--lx-ink); box-shadow: 2.6em 0 0 var(--lx-ink), 1.3em 2.2em 0 -0.2em #e8423f; }
+.lx-train.is-cat .lx-loco::after { top: -1.8em; bottom: auto; left: 1.8em; width: 0.35em; height: 2em; border-radius: 0.2em; background: var(--lx-ink); border: 0; box-shadow: 2.6em 0 0 var(--lx-ink); }

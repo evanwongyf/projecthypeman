@@ -186,7 +186,7 @@ export function CountTap({ groups, scene = 'pond' }: { groups: { sprite: SpriteN
 // Number gallery: 0 to 10 as things, a ten-frame, dots, numeral and word.
 // ---------------------------------------------------------------------------
 
-const GALLERY: SpriteName[] = ['duck', 'sun', 'tree', 'duck', 'flower', 'ladybug', 'butterfly', 'apple', 'flower', 'star', 'fish']
+const GALLERY: SpriteName[] = ['owl', 'sun', 'tulip', 'owl', 'snail', 'butterfly', 'lemon', 'acorn', 'gem', 'bell', 'plum']
 
 export function Gallery({ start = 0 }: { start?: number }) {
   const { active, onStep } = useSlide()
@@ -205,7 +205,7 @@ export function Gallery({ start = 0 }: { start?: number }) {
     return () => onStep(null)
   }, [active, step, onStep])
 
-  const sprite = n === 0 ? 'duck' : GALLERY[n]
+  const sprite = n === 0 ? 'owl' : GALLERY[n]
   return (
     <Act
       tag="numbers 0 to 10"
@@ -500,7 +500,8 @@ function fixedTrain(seq: number[], hidden: number[]) {
   return { seq, hidden, tiles }
 }
 
-export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden }: { dir?: 'up' | 'down'; missing?: number; seq?: number[]; hidden?: number[] }) {
+export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden, look = 'train' }: { dir?: 'up' | 'down'; missing?: number; seq?: number[]; hidden?: number[]; look?: 'train' | 'caterpillar' }) {
+  const cat = look === 'caterpillar'
   const [dir, setDir] = useState(seq ? (seq[1] > seq[0] ? 'up' : 'down') : dir0)
   const [train, setTrain] = useState(() => (seq && hidden ? fixedTrain(seq, hidden) : makeTrain(dir0, missing)))
   const [placed, setPlaced] = useState<Record<number, boolean>>({})
@@ -564,13 +565,13 @@ export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden }: { di
   return (
     <Act
       tag={dir === 'up' ? 'count on' : 'count back'}
-      scene="rail"
+      scene={cat ? 'garden' : 'rail'}
       prompt={
         <>
-          Help the train! Drag the <b>missing numbers</b> into the carriages. {dir === 'up' ? 'Each one is 1 more.' : 'Each one is 1 less.'}
+          {cat ? <>Help the caterpillar! Drag the <b>missing numbers</b> onto its body.</> : <>Help the train! Drag the <b>missing numbers</b> into the carriages.</>} {dir === 'up' ? 'Each one is 1 more.' : 'Each one is 1 less.'}
         </>
       }
-      status={hint ? <Bubble who="bolt">{hint}</Bubble> : done ? <Bubble who="pip">All aboard! Toot toot!</Bubble> : null}
+      status={hint ? <Bubble who="bolt">{hint}</Bubble> : done ? <Bubble who="pip">{cat ? 'Wiggle wiggle! All done!' : 'All aboard! Toot toot!'}</Bubble> : null}
       tools={
         <>
           <Btn
@@ -593,17 +594,17 @@ export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden }: { di
           </Btn>
           <Btn onClick={() => setPlaced(Object.fromEntries(train.hidden.map((h) => [h, true])))}>reveal</Btn>
           <Btn tone="pink" onClick={() => renew()}>
-            new train
+            {cat ? 'new caterpillar' : 'new train'}
           </Btn>
         </>
       }
     >
-      <div className={`lx-train ${leaving ? 'is-leaving' : ''}`}>
+      <div className={`lx-train ${cat ? 'is-cat' : ''} ${leaving ? 'is-leaving' : ''}`}>
         <div className="lx-loco">
           <span className="lx-chimney" />
           <span className="lx-smoke" />
           <span className="lx-loco-cab" />
-          <Sprite name="pip" size={2.6} style={{ position: 'absolute', top: '-1.9em', left: '0.9em' }} />
+          {!cat && <Sprite name="pip" size={2.6} style={{ position: 'absolute', top: '-1.9em', left: '0.9em' }} />}
         </div>
         {train.seq.map((v, i) => {
           const hidden = train.hidden.includes(i) && !placed[i]
