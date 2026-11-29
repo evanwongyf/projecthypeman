@@ -55,7 +55,8 @@ export function LessonsPage() {
   if (!chapter) return <NotFound />
   if (!deckId) return <ChapterPage chapter={chapter} />
   const deck = findDeck(deckId)
-  if (!deck || deck.chapter !== chapter.id) return <NotFound />
+  // A deck that has moved or been split lands on its chapter.
+  if (!deck || deck.chapter !== chapter.id) return <Navigate to={lessonPath(chapter)} replace />
   return <Player deck={deck} key={deck.id} />
 }
 
@@ -202,11 +203,7 @@ function SourcePage({ level, source }: { level: string; source: Source }) {
 
 // ---------------------------------------------------------------------------
 
-const GROUPS: Record<Source, { kind: DeckKind; title: string; body: string }[]> = {
-  tb: [
-    { kind: 'class', title: 'Textbook walkthrough', body: 'Present the chapter page by page: every worked example and Let’s Try, with the textbook page on each slide.' },
-    { kind: 'student', title: 'Let’s Try practice', body: 'Every Let’s Try in the chapter, self-paced, with instant feedback and stars.' },
-  ],
+const GROUPS: Record<'tlg', { kind: DeckKind; title: string; body: string }[]> = {
   tlg: [
     { kind: 'class', title: 'Class slides', body: 'Present on the board. Story beats, teaching cards and drag-and-drop activities, with notes and questions to ask.' },
     { kind: 'story', title: 'Story run-through', body: 'The whole chapter told as one adventure. Good for a hook, a recap or a reading corner.' },
@@ -252,7 +249,9 @@ function ChapterPage({ chapter }: { chapter: Chapter }) {
           </div>
         </section>
 
-        {GROUPS[chapter.source].map((g) => {
+        {chapter.source === 'tb' && <TbSections chapter={chapter} decks={decks} sectionName={sectionName} />}
+
+        {chapter.source === 'tlg' && GROUPS.tlg.map((g) => {
           const list = decks.filter((d) => d.kind === g.kind)
           if (!list.length) return null
           return (
@@ -272,6 +271,49 @@ function ChapterPage({ chapter }: { chapter: Chapter }) {
           )
         })}
       </div>
+    </>
+  )
+}
+
+/** TB chapters follow the book: each section with its lesson and its Let's Try decks, then the toolkit. */
+function TbSections({ chapter, decks, sectionName }: { chapter: Chapter; decks: Deck[]; sectionName: (id: string) => string }) {
+  const tools = decks.filter((d) => d.kind === 'tool')
+  return (
+    <>
+      {chapter.sections.map((sec) => {
+        const list = decks.filter((d) => d.kind !== 'tool' && d.sections[0] === sec.id).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'class' ? -1 : 1))
+        if (!list.length) return null
+        const tries = list.filter((d) => d.kind === 'student').length
+        return (
+          <section key={sec.id} className="mb-10">
+            <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 className="text-lg font-semibold tracking-tight">{sec.name}</h2>
+              <span className="label">{sec.label?.split(' · ').pop()}</span>
+              {tries > 0 && <span className="label">· {tries} Let’s Try</span>}
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {list.map((d) => (
+                <DeckCard key={d.id} deck={d} chapter={chapter} sectionName={sectionName} />
+              ))}
+            </div>
+          </section>
+        )
+      })}
+      {tools.length > 0 && (
+        <section className="mb-10">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold tracking-tight">Toolkit</h2>
+            <p className="mt-1 text-sm" style={{ color: 'var(--ink-soft)' }}>
+              One-screen tools for this chapter, with random things to count and new pictures every time.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tools.map((d) => (
+              <DeckCard key={d.id} deck={d} chapter={chapter} sectionName={sectionName} />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   )
 }

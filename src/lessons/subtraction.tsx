@@ -102,7 +102,7 @@ export function TossTen() {
 // Take away: tap things to take them away, counting back. (E4, E5)
 // ---------------------------------------------------------------------------
 
-const AWAY_THINGS: SpriteName[] = ['balloon', 'cupcake', 'apple', 'fish', 'cherry', 'star', 'duck', 'bun']
+const AWAY_THINGS: SpriteName[] = ['balloon', 'cupcake', 'apple', 'fish', 'cherry', 'star', 'duck', 'bun', 'chick', 'lollipop', 'icecream', 'boat', 'car', 'egg', 'leaf', 'banana']
 
 export function TakeAway({ n: n0, k: k0, sprite: s0, random = false }: { n?: number; k?: number; sprite?: SpriteName; random?: boolean }) {
   const { student } = useSlide()
@@ -631,7 +631,7 @@ export function FactFlash({ ops = 'sub' }: { ops?: 'sub' | 'mixed' }) {
 // Make 10 tray: how many more to fill the tray? (M15)
 // ---------------------------------------------------------------------------
 
-const TRAY_THINGS: SpriteName[] = ['bun', 'cupcake', 'apple', 'mango']
+const TRAY_THINGS: SpriteName[] = ['bun', 'cupcake', 'apple', 'mango', 'donut', 'tart', 'egg', 'orange', 'sandwich', 'biscuit']
 
 export function MakeTenTray({ items }: { items?: { sprite: SpriteName; n: number }[] }) {
   const { student } = useSlide()

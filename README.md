@@ -211,11 +211,16 @@ a path: Lessons → level (P1) → **TB-based** or **TLG-based** (a toggle on th
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
-- **TB-based** follows Primary Mathematics Textbook 1A page by page (Chapters
-  1–3: Numbers to 10, Addition, Subtraction). Each chapter has a walkthrough
-  deck with every worked example, Let's Try, Mathematics Around Us, Thinking
-  Aloud and What Have I Learnt? (each slide names its textbook page), and a
-  Let's Try package with every Let's Try, scored with stars.
+- **TB-based** follows Primary Mathematics Textbook 1A (Chapters 1–3:
+  Numbers to 10, Addition, Subtraction), split the way the book is. Each
+  chapter has a deck per section (Chapter Opener, then Counting to 10,
+  Comparing Numbers, … What Have I Learnt?), with the worked examples and
+  extra "more" slides in new settings; a separate deck for every Let's Try
+  (the book's questions, then "try more" questions with other things and
+  places, all scored with stars); and a toolkit of one-screen tools with
+  random sets and several pictures. Each slide names its textbook page. A
+  slide can set its own `scene` (farm, garden, kitchen, toy shop, …) over its
+  activity's.
 - **TLG-based** holds the Teaching and Learning Guide lessons: Chapter 1,
   Numbers to 10 (C1.1–C1.5), Chapter 2, Addition within 10, and Chapter 3,
   Subtraction within 10.

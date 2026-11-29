@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { CAST, Sprite, THINGS, thing, type CastId, type SpriteName } from './pixel'
+import { CAST, COUNTABLE, Sprite, thing, type CastId, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, Zone, rand, seeded, shuffle, useFlash, useSlide } from './kit'
 import { sfx } from './sfx'
 
@@ -138,6 +138,12 @@ function pickPair() {
   const pairs: [SpriteName, SpriteName][] = [
     ['rabbit', 'carrot'],
     ['duck', 'fish'],
+    ['dog', 'ball'],
+    ['chick', 'egg'],
+    ['ravi', 'umbrella'],
+    ['jessie', 'icecream'],
+    ['teddy', 'book'],
+    ['pig', 'mushroom'],
     ['cupcake', 'cherry'],
     ['flower', 'ladybug'],
   ]
@@ -234,7 +240,7 @@ export function MatchPairs({ a: a0, b: b0 }: { a?: { sprite: SpriteName; n: numb
 // ---------------------------------------------------------------------------
 
 function newSets() {
-  const [p, q] = shuffle(THINGS.slice(0, 8)).slice(0, 2)
+  const [p, q] = shuffle(COUNTABLE).slice(0, 2).map((sprite) => ({ sprite }))
   let na = rand(2, 9)
   let nb = rand(2, 9)
   while (na === nb) nb = rand(2, 9)
@@ -573,6 +579,15 @@ export const AROUND_US: SortItem[] = [
   { id: 'people', label: '4 people', kind: 'count', art: <span className="lx-art">{['jessie', 'ravi', 'jessie', 'ravi'].map((w, i) => <Sprite key={i} name={w as SpriteName} size={2.4} />)}</span> },
   { id: 'crayons', label: '6 crayons', kind: 'count', art: <span className="lx-art">{['#e8423f', '#ffd23f', '#4fc35a', '#3d7be0', '#a565f0', '#ff9a2e'].map((c) => <Sprite key={c} name="crayon" size={2.4} pal={{ R: c, r: '#1d2238' }} />)}</span> },
   { id: 'apples', label: '3 apples', kind: 'count', art: <span className="lx-art">{[0, 1, 2].map((i) => <Sprite key={i} name="apple" size={2.2} />)}</span> },
+]
+
+export const AROUND_US_MORE: SortItem[] = [
+  { id: 'eggs', label: '7 eggs', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Sprite key={i} name="egg" size={1.8} />)}</span> },
+  { id: 'car', label: 'Car 8', kind: 'label', art: <span className="lx-art"><Sprite name="car" size={2.4} />{plate(8)}</span> },
+  { id: 'books', label: '5 books', kind: 'count', art: <span className="lx-art">{[0, 1, 2, 3, 4].map((i) => <Sprite key={i} name="book" size={2.2} />)}</span> },
+  { id: 'boat', label: 'Boat 3', kind: 'label', art: <span className="lx-art"><Sprite name="boat" size={2.6} />{plate(3)}</span> },
+  { id: 'balls', label: '2 balls', kind: 'count', art: <span className="lx-art">{[0, 1].map((i) => <Sprite key={i} name="ball" size={2.2} />)}</span> },
+  { id: 'locker', label: 'Locker 9', kind: 'label', art: <span className="lx-art"><Sprite name="block" size={2.8} pal={{ E: '#cfd6e6', C: '#9aa3b5' }} />{plate(9)}</span> },
 ]
 
 export function SortBins({ items = AROUND_US }: { items?: SortItem[] }) {

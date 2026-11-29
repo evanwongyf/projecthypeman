@@ -41,6 +41,8 @@ export type SlideApi = {
   onStep: (fn: (() => boolean) | null) => void
   /** Go to the next slide. */
   next: () => void
+  /** The setting this slide asks for, over the activity's own. */
+  scene?: Scene
 }
 
 export const SlideCtx = createContext<SlideApi>({ student: false, active: true, report: () => {}, onStep: () => {}, next: () => {} })
@@ -281,8 +283,9 @@ export function Act({
   scene?: Scene
   status?: ReactNode
 }) {
+  const ctx = useSlide()
   return (
-    <div className={`lx-act lx-scene-${scene}`}>
+    <div className={`lx-act lx-scene-${ctx.scene ?? scene}`}>
       <div className="lx-prompt">
         {tag && <span className="lx-tag">{tag}</span>}
         <span className="lx-prompt-text">{prompt}</span>
@@ -298,7 +301,7 @@ export function Act({
   )
 }
 
-export type Scene = 'pond' | 'sky' | 'class' | 'rail' | 'night' | 'market' | 'paper' | 'space' | 'beach' | 'sea' | 'field' | 'park'
+export type Scene = 'pond' | 'sky' | 'class' | 'rail' | 'night' | 'market' | 'paper' | 'space' | 'beach' | 'sea' | 'field' | 'park' | 'farm' | 'garden' | 'kitchen' | 'toyshop'
 
 export function Bubble({ who, children, side = 'left', style }: { who?: CastId; children: ReactNode; side?: 'left' | 'right'; style?: CSSProperties }) {
   return (

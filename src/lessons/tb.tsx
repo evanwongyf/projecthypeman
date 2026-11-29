@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import './tb.css'
-import { Sprite, thing, type SpriteName } from './pixel'
-import { Act, Btn, Confetti, Draggable, Feedback, Zone, useCheck, useFlash, type Scene } from './kit'
+import { COUNTABLE, Sprite, thing, type SpriteName } from './pixel'
+import { Act, Btn, Confetti, Draggable, Feedback, Zone, rand, shuffle, useCheck, useFlash, type Scene } from './kit'
+import { CountTap } from './counting'
 import { sfx } from './sfx'
 
 type Pal = Record<string, string>
@@ -12,7 +13,21 @@ type SetDef = { sprite: SpriteName; n: number; pal?: Pal; name?: string; size?: 
 // "__ is greater than __" and/or "__ is smaller than __".
 // ---------------------------------------------------------------------------
 
-export function CountCompare({ a, b, labels = ['Set A', 'Set B'], rel = 'both' }: { a: SetDef; b: SetDef; labels?: [string, string]; rel?: 'greater' | 'smaller' | 'both' }) {
+function randomSets(): [SetDef, SetDef] {
+  const [p, q] = shuffle(COUNTABLE).slice(0, 2)
+  const same = Math.random() < 0.4
+  const na = rand(1, 10)
+  let nb = rand(1, 10)
+  while (nb === na) nb = rand(1, 10)
+  return [
+    { sprite: p, n: na, size: 2.4 },
+    { sprite: same ? p : q, n: nb, size: 2.4 },
+  ]
+}
+
+export function CountCompare({ a: a0, b: b0, labels = ['Set A', 'Set B'], rel = 'both', random = false }: { a?: SetDef; b?: SetDef; labels?: [string, string]; rel?: 'greater' | 'smaller' | 'both'; random?: boolean }) {
+  const [pair, setPair] = useState<[SetDef, SetDef]>(() => (random || !a0 || !b0 ? randomSets() : [a0, b0]))
+  const [a, b] = pair
   const [counted, setCounted] = useState([false, false])
   const sentences = rel === 'both' ? (['greater', 'smaller'] as const) : ([rel] as const)
   const [slots, setSlots] = useState<(number | null)[]>(Array(sentences.length * 2).fill(null))
@@ -65,6 +80,19 @@ export function CountCompare({ a, b, labels = ['Set A', 'Set B'], rel = 'both' }
           <Btn tone="go" disabled={slots.includes(null)} onClick={check}>
             check
           </Btn>
+          {random && (
+            <Btn
+              tone="pink"
+              onClick={() => {
+                setPair(randomSets())
+                setCounted([false, false])
+                setSlots(slots.map(() => null))
+                chk.reset()
+              }}
+            >
+              new sets
+            </Btn>
+          )}
         </>
       }
     >
@@ -138,7 +166,12 @@ export type Group = {
 
 type Mode = 'add' | 'sub' | 'family'
 
-export function PictureStories({ groups, mode, scene, title }: { groups: Group[]; mode: Mode; scene: Scene; title: string }) {
+export type Picture = { name: string; scene: Scene; groups: Group[] }
+
+export function PictureStories({ groups: g0, mode, scene: s0, title, pictures }: { groups?: Group[]; mode: Mode; scene?: Scene; title: string; pictures?: Picture[] }) {
+  const all: Picture[] = pictures ?? [{ name: '', scene: s0 ?? 'paper', groups: g0 ?? [] }]
+  const [pi, setPi] = useState(0)
+  const { groups, scene } = all[pi]
   const [picked, setPicked] = useState<string[]>([])
   const [log, setLog] = useState<string[]>([])
   const pickedGroups = picked.map((id) => groups.find((g) => g.id === id)!)
@@ -206,6 +239,17 @@ export function PictureStories({ groups, mode, scene, title }: { groups: Group[]
       }
       tools={
         <>
+          {all.length > 1 && (
+            <Btn
+              tone="pink"
+              onClick={() => {
+                setPi((pi + 1) % all.length)
+                setPicked([])
+              }}
+            >
+              next picture: {all[(pi + 1) % all.length].name}
+            </Btn>
+          )}
           <Btn tone="warn" onClick={() => (setPicked([]), setLog([]))}>
             clear
           </Btn>
@@ -258,4 +302,10 @@ export function PictureStories({ groups, mode, scene, title }: { groups: Group[]
 export function many(sprite: SpriteName, n: number) {
   const t = thing(sprite)
   return `${n} ${n === 1 ? t.one : t.many}`
+}
+
+/** Count anything: four random sets to tap and count. Press R for new things. */
+export function CountAnything() {
+  const [groups] = useState(() => shuffle(COUNTABLE).slice(0, 4).map((sprite) => ({ sprite, n: rand(1, 10) })))
+  return <CountTap groups={groups} scene="farm" />
 }

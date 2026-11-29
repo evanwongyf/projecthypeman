@@ -113,7 +113,7 @@ export function Player({ deck }: { deck: Deck }) {
     [slide, deck.id]
   )
 
-  const api: SlideApi = useMemo(() => ({ student, active: visible && !overview, report, onStep, next }), [student, visible, overview, report, onStep, next])
+  const api: SlideApi = useMemo(() => ({ student, active: visible && !overview, report, onStep, next, scene: slide?.scene }), [student, visible, overview, report, onStep, next, slide])
 
   const toggleFull = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen()

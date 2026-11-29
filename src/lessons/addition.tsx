@@ -642,7 +642,7 @@ export function AddMachine({ k: k0 = 3 }: { k?: number }) {
 type Op = '+' | '-'
 type SubKind = 'away' | 'part'
 
-const EQ_THINGS: SpriteName[] = ['apple', 'duck', 'fish', 'star', 'flower', 'cupcake', 'tomato', 'shell', 'balloon', 'butterfly']
+const EQ_THINGS: SpriteName[] = ['apple', 'duck', 'fish', 'star', 'flower', 'cupcake', 'tomato', 'shell', 'balloon', 'butterfly', 'dog', 'chick', 'banana', 'orange', 'pencil', 'book', 'ball', 'car', 'boat', 'teddy', 'lollipop', 'egg', 'leaf']
 
 function newEq(op: Op) {
   const sprite = EQ_THINGS[rand(0, EQ_THINGS.length - 1)]
@@ -893,7 +893,7 @@ export function FactHunt({ mixed = false }: { mixed?: boolean }) {
 // Story maker: build an addition or subtraction story, then the equation.
 // ---------------------------------------------------------------------------
 
-const STORY_THINGS: SpriteName[] = ['duck', 'apple', 'fish', 'butterfly', 'cupcake', 'balloon', 'rabbit', 'shell']
+const STORY_THINGS: SpriteName[] = ['duck', 'apple', 'fish', 'butterfly', 'cupcake', 'balloon', 'rabbit', 'shell', 'chick', 'car', 'boat', 'teddy']
 type StoryKind = 'together' | 'more' | 'away'
 
 export function StoryMaker({ kinds = ['together', 'more'] }: { kinds?: StoryKind[] }) {

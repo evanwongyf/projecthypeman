@@ -233,6 +233,25 @@ export const SPRITES = {
   sandwich: { rows: ['..WWWW..', '.WTTTTW.', 'WGGGGGGW', 'WRRRRRRW', 'WWWWWWWW'], pal: { W: '#f5deb3', T: '#e8c08a' } },
   juice: { rows: ['.KK..', 'OOOOO', 'OYYYO', 'OYWYO', 'OYYYO', 'OYYYO', 'OOOOO'] },
   biscuit: { rows: ['.TTTT.', 'TyTyTT', 'TTTTyT', 'TyTTTT', '.TTTT.'], pal: { T: '#d9a05b', y: '#8a5a32' } },
+  dog: { rows: ['TT....TT..', 'TyT..TyT..', '.TTTTTT...', '.TKTTKT...', '.TTKKTT...', '..TTTT...T', '.TTTTTTTT.', '.TTTTTTTT.', '.T.T..T.T.'], pal: { T: '#a8622a', y: '#e8b06a' } },
+  chick: { rows: ['..YYY...', '.YYKYF..', '.YYYYFF.', 'YYYYYY..', 'YYyYYYY.', '.YYYYY..', '..F.F...'] },
+  pig: { rows: ['.P....P.', 'PPPPPPPP', 'PKPPPPKP', 'PPPRRPPP', 'PPPPPPPP', '.PPPPPP.', '.P.PP.P.'], pal: { P: '#ffb3c8', R: '#e86a8a' } },
+  sheep: { rows: ['.WWWWW...', 'WWWWWWWKK', 'WWWWWWKWK', 'WWWWWWKKK', '.WWWWWW..', '.K.K.K.K.'], pal: { W: '#f4f4f8' } },
+  banana: { rows: ['.......T', '......YY', '.....YYY', '....YYY.', 'YYYYYYY.', '.YYYYY..', '..yyy...'] },
+  orange: { rows: ['...g..', '.FFFF.', 'FFWFFF', 'FFFFFF', 'FFFFFF', '.FFFF.'] },
+  grapes: { rows: ['...g..', '..g...', '.VVVV.', 'VVWVVV', '.VVVV.', '.VVV..', '..V...'] },
+  pencil: { rows: ['.P.', '.E.', 'YYY', 'YyY', 'YYY', 'YyY', 'YYY', '.T.', '.K.'], pal: { E: '#9aa3b5', T: '#e8c08a' } },
+  book: { rows: ['BBBBBBB.', 'BWWWWWBb', 'BWBBBWBb', 'BWWWWWBb', 'BWBBBWBb', 'BWWWWWBb', 'BBBBBBBb'] },
+  ball: { rows: ['..RRRR..', '.RWRRRR.', 'RWRRRRRR', 'WWWWWWWW', 'BBBBBBBB', 'BBBBBBBB', '.BBBBBB.', '..BBBB..'] },
+  car: { rows: ['...RRRR....', '..RCCRCR...', '.RRRRRRRRR.', 'RRRRRRRRRRY', 'RRRRRRRRRRR', '.KK....KK..'] },
+  boat: { rows: ['....W.....', '....WW....', '....WWW...', '....WWWW..', '....K.....', 'BBBBBBBBBB', '.BbBbBbBB.', '..BBBBBB..'] },
+  teddy: { rows: ['TT....TT', 'TyTTTTyT', '.TTTTTT.', '.TKTTKT.', '.TTyyTT.', '..TKKT..', '.TTTTTT.', 'TTyyyyTT', '.TTTTTT.', '.TT..TT.'], pal: { T: '#c07a3a', y: '#e8b06a' } },
+  lollipop: { rows: ['.PPPP.', 'PWPPVP', 'PPVPPP', 'PVPPWP', '.PPPP.', '..E...', '..E...', '..E...'], pal: { E: '#9aa3b5' } },
+  icecream: { rows: ['..PP..', '.PPPP.', 'PWPPPP', 'PPPPPP', 'TTTTTT', '.TyTy.', '.yTyT.', '..TT..', '..T...'], pal: { T: '#d9a05b', y: '#a86a2a' } },
+  leaf: { rows: ['....g.', '..GGG.', '.GGLGG', 'GGLGG.', 'GLGG..', 'gGG...', 'g.....'] },
+  mushroom: { rows: ['.RRRR.', 'RWRRWR', 'RRRRRR', '..EE..', '..EE..', '.EEEE.'], pal: { E: '#f2e6d0' } },
+  egg: { rows: ['.EE.', 'EEEE', 'EWEE', 'EEEE', '.EE.'], pal: { E: '#fff3dc' } },
+  umbrella: { rows: ['...R...', '.RRRRR.', 'RRRRRRR', 'R.R.R.R', '...K...', '...K...', '.K.K...', '..K....'] },
   counterYellow: { rows: ['.YYYY.', 'YYWYYY', 'YYYYYY', 'YYYYYY', 'yYYYYy', '.yyyy.'] },
 } satisfies Record<string, SpriteDef>
 
@@ -287,7 +306,29 @@ export const THINGS: { sprite: SpriteName; one: string; many: string }[] = [
   { sprite: 'juice', one: 'packet of juice', many: 'packets of juice' },
   { sprite: 'biscuit', one: 'biscuit', many: 'biscuits' },
   { sprite: 'cap', one: 'cap', many: 'caps' },
+  { sprite: 'dog', one: 'dog', many: 'dogs' },
+  { sprite: 'chick', one: 'chick', many: 'chicks' },
+  { sprite: 'pig', one: 'pig', many: 'pigs' },
+  { sprite: 'sheep', one: 'sheep', many: 'sheep' },
+  { sprite: 'banana', one: 'banana', many: 'bananas' },
+  { sprite: 'orange', one: 'orange', many: 'oranges' },
+  { sprite: 'grapes', one: 'bunch of grapes', many: 'bunches of grapes' },
+  { sprite: 'pencil', one: 'pencil', many: 'pencils' },
+  { sprite: 'book', one: 'book', many: 'books' },
+  { sprite: 'ball', one: 'ball', many: 'balls' },
+  { sprite: 'car', one: 'toy car', many: 'toy cars' },
+  { sprite: 'boat', one: 'boat', many: 'boats' },
+  { sprite: 'teddy', one: 'teddy bear', many: 'teddy bears' },
+  { sprite: 'lollipop', one: 'lollipop', many: 'lollipops' },
+  { sprite: 'icecream', one: 'ice cream', many: 'ice creams' },
+  { sprite: 'leaf', one: 'leaf', many: 'leaves' },
+  { sprite: 'mushroom', one: 'mushroom', many: 'mushrooms' },
+  { sprite: 'egg', one: 'egg', many: 'eggs' },
+  { sprite: 'umbrella', one: 'umbrella', many: 'umbrellas' },
 ]
+
+/** Things that make good sets to count and compare, for random activities. */
+export const COUNTABLE: SpriteName[] = ['duck', 'fish', 'flower', 'ladybug', 'apple', 'star', 'cupcake', 'carrot', 'dog', 'chick', 'pig', 'banana', 'orange', 'pencil', 'book', 'ball', 'car', 'boat', 'teddy', 'lollipop', 'icecream', 'leaf', 'mushroom', 'egg', 'umbrella', 'shell', 'balloon', 'kite', 'bee', 'pear']
 
 export function thing(sprite: SpriteName) {
   return THINGS.find((t) => t.sprite === sprite) ?? { sprite, one: sprite, many: `${sprite}s` }

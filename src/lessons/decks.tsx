@@ -17,6 +17,8 @@ export type SlideDef = {
   ask?: string[]
   /** Counts towards the score in a student package. */
   scored?: boolean
+  /** The setting for this slide, over the activity's own. */
+  scene?: Scene
   render: () => ReactNode
 }
 

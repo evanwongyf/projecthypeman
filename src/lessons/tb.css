@@ -120,3 +120,24 @@
 .lx-bg-field { background: linear-gradient(#7fd0ff 0 62%, #6cc95a 62% 100%); }
 .lx-bg-park { background: linear-gradient(#9fdcff 0 40%, #6cc95a 40% 55%, #ffd45c 55% 100%); }
 
+
+.lx-scene-farm,
+.lx-bg-farm {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2.6em, #fff 2.6em 3em) 0 46% / 100% 3em no-repeat,
+    linear-gradient(#9fdcff 0 50%, #8ad06a 50%);
+}
+
+.lx-scene-garden,
+.lx-bg-garden { background: linear-gradient(#a8e4ff 0 38%, #3f9a4a 38% 50%, #7fd36a 50%); }
+
+.lx-scene-kitchen,
+.lx-bg-kitchen {
+  background:
+    linear-gradient(transparent 0 68%, #8a5a32 68% 71%, #e9d3ad 71%),
+    repeating-linear-gradient(90deg, transparent 0 2.4em, #c8dcec 2.4em 2.55em),
+    repeating-linear-gradient(0deg, #eef6fc 0 2.4em, #c8dcec 2.4em 2.55em);
+}
+
+.lx-scene-toyshop,
+.lx-bg-toyshop { background: repeating-linear-gradient(180deg, #ffe9c7 0 7em, #8a5a32 7em 7.6em, #ffe9c7 7.6em 7.7em); }
