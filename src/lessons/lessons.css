@@ -2450,11 +2450,24 @@
   font-weight: 600;
 }
 
-/* One flat drop shadow instead of the four-way pixel outline. */
+/* The retro title is white inside a four-way ink outline, which survives any
+   backdrop. The cartoon title keeps the weight and drops the outline, so it
+   has to be ink on the light scenes and white only on the dark ones —
+   otherwise it is white type on cream paper, which is unreadable. */
 :root[data-lx-art='cartoon'] .lx-title {
   font-size: 3.4em;
   letter-spacing: -0.03em;
-  text-shadow: 0 0.06em 0 var(--lx-ink), 0.05em 0.1em 0 rgb(21 33 59 / 0.25);
+  color: var(--lx-ink);
+  text-shadow:
+    0.045em 0.045em 0 #fff, -0.045em 0.045em 0 #fff, 0.045em -0.045em 0 #fff, -0.045em -0.045em 0 #fff,
+    0 0.09em 0 rgb(21 33 59 / 0.16);
+}
+:root[data-lx-art='cartoon'] :is(.lx-bg-night, .lx-bg-space) ~ .lx-title-block .lx-title,
+:root[data-lx-art='cartoon'] :is(.lx-bg-night, .lx-bg-space) ~ .lx-title {
+  color: #fff;
+  text-shadow:
+    0.045em 0.045em 0 var(--lx-ink), -0.045em 0.045em 0 var(--lx-ink),
+    0.045em -0.045em 0 var(--lx-ink), -0.045em -0.045em 0 var(--lx-ink);
 }
 
 /* Round corners and softer edges across the furniture. */

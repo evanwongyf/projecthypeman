@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTabVisible } from '../../lib/tabs-context'
 import { isMuted, setMuted, sfx } from '../sfx'
-import { CAST } from './cast'
-import { ChoiceCards, ComicPage, ComicPanel, Ledger, Ripple } from './Comic'
+
+import { ChoiceBanner, ChoiceCards, ComicPage, ComicPanel, Ledger, Ripple } from './Comic'
 import { Face } from './Face'
 import type { Episode, Option } from './types'
 import './cce.css'
@@ -53,6 +53,9 @@ export function EpisodePlayer({ episode, backTo }: { episode: Episode; backTo: s
   const [beat, setBeat] = useState(0)
   const [step, setStep] = useState(0)
   const [picked, setPicked] = useState<Record<string, string>>({})
+  // After a pick the choice screen is held for a moment with the card marked,
+  // so the class sees what was chosen before the consequence starts.
+  const [confirming, setConfirming] = useState(false)
   const [notes, setNotes] = useState(true)
   const [muted, setMute] = useState(isMuted())
   const [full, setFull] = useState(false)
@@ -103,12 +106,16 @@ export function EpisodePlayer({ episode, backTo }: { episode: Episode; backTo: s
 
   const pick = useCallback(
     (id: string) => {
-      if (!current?.choice) return
+      if (!current?.choice || confirming) return
       setPicked((p) => ({ ...p, [current.id]: id }))
-      setStep(step + 1)
+      setConfirming(true)
       sfx.flip()
+      window.setTimeout(() => {
+        setConfirming(false)
+        setStep((s) => s + 1)
+      }, 850)
     },
-    [current, step],
+    [current, confirming],
   )
 
   const toggleFull = useCallback(() => {
@@ -189,14 +196,18 @@ export function EpisodePlayer({ episode, backTo }: { episode: Episode; backTo: s
                 </div>
                 {phase === 'choice' && current.choice && (
                   <div className="cce-bottom">
-                    <ChoiceCards prompt={current.choice.prompt} who={current.choice.who} options={current.choice.options} onPick={pick} />
+                    <ChoiceCards
+                      prompt={current.choice.prompt}
+                      who={current.choice.who}
+                      options={current.choice.options}
+                      onPick={pick}
+                      chosen={confirming ? picked[current.id] : undefined}
+                    />
                   </div>
                 )}
                 {phase === 'cons' && chosen && (
                   <div className="cce-bottom">
-                    <p className="cce-strip-head">
-                      Because {CAST[current.choice!.who].name} chose: <b>{chosen.label}</b>
-                    </p>
+                    <ChoiceBanner who={current.choice!.who} option={chosen} />
                     <div className="cce-cons">
                       <ComicPanel panel={chosen.frames[(here as { i: number }).i]} state="live" />
                     </div>
@@ -207,11 +218,13 @@ export function EpisodePlayer({ episode, backTo }: { episode: Episode; backTo: s
                 )}
                 {phase === 'ripple' && chosen?.ripple && (
                   <div className="cce-bottom">
+                    <ChoiceBanner who={current.choice!.who} option={chosen} />
                     <Ripple items={chosen.ripple} />
                   </div>
                 )}
                 {phase === 'ledger' && chosen && (
                   <div className="cce-bottom">
+                    <ChoiceBanner who={current.choice!.who} option={chosen} />
                     <Ledger option={chosen} />
                   </div>
                 )}

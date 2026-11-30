@@ -97,11 +97,14 @@ export function ChoiceCards({
   who,
   options,
   onPick,
+  chosen,
 }: {
   prompt: string
   who: CastId
   options: Option[]
   onPick: (id: string) => void
+  /** Set once a choice is made, so the picked card is visibly the picked one. */
+  chosen?: string
 }) {
   return (
     <div className="cce-choice">
@@ -115,12 +118,38 @@ export function ChoiceCards({
       </div>
       <div className="cce-options">
         {options.map((o) => (
-          <button key={o.id} type="button" className="cce-option" onClick={() => onPick(o.id)}>
+          <button
+            key={o.id}
+            type="button"
+            className={`cce-option ${chosen === o.id ? 'is-chosen' : chosen ? 'is-passed' : ''}`}
+            onClick={() => onPick(o.id)}
+            disabled={!!chosen}
+          >
             <b>{o.label}</b>
             {o.detail && <span>{o.detail}</span>}
+            {chosen === o.id && <span className="cce-option-tick" aria-hidden>✓ chosen</span>}
           </button>
         ))}
       </div>
+    </div>
+  )
+}
+
+/**
+ * What the class decided, kept on screen for the whole consequence so nobody
+ * has to remember which path they are watching.
+ */
+export function ChoiceBanner({ who, option }: { who: CastId; option: Option }) {
+  return (
+    <div className="cce-banner">
+      <Face who={who} emotion="determined" size={3} />
+      <div className="cce-banner-text">
+        <span className="cce-banner-label">{CAST[who].name} chose</span>
+        <b>{option.label}</b>
+      </div>
+      <span className="cce-banner-tick" aria-hidden>
+        ✓
+      </span>
     </div>
   )
 }
@@ -145,7 +174,6 @@ export function Ripple({ items }: { items: NonNullable<Option['ripple']> }) {
 export function Ledger({ option }: { option: Option }) {
   return (
     <div className="cce-ledger">
-      <p className="cce-strip-head">{option.label}</p>
       <div className="cce-ledger-cols">
         <div className="cce-ledger-col is-gain">
           <b>What it gained</b>
