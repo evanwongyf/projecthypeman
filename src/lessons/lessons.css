@@ -2438,48 +2438,65 @@
 
 :root[data-lx-art='cartoon'] .lx-root,
 :root[data-lx-art='cartoon'] .lx-cover {
-  --lx-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --lx-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  /* Neue: Inter for the words, IBM Plex Mono for the labels. */
-  --lx-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
   --lx-paper: #fffdf6;
-  letter-spacing: -0.015em;
 }
 
-/* The small upright labels — eyebrows, counters and numbered badges — are set
-   in the mono of the pairing, which is what tells the two faces apart. */
-:root[data-lx-art='cartoon'] .lx-root :is(.lx-kicker, .lx-badge, .lx-count, .lx-top-count, .lx-kind) {
-  font-family: var(--lx-mono);
-  letter-spacing: 0.02em;
+/* Speech, in the cartoon set: a rounded balloon with a real tail rather than
+   a square box, drawn the same way as the character and citizenship episodes
+   so the two strands speak in one voice. The ink triangle is drawn first and
+   the paper one over it, which outlines the tail on both sides. */
+:root[data-lx-art='cartoon'] .lx-bubble {
+  border-radius: 1em;
+  border-width: 0.18em;
+  box-shadow: 0.14em 0.22em 0 var(--lx-ink);
+}
+:root[data-lx-art='cartoon'] .lx-bubble-who {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.15em;
+  padding: 0.05em 0.45em;
+  border-radius: 0.6em;
+  font-family: var(--lx-display);
+  font-size: 0.62em;
 }
 
-/* Inter carries far less ink per em than Press Start 2P, so the display sizes
-   the pixel set was tuned around come back up in weight rather than size. */
-:root[data-lx-art='cartoon'] .lx-root :is(.lx-title, .lx-teach-title, .lx-bignum, .lx-bignum-inline, .lx-result-num, .lx-numcard, .lx-slot-num, .lx-count, .lx-badge, .lx-kicker, .lx-sub) {
-  font-weight: 800;
+/* A balloon standing next to whoever is speaking gets a tail that points at
+   them; one in a tool's status bar has nobody to point at, so it does not. */
+:root[data-lx-art='cartoon'] .lx-teach-guide .lx-bubble::before,
+:root[data-lx-art='cartoon'] .lx-teach-guide .lx-bubble::after {
+  content: '';
+  position: absolute;
+  top: 1.1em;
+  width: 0;
+  height: 0;
+  border: 0.42em solid transparent;
+  border-left: 0;
 }
-:root[data-lx-art='cartoon'] .lx-root :is(.lx-btn, .lx-tile, .lx-option, .lx-pad-key, .lx-card, .lx-wordcard, .lx-dialogue, .lx-bubble, .lx-teach-card h3, .lx-prompt, .lx-act) {
-  font-weight: 600;
-}
+:root[data-lx-art='cartoon'] .lx-teach-guide .lx-bubble::before { left: -0.56em; border-right: 0.56em solid var(--lx-ink); }
+:root[data-lx-art='cartoon'] .lx-teach-guide .lx-bubble::after { left: -0.28em; border-right: 0.56em solid #fff; }
 
-/* The retro title is white inside a four-way ink outline, which survives any
-   backdrop. The cartoon title keeps the weight and drops the outline, so it
-   has to be ink on the light scenes and white only on the dark ones —
-   otherwise it is white type on cream paper, which is unreadable. */
-:root[data-lx-art='cartoon'] .lx-title {
-  font-size: 3.4em;
-  letter-spacing: -0.03em;
-  color: var(--lx-ink);
-  text-shadow:
-    0.045em 0.045em 0 #fff, -0.045em 0.045em 0 #fff, 0.045em -0.045em 0 #fff, -0.045em -0.045em 0 #fff,
-    0 0.09em 0 rgb(21 33 59 / 0.16);
+/* The story box names its speaker and points up at them: `--lx-say-x` is the
+   talking character's place across the stage, set by the Story slide. */
+:root[data-lx-art='cartoon'] .lx-dialogue {
+  border-radius: 1em;
+  box-shadow: 0 0.3em 0 var(--lx-ink), inset 0 0 0 0.22em #fff3d6;
 }
-:root[data-lx-art='cartoon'] :is(.lx-bg-night, .lx-bg-space) ~ .lx-title-block .lx-title,
-:root[data-lx-art='cartoon'] :is(.lx-bg-night, .lx-bg-space) ~ .lx-title {
-  color: #fff;
-  text-shadow:
-    0.045em 0.045em 0 var(--lx-ink), -0.045em 0.045em 0 var(--lx-ink),
-    0.045em -0.045em 0 var(--lx-ink), -0.045em -0.045em 0 var(--lx-ink);
+:root[data-lx-art='cartoon'] .lx-dialogue::before,
+:root[data-lx-art='cartoon'] .lx-dialogue::after {
+  content: '';
+  position: absolute;
+  left: clamp(1.6em, var(--lx-say-x, 12%), calc(100% - 2.4em));
+  margin-left: -0.7em;
+  width: 0;
+  height: 0;
+  border: 0.7em solid transparent;
+  border-top: 0;
+}
+:root[data-lx-art='cartoon'] .lx-dialogue::before { top: -0.95em; border-bottom: 0.95em solid var(--lx-ink); }
+:root[data-lx-art='cartoon'] .lx-dialogue::after { top: -0.6em; border-bottom: 0.95em solid #fff; }
+:root[data-lx-art='cartoon'] .lx-dialogue-name {
+  left: clamp(1em, calc(var(--lx-say-x, 12%) + 1.2em), calc(100% - 9em));
+  border-radius: 0.6em;
 }
 
 /* Round corners and softer edges across the furniture. */

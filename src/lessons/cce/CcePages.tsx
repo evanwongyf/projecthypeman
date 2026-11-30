@@ -161,12 +161,9 @@ function Loaded({ topic, lessonId }: { topic: Topic; lessonId: string }) {
 
 /** Routes the `/lessons/cce/...` tail: topics, one topic, one episode. */
 export function CcePages({ rest }: { rest: string[] }) {
-  // These pages are always drawn in the cartoon set, so they load its faces
-  // themselves rather than relying on whichever page was visited first.
-  useLessonFonts('cartoon')
-  // The episodes are drawn with cartoon art but typeset in the arcade pairing,
-  // so both sets' faces are needed.
-  useLessonFonts('retro')
+  // These pages load the lesson faces themselves rather than relying on
+  // whichever lessons page happened to be visited first.
+  useLessonFonts()
   const [topicId, lessonId] = rest
   if (!topicId) return <CceTopics />
   const topic = topicOf(topicId)

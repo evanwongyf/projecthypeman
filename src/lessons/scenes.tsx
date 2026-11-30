@@ -107,6 +107,9 @@ export function Story({ scene, cast, lines, props = [] }: { scene: Scene; cast: 
   const shown = line.text.slice(0, typed)
   const done = typed >= line.text.length
 
+  // Where the speaker is standing, so the box can point up at them.
+  const sayX = cast.find((c) => c.who === line.who)?.x
+
   return (
     <div className="lx-story" onClick={() => !step() && next()}>
       <Backdrop scene={scene} />
@@ -123,7 +126,7 @@ export function Story({ scene, cast, lines, props = [] }: { scene: Scene; cast: 
           <Character key={c.who} who={c.who} size={c.size ?? 9} flip={c.flip} talking={line.who === c.who && !done} style={{ left: `${c.x}%` }} />
         ))}
       </div>
-      <div className="lx-dialogue">
+      <div className="lx-dialogue" style={sayX === undefined ? undefined : ({ ['--lx-say-x' as string]: `${sayX}%` })}>
         {line.who && (
           <span className="lx-dialogue-name" style={{ background: CAST[line.who].colour }}>
             {CAST[line.who].name}
