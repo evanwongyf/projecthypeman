@@ -153,6 +153,16 @@ export const Face = memo(function Face({
       style={{ height: `${size}em`, width: `${(size * 100) / h}em`, display: 'block', overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, ...style }}
       aria-hidden
     >
+      {/* neck: drawn before the shoulders so the collar sits over it, and
+          outside the head group so it stays planted on the body when the
+          head tilts */}
+      <g>
+        <path d="M41 72h18v14c0 6 2 10 6 13H35c4-3 6-7 6-13z" fill={p.skin} stroke="none" />
+        {/* shadow the jaw casts on the neck */}
+        <path d="M40 84q10 10 20 0v7q-10 9 -20 0z" fill="#00000024" stroke="none" />
+        {/* sides only, so there is no line across the jaw or the collar */}
+        <path d="M41 80v6c0 6-2 10-6 13M59 80v6c0 6 2 10 6 13" fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
+      </g>
       {/* shoulders */}
       <path
         d={full ? `M50 96c24 0 38 16 41 54H9c3-38 17-54 41-54z` : `M50 96c22 0 34 10 38 26H12c4-16 16-26 38-26z`}
