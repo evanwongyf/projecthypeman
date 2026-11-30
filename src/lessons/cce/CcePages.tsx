@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { MetaItem, PageHeader } from '../../components/PageHeader'
 import { NotFound } from '../../pages/NotFound'
+import { useLessonFonts } from '../art'
 import { StrandToggle } from './StrandToggle'
 import { CAST } from './cast'
 import { Face } from './Face'
@@ -160,6 +161,9 @@ function Loaded({ topic, lessonId }: { topic: Topic; lessonId: string }) {
 
 /** Routes the `/lessons/cce/...` tail: topics, one topic, one episode. */
 export function CcePages({ rest }: { rest: string[] }) {
+  // These pages are always drawn in the cartoon set, so they load its faces
+  // themselves rather than relying on whichever page was visited first.
+  useLessonFonts('cartoon')
   const [topicId, lessonId] = rest
   if (!topicId) return <CceTopics />
   const topic = topicOf(topicId)

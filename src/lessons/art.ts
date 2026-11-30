@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 /**
  * Which set of lesson assets to draw: the original 8-bit pixel art, or the
@@ -13,8 +13,35 @@ export type ArtStyle = 'retro' | 'cartoon'
 
 export const ART_STYLES: { id: ArtStyle; label: string; hint: string }[] = [
   { id: 'retro', label: 'Retro', hint: '8-bit pixel art and arcade type' },
-  { id: 'cartoon', label: 'Cartoon', hint: 'Smooth vector art and Inter type' },
+  { id: 'cartoon', label: 'Cartoon', hint: 'Smooth vector art, Inter and IBM Plex Mono' },
 ]
+
+/* The face each set is typeset in. Cartoon is the Neue pairing: Inter for the
+   words, IBM Plex Mono for the labels stamped on them. */
+const FONTS: Record<ArtStyle, string> = {
+  retro: 'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap',
+  cartoon:
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap',
+}
+
+/**
+ * Pull in the faces the chosen asset set is typeset in. Both sets can end up
+ * loaded in a visit, which is the point: switching sets mid-lesson should not
+ * leave the slide in a fallback face while a stylesheet downloads. Pages that
+ * are always drawn in one set name it, rather than following the toggle.
+ */
+export function useLessonFonts(only?: ArtStyle) {
+  const chosen = useArtStyle()
+  const art = only ?? chosen
+  useEffect(() => {
+    if (document.querySelector(`link[data-lessons-font='${art}']`)) return
+    const l = document.createElement('link')
+    l.rel = 'stylesheet'
+    l.href = FONTS[art]
+    l.dataset.lessonsFont = art
+    document.head.appendChild(l)
+  }, [art])
+}
 
 const KEY = 'hypeman.lessons.art.v1'
 
