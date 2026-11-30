@@ -7,6 +7,8 @@ import { Player, deckStars, lastSlide, useLessonFonts } from '../lessons/Player'
 import { Backdrop } from '../lessons/scenes'
 import { Sprite } from '../lessons/pixel'
 import { ArtToggle } from '../lessons/ArtToggle'
+import { CcePages } from '../lessons/cce/CcePages'
+import { StrandToggle } from '../lessons/cce/StrandToggle'
 import { useArtStyle } from '../lessons/art'
 import '../lessons/lessons.css'
 
@@ -47,6 +49,8 @@ export function LessonsPage() {
   const [level, source, slug, deckId] = (params['*'] ?? '').split('/').filter(Boolean)
 
   if (!level) return <LevelPicker />
+  // The non-academic strand: character and citizenship episodes.
+  if (level === 'cce') return <CcePages rest={[source, slug, deckId].filter(Boolean)} />
   const legacy = findDeck(level)
   if (legacy) return <Navigate to={lessonPath(chapterOf(legacy), legacy)} replace />
   if (!LEVELS.some((l) => l.id === level)) return <NotFound />
@@ -78,7 +82,12 @@ function LevelPicker() {
             <MetaItem label="slides">{DECKS.reduce((n, d) => n + d.slides.length, 0)}</MetaItem>
           </>
         }
-        actions={<ArtToggle />}
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <StrandToggle strand="academic" />
+            <ArtToggle />
+          </div>
+        }
       />
       <AssetBand />
       <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8 xl:grid-cols-3">
