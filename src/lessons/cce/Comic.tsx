@@ -33,10 +33,23 @@ function Person({ f }: { f: Figure }) {
   )
 }
 
-function Speech({ b, i }: { b: Bubble; i: number }) {
-  const tone = b.tone ?? 'say'
+/**
+ * A balloon sits over the person who said the line. `at` is where in the
+ * panel the speaker is standing, so the balloon is laid out from there and
+ * its tail drops onto them: the width is capped at 42% of the panel, the
+ * left edge is held inside the frame, and the tail is placed back at the
+ * speaker's own position within whatever width the words took.
+ */
+const BUBBLE_W = 42
+
+function Speech({ b, i, at }: { b: Bubble; i: number; at: number }) {
+  const left = Math.min(Math.max(at - BUBBLE_W / 2, 0), 100 - BUBBLE_W)
+  const tail = ((at - left) / BUBBLE_W) * 100
   return (
-    <div className={`cce-bubble is-${tone}`} style={{ animationDelay: `${i * 0.12}s` }}>
+    <div
+      className={`cce-bubble ${b.tone === 'think' ? 'is-think' : 'is-say'}`}
+      style={{ animationDelay: `${i * 0.12}s`, marginInlineStart: `${left}%`, ['--cce-tail' as string]: `${tail}%` }}
+    >
       <span className="cce-bubble-who">{CAST[b.who].name}</span>
       <p>{b.text}</p>
     </div>
@@ -73,7 +86,13 @@ export const ComicPanel = memo(function ComicPanel({
       {(panel.caption || panel.bubbles) && (
         <div className="cce-words">
           {panel.caption && <p className="cce-caption">{panel.caption}</p>}
-          {panel.bubbles && <div className="cce-bubbles">{panel.bubbles.map((b, i) => <Speech key={i} b={b} i={i} />)}</div>}
+          {panel.bubbles && (
+            <div className="cce-bubbles">
+              {panel.bubbles.map((b, i) => (
+                <Speech key={i} b={b} i={i} at={SPOT[panel.figures?.find((f) => f.who === b.who)?.at ?? 'centre']} />
+              ))}
+            </div>
+          )}
         </div>
       )}
       {panel.pov && (
@@ -119,7 +138,7 @@ export function ComicPage({ panels, shown }: { panels: Panel[]; shown: number })
   // two rows tall keeps even rows, because then a row is not a unit.
   const template = rowTemplate(panels, cols, shown)
   return (
-    <div className={`cce-page cols-${cols}`} style={template ? { gridTemplateRows: template } : undefined}>
+    <div className={`cce-page cols-${cols}`} style={template ? ({ ['--cce-rows' as string]: template }) : undefined}>
       {panels.map((p, i) => (
         <ComicPanel key={i} panel={p} state={i < shown - 1 ? 'past' : i === shown - 1 ? 'live' : 'next'} />
       ))}

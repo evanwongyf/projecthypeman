@@ -74,6 +74,7 @@
   grid-auto-columns: 1fr;
   grid-template-columns: none;
   grid-auto-rows: auto;
+  grid-template-rows: none;
 }
 .phase-choice .cce-page .cce-panel.is-wide,
 .phase-cons .cce-page .cce-panel.is-wide,
@@ -112,7 +113,8 @@
   height: 100%;
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 1fr;
-  grid-template-rows: 1fr;
+  /* Set per beat by ComicPage: rows still to come are drawn half height. */
+  grid-template-rows: var(--cce-rows, 1fr);
 }
 .cce-page.cols-1 { grid-template-columns: 1fr; }
 
@@ -206,8 +208,7 @@
 /* Words own the top of the frame and figures own the bottom: a panel that
    carries any makes its people shorter, so a balloon can never land on a
    face however long the line is. */
-.cce-panel:has(.cce-words) .cce-figure { max-height: 54%; }
-.cce-panel:has(.cce-caption):has(.cce-bubble) .cce-figure { max-height: 44%; }
+.cce-panel:has(.cce-words) .cce-figure { max-height: 46%; }
 
 /* Caption and bubbles share one overlay column from the top of the frame, so
    a two-line caption pushes the speech down instead of being written over. */
@@ -216,6 +217,10 @@
   top: 0.6cqw;
   left: 0.6cqw;
   right: 0.6cqw;
+  /* The column stops above the heads, and the speech is pushed to the foot
+     of it, so a balloon sits just over the person saying it. Longer words
+     simply push back up the frame rather than being clipped. */
+  bottom: 48%;
   display: flex;
   flex-direction: column;
   gap: 0.7cqw;
@@ -237,23 +242,29 @@
 }
 
 .cce-bubbles {
-  padding: 0 3%;
+  margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.7cqw;
+  gap: 1.1cqw;
   align-items: flex-start;
 }
 
-/* A bubble is a rounded balloon with a real tail: the ink triangle is drawn
-   first and the paper one sits a hair above it, so the tail is outlined on
-   both sides and open into the balloon, like an inked speech balloon. */
+/* One balloon for every spoken line, whoever says it and however loudly: a
+   rounded white box with a heavy ink outline and a real tail, the ink
+   triangle drawn first and the paper one over it. Only a thought is drawn
+   differently, because telling what someone said from what they only thought
+   is the whole method of these episodes -- it is a cloud with a trail of
+   bubbles where the tail would be.
+
+   The balloon is laid out from the speaker's own place in the panel and the
+   tail drops onto them, so it is always clear who is talking. */
 .cce-bubble {
   color: var(--cce-ink);
   position: relative;
-  max-width: 64%;
+  max-width: 42%;
   padding: 0.5cqw 0.9cqw 0.55cqw;
   background: #fff;
-  border: 0.22cqw solid var(--cce-ink);
+  border: 0.24cqw solid var(--cce-ink);
   border-radius: 1.3cqw;
   box-shadow: 0.22cqw 0.28cqw 0 rgb(21 33 59 / 0.32);
   animation: cce-bubble-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
@@ -262,61 +273,44 @@
 .cce-bubble-who {
   font-family: var(--cce-mono);
   display: block;
-  margin-bottom: 0.1cqw;
-  font-size: 0.7em;
+  margin-bottom: 0.15cqw;
+  font-size: 0.62em;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--cce-ink-soft);
 }
+
+/* The tail. `--cce-tail` is where the speaker stands inside this balloon's
+   own width; the clamp keeps it from sliding off either end when the words
+   took less room than the balloon was allowed. */
 .cce-bubble.is-say::before,
-.cce-bubble.is-shout::before,
-.cce-bubble.is-say::after,
-.cce-bubble.is-shout::after {
+.cce-bubble.is-say::after {
   content: '';
   position: absolute;
-  left: 1.6cqw;
+  left: clamp(1.4cqw, var(--cce-tail, 20%), calc(100% - 2.2cqw));
+  margin-left: -0.62cqw;
   width: 0;
   height: 0;
   border: 0.62cqw solid transparent;
   border-bottom: 0;
 }
-.cce-bubble.is-say::before,
-.cce-bubble.is-shout::before {
-  bottom: -0.62cqw;
-  border-top: 0.75cqw solid var(--cce-ink);
-}
-.cce-bubble.is-say::after,
-.cce-bubble.is-shout::after {
-  bottom: -0.3cqw;
-  border-top: 0.75cqw solid #fff;
-}
-.cce-bubble.is-shout {
-  border-width: 0.3cqw;
-  font-weight: 800;
-  background: #fff1d3;
-  border-radius: 0.9cqw;
-}
-.cce-bubble.is-shout::after { border-top-color: #fff1d3; }
-.cce-bubble.is-shout p { font-size: 1.15em; }
-/* A whisper is a dotted balloon; a thought is a cloud with a trail of bubbles
-   instead of a tail. */
-.cce-bubble.is-whisper { border-style: dashed; background: #f6f8fd; font-style: italic; }
-.cce-bubble.is-think {
-  border-radius: 1.8cqw;
-  background: #f8f4ff;
-}
+.cce-bubble.is-say::before { bottom: -0.68cqw; border-top: 0.8cqw solid var(--cce-ink); }
+.cce-bubble.is-say::after { bottom: -0.34cqw; border-top: 0.8cqw solid #fff; }
+
+.cce-bubble.is-think { border-radius: 1.9cqw; }
 .cce-bubble.is-think::before,
 .cce-bubble.is-think::after {
   content: '';
   position: absolute;
-  left: 1.8cqw;
+  left: clamp(1.4cqw, var(--cce-tail, 20%), calc(100% - 2.2cqw));
   border-radius: 50%;
-  background: #f8f4ff;
-  border: 0.18cqw solid var(--cce-ink);
+  background: #fff;
+  border: 0.2cqw solid var(--cce-ink);
 }
-.cce-bubble.is-think::before { bottom: -0.9cqw; width: 0.9cqw; height: 0.9cqw; }
-.cce-bubble.is-think::after { bottom: -1.9cqw; left: 1.3cqw; width: 0.55cqw; height: 0.55cqw; }
+.cce-bubble.is-think::before { bottom: -1cqw; margin-left: -0.5cqw; width: 1cqw; height: 1cqw; }
+.cce-bubble.is-think::after { bottom: -2.1cqw; margin-left: -0.3cqw; width: 0.6cqw; height: 0.6cqw; }
+
 @keyframes cce-bubble-in {
   from { transform: translateY(0.6cqw) scale(0.95); opacity: 0; }
   to { transform: none; opacity: 1; }
