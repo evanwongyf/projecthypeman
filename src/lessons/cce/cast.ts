@@ -27,8 +27,8 @@ export const CAST: Record<CastId, Person> = {
   nadia: { id: 'nadia', name: 'Nadia', who: 'Confident, decisive, dislikes being wrong in public.', skin: '#8d5a3a', hair: '#15100c', hair2: '#2c1f16', style: 'curls', top: '#a56ae0', top2: '#7a44b8' },
   ben: { id: 'ben', name: 'Ben', who: 'Goes along with things. Would rather nobody noticed him.', skin: '#f3d9bd', hair: '#c88b3f', hair2: '#e0a85c', style: 'short', top: '#5ec0d8', top2: '#3a95ae' },
   priya: { id: 'priya', name: 'Priya', who: 'Careful with money, careful with people.', skin: '#c9855a', hair: '#1a120c', hair2: '#33241a', style: 'ponytail', top: '#e86a9a', top2: '#c04474' },
-  teacher: { id: 'teacher', name: 'Ms Lim', who: 'The adult. Fair, busy, will act if told.', skin: '#edc39a', hair: '#211812', hair2: '#3a2a1e', style: 'bun', top: '#5f6c84', top2: '#424d61', adult: true },
-  auntie: { id: 'auntie', name: 'Auntie Rose', who: 'Runs the drinks stall. Sees the whole canteen.', skin: '#d79a68', hair: '#6b6b6b', hair2: '#8f8f8f', style: 'bun', top: '#d8734f', top2: '#ab5338', adult: true },
+  teacher: { id: 'teacher', name: 'Ms Lim', who: 'The adult. Fair, busy, will act if told.', skin: '#edc39a', hair: '#211812', hair2: '#3a2a1e', style: 'bun', top: '#5b57a8', top2: '#403c82', adult: true },
+  auntie: { id: 'auntie', name: 'Auntie Rose', who: 'Runs the drinks stall. Sees the whole canteen.', skin: '#d79a68', hair: '#8a7f9e', hair2: '#aba0bd', style: 'bun', top: '#d8734f', top2: '#ab5338', adult: true },
 }
 
 export const personOf = (id: CastId) => CAST[id]

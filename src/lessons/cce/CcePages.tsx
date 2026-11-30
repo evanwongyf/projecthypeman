@@ -164,6 +164,9 @@ export function CcePages({ rest }: { rest: string[] }) {
   // These pages are always drawn in the cartoon set, so they load its faces
   // themselves rather than relying on whichever page was visited first.
   useLessonFonts('cartoon')
+  // The episodes are drawn with cartoon art but typeset in the arcade pairing,
+  // so both sets' faces are needed.
+  useLessonFonts('retro')
   const [topicId, lessonId] = rest
   if (!topicId) return <CceTopics />
   const topic = topicOf(topicId)

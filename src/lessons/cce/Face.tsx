@@ -25,23 +25,48 @@ type Look = {
   marks?: ('tear' | 'sweat' | 'blush' | 'anger' | 'shine' | 'shade')[]
   /** Head tilt in degrees; small amounts read as mood. */
   head?: number
+  /** How the arms hang, when the figure is drawn full length. */
+  arms?: ArmPose
+}
+
+/**
+ * Arms are two mirrored strokes from the shoulder. A pose is how far they
+ * drop and where the hands end up, which is enough to read across a room:
+ * held in and low when someone has made themselves small, further out and
+ * higher when they are sure of themselves.
+ */
+type ArmPose = 'rest' | 'tight' | 'open' | 'down'
+
+const ARMS: Record<ArmPose, { cx: number; cy: number; ex: number; ey: number }> = {
+  rest: { cx: 14, cy: 14, ex: 14, ey: 134 },
+  tight: { cx: 9, cy: 13, ex: 18, ey: 129 },
+  open: { cx: 19, cy: 11, ex: 9, ey: 127 },
+  down: { cx: 11, cy: 17, ex: 16, ey: 141 },
+}
+
+/** The left arm of a pose, and its mirror, as a path and a hand position. */
+function armPaths(a: (typeof ARMS)[ArmPose]) {
+  return [
+    { d: `M30 104Q${30 - a.cx} ${104 + a.cy} ${a.ex} ${a.ey}`, hx: a.ex, hy: a.ey },
+    { d: `M70 104Q${70 + a.cx} ${104 + a.cy} ${100 - a.ex} ${a.ey}`, hx: 100 - a.ex, hy: a.ey },
+  ]
 }
 
 const LOOKS: Record<Emotion, Look> = {
-  calm: { brow: 34, tilt: 0, eye: 'open', mouth: 'M38 70q12 7 24 0' },
-  happy: { brow: 31, tilt: -3, eye: 'closed', mouth: 'M34 66q16 16 32 0', marks: ['blush', 'shine'] },
-  proud: { brow: 30, tilt: -6, eye: 'narrow', mouth: 'M36 67q14 11 28 -1', marks: ['shine'], head: -4 },
-  worried: { brow: 32, tilt: 10, eye: 'open', mouth: 'M38 72q12 -5 24 1', marks: ['sweat'] },
-  sad: { brow: 33, tilt: 14, eye: 'down', mouth: 'M38 74q12 -8 24 0', marks: ['tear'], head: 5 },
-  hurt: { brow: 32, tilt: 16, eye: 'squeezed', mouth: 'M38 75q12 -10 24 1', marks: ['tear', 'blush'], head: 7 },
-  angry: { brow: 36, tilt: -18, eye: 'narrow', mouth: 'M37 74q13 -7 26 0', marks: ['anger'] },
-  ashamed: { brow: 34, tilt: 12, eye: 'down', mouth: 'M40 73q10 -3 20 0', marks: ['blush', 'shade'], head: 9 },
-  surprised: { brow: 25, tilt: 0, eye: 'wide', mouth: 'M50 71a7 8 0 1 0 0.1 0' },
-  relieved: { brow: 33, tilt: 4, eye: 'closed', mouth: 'M38 68q12 9 24 0', marks: ['sweat'] },
-  thinking: { brow: 31, tilt: -8, eye: 'up', mouth: 'M40 71q10 2 20 -2', head: -6 },
-  determined: { brow: 35, tilt: -12, eye: 'narrow', mouth: 'M37 70h26' },
-  smug: { brow: 30, tilt: -10, eye: 'narrow', mouth: 'M38 68q12 10 24 -3', head: -5 },
-  scared: { brow: 27, tilt: 14, eye: 'wide', mouth: 'M42 72q8 9 16 0q-8 5 -16 0', marks: ['sweat'] },
+  calm: { brow: 34, tilt: 0, eye: 'open', mouth: 'M38 70q12 7 24 0', arms: 'rest' },
+  happy: { brow: 31, tilt: -3, eye: 'closed', mouth: 'M34 66q16 16 32 0', marks: ['blush', 'shine'], arms: 'open' },
+  proud: { brow: 30, tilt: -6, eye: 'narrow', mouth: 'M36 67q14 11 28 -1', marks: ['shine'], head: -4, arms: 'open' },
+  worried: { brow: 32, tilt: 10, eye: 'open', mouth: 'M38 72q12 -5 24 1', marks: ['sweat'], arms: 'tight' },
+  sad: { brow: 33, tilt: 14, eye: 'down', mouth: 'M38 74q12 -8 24 0', marks: ['tear'], head: 5, arms: 'down' },
+  hurt: { brow: 32, tilt: 16, eye: 'squeezed', mouth: 'M38 75q12 -10 24 1', marks: ['tear', 'blush'], head: 7, arms: 'tight' },
+  angry: { brow: 36, tilt: -18, eye: 'narrow', mouth: 'M37 74q13 -7 26 0', marks: ['anger'], arms: 'open' },
+  ashamed: { brow: 34, tilt: 12, eye: 'down', mouth: 'M40 73q10 -3 20 0', marks: ['blush', 'shade'], head: 9, arms: 'tight' },
+  surprised: { brow: 25, tilt: 0, eye: 'wide', mouth: 'M50 71a7 8 0 1 0 0.1 0', arms: 'open' },
+  relieved: { brow: 33, tilt: 4, eye: 'closed', mouth: 'M38 68q12 9 24 0', marks: ['sweat'], arms: 'rest' },
+  thinking: { brow: 31, tilt: -8, eye: 'up', mouth: 'M40 71q10 2 20 -2', head: -6, arms: 'tight' },
+  determined: { brow: 35, tilt: -12, eye: 'narrow', mouth: 'M37 70h26', arms: 'open' },
+  smug: { brow: 30, tilt: -10, eye: 'narrow', mouth: 'M38 68q12 10 24 -3', head: -5, arms: 'open' },
+  scared: { brow: 27, tilt: 14, eye: 'wide', mouth: 'M42 72q8 9 16 0q-8 5 -16 0', marks: ['sweat'], arms: 'tight' },
 }
 
 function Eye({ x, kind }: { x: number; kind: Look['eye'] }) {
@@ -153,6 +178,7 @@ export const Face = memo(function Face({
   const p = CAST[who]
   const look = LOOKS[emotion]
   const marks = look.marks ?? []
+  const arm = ARMS[look.arms ?? 'rest']
   const h = full ? 150 : 118
   return (
     <svg
@@ -171,9 +197,24 @@ export const Face = memo(function Face({
         {/* sides only, so there is no line across the jaw or the collar */}
         <path d="M41 80v6c0 6-2 10-6 13M59 80v6c0 6 2 10 6 13" fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
       </g>
-      {/* shoulders */}
+      {/* arms, drawn before the torso so the shoulder joint is covered by it.
+          Each arm is one stroke laid twice, ink under sleeve, which keeps the
+          outline an even weight around a curve. The emotion decides the pose:
+          arms held in when someone is small, out when they are not. */}
+      {full && (
+        <g>
+          {armPaths(arm).map((a, i) => (
+            <g key={i}>
+              <path d={a.d} fill="none" stroke={INK} strokeWidth={16} strokeLinecap="round" />
+              <path d={a.d} fill="none" stroke={p.top} strokeWidth={11} strokeLinecap="round" />
+              <circle cx={a.hx} cy={a.hy} r={6.6} fill={p.skin} stroke={INK} strokeWidth={2.4} />
+            </g>
+          ))}
+        </g>
+      )}
+      {/* torso */}
       <path
-        d={full ? `M50 96c24 0 38 16 41 54H9c3-38 17-54 41-54z` : `M50 96c22 0 34 10 38 26H12c4-16 16-26 38-26z`}
+        d={full ? `M50 96c15 0 24 10 25 26l3 28H22l3-28c1-16 10-26 25-26z` : `M50 96c22 0 34 10 38 26H12c4-16 16-26 38-26z`}
         fill={p.top}
         stroke={INK}
         strokeWidth={2.6}

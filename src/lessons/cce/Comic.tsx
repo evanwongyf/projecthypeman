@@ -86,9 +86,40 @@ export const ComicPanel = memo(function ComicPanel({
   )
 })
 
+/** Which row each panel lands on, laying them out left to right as the grid
+    does, and from that a row template where unread rows are shorter. */
+function rowTemplate(panels: Panel[], cols: number, shown: number) {
+  if (panels.some((p) => p.tall)) return undefined
+  const rowOf: number[] = []
+  let row = 0
+  let col = 0
+  for (const p of panels) {
+    const w = p.span === 2 ? cols : 1
+    if (col + w > cols) {
+      row += 1
+      col = 0
+    }
+    rowOf.push(row)
+    col += w
+    if (col >= cols) {
+      row += 1
+      col = 0
+    }
+  }
+  const rows = Math.max(...rowOf) + 1
+  if (rows < 2) return undefined
+  const live = new Set(rowOf.filter((_, i) => i < shown))
+  return [...Array(rows)].map((_, r) => (live.has(r) ? '1fr' : '0.5fr')).join(' ')
+}
+
 export function ComicPage({ panels, shown }: { panels: Panel[]; shown: number }) {
+  const cols = panels.length === 1 ? 1 : 2
+  // Rows still to come are drawn half height, so the frames being read get
+  // the space instead of the page sitting half empty. A beat with a panel
+  // two rows tall keeps even rows, because then a row is not a unit.
+  const template = rowTemplate(panels, cols, shown)
   return (
-    <div className={`cce-page cols-${panels.length === 1 ? 1 : 2}`}>
+    <div className={`cce-page cols-${cols}`} style={template ? { gridTemplateRows: template } : undefined}>
       {panels.map((p, i) => (
         <ComicPanel key={i} panel={p} state={i < shown - 1 ? 'past' : i === shown - 1 ? 'live' : 'next'} />
       ))}

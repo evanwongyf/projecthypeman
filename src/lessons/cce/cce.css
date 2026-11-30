@@ -13,7 +13,7 @@
 
 .cce-root {
   --cce-ink: #15213b;
-  --cce-ink-soft: #4a5573;
+  --cce-ink-soft: #8a4524;
   --cce-paper: #fffaf0;
   --cce-paper-2: #fdf2de;
   --cce-rose: #e8653f;
@@ -23,10 +23,11 @@
   --cce-sky: #4f8ae0;
   --cce-gain: #1f7a62;
   --cce-cost: #bd3f31;
-  /* Neue: Inter for everything that is read as a sentence, IBM Plex Mono for
-     the labels stamped on it — kickers, counters, the lettered corners. */
-  --cce-text: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --cce-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  /* The retro pairing, on cartoon art: the arcade face for anything stamped
+     on the page — kickers, counters, the lettered corners — and the rounded
+     pixel face for everything read as a sentence. */
+  --cce-text: 'Lx Digits', 'Pixelify Sans', ui-rounded, system-ui, sans-serif;
+  --cce-mono: 'Lx Minus', 'Press Start 2P', ui-monospace, monospace;
 }
 
 /* The halftone screen is two layers: a dot grid for the print feel and a warm
@@ -88,11 +89,16 @@
 .phase-ledger .cce-top .cce-panel { box-shadow: none; border-width: 0.2cqw; }
 /* The consequence frame is the exception: it is the thing being read. */
 .phase-cons .cce-bottom :is(.cce-caption, .cce-bubbles, .cce-pov, .cce-name, .cce-sfx) { display: revert; }
+/* No words are drawn in the strip, so nothing there has to make room. */
+.phase-choice .cce-top .cce-figure,
+.phase-cons .cce-top .cce-figure,
+.phase-ripple .cce-top .cce-figure,
+.phase-ledger .cce-top .cce-figure { max-height: none; }
 
 .phase-choice .cce-top,
 .phase-cons .cce-top,
 .phase-ripple .cce-top,
-.phase-ledger .cce-top { flex: 0 0 23%; opacity: 0.75; }
+.phase-ledger .cce-top { flex: 0 0 28%; opacity: 0.8; }
 .phase-choice .cce-bottom,
 .phase-cons .cce-bottom,
 .phase-ripple .cce-bottom,
@@ -106,6 +112,7 @@
   height: 100%;
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 1fr;
+  grid-template-rows: 1fr;
 }
 .cce-page.cols-1 { grid-template-columns: 1fr; }
 
@@ -122,7 +129,9 @@
 .cce-panel.is-wide { grid-column: span 2; }
 .cce-panel.is-tall { grid-row: span 2; }
 .cce-panel.is-live { animation: cce-pop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1); }
-.cce-panel.is-past { filter: grayscale(1) contrast(0.95); opacity: 0.5; }
+/* A frame already read stays in colour and goes warm and quiet, rather than
+   grey, so the page never loses its palette. */
+.cce-panel.is-past { filter: sepia(0.45) saturate(1.1) brightness(1.06); opacity: 0.6; }
 /* A frame still to come is an empty ruled box on the paper, so the shape of
    the page is visible from the start. */
 .cce-panel.is-next {
@@ -164,7 +173,7 @@
    out of its panel however tall it is set. */
 .cce-figure-art { flex: 1 1 auto; min-height: 0; display: flex; }
 .cce-figure-art svg { height: 100%; width: auto; }
-.cce-figure.is-back { opacity: 0.55; filter: saturate(0.6); }
+.cce-figure.is-back { opacity: 0.7; filter: saturate(0.8) brightness(1.04); }
 @keyframes cce-rise {
   from { transform: translate(-50%, 8%); opacity: 0; }
   to { transform: translateX(-50%); opacity: 1; }
@@ -194,6 +203,12 @@
 
 /* The caption is a taped-on box in the top corner of the frame, the way a
    narration box sits in a printed strip. */
+/* Words own the top of the frame and figures own the bottom: a panel that
+   carries any makes its people shorter, so a balloon can never land on a
+   face however long the line is. */
+.cce-panel:has(.cce-words) .cce-figure { max-height: 54%; }
+.cce-panel:has(.cce-caption):has(.cce-bubble) .cce-figure { max-height: 44%; }
+
 /* Caption and bubbles share one overlay column from the top of the frame, so
    a two-line caption pushes the speech down instead of being written over. */
 .cce-words {
@@ -302,8 +317,6 @@
 }
 .cce-bubble.is-think::before { bottom: -0.9cqw; width: 0.9cqw; height: 0.9cqw; }
 .cce-bubble.is-think::after { bottom: -1.9cqw; left: 1.3cqw; width: 0.55cqw; height: 0.55cqw; }
-.cce-bubble.is-think p::before { content: '('; }
-.cce-bubble.is-think p::after { content: ')'; }
 @keyframes cce-bubble-in {
   from { transform: translateY(0.6cqw) scale(0.95); opacity: 0; }
   to { transform: none; opacity: 1; }
@@ -411,15 +424,15 @@
   display: flex;
   flex-direction: column;
   gap: 0.35cqw;
-  padding: 1cqw 0.9cqw 0.9cqw;
-  min-height: 8cqw;
+  padding: 1.1cqw 1cqw 1cqw;
+  min-height: 13cqw;
   text-align: left;
-  background: #fffdf7;
+  background: color-mix(in srgb, var(--cce-tone) 13%, #fffdf7);
   border: 0.26cqw solid var(--cce-ink);
   border-top-width: 0.9cqw;
   border-top-color: var(--cce-tone, var(--cce-sky));
   border-radius: 0.8cqw;
-  box-shadow: 0.22cqw 0.34cqw 0 rgb(21 33 59 / 0.38);
+  box-shadow: 0.22cqw 0.34cqw 0 var(--cce-ink);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
 }
@@ -438,15 +451,16 @@
   width: 1.9cqw;
   height: 1.9cqw;
   border-radius: 50%;
-  background: var(--cce-ink);
-  color: #fff;
-  font-size: 0.85em;
+  background: var(--cce-tone);
+  color: var(--cce-ink);
+  border: 0.18cqw solid var(--cce-ink);
+  font-size: 0.72em;
   font-weight: 900;
 }
 .cce-option b { font-size: 1.18em; line-height: 1.2; padding-right: 1.6cqw; }
-.cce-option span:not(.cce-option-key):not(.cce-option-tick) { font-size: 0.92em; color: var(--cce-ink-soft); line-height: 1.3; }
-.cce-option:hover { transform: translateY(-0.25cqw); box-shadow: 0.22cqw 0.6cqw 0 rgb(21 33 59 / 0.38); background: #fff; }
-.cce-option:active { transform: translateY(0.1cqw); box-shadow: 0.22cqw 0.12cqw 0 rgb(21 33 59 / 0.38); }
+.cce-option span:not(.cce-option-key):not(.cce-option-tick) { font-size: 0.92em; color: var(--cce-ink); opacity: 0.85; line-height: 1.35; }
+.cce-option:hover { transform: translateY(-0.25cqw); box-shadow: 0.22cqw 0.6cqw 0 var(--cce-ink); background: color-mix(in srgb, var(--cce-tone) 22%, #fffdf7); }
+.cce-option:active { transform: translateY(0.1cqw); box-shadow: 0.22cqw 0.12cqw 0 var(--cce-ink); }
 
 /* ---------- consequence, ripple, ledger ---------- */
 
@@ -474,14 +488,18 @@
   min-height: 0;
   gap: 0.4cqw;
   padding: 0.8cqw 0.7cqw;
-  background: #fffdf7;
+  background: color-mix(in srgb, var(--cce-tone, #4f8ae0) 14%, #fffdf7);
   border: 0.24cqw solid var(--cce-ink);
   border-radius: 0.8cqw;
-  box-shadow: 0.2cqw 0.3cqw 0 rgb(21 33 59 / 0.32);
+  box-shadow: 0.2cqw 0.3cqw 0 var(--cce-ink);
   text-align: center;
   animation: cce-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 .cce-ripple-one svg { flex: 0 1 auto; min-height: 0; }
+.cce-ripple-one:nth-child(1) { --cce-tone: #e8653f; }
+.cce-ripple-one:nth-child(2) { --cce-tone: #4f8ae0; }
+.cce-ripple-one:nth-child(3) { --cce-tone: #3fae8f; }
+.cce-ripple-one:nth-child(4) { --cce-tone: #a56ae0; }
 .cce-ripple-one b {
   flex: 0 0 auto;
   padding: 0.1cqw 0.7cqw;
@@ -511,11 +529,12 @@
   align-items: center;
   gap: 0.5cqw;
   margin: 0;
-  padding: 0.45cqw 0.9cqw;
+  padding: 0.55cqw 0.9cqw;
   border-bottom: 0.24cqw solid var(--cce-ink);
-  font-size: 1.05em;
+  font-family: var(--cce-mono);
+  font-size: 0.78em;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 .cce-ledger-sign {
   display: grid;
@@ -729,7 +748,7 @@
   box-shadow: 0.24cqw 0.66cqw 0 rgb(21 33 59 / 0.45);
 }
 .cce-option.is-chosen span:not(.cce-option-key):not(.cce-option-tick) { color: #6b4e0c; }
-.cce-option.is-passed { opacity: 0.45; filter: grayscale(0.7); }
+.cce-option.is-passed { opacity: 0.5; filter: saturate(0.85); }
 .cce-option:disabled { cursor: default; }
 .cce-option-tick {
   font-family: var(--cce-mono);
