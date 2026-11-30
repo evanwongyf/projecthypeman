@@ -1,21 +1,42 @@
 /* Character and citizenship episodes: the comic page, its panels and the
-   choice, consequence and debrief screens. Everything sizes in container
-   units against the 16:9 stage, so a panel reads the same on a laptop and on
-   a classroom projector. */
+   choice, consequence and debrief screens.
+
+   The stage is a printed comic page, not a console: cream paper, a halftone
+   dot screen over it, heavy ink rules and hard offset shadows. It is the same
+   in light and dark app modes, exactly like the maths slides, because it is
+   projected to a class and the room's light decides how it reads, not the
+   teacher's theme. Nothing on the paper is white type: every word on the stage
+   is ink on something light, or light on a solid ink block.
+
+   Everything sizes in container units against the 16:9 stage, so a panel reads
+   the same on a laptop and on a classroom projector. */
 
 .cce-root {
   --cce-ink: #15213b;
+  --cce-ink-soft: #4a5573;
   --cce-paper: #fffaf0;
+  --cce-paper-2: #fdf2de;
   --cce-rose: #e8653f;
   --cce-gold: #f2b53f;
   --cce-teal: #3fae8f;
   --cce-violet: #a56ae0;
   --cce-sky: #4f8ae0;
+  --cce-gain: #1f7a62;
+  --cce-cost: #bd3f31;
 }
 
-.cce-stage {
-  background: #0f1526;
+/* The halftone screen is two layers: a dot grid for the print feel and a warm
+   wash so the paper is not flat. `.lx-stage` also sets a background, so this
+   carries both classes to win without !important. */
+.lx-stage.cce-stage {
+  background-color: #fdf4e4;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgb(21 33 59 / 0.055) 26%, transparent 27%),
+    linear-gradient(165deg, #fffbf3 0%, #fdf3e1 52%, #f7e7cd 100%);
+  background-size: 1.3cqw 1.3cqw, 100% 100%;
+  color: var(--cce-ink);
   font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.012em;
 }
 
 .cce-view {
@@ -64,15 +85,14 @@
 /* The consequence frame is the exception: it is the thing being read. */
 .phase-cons .cce-bottom :is(.cce-caption, .cce-bubbles, .cce-pov, .cce-name, .cce-sfx) { display: revert; }
 
-/* With a choice or a consequence open, the page shrinks to a strip above it. */
 .phase-choice .cce-top,
 .phase-cons .cce-top,
 .phase-ripple .cce-top,
-.phase-ledger .cce-top { flex: 0 0 26%; opacity: 0.8; }
+.phase-ledger .cce-top { flex: 0 0 23%; opacity: 0.75; }
 .phase-choice .cce-bottom,
 .phase-cons .cce-bottom,
 .phase-ripple .cce-bottom,
-.phase-ledger .cce-bottom { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0.6cqw; }
+.phase-ledger .cce-bottom { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0.7cqw; }
 
 /* ---------- the page of panels ---------- */
 
@@ -90,19 +110,21 @@
   overflow: hidden;
   margin: 0;
   border: 0.3cqw solid var(--cce-ink);
-  border-radius: 0.6cqw;
+  border-radius: 0.7cqw;
   background: #fff;
-  box-shadow: 0 0.3cqw 0 rgb(21 33 59 / 0.35);
+  box-shadow: 0.25cqw 0.35cqw 0 rgb(21 33 59 / 0.4);
   transition: filter 0.35s, opacity 0.35s, transform 0.35s;
 }
 .cce-panel.is-wide { grid-column: span 2; }
 .cce-panel.is-tall { grid-row: span 2; }
 .cce-panel.is-live { animation: cce-pop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1); }
-.cce-panel.is-past { filter: grayscale(1) contrast(0.95); opacity: 0.55; }
+.cce-panel.is-past { filter: grayscale(1) contrast(0.95); opacity: 0.5; }
+/* A frame still to come is an empty ruled box on the paper, so the shape of
+   the page is visible from the start. */
 .cce-panel.is-next {
   border-style: dashed;
-  border-color: rgb(255 255 255 / 0.3);
-  background: rgb(255 255 255 / 0.04);
+  border-color: rgb(21 33 59 / 0.3);
+  background: rgb(21 33 59 / 0.035);
   box-shadow: none;
 }
 .cce-panel-ghost { display: block; height: 100%; }
@@ -152,75 +174,129 @@
 }
 .cce-name {
   flex: 0 0 auto;
-  padding: 0.1cqw 0.5cqw;
+  padding: 0.12cqw 0.6cqw;
   border-radius: 1cqw;
-  background: rgb(21 33 59 / 0.82);
+  background: var(--cce-ink);
   color: #fff;
   font-size: 0.85em;
   font-weight: 700;
   letter-spacing: 0.02em;
+  box-shadow: 0 0.12cqw 0 rgb(0 0 0 / 0.3);
 }
 
 .cce-prop { position: absolute; transform: translate(-50%, -50%); }
 
 /* ---------- words in a panel ---------- */
 
-.cce-caption {
-  color: var(--cce-ink);
+/* The caption is a taped-on box in the top corner of the frame, the way a
+   narration box sits in a printed strip. */
+/* Caption and bubbles share one overlay column from the top of the frame, so
+   a two-line caption pushes the speech down instead of being written over. */
+.cce-words {
   position: absolute;
   top: 0.6cqw;
   left: 0.6cqw;
   right: 0.6cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7cqw;
+  pointer-events: none;
+}
+
+.cce-caption {
+  color: var(--cce-ink);
   margin: 0;
-  padding: 0.45cqw 0.7cqw;
-  background: #fffdf4;
-  border: 0.18cqw solid var(--cce-ink);
-  border-radius: 0.3cqw;
+  padding: 0.45cqw 0.75cqw 0.45cqw 1.1cqw;
+  background: linear-gradient(#fffdf6, #fdf6e6);
+  border: 0.2cqw solid var(--cce-ink);
+  border-left-width: 0.7cqw;
+  border-radius: 0.35cqw;
   font-size: 0.95em;
   font-weight: 600;
   line-height: 1.25;
-  box-shadow: 0.2cqw 0.2cqw 0 rgb(21 33 59 / 0.25);
+  box-shadow: 0.2cqw 0.25cqw 0 rgb(21 33 59 / 0.28);
 }
 
 .cce-bubbles {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 8%;
+  padding: 0 3%;
   display: flex;
   flex-direction: column;
-  gap: 0.4cqw;
+  gap: 0.7cqw;
   align-items: flex-start;
 }
-.cce-panel:has(.cce-caption) .cce-bubbles { top: 24%; }
+
+/* A bubble is a rounded balloon with a real tail: the ink triangle is drawn
+   first and the paper one sits a hair above it, so the tail is outlined on
+   both sides and open into the balloon, like an inked speech balloon. */
 .cce-bubble {
   color: var(--cce-ink);
   position: relative;
-  max-width: 62%;
-  padding: 0.45cqw 0.8cqw;
+  max-width: 64%;
+  padding: 0.5cqw 0.9cqw 0.55cqw;
   background: #fff;
-  border: 0.2cqw solid var(--cce-ink);
-  border-radius: 1cqw;
-  box-shadow: 0.2cqw 0.2cqw 0 rgb(21 33 59 / 0.3);
+  border: 0.22cqw solid var(--cce-ink);
+  border-radius: 1.3cqw;
+  box-shadow: 0.22cqw 0.28cqw 0 rgb(21 33 59 / 0.32);
   animation: cce-bubble-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
-.cce-bubble p { margin: 0; font-size: 1em; line-height: 1.25; }
+.cce-bubble p { margin: 0; font-size: 1em; line-height: 1.3; }
+.cce-bubble-who {
+  display: block;
+  margin-bottom: 0.1cqw;
+  font-size: 0.7em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cce-ink-soft);
+}
+.cce-bubble.is-say::before,
+.cce-bubble.is-shout::before,
 .cce-bubble.is-say::after,
 .cce-bubble.is-shout::after {
   content: '';
   position: absolute;
-  left: 1.4cqw;
-  bottom: -0.9cqw;
+  left: 1.6cqw;
   width: 0;
   height: 0;
-  border: 0.5cqw solid transparent;
-  border-top-color: var(--cce-ink);
+  border: 0.62cqw solid transparent;
+  border-bottom: 0;
 }
-.cce-bubble-who { display: block; font-size: 0.72em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
-.cce-bubble.is-shout { border-width: 0.3cqw; font-weight: 800; background: #fff2d9; }
+.cce-bubble.is-say::before,
+.cce-bubble.is-shout::before {
+  bottom: -0.62cqw;
+  border-top: 0.75cqw solid var(--cce-ink);
+}
+.cce-bubble.is-say::after,
+.cce-bubble.is-shout::after {
+  bottom: -0.3cqw;
+  border-top: 0.75cqw solid #fff;
+}
+.cce-bubble.is-shout {
+  border-width: 0.3cqw;
+  font-weight: 800;
+  background: #fff1d3;
+  border-radius: 0.9cqw;
+}
+.cce-bubble.is-shout::after { border-top-color: #fff1d3; }
 .cce-bubble.is-shout p { font-size: 1.15em; }
-.cce-bubble.is-whisper { border-style: dashed; background: #f4f6fb; font-style: italic; }
-.cce-bubble.is-think { border-radius: 1.4cqw; border-style: dotted; background: #f7f3ff; }
+/* A whisper is a dotted balloon; a thought is a cloud with a trail of bubbles
+   instead of a tail. */
+.cce-bubble.is-whisper { border-style: dashed; background: #f6f8fd; font-style: italic; }
+.cce-bubble.is-think {
+  border-radius: 1.8cqw;
+  background: #f8f4ff;
+}
+.cce-bubble.is-think::before,
+.cce-bubble.is-think::after {
+  content: '';
+  position: absolute;
+  left: 1.8cqw;
+  border-radius: 50%;
+  background: #f8f4ff;
+  border: 0.18cqw solid var(--cce-ink);
+}
+.cce-bubble.is-think::before { bottom: -0.9cqw; width: 0.9cqw; height: 0.9cqw; }
+.cce-bubble.is-think::after { bottom: -1.9cqw; left: 1.3cqw; width: 0.55cqw; height: 0.55cqw; }
 .cce-bubble.is-think p::before { content: '('; }
 .cce-bubble.is-think p::after { content: ')'; }
 @keyframes cce-bubble-in {
@@ -252,133 +328,301 @@
   display: flex;
   align-items: center;
   gap: 0.3cqw;
-  padding: 0.15cqw 0.5cqw 0.15cqw 0.2cqw;
-  background: rgb(255 255 255 / 0.92);
-  border: 0.16cqw solid var(--cce-ink);
+  padding: 0.15cqw 0.6cqw 0.15cqw 0.2cqw;
+  background: #fff;
+  color: var(--cce-ink);
+  border: 0.18cqw solid var(--cce-ink);
   border-radius: 1cqw;
   font-size: 0.78em;
   font-weight: 700;
+  box-shadow: 0.12cqw 0.16cqw 0 rgb(21 33 59 / 0.3);
+}
+
+/* ---------- headings on the paper ---------- */
+
+/* Every screen below the strip is titled the same way: an ink block with the
+   words knocked out of it, which is the only place light type appears. */
+.cce-strip-head {
+  margin: 0;
+  align-self: flex-start;
+  padding: 0.3cqw 0.9cqw;
+  background: var(--cce-ink);
+  color: #fff;
+  border-radius: 0.4cqw;
+  font-size: 0.92em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0.16cqw 0.2cqw 0 rgb(21 33 59 / 0.3);
 }
 
 /* ---------- choice ---------- */
 
-.cce-choice { display: flex; flex-direction: column; gap: 0.7cqw; height: 100%; }
-.cce-choice-head { display: flex; align-items: center; gap: 0.8cqw; color: #fff; }
-.cce-choice-head h3 { margin: 0.1cqw 0; font-size: 1.6em; line-height: 1.15; }
-.cce-choice-kicker { margin: 0; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.1em; color: #ffd98a; }
-.cce-choice-note { margin: 0; font-size: 0.85em; opacity: 0.85; }
+.cce-choice { display: flex; flex-direction: column; gap: 0.8cqw; height: 100%; min-height: 0; }
+.cce-choice-head {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  flex: 0 0 auto;
+  padding: 0.5cqw 1cqw 0.6cqw;
+  color: var(--cce-ink);
+  background: linear-gradient(#fffdf7, #fdf4e2);
+  border: 0.26cqw solid var(--cce-ink);
+  border-radius: 0.8cqw;
+  box-shadow: 0.22cqw 0.3cqw 0 rgb(21 33 59 / 0.32);
+}
+.cce-choice-head h3 { margin: 0.15cqw 0; font-size: 1.7em; line-height: 1.12; font-weight: 800; }
+.cce-choice-kicker {
+  display: inline-block;
+  margin: 0;
+  padding: 0.12cqw 0.6cqw;
+  background: var(--cce-ink);
+  color: #ffd23f;
+  border-radius: 0.3cqw;
+  font-size: 0.78em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.cce-choice-note { margin: 0.15cqw 0 0; font-size: 0.88em; color: var(--cce-ink-soft); font-weight: 600; }
+
 .cce-options {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20%, 1fr));
-  gap: 0.7cqw;
-  align-content: start;
+  grid-auto-rows: minmax(0, auto);
+  align-content: center;
+  gap: 0.8cqw;
+  flex: 1 1 auto;
+  min-height: 0;
 }
+/* Each card is a tabbed slip of paper with a lettered corner, and the four
+   accents run rose, sky, teal, violet so the options are told apart at a
+   glance from the back of a room. */
 .cce-option {
+  position: relative;
   color: var(--cce-ink);
   display: flex;
   flex-direction: column;
-  gap: 0.3cqw;
-  padding: 0.9cqw;
-  min-height: 7cqw;
+  gap: 0.35cqw;
+  padding: 1cqw 0.9cqw 0.9cqw;
+  min-height: 8cqw;
   text-align: left;
-  background: #fffaf0;
-  border: 0.25cqw solid var(--cce-ink);
-  border-radius: 0.7cqw;
-  box-shadow: 0 0.3cqw 0 rgb(0 0 0 / 0.4);
+  background: #fffdf7;
+  border: 0.26cqw solid var(--cce-ink);
+  border-top-width: 0.9cqw;
+  border-top-color: var(--cce-tone, var(--cce-sky));
+  border-radius: 0.8cqw;
+  box-shadow: 0.22cqw 0.34cqw 0 rgb(21 33 59 / 0.38);
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
 }
-.cce-option b { font-size: 1.15em; line-height: 1.2; }
-.cce-option span { font-size: 0.9em; opacity: 0.85; line-height: 1.25; }
-.cce-option:hover { transform: translateY(-0.2cqw); box-shadow: 0 0.5cqw 0 rgb(0 0 0 / 0.4); background: #fff; }
-.cce-option:active { transform: translateY(0.1cqw); box-shadow: 0 0.1cqw 0 rgb(0 0 0 / 0.4); }
+.cce-option:nth-child(1) { --cce-tone: #e8653f; }
+.cce-option:nth-child(2) { --cce-tone: #4f8ae0; }
+.cce-option:nth-child(3) { --cce-tone: #3fae8f; }
+.cce-option:nth-child(4) { --cce-tone: #a56ae0; }
+.cce-option:nth-child(5) { --cce-tone: #f2b53f; }
+.cce-option-key {
+  position: absolute;
+  top: -0.75cqw;
+  right: 0.6cqw;
+  display: grid;
+  place-items: center;
+  width: 1.9cqw;
+  height: 1.9cqw;
+  border-radius: 50%;
+  background: var(--cce-ink);
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 900;
+}
+.cce-option b { font-size: 1.18em; line-height: 1.2; padding-right: 1.6cqw; }
+.cce-option span:not(.cce-option-key):not(.cce-option-tick) { font-size: 0.92em; color: var(--cce-ink-soft); line-height: 1.3; }
+.cce-option:hover { transform: translateY(-0.25cqw); box-shadow: 0.22cqw 0.6cqw 0 rgb(21 33 59 / 0.38); background: #fff; }
+.cce-option:active { transform: translateY(0.1cqw); box-shadow: 0.22cqw 0.12cqw 0 rgb(21 33 59 / 0.38); }
 
 /* ---------- consequence, ripple, ledger ---------- */
 
-.cce-strip-head {
-  margin: 0;
-  color: #fff;
-  font-size: 1em;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
 .cce-cons { flex: 1 1 auto; min-height: 0; display: flex; }
 .cce-cons .cce-panel { flex: 1 1 auto; }
-.cce-frame-count { margin: 0; color: #fff; opacity: 0.8; font-size: 0.82em; text-align: right; }
+.cce-frame-count {
+  margin: 0;
+  align-self: flex-end;
+  color: var(--cce-ink-soft);
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 
-.cce-ripple { display: flex; flex-direction: column; gap: 0.6cqw; height: 100%; }
-.cce-ripple-row { display: grid; grid-auto-flow: column; gap: 0.8cqw; flex: 1 1 auto; align-items: center; }
+.cce-ripple { display: flex; flex-direction: column; gap: 0.7cqw; height: 100%; min-height: 0; }
+.cce-ripple-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.9cqw; flex: 1 1 auto; min-height: 0; }
 .cce-ripple-one {
   color: var(--cce-ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  max-height: 100%;
-  gap: 0.2cqw;
-  padding: 0.7cqw;
-  background: #fffaf0;
-  border: 0.22cqw solid var(--cce-ink);
-  border-radius: 0.7cqw;
+  min-height: 0;
+  gap: 0.4cqw;
+  padding: 0.8cqw 0.7cqw;
+  background: #fffdf7;
+  border: 0.24cqw solid var(--cce-ink);
+  border-radius: 0.8cqw;
+  box-shadow: 0.2cqw 0.3cqw 0 rgb(21 33 59 / 0.32);
   text-align: center;
   animation: cce-pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
-.cce-ripple-one b { font-size: 1em; }
-.cce-ripple-one p { margin: 0; font-size: 0.88em; line-height: 1.25; }
+.cce-ripple-one svg { flex: 0 1 auto; min-height: 0; }
+.cce-ripple-one b {
+  flex: 0 0 auto;
+  padding: 0.1cqw 0.7cqw;
+  background: var(--cce-ink);
+  color: #fff;
+  border-radius: 1cqw;
+  font-size: 0.95em;
+}
+.cce-ripple-one p { margin: 0; font-size: 1.02em; line-height: 1.35; color: var(--cce-ink); }
 
-.cce-ledger { display: flex; flex-direction: column; gap: 0.6cqw; height: 100%; }
-.cce-ledger-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8cqw; flex: 1 1 auto; }
+.cce-ledger { display: flex; flex-direction: column; gap: 0.7cqw; height: 100%; min-height: 0; }
+.cce-ledger-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9cqw; flex: 1 1 auto; min-height: 0; }
 .cce-ledger-col {
   color: var(--cce-ink);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0.8cqw;
-  border: 0.22cqw solid var(--cce-ink);
-  border-radius: 0.7cqw;
-  background: #fffaf0;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 0;
+  border: 0.26cqw solid var(--cce-ink);
+  border-radius: 0.8cqw;
+  background: #fffdf7;
+  box-shadow: 0.22cqw 0.32cqw 0 rgb(21 33 59 / 0.32);
 }
-.cce-ledger-col b { display: block; margin-bottom: 0.3cqw; font-size: 1.05em; }
-.cce-ledger-col ul { margin: 0; padding-left: 1.2em; }
-.cce-ledger-col li { font-size: 0.95em; line-height: 1.35; }
-.cce-ledger-col.is-gain { background: #effaf2; }
-.cce-ledger-col.is-cost { background: #fdf0ee; }
+.cce-ledger-col b {
+  display: flex;
+  align-items: center;
+  gap: 0.5cqw;
+  margin: 0;
+  padding: 0.45cqw 0.9cqw;
+  border-bottom: 0.24cqw solid var(--cce-ink);
+  font-size: 1.05em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.cce-ledger-sign {
+  display: grid;
+  place-items: center;
+  width: 1.7cqw;
+  height: 1.7cqw;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 0.95em;
+  font-weight: 900;
+  line-height: 1;
+}
+.cce-ledger-col ul {
+  margin: 0;
+  padding: 0.7cqw 1.2cqw 0.7cqw 2.6cqw;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5cqw;
+  list-style: disc outside;
+}
+.cce-ledger-col li { font-size: 1.12em; line-height: 1.35; }
+.cce-ledger-col.is-gain { background: #f0faf4; }
+.cce-ledger-col.is-gain b { background: #d8f0e2; color: var(--cce-gain); }
+.cce-ledger-col.is-gain .cce-ledger-sign { background: var(--cce-gain); }
+.cce-ledger-col.is-gain li::marker { color: var(--cce-gain); }
+.cce-ledger-col.is-cost { background: #fdf1ef; }
+.cce-ledger-col.is-cost b { background: #fadbd6; color: var(--cce-cost); }
+.cce-ledger-col.is-cost .cce-ledger-sign { background: var(--cce-cost); }
+.cce-ledger-col.is-cost li::marker { color: var(--cce-cost); }
 
 /* ---------- summary and debrief ---------- */
 
 .cce-summary, .cce-debrief {
   flex: 1 1 auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.7cqw;
-  padding: 1.4cqw;
-  color: #fff;
+  gap: 0.8cqw;
+  padding: 1.2cqw;
+  color: var(--cce-ink);
 }
-.cce-summary h2 { margin: 0; font-size: 2.2em; }
-.cce-summary-list { display: flex; flex-direction: column; gap: 0.5cqw; flex: 1 1 auto; }
+.cce-summary h2 {
+  margin: 0;
+  align-self: flex-start;
+  padding: 0.3cqw 1cqw;
+  background: var(--cce-ink);
+  color: #fff;
+  border-radius: 0.5cqw;
+  font-size: 1.9em;
+  font-weight: 800;
+  box-shadow: 0.2cqw 0.26cqw 0 rgb(21 33 59 / 0.3);
+}
+.cce-summary-list { display: flex; flex-direction: column; justify-content: center; gap: 0.6cqw; flex: 1 1 auto; min-height: 0; }
 .cce-summary-row {
   display: flex;
   align-items: center;
-  gap: 0.8cqw;
-  padding: 0.6cqw 0.8cqw;
-  background: rgb(255 255 255 / 0.08);
-  border: 0.16cqw solid rgb(255 255 255 / 0.25);
-  border-radius: 0.6cqw;
+  gap: 0.9cqw;
+  padding: 0.5cqw 0.9cqw;
+  background: #fffdf7;
+  border: 0.22cqw solid var(--cce-ink);
+  border-left-width: 0.7cqw;
+  border-left-color: var(--cce-gold);
+  border-radius: 0.7cqw;
+  box-shadow: 0.18cqw 0.24cqw 0 rgb(21 33 59 / 0.26);
 }
-.cce-summary-moment { margin: 0; font-size: 0.85em; opacity: 0.85; }
+.cce-summary-moment { margin: 0; font-size: 0.85em; color: var(--cce-ink-soft); font-weight: 600; }
 .cce-summary-row b { font-size: 1.15em; }
-.cce-summary-cost { margin: 0; font-size: 0.85em; opacity: 0.88; }
-.cce-summary-foot { margin: 0; font-size: 0.95em; opacity: 0.9; font-style: italic; }
+.cce-summary-cost { margin: 0; font-size: 0.85em; color: var(--cce-ink-soft); }
+.cce-summary-foot { margin: 0; font-size: 0.95em; color: var(--cce-ink-soft); font-style: italic; }
 
-.cce-debrief-list { margin: 0; padding-left: 1.4em; list-style: decimal outside; display: flex; flex-direction: column; gap: 0.6cqw; flex: 1 1 auto; }
-.cce-debrief-list li { font-size: 1.5em; line-height: 1.25; opacity: 0.68; transition: opacity 0.3s; }
-.cce-debrief-list li.is-live { opacity: 1; font-weight: 700; }
+.cce-debrief-list {
+  margin: 0;
+  padding-left: 1.6em;
+  list-style: decimal outside;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8cqw;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* Each question is its own slip of paper, and the one being asked now is the
+   only one in full ink with a gold edge. */
+.cce-debrief-list li {
+  padding: 0.6cqw 0.9cqw;
+  background: #fffdf7;
+  border: 0.2cqw solid rgb(21 33 59 / 0.35);
+  border-left-width: 0.6cqw;
+  border-left-color: rgb(21 33 59 / 0.2);
+  border-radius: 0.6cqw;
+  font-size: 1.35em;
+  line-height: 1.3;
+  color: var(--cce-ink-soft);
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.cce-debrief-list li::marker { font-weight: 800; }
+.cce-debrief-list li.is-live {
+  color: var(--cce-ink);
+  font-weight: 700;
+  border-color: var(--cce-ink);
+  border-left-color: var(--cce-gold);
+  box-shadow: 0.2cqw 0.26cqw 0 rgb(21 33 59 / 0.28);
+}
 .cce-debrief-close {
   margin: 0;
-  padding: 0.7cqw 0.9cqw;
-  background: rgb(255 255 255 / 0.1);
-  border-left: 0.3cqw solid var(--cce-gold);
+  padding: 0.7cqw 1cqw;
+  background: #fff6de;
+  border: 0.22cqw solid var(--cce-ink);
+  border-left-width: 0.7cqw;
+  border-left-color: var(--cce-gold);
+  border-radius: 0.6cqw;
   font-size: 1.05em;
+  font-weight: 600;
 }
 
 .cce-key { display: inline-flex; align-items: center; gap: 0.3em; }
@@ -430,30 +674,30 @@
 .cce-cast-row { display: flex; flex-wrap: wrap; gap: 14px; }
 .cce-cast-one { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.78rem; font-weight: 700; }
 
-
 /* ---------- the choice, once it is made ---------- */
 
 .cce-banner {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: 0.8cqw;
-  padding: 0.5cqw 0.9cqw;
-  background: #ffd23f;
+  gap: 0.9cqw;
+  padding: 0.45cqw 0.9cqw;
+  background: linear-gradient(#ffdc62, #ffc92c);
   color: var(--cce-ink);
   border: 0.28cqw solid var(--cce-ink);
-  border-radius: 0.6cqw;
-  box-shadow: 0 0.3cqw 0 rgb(0 0 0 / 0.45);
+  border-radius: 0.7cqw;
+  box-shadow: 0.24cqw 0.34cqw 0 rgb(21 33 59 / 0.42);
   animation: cce-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 .cce-banner-text { display: flex; flex-direction: column; line-height: 1.15; }
 .cce-banner-label {
   font-size: 0.78em;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.75;
+  color: #7a5a10;
 }
-.cce-banner-text b { font-size: 1.5em; }
+.cce-banner-text b { font-size: 1.5em; font-weight: 800; }
 .cce-banner-tick {
   margin-left: auto;
   display: grid;
@@ -468,12 +712,14 @@
 }
 
 .cce-option.is-chosen {
-  background: #ffd23f;
+  background: linear-gradient(#ffdc62, #ffc92c);
   border-color: var(--cce-ink);
+  border-top-color: var(--cce-ink);
   transform: translateY(-0.3cqw) scale(1.02);
-  box-shadow: 0 0.6cqw 0 rgb(0 0 0 / 0.45);
+  box-shadow: 0.24cqw 0.66cqw 0 rgb(21 33 59 / 0.45);
 }
-.cce-option.is-passed { opacity: 0.55; filter: grayscale(0.6); }
+.cce-option.is-chosen span:not(.cce-option-key):not(.cce-option-tick) { color: #6b4e0c; }
+.cce-option.is-passed { opacity: 0.45; filter: grayscale(0.7); }
 .cce-option:disabled { cursor: default; }
 .cce-option-tick {
   margin-top: auto;
@@ -481,5 +727,4 @@
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 1;
 }

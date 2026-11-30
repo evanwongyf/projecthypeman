@@ -70,8 +70,12 @@ export const ComicPanel = memo(function ComicPanel({
       )}
       <div className="cce-figures">{panel.figures?.map((f, i) => <Person key={`${f.who}-${i}`} f={f} />)}</div>
       {panel.sfx && <span className="cce-sfx">{panel.sfx}</span>}
-      {panel.caption && <p className="cce-caption">{panel.caption}</p>}
-      {panel.bubbles && <div className="cce-bubbles">{panel.bubbles.map((b, i) => <Speech key={i} b={b} i={i} />)}</div>}
+      {(panel.caption || panel.bubbles) && (
+        <div className="cce-words">
+          {panel.caption && <p className="cce-caption">{panel.caption}</p>}
+          {panel.bubbles && <div className="cce-bubbles">{panel.bubbles.map((b, i) => <Speech key={i} b={b} i={i} />)}</div>}
+        </div>
+      )}
       {panel.pov && (
         <span className="cce-pov">
           <Face who={panel.pov} emotion="calm" size={1.6} />
@@ -117,7 +121,7 @@ export function ChoiceCards({
         </div>
       </div>
       <div className="cce-options">
-        {options.map((o) => (
+        {options.map((o, i) => (
           <button
             key={o.id}
             type="button"
@@ -125,6 +129,9 @@ export function ChoiceCards({
             onClick={() => onPick(o.id)}
             disabled={!!chosen}
           >
+            <span className="cce-option-key" aria-hidden>
+              {String.fromCharCode(65 + i)}
+            </span>
             <b>{o.label}</b>
             {o.detail && <span>{o.detail}</span>}
             {chosen === o.id && <span className="cce-option-tick" aria-hidden>✓ chosen</span>}
@@ -161,7 +168,7 @@ export function Ripple({ items }: { items: NonNullable<Option['ripple']> }) {
       <div className="cce-ripple-row">
         {items.map((r, i) => (
           <div key={i} className="cce-ripple-one" style={{ animationDelay: `${i * 0.15}s` }}>
-            <Face who={r.who} emotion={r.emotion} size={5} />
+            <Face who={r.who} emotion={r.emotion} size={8} />
             <b>{CAST[r.who].name}</b>
             <p>{r.text}</p>
           </div>
@@ -176,11 +183,21 @@ export function Ledger({ option }: { option: Option }) {
     <div className="cce-ledger">
       <div className="cce-ledger-cols">
         <div className="cce-ledger-col is-gain">
-          <b>What it gained</b>
+          <b>
+            <span className="cce-ledger-sign" aria-hidden>
+              +
+            </span>
+            What it gained
+          </b>
           <ul>{option.gains.map((g, i) => <li key={i}>{g}</li>)}</ul>
         </div>
         <div className="cce-ledger-col is-cost">
-          <b>What it cost</b>
+          <b>
+            <span className="cce-ledger-sign" aria-hidden>
+              −
+            </span>
+            What it cost
+          </b>
           <ul>{option.costs.map((c, i) => <li key={i}>{c}</li>)}</ul>
         </div>
       </div>

@@ -99,8 +99,16 @@ function Hair({ style, hair, hair2 }: { style: string; hair: string; hair2: stri
     case 'tudung':
       return (
         <>
-          <path d="M14 56c0-24 16-40 36-40s36 16 36 40c0 16-6 28-10 32H24c-4-4-10-16-10-32z" fill={hair} stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
-          <path d="M31 46c0-13 8-22 19-22s19 9 19 22c-4-7-11-11-19-11s-15 4-19 11z" fill="#00000022" stroke="none" />
+          {/* One path with the face cut out of it, so the headscarf frames the
+              face instead of covering it. */}
+          <path
+            d="M14 56c0-24 16-40 36-40s36 16 36 40c0 16-6 28-10 32H24c-4-4-10-16-10-32zM50 26c-13 0-22 11-22 26s9 27 22 27 22-12 22-27-9-26-22-26z"
+            fill={hair}
+            fillRule="evenodd"
+            stroke={INK}
+            strokeWidth={2.4}
+            strokeLinejoin="round"
+          />
           <path d="M26 42c3-11 12-18 24-18" fill="none" stroke={hair2} strokeWidth={3} strokeLinecap="round" />
         </>
       )
