@@ -365,7 +365,7 @@
 .cce-summary-cost { margin: 0; font-size: 0.85em; opacity: 0.75; }
 .cce-summary-foot { margin: 0; font-size: 0.95em; opacity: 0.8; font-style: italic; }
 
-.cce-debrief-list { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 0.6cqw; flex: 1 1 auto; }
+.cce-debrief-list { margin: 0; padding-left: 1.4em; list-style: decimal outside; display: flex; flex-direction: column; gap: 0.6cqw; flex: 1 1 auto; }
 .cce-debrief-list li { font-size: 1.5em; line-height: 1.25; opacity: 0.45; transition: opacity 0.3s; }
 .cce-debrief-list li.is-live { opacity: 1; font-weight: 700; }
 .cce-debrief-close {

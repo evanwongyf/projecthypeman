@@ -58,7 +58,7 @@ export const TOPICS: Topic[] = [
     glyph: '◆',
     tone: 'teal',
     lessons: [
-      { id: 'the-broken-thing', title: 'The broken thing', blurb: 'You did it and nobody saw. The longest path is the one where somebody else is blamed.', minutes: 25 },
+      { id: 'the-broken-thing', title: 'The broken thing', blurb: 'You did it and nobody saw. The longest path is the one where somebody else is blamed.', minutes: 25, load: ep(() => import('./episodes/the-broken-thing')) },
       { id: 'the-found-wallet', title: 'The found wallet', blurb: 'At the bus stop, with money in it. The consequence plays from the other side.', minutes: 20 },
       { id: 'copying', title: 'Copying', blurb: 'A friend asks for your answers before the test. Both paths cost something, which is the point.', minutes: 25 },
       { id: 'half-the-truth', title: 'Half the truth', blurb: 'A story that is technically accurate and leaves out the part that matters.', minutes: 20 },

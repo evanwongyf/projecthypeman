@@ -318,6 +318,42 @@ returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 goes in `CHAPTERS`), and add its short name, and any new chapter's name, to
 `src/lessons/titles.ts`, which the tab strip and path bar read.
 
+## Character and citizenship: the non-academic strand
+
+Lessons → **Non-academic** is a second kind of lesson asset: comic episodes
+for character education, financial literacy, cyber wellness, honesty and
+inclusion. The navigation is a strand toggle, then topic chips, then lessons
+(`/lessons/cce/<topic>/<lesson>`). Five topics of five lessons; the written
+episodes are playable and the rest show as planned.
+
+An episode is a sequence of **beats**, each drawn as a comic page:
+
+- **Panels fill in one press at a time.** The live frame is in colour and
+  lifted, the frames already read go grey, and the ones still to come sit as
+  empty outlines, so the shape of the page is visible from the start.
+- **Point of view is the method.** A panel carries whose view it is drawn
+  from, and the same moment is replayed from the other side — the thing a
+  worksheet cannot do.
+- **A choice stops the episode.** Nobody can press past it. Options are
+  written so that each one **gains something and costs something**, and the
+  gains and costs are shown only *after* choosing, so the class cannot
+  optimise for the one the teacher wanted.
+- **The consequence plays frame by frame**, then as a row of faces showing who
+  else it landed on, then as a ledger of what it gained and cost.
+- **It ends on the debrief.** What the class chose, then questions one at a
+  time, with what to listen for in the teacher notes. There is no score,
+  because scoring moral choices teaches the wrong thing.
+
+Everything is drawn, not photographed. `cce/Face.tsx` builds a portrait from
+parameters — skin, hair style, top, and an expression table of fourteen
+emotions — so any character can hold any feeling in any panel without a
+library of images, and the cast stays visually consistent. `cce/Backdrop.tsx`
+holds twelve flat vector settings (classroom, void deck, canteen, bus stop,
+phone and the rest), and panels can place objects from the cartoon sprite set.
+Episodes are plain data in `cce/episodes/`, loaded on demand; `cce/types.ts`
+is the shape, and it is the shape that enforces the two rules above — an
+option must list gains as well as costs, and an episode must have a debrief.
+
 ## Path bar
 
 Under the tab strip, the path bar names each step of the page in front, such
