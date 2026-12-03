@@ -15,6 +15,24 @@ import { sfx } from './sfx'
 // Ask: a run of multiple-choice questions with progress dots.
 // ---------------------------------------------------------------------------
 
+/** Fraction-shaped text ("3/4", "1/2 + 1/4") shown as stacked fractions. */
+export function Frac({ n, d }: { n: number | string; d: number | string }) {
+  return (
+    <span className="lx-frac">
+      <b>{n}</b>
+      <i>{d}</i>
+    </span>
+  )
+}
+
+export function withFracs(o: ReactNode): ReactNode {
+  if (typeof o !== 'string' || !/\d\/\d/.test(o)) return o
+  return o.split(/(\d+\/\d+)/).map((part, i) => {
+    const m = /^(\d+)\/(\d+)$/.exec(part)
+    return m ? <Frac key={i} n={m[1]} d={m[2]} /> : part
+  })
+}
+
 export type AskQ = {
   ask: ReactNode
   options: (string | number)[]
@@ -57,7 +75,7 @@ function useAsk(qs: AskQ[], onDone?: () => void) {
     <div className="lx-b-options">
       {q.options.map((o) => (
         <button type="button" key={String(o)} className={`lx-option ${pick === o ? (o === q.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={(e) => (e.stopPropagation(), choose(o))}>
-          {o}
+          {withFracs(o)}
         </button>
       ))}
     </div>
@@ -84,7 +102,7 @@ export function AskAbout({ tag = 'think', scene = 'class', intro, visual, qs, to
           <>All done! Well done.</>
         ) : (
           <>
-            {intro} <b>{a.q.ask}</b>
+            {intro} <b>{withFracs(a.q.ask)}</b>
           </>
         )
       }

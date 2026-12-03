@@ -207,7 +207,7 @@ switches mode and brings that mode's tabs back as they were.
 ## Lessons
 
 Teaching → Lessons is a library of interactive teaching assets, organised as
-a path: Lessons → level (P1) → **TB-based** or **TLG-based** (a toggle on the
+a path: Lessons → level (P1 or P2) → **TB-based** or **TLG-based** (a toggle on the
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
@@ -228,10 +228,26 @@ level page) → chapter → deck. The address follows it, e.g.
   slide can set its own `scene` (farm, garden, kitchen, toy shop, …) over its
   activity's.
 
+- **P2, TB-based** follows Primary Mathematics Textbooks 2A and 2B, all
+  fourteen chapters: 2A (Numbers to 1000, Addition and Subtraction Within
+  1000, Length, Multiplication and Division, Multiplication Tables of 2, 5
+  and 10, Mass, Time) and 2B (Addition and Subtraction, Multiplication
+  Tables of 3 and 4, Money, Fractions, Volume, Picture Graphs, Shapes), built
+  the same way: a deck per section, a deck per Let's Try, and a toolkit. The
+  P2 activities live in `src/lessons/p2.tsx`: base-ten blocks and a place-value
+  chart to 1000, the column method with renaming across zeros, bar models for
+  one- and two-step word problems, metre charts, times tables built row by
+  row with a quiz, a balance and a scale dial, durations, fraction shapes to
+  read, shade and compare, containers and measuring beakers in litres, picture
+  graphs with a key and tally charts, shape patterns and 3-D solids.
+
   The maths and the numbers are the book's, but the people, things and
   stories are our own: no character name or object from Textbook 1A or 1B appears
   (Nora, Owen, Aisha, Yuna, Faris, Arjun, Zhiwei, Nurul…; lemons, plums,
-  dumplings, gems, marbles, owls, pandas, a tram, a number caterpillar…).
+  dumplings, gems, marbles, owls, pandas, a tram, a number caterpillar…), and
+  the P2 decks avoid the names and objects of all four books (Maya, Theo, Hana,
+  Felix, Mrs Koh and Uncle Jun with starfruits, pretzels, lanterns, kueh,
+  prata, teapots and go-karts).
   `FRESH` in `pixel.tsx` is the book-free pool the random activities draw
   from, and the shared activities take props (things, names, wording) so the
   TB decks can pass their own while the TLG decks keep the defaults.
@@ -247,14 +263,14 @@ settings get a light edge, so nothing disappears into its background.
   Subtraction within 10.
 
 Everything is
-drawn in code: the characters (Pip, Bolt, Jessie, Ravi) and every object come
+drawn in code: the characters (Pip, Bolt, Jessie, Kai) and every object come
 in **two asset sets**, and the 8-bit sounds are generated with WebAudio
 (`src/lessons/sfx.ts`).
 
 ### Asset sets: Retro and Cartoon
 
 The Lessons landing page carries an **Assets** toggle, and it re-draws every
-deck, cover and tool in P1 Textbook 1A and 1B at once:
+deck, cover and tool in the textbook lessons (P1 1A and 1B, P2 2A and 2B) at once:
 
 - **Retro** — the original: pixel art built from text grids and rendered as
   SVG (`src/lessons/pixel.tsx`), typeset in Press Start 2P and Pixelify Sans.
@@ -309,7 +325,9 @@ Decks are plain data: `src/lessons/decks.tsx` (TLG Chapter 1, and the
 `LEVELS`, `SOURCES` and `CHAPTERS` lists), `decks-c2.tsx` and `decks-c3.tsx`
 (TLG Chapters 2 and 3), `decks-tb.tsx` (TB 1A Chapters 1–3 and the deck
 helpers), `decks-tb2.tsx` (TB 1A Chapters 4–6) and `decks-tb3.tsx` (TB 1A
-Chapters 7–9). A deck belongs to a chapter and is a
+Chapters 7–9); for P2, `decks-p2a.tsx` (2A Chapters 1–4), `decks-p2a2.tsx`
+(2A Chapters 5–7, and the `tableSections` helper every times table uses),
+`decks-p2b.tsx` (2B Chapters 8–11) and `decks-p2b2.tsx` (2B Chapters 12–14). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 `subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`

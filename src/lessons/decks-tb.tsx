@@ -36,8 +36,8 @@ type Sec = [id: string, name: string, pages: string]
 export function chapter(n: number, title: string, pages: string, sections: Sec[], book = '1A'): Chapter {
   const b = book.toLowerCase()
   return {
-    id: `p1-tb${b}-c${n}`,
-    level: 'p1',
+    id: `p${book[0]}-tb${b}-c${n}`,
+    level: `p${book[0]}`,
     source: 'tb',
     slug: `${b}-c${n}`,
     book,
@@ -433,7 +433,7 @@ const c2Around = section(C2, 'around', 'Stamp savings: giving and keeping stamps
       ]}
     />
   ), ['Talk about giving and keeping. Accept answers that think about holidays.']),
-  s('shop', 'More: at the shop', 'TB p. 28 · more', () => <EquationBuilder a={4} b={3} sprite="jelly" sprite2="popsicle" text="Ravi buys 4 jellies and 3 popsicles for a party. How many treats does he buy altogether?" />, undefined, undefined, 'market'),
+  s('shop', 'More: at the shop', 'TB p. 28 · more', () => <EquationBuilder a={4} b={3} sprite="jelly" sprite2="popsicle" text="Kai buys 4 jellies and 3 popsicles for a party. How many treats does he buy altogether?" />, undefined, undefined, 'market'),
 ])
 
 const c2Think = section(C2, 'think', 'Are the 3 equations correct? And the marble puzzle.', { scene: 'class', sprites: ['marble', 'marble'] }, [
@@ -561,7 +561,7 @@ const c3Around = section(C3, 'around', 'How many more of each item to fill a she
 ])
 
 const c3Think = section(C3, 'think', '1 fewer and 1 more: what do you know about the lemons?', { scene: 'market', sprites: ['lemon', 'lemon', 'lemon'] }, [
-  s('mangoes', 'Lemons', 'TB p. 43', () => <Mangoes item={{ sprite: 'lemon', one: 'lemon', many: 'lemons' }} />, ['Jessie has 1 fewer lemon than Ravi. Ravi has 1 more lemon than Pip.']),
+  s('mangoes', 'Lemons', 'TB p. 43', () => <Mangoes item={{ sprite: 'lemon', one: 'lemon', many: 'lemons' }} />, ['Jessie has 1 fewer lemon than Kai. Kai has 1 more lemon than Pip.']),
 ])
 
 const c3Learnt = section(C3, 'learnt', 'Taking away, counting back, the missing part and families of facts: a summary and a quick review.', { scene: 'space', sprites: ['trophy', 'heart', 'heart'] }, [

@@ -482,15 +482,15 @@ export function Conservation({
       ? {
           prompt: (
             <>
-              Ravi’s {spread.many} are close together. Jessie’s {spread.many} are spread out. <b>Who is correct?</b>
+              Kai’s {spread.many} are close together. Jessie’s {spread.many} are spread out. <b>Who is correct?</b>
             </>
           ),
           rows: [
-            { label: `Ravi’s ${spread.many}`, sprite: spread.sprite, n: 4, size: 2.6, gap: squeezed ? 0.3 : 0.3 },
+            { label: `Kai’s ${spread.many}`, sprite: spread.sprite, n: 4, size: 2.6, gap: squeezed ? 0.3 : 0.3 },
             { label: `Jessie’s ${spread.many}`, sprite: spread.sprite, n: 4, size: 2.6, gap: squeezed ? 0.3 : 4.5 },
           ],
           claims: [
-            { who: 'pip', text: `Ravi has fewer ${spread.many}.`, right: false },
+            { who: 'pip', text: `Kai has fewer ${spread.many}.`, right: false },
             { who: 'jessie', text: `I have more ${spread.many}!`, right: false },
             { who: 'bolt', text: `They have the same number of ${spread.many}.`, right: true },
           ] as Claim[],

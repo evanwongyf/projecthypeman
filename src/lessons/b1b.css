@@ -130,3 +130,6 @@
 .lx-three-col { display: grid; justify-items: center; gap: 1em; }
 .lx-three-set { min-width: 6.5em; }
 .lx-three-col .lx-eq { padding: 0.1em 0.6em; background: #fff; border: 0.16em solid var(--lx-ink); }
+.lx-frac { display: inline-grid; justify-items: center; vertical-align: middle; margin: 0 0.15em; line-height: 1; font-family: var(--lx-display); }
+.lx-frac b { padding: 0 0.15em 0.1em; border-bottom: 0.12em solid currentColor; font-weight: inherit; }
+.lx-frac i { padding-top: 0.1em; font-style: normal; }

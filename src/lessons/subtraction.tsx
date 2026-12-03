@@ -543,7 +543,7 @@ export function FactFlash({ ops = 'sub' }: { ops?: 'sub' | 'mixed' }) {
           <span className="lx-tally">right: {right} of 5</span>
         ) : (
           <div className="lx-teams">
-            {['Team Jessie', 'Team Ravi'].map((name, i) => (
+            {['Team Jessie', 'Team Kai'].map((name, i) => (
               <span key={i} className={`lx-team ${team === i ? 'is-turn' : ''}`}>
                 {name} <b>{score[i]}</b>
               </span>
@@ -721,16 +721,16 @@ export function MakeTenTray({ items, holder = 'bakery tray', short = 'tray' }: {
 
 // ---------------------------------------------------------------------------
 // Thinking aloud: 1 fewer and 1 more. (M16)
-// Jessie has 1 fewer mango than Ravi. Ravi has 1 more mango than Pip.
+// Jessie has 1 fewer mango than Kai. Kai has 1 more mango than Pip.
 // ---------------------------------------------------------------------------
 
 export function Mangoes({ item = { sprite: 'mango', one: 'mango', many: 'mangoes' } }: { item?: { sprite: SpriteName; one: string; many: string } }) {
   const [r, setR] = useState(5)
   const [shown, setShown] = useState(false)
   const people: { who: CastId; n: number; rule: string }[] = [
-    { who: 'jessie', n: r - 1, rule: '1 fewer than Ravi' },
+    { who: 'jessie', n: r - 1, rule: '1 fewer than Kai' },
     { who: 'ravi', n: r, rule: 'try any number!' },
-    { who: 'pip', n: r - 1, rule: 'Ravi has 1 more than Pip' },
+    { who: 'pip', n: r - 1, rule: 'Kai has 1 more than Pip' },
   ]
 
   return (
@@ -739,14 +739,14 @@ export function Mangoes({ item = { sprite: 'mango', one: 'mango', many: 'mangoes
       scene="market"
       prompt={
         <>
-          Jessie has <b>1 fewer</b> {item.one} than Ravi. Ravi has <b>1 more</b> {item.one} than Pip. What do you know?
+          Jessie has <b>1 fewer</b> {item.one} than Kai. Kai has <b>1 more</b> {item.one} than Pip. What do you know?
         </>
       }
-      status={shown ? <span className="lx-say">Jessie and Pip always have <b>the same number</b>, whatever Ravi has!</span> : <span className="lx-dim">change Ravi’s {item.many} and watch</span>}
+      status={shown ? <span className="lx-say">Jessie and Pip always have <b>the same number</b>, whatever Kai has!</span> : <span className="lx-dim">change Kai’s {item.many} and watch</span>}
       tools={
         <>
-          <Btn onClick={() => (setR(Math.max(1, r - 1)), sfx.blip())}>Ravi − 1</Btn>
-          <Btn onClick={() => (setR(Math.min(10, r + 1)), sfx.blip())}>Ravi + 1</Btn>
+          <Btn onClick={() => (setR(Math.max(1, r - 1)), sfx.blip())}>Kai − 1</Btn>
+          <Btn onClick={() => (setR(Math.min(10, r + 1)), sfx.blip())}>Kai + 1</Btn>
           <Btn tone="go" onClick={() => (setShown(true), sfx.yes())}>
             what do we notice?
           </Btn>

@@ -1104,7 +1104,7 @@ export function EqualsThink() {
 // Thinking aloud: take 7 bean bags from 5 blue and 5 green. Find every way.
 // ---------------------------------------------------------------------------
 
-export function BeanBags({ take = 7, sprite = 'beanbag', name = 'bean bags', who = 'Ravi', pile = 'basket' }: { take?: number; sprite?: SpriteName; name?: string; who?: string; pile?: string }) {
+export function BeanBags({ take = 7, sprite = 'beanbag', name = 'bean bags', who = 'Kai', pile = 'basket' }: { take?: number; sprite?: SpriteName; name?: string; who?: string; pile?: string }) {
   const { report } = useSlide()
   const [out, setOut] = useState<Record<string, boolean>>({})
   const [found, setFound] = useState<string[]>([])

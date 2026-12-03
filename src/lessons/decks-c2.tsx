@@ -448,7 +448,7 @@ const storyDeck: Deck = {
           scene="beach"
           cast={[{ who: 'bolt', x: 18 }, { who: 'ravi', x: 72, flip: true }]}
           lines={[
-            { who: 'bolt', text: 'I found *5* shells! Ravi found *3* more.', show: groups('shell', 5, 3) },
+            { who: 'bolt', text: 'I found *5* shells! Kai found *3* more.', show: groups('shell', 5, 3) },
             { who: 'ravi', text: 'Count on from 5: *6, 7, 8*. There are *8* shells altogether!' },
             { who: 'bolt', text: 'Beep! 5 + 3 = 8. Five *plus* three *equals* eight!', show: <div className="lx-eq">5 <span>+</span> 3 <span>=</span> 8</div> },
           ]}

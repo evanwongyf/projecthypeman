@@ -604,6 +604,6 @@ export const CAST = {
   pip: { name: 'Pip', sprite: 'pip' as SpriteName, colour: '#4fc35a' },
   bolt: { name: 'Bolt', sprite: 'bolt' as SpriteName, colour: '#3d7be0' },
   jessie: { name: 'Jessie', sprite: 'jessie' as SpriteName, colour: '#ff8fb8' },
-  ravi: { name: 'Ravi', sprite: 'ravi' as SpriteName, colour: '#ffb03f' },
+  ravi: { name: 'Kai', sprite: 'ravi' as SpriteName, colour: '#ffb03f' },
 }
 export type CastId = keyof typeof CAST

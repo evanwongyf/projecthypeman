@@ -250,7 +250,7 @@ function randomGraph(): { graph: Graph; qs: GraphQ[] } {
   const sets = [
     { title: 'Favourite Fruits', icon: 'lemon' as const, per: 'pupil', labels: ['Lemon', 'Starfruit', 'Plum', 'Grapes'] },
     { title: 'Toys We Like', icon: 'smiley' as const, per: 'pupil', labels: ['Kite', 'Drum', 'Dice', 'Rocket'] },
-    { title: 'Stamps Collected', icon: 'stamp' as const, per: 'stamp', labels: ['Mei', 'Ravi', 'Omar', 'Lina'] },
+    { title: 'Stamps Collected', icon: 'stamp' as const, per: 'stamp', labels: ['Mei', 'Kai', 'Omar', 'Lina'] },
   ]
   const set = sets[rand(0, sets.length - 1)]
   const ns = shuffle([2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4)

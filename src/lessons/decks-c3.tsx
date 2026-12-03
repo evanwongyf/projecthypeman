@@ -127,7 +127,7 @@ const awayDeck: Deck = {
           cast={[{ who: 'jessie', x: 18 }, { who: 'ravi', x: 72, flip: true }]}
           lines={[
             { who: 'jessie', text: 'I have *5* beads.', show: <SpriteRow name="counterRed" n={5} size={3} /> },
-            { who: 'jessie', text: 'I give Ravi *2* beads.', show: crossed('counterRed', 5, 2, 3) },
+            { who: 'jessie', text: 'I give Kai *2* beads.', show: crossed('counterRed', 5, 2, 3) },
             { who: 'ravi', text: 'Now Jessie has *3* beads *left*. 5 take away 2 leaves 3!', show: <BondDiagram a={3} b={2} whole={5} size={1.2} /> },
           ]}
         />
@@ -383,7 +383,7 @@ const familyDeck: Deck = {
       id: 'mangoes',
       title: 'Thinking aloud: mangoes',
       ref: 'C2.7 · M16',
-      notes: ['We don’t know how many mangoes there are, so try different numbers for Ravi.', 'Use “more than”, “fewer than” and “the same number”.'],
+      notes: ['We don’t know how many mangoes there are, so try different numbers for Kai.', 'Use “more than”, “fewer than” and “the same number”.'],
       ask: ['What do you know about the number of mangoes each child has?', 'Is it always true? Try another number.'],
       render: () => <Mangoes />,
     },

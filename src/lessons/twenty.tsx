@@ -976,7 +976,7 @@ export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20, prompt, u
         <>
           {prompt ?? (
             <>
-              Ravi enters the lift at Floor {start}. It goes up {moves[0]} floors, then down {Math.abs(moves[1])} floors, then down to the 1st floor. <b>Which floor was he on just before the lift went down to the 1st floor?</b>
+              Kai enters the lift at Floor {start}. It goes up {moves[0]} floors, then down {Math.abs(moves[1])} floors, then down to the 1st floor. <b>Which floor was he on just before the lift went down to the 1st floor?</b>
             </>
           )}
         </>

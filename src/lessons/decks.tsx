@@ -10,6 +10,10 @@ import { TB_CHAPTERS_2, TB_DECKS_2 } from './decks-tb2'
 import { TB_CHAPTERS_3, TB_DECKS_3 } from './decks-tb3'
 import { TB_CHAPTERS_4, TB_DECKS_4 } from './decks-tb4'
 import { TB_CHAPTERS_5, TB_DECKS_5 } from './decks-tb5'
+import { P2_CHAPTERS_A, P2_DECKS_A } from './decks-p2a'
+import { P2_CHAPTERS_A2, P2_DECKS_A2 } from './decks-p2a2'
+import { P2_CHAPTERS_B, P2_DECKS_B } from './decks-p2b'
+import { P2_CHAPTERS_B2, P2_DECKS_B2 } from './decks-p2b2'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
 export type SlideDef = {
@@ -59,7 +63,10 @@ export type Chapter = {
   sections: { id: string; name: string; label?: string }[]
 }
 
-export const LEVELS = [{ id: 'p1', name: 'Primary 1', short: 'P1' }]
+export const LEVELS = [
+  { id: 'p1', name: 'Primary 1', short: 'P1' },
+  { id: 'p2', name: 'Primary 2', short: 'P2' },
+]
 
 export const SOURCES: Record<Source, { name: string; blurb: string }> = {
   tb: { name: 'TB-based', blurb: 'Follows the textbook page by page: every worked example and Let’s Try, as slides and student practice.' },
@@ -731,9 +738,9 @@ const tools: Deck[] = [
   tool('tool-memory', 'Memory pairs', 'Team game: match dot cards to numerals.', 'space', ['trophy'], () => <MemoryPairs />, ['C1.3']),
 ]
 
-export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5]
+export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5, ...P2_CHAPTERS_A, ...P2_CHAPTERS_A2, ...P2_CHAPTERS_B, ...P2_CHAPTERS_B2]
 
-export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5]
+export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2]
 
 export function findDeck(id: string | undefined) {
   return DECKS.find((d) => d.id === id)
