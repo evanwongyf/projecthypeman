@@ -90,7 +90,7 @@ const c8: Deck[] = [
         cast={[{ who: 'jessie', x: 16 }, { who: 'ravi', x: 78, flip: true }]}
         lines={[
           { who: 'jessie', text: 'There are *150* cactus pots here and *100* there. Then *82* more arrive!', show: eq('150 + 100 + 82 = 332') },
-          { who: 'ravi', text: 'We have *212* seed packets. We sell *101* to Mrs Koh and *85* to Mr Chua.', show: eq('212 − 101 − 85 = 26') },
+          { who: 'ravi', text: 'We have *212* packs of seeds. We sell *101* to Mrs Koh and *85* to Mr Chua.', show: eq('212 − 101 − 85 = 26') },
           { who: 'jessie', text: 'Two steps each time! What addition and subtraction stories can you make?' },
         ]}
       />
@@ -166,8 +166,8 @@ const c8Tries: Deck[] = [
 // Chapter 9: Multiplication Tables of 3 and 4
 // ===========================================================================
 
-const T3: TableTheme = { n: 3, sprite: 'dumpling', group: 'steamer', groups: 'steamers', thing: 'dumpling', things: 'dumplings', scene: 'kitchen' }
-const T4: TableTheme = { n: 4, sprite: 'lantern', group: 'string', groups: 'strings', thing: 'lantern', things: 'lanterns', scene: 'park' }
+const T3: TableTheme = { n: 3, sprite: 'dumpling', group: 'steamer', groups: 'steamers', thing: 'dumpling', things: 'dumplings', scene: 'kitchen', holder: 'steamer' }
+const T4: TableTheme = { n: 4, sprite: 'lantern', group: 'string', groups: 'strings', thing: 'lantern', things: 'lanterns', scene: 'park', holder: 'row' }
 
 const c9: Deck[] = [
   section(C9, 'opener', 'Dumplings in steamers of 3, lanterns on strings of 4. Can you make multiplication stories?', { scene: 'kitchen', sprites: ['dumpling', 'lantern'] }, [
@@ -176,7 +176,7 @@ const c9: Deck[] = [
         scene="kitchen"
         cast={[{ who: 'ravi', x: 16 }, { who: 'jessie', x: 78, flip: true }]}
         lines={[
-          { who: 'ravi', text: 'Each steamer has *3* dumplings. There are *8* steamers: 8 × 3 = *24* dumplings!', show: <GroupsView groups={8} each={3} sprite="dumpling" size={1} /> },
+          { who: 'ravi', text: 'Each steamer has *3* dumplings. There are *8* steamers: 8 × 3 = *24* dumplings!', show: <GroupsView groups={8} each={3} sprite="dumpling" holder="steamer" size={1} /> },
           { who: 'jessie', text: 'There are *16* lanterns on strings of 4. 4 × 4 = 16, so there are *4* strings.' },
           { who: 'ravi', text: 'Can you make other multiplication stories?' },
         ]}

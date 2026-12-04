@@ -953,7 +953,8 @@ export function MeasureJug({ litres, max = 5, colour = '#5ec8ff', label }: { lit
 // ---------------------------------------------------------------------------
 
 /** A picture graph where each picture stands for `per` things; half a picture for half. */
-export function ScaledGraph({ title, icon, per, rows, unit }: { title: string; icon: SpriteName; per: number; rows: { label: string; n: number }[]; unit: string }) {
+export function ScaledGraph({ title, icon, per, rows, unit }: { title: string; icon: SpriteName; per: number; rows: { label: string; n: number; icon?: SpriteName }[]; unit: string }) {
+  const mixed = rows.some((r) => r.icon && r.icon !== icon)
   return (
     <div className="lx-graph">
       <div className="lx-graph-title">{title}</div>
@@ -965,11 +966,11 @@ export function ScaledGraph({ title, icon, per, rows, unit }: { title: string; i
             <span className="lx-graph-label">{r.label}</span>
             <span className="lx-graph-icons">
               {[...Array(full)].map((_, k) => (
-                <Sprite key={k} name={icon} size={1.7} />
+                <Sprite key={k} name={r.icon ?? icon} size={1.7} />
               ))}
               {half && (
                 <span className="lx-half-icon">
-                  <Sprite name={icon} size={1.7} />
+                  <Sprite name={r.icon ?? icon} size={1.7} />
                 </span>
               )}
             </span>
@@ -977,7 +978,7 @@ export function ScaledGraph({ title, icon, per, rows, unit }: { title: string; i
         )
       })}
       <div className="lx-graph-scale">
-        Each <Sprite name={icon} size={1.1} /> stands for {per} {unit}.
+        {mixed ? <>Each picture stands for {per} {unit}.</> : <>Each <Sprite name={icon} size={1.1} /> stands for {per} {unit}.</>}
       </div>
     </div>
   )
@@ -1022,8 +1023,8 @@ export function TallyChart({ title, rows }: { title: string; rows: { label: stri
   )
 }
 
-/** Tap each animal you see to tally it, then answer (2B pp. 96–97). */
-export function TallyCount({ seen, kinds }: { seen: SpriteName[]; kinds: { sprite: SpriteName; label: string }[] }) {
+/** Tap each thing you see to tally it, then answer (2B pp. 96–97). `noun` names what is counted: a specific word when every picture is one, else 'item'. */
+export function TallyCount({ seen, kinds, noun = 'item' }: { seen: SpriteName[]; kinds: { sprite: SpriteName; label: string }[]; noun?: string }) {
   const { report } = useSlide()
   const [done, setDone] = useState<boolean[]>(() => seen.map(() => false))
   const counts = kinds.map((k) => seen.filter((s, i) => s === k.sprite && done[i]).length)
@@ -1032,7 +1033,7 @@ export function TallyCount({ seen, kinds }: { seen: SpriteName[]; kinds: { sprit
     <Act
       tag="tally chart"
       scene="park"
-      prompt={finished ? <>All counted! Which animal did we see the most?</> : <>Tap each animal once. Each tap makes a tally mark.</>}
+      prompt={finished ? <>All counted! Which {noun} did we see the most?</> : <>Tap each {noun} once. Each tap makes a tally mark.</>}
       status={finished ? <span className="lx-say">The most: <b>{kinds[counts.indexOf(Math.max(...counts))].label}</b></span> : <span className="lx-dim">{done.filter(Boolean).length} of {seen.length} counted</span>}
       tools={<Btn tone="warn" onClick={() => setDone(seen.map(() => false))}>start again</Btn>}
     >

@@ -169,7 +169,7 @@ const c12: Deck[] = [
         ]}
       />
     )),
-    s('review', 'Review', 'TB 2B p. 87 · review', () => <AskAbout tag="review" scene="kitchen" visual={row(<><MeasureJug litres={4} label="A" /><MeasureJug litres={1} label="B" /></>)} qs={[q('Jug A has … more than beaker B.', ['3 ℓ', '5 ℓ', '4 ℓ'], '3 ℓ'), q('6 flasks of 2 ℓ each hold …', ['12 ℓ', '8 ℓ', '3 ℓ'], '12 ℓ'), q('15 ℓ − 7 ℓ = ?', ['8 ℓ', '22 ℓ', '7 ℓ'], '8 ℓ')]} />),
+    s('review', 'Review', 'TB 2B p. 87 · review', () => <AskAbout tag="review" scene="kitchen" visual={row(<><MeasureJug litres={4} label="A" /><MeasureJug litres={1} label="B" /></>)} qs={[q('Beaker A has … more than beaker B.', ['3 ℓ', '5 ℓ', '4 ℓ'], '3 ℓ'), q('6 flasks of 2 ℓ each hold …', ['12 ℓ', '8 ℓ', '3 ℓ'], '12 ℓ'), q('15 ℓ − 7 ℓ = ?', ['8 ℓ', '22 ℓ', '7 ℓ'], '8 ℓ')]} />),
   ]),
 ]
 
@@ -178,7 +178,7 @@ const c12Tries: Deck[] = [
     [s('a', 'Let’s Try 1', 'TB 2B p. 75', () => <AskAbout tag="volume" scene="kitchen" visual={row(<><div className="lx-vol-row"><Container v={{ name: 'flask', shape: 'flask', fill: 0.8 }} size={4} /><MugRow n={7} /></div><div className="lx-vol-row"><Container v={{ name: 'vase', shape: 'vase', fill: 0.8 }} size={4} /><MugRow n={10} /></div><div className="lx-vol-row"><Container v={{ name: 'teapot', shape: 'teapot', fill: 0.8 }} size={4} /><MugRow n={4} /></div></>)} qs={[q('Which holds the most?', ['flask', 'vase', 'teapot'], 'vase'), q('Which holds the least?', ['flask', 'vase', 'teapot'], 'teapot'), q('The vase holds … more mugs than the flask.', [3, 17, 6], 3)]} />)],
     [s('m1', 'Two barrels', 'more', () => <AskAbout tag="volume" scene="kitchen" visual={row(<><div className="lx-vol-row"><Container v={{ name: 'barrel A', shape: 'barrel', fill: 0.8 }} size={4} /><MugRow n={12} /></div><div className="lx-vol-row"><Container v={{ name: 'barrel B', shape: 'barrel', fill: 0.8 }} size={4} /><MugRow n={8} /></div></>)} qs={[q('How many more mugs does barrel A hold?', [4, 20, 2], 4)]} />)]),
   letsTry(C12, 2, 'litres', '76', 'Read the litres', { scene: 'kitchen', sprites: ['dolphin'] },
-    [s('a', 'Let’s Try 2', 'TB 2B p. 76', () => <AskAbout tag="litres" scene="kitchen" visual={row(<><MeasureJug litres={3} label="A" colour={SYRUP} /><MeasureJug litres={1} label="B" colour={TEA} /></>)} qs={[q('Jug A has …', ['3 ℓ', '2 ℓ', '4 ℓ'], '3 ℓ'), q('Jug B has …', ['1 ℓ', '2 ℓ', '0 ℓ'], '1 ℓ')]} />)],
+    [s('a', 'Let’s Try 2', 'TB 2B p. 76', () => <AskAbout tag="litres" scene="kitchen" visual={row(<><MeasureJug litres={3} label="A" colour={SYRUP} /><MeasureJug litres={1} label="B" colour={TEA} /></>)} qs={[q('Beaker A has …', ['3 ℓ', '2 ℓ', '4 ℓ'], '3 ℓ'), q('Beaker B has …', ['1 ℓ', '2 ℓ', '0 ℓ'], '1 ℓ')]} />)],
     [s('m1', 'More or less?', 'more', () => <AskAbout tag="litres" scene="kitchen" visual={<MugRow n={1} />} qs={[q('A small mug holds …', ['less than 1 ℓ', 'more than 1 ℓ'], 'less than 1 ℓ'), q('A swimming pool holds …', ['less than 1 ℓ', 'more than 1 ℓ'], 'more than 1 ℓ')]} />)]),
   letsTry(C12, 3, 'compare', '78', 'Compare volumes', { scene: 'kitchen', sprites: ['dolphin'] },
     [s('a', 'Let’s Try 3', 'TB 2B p. 78', () => <AskAbout tag="compare volumes" scene="kitchen" intro="Tub A holds 8 ℓ. Tub B holds 12 ℓ. Tub C holds 5 ℓ." visual={row(<><Container v={{ name: 'A: 8 ℓ', shape: 'tank', fill: 0.62 }} size={4.5} /><Container v={{ name: 'B: 12 ℓ', shape: 'tank', fill: 0.92 }} size={4.5} /><Container v={{ name: 'C: 5 ℓ', shape: 'tank', fill: 0.4 }} size={4.5} /></>)} qs={[q('Which holds the most?', ['A', 'B', 'C'], 'B'), q('From least to most:', ['C, A, B', 'B, A, C', 'A, B, C'], 'C, A, B'), q('B holds … more than C.', ['7 ℓ', '17 ℓ', '4 ℓ'], '7 ℓ')]} />)],
@@ -205,7 +205,6 @@ const SEA = [
   { label: 'octopus', n: 8 },
   { label: 'dolphin', n: 12 },
   { label: 'whale', n: 6 },
-  { label: 'jellyfish', n: 10 },
 ]
 
 const c13: Deck[] = [
@@ -235,10 +234,10 @@ const c13: Deck[] = [
         ]}
       />
     )),
-    s('read2', 'Read the graph', 'TB 2B pp. 91–92', () => <AskAbout tag="picture graph" scene="sea" visual={<ScaledGraph title="Favourite sea animals" icon="smiley" per={2} rows={SEA} unit="children" />} qs={[q('How many children chose the octopus?', [4, 8, 16], 8), q('Which animal is the most popular?', ['octopus', 'dolphin', 'jellyfish'], 'dolphin'), q('How many more chose the dolphin than the whale?', [6, 3, 18], 6), q('How many children voted altogether?', [36, 18, 30], 36)]} />, ['Count the pictures, then multiply by 2.']),
+    s('read2', 'Read the graph', 'TB 2B pp. 91–92', () => <AskAbout tag="picture graph" scene="sea" visual={<ScaledGraph title="Favourite sea animals" icon="smiley" per={2} rows={SEA} unit="children" />} qs={[q('How many children chose the octopus?', [4, 8, 16], 8), q('Which animal is the most popular?', ['octopus', 'dolphin', 'whale'], 'dolphin'), q('How many more chose the dolphin than the whale?', [6, 3, 18], 6), q('How many children voted altogether?', [26, 13, 20], 26)]} />, ['Count the pictures, then multiply by 2.']),
     s('half', 'Half pictures', 'TB 2B p. 93', () => <AskAbout tag="picture graph" scene="park" visual={<ScaledGraph title="Kites sold at the fair" icon="kite" per={2} rows={[{ label: 'Friday', n: 7 }, { label: 'Saturday', n: 12 }, { label: 'Sunday', n: 9 }]} unit="kites" />} qs={[q('How many kites were sold on Friday?', [7, 4, 14], 7), q('How many were sold on Sunday?', [9, 5, 18], 9), q('On which day were the most kites sold?', ['Friday', 'Saturday', 'Sunday'], 'Saturday')]} />, ['Half a picture stands for 1 kite.']),
-    s('five', 'Each picture stands for 5', 'TB 2B p. 94', () => <AskAbout tag="picture graph" scene="garden" visual={<ScaledGraph title="Plants in the school garden" icon="cactus" per={5} rows={[{ label: 'cactus', n: 20 }, { label: 'fern', n: 35 }, { label: 'marigold', n: 15 }]} unit="plants" />} qs={[q('How many ferns are there?', [7, 35, 30], 35), q('How many more ferns than marigolds?', [20, 4, 50], 20), q('How many plants altogether?', [70, 14, 60], 70)]} />),
-    s('make', 'Make the graph', 'TB 2B p. 95', () => <AskAbout tag="making a picture graph" scene="class" intro="Pets of the children in Class 2B: 6 dogs, 10 parrots, 4 guinea pigs. Each picture stands for 2 pets." visual={<ScaledGraph title="Our pets" icon="parrot" per={2} rows={[{ label: 'dogs', n: 6 }, { label: 'parrots', n: 10 }, { label: 'guinea pigs', n: 4 }]} unit="pets" />} qs={[q('How many pictures for the parrots?', [10, 5, 2], 5), q('How many pictures for the dogs?', [3, 6, 2], 3), q('How many pictures for the guinea pigs?', [2, 4, 8], 2)]} />, ['Divide each number by 2 to find the number of pictures.']),
+    s('five', 'Each picture stands for 5', 'TB 2B p. 94', () => <AskAbout tag="picture graph" scene="garden" visual={<ScaledGraph title="Plants in the school garden" icon="cactus" per={5} rows={[{ label: 'cactus', n: 20, icon: 'cactus' }, { label: 'fern', n: 35, icon: 'leaf' }, { label: 'marigold', n: 15, icon: 'flower' }]} unit="plants" />} qs={[q('How many ferns are there?', [7, 35, 30], 35), q('How many more ferns than marigolds?', [20, 4, 50], 20), q('How many plants altogether?', [70, 14, 60], 70)]} />),
+    s('make', 'Make the graph', 'TB 2B p. 95', () => <AskAbout tag="making a picture graph" scene="class" intro="Animals on Grandpa's farm: 6 pigs, 10 sheep, 4 dogs. Each picture stands for 2 animals." visual={<ScaledGraph title="Animals on the farm" icon="pig" per={2} rows={[{ label: 'pigs', n: 6, icon: 'pig' }, { label: 'sheep', n: 10, icon: 'sheep' }, { label: 'dogs', n: 4, icon: 'dog' }]} unit="animals" />} qs={[q('How many pictures for the sheep?', [10, 5, 2], 5), q('How many pictures for the pigs?', [3, 6, 2], 3), q('How many pictures for the dogs?', [2, 4, 8], 2)]} />, ['Divide each number by 2 to find the number of pictures.']),
   ]),
   section(C13, 'tally', 'Count with tally marks: draw 4 lines, then cross them with the 5th.', { scene: 'park', sprites: ['butterfly', 'owl', 'parrot'] }, [
     s('marks', 'Tally marks', 'TB 2B p. 96', () => (
@@ -253,12 +252,12 @@ const c13: Deck[] = [
         ]}
       />
     )),
-    s('count', 'Tally the animals', 'TB 2B p. 96', () => <TallyCount seen={['owl', 'parrot', 'butterfly', 'parrot', 'owl', 'parrot', 'butterfly', 'parrot', 'owl', 'parrot', 'butterfly', 'parrot'] as SpriteName[]} kinds={[{ sprite: 'owl', label: 'owls' }, { sprite: 'parrot', label: 'parrots' }, { sprite: 'butterfly', label: 'butterflies' }]} />),
+    s('count', 'Tally the animals', 'TB 2B p. 96', () => <TallyCount seen={['owl', 'parrot', 'butterfly', 'parrot', 'owl', 'parrot', 'butterfly', 'parrot', 'owl', 'parrot', 'butterfly', 'parrot'] as SpriteName[]} kinds={[{ sprite: 'owl', label: 'owls' }, { sprite: 'parrot', label: 'parrots' }, { sprite: 'butterfly', label: 'butterflies' }]} noun="animal" />),
     s('read', 'Read the tally chart', 'TB 2B p. 97', () => <AskAbout tag="tally chart" scene="park" visual={<TallyChart title="Rides at the fun fair" rows={[{ label: 'carousel', n: 14 }, { label: 'go-kart', n: 9 }, { label: 'swing', n: 17 }]} />} qs={[q('How many children went on the go-kart?', [9, 14, 17], 9), q('Which ride was the most popular?', ['carousel', 'go-kart', 'swing'], 'swing'), q('How many more on the carousel than the go-kart?', [5, 23, 3], 5)]} />),
-    s('tograph', 'From tally chart to picture graph', 'TB 2B p. 97', () => <AskAbout tag="tally chart" scene="park" intro="Each picture stands for 2 children." visual={row(<><TallyChart title="Snacks we like" rows={[{ label: 'pretzel', n: 8, sprite: 'pretzel' }, { label: 'popsicle', n: 6, sprite: 'popsicle' }]} /><ScaledGraph title="Snacks we like" icon="heart" per={2} rows={[{ label: 'pretzel', n: 8 }, { label: 'popsicle', n: 6 }]} unit="children" /></>)} qs={[q('How many pictures for pretzel?', [4, 8, 2], 4), q('How many pictures for popsicle?', [3, 6, 12], 3)]} />),
+    s('tograph', 'From tally chart to picture graph', 'TB 2B p. 97', () => <AskAbout tag="tally chart" scene="park" intro="Each picture stands for 2 children." visual={row(<><TallyChart title="Snacks we like" rows={[{ label: 'pretzel', n: 8, sprite: 'pretzel' }, { label: 'popsicle', n: 6, sprite: 'popsicle' }]} /><ScaledGraph title="Snacks we like" icon="smiley" per={2} rows={[{ label: 'pretzel', n: 8 }, { label: 'popsicle', n: 6 }]} unit="children" /></>)} qs={[q('How many pictures for pretzel?', [4, 8, 2], 4), q('How many pictures for popsicle?', [3, 6, 12], 3)]} />),
   ]),
   section(C13, 'around', 'Picture graphs around us: at the library, the canteen, the bus stop.', { scene: 'class', sprites: ['tram'] }, [
-    s('around', 'How do we get to school?', 'TB 2B p. 98', () => <AskAbout tag="mathematics around us" scene="class" visual={<ScaledGraph title="How we get to school" icon="tram" per={5} rows={[{ label: 'walk', n: 15 }, { label: 'bus', n: 25 }, { label: 'car', n: 20 }, { label: 'train', n: 10 }]} unit="children" />} qs={[q('How many children take the bus?', [5, 25, 20], 25), q('Which way is the least used?', ['walk', 'car', 'train'], 'train'), q('How many children were asked altogether?', [70, 14, 60], 70)]} />),
+    s('around', 'How do we get to school?', 'TB 2B p. 98', () => <AskAbout tag="mathematics around us" scene="class" visual={<ScaledGraph title="How we get to school" icon="smiley" per={5} rows={[{ label: 'walk', n: 15 }, { label: 'bus', n: 25 }, { label: 'car', n: 20 }, { label: 'train', n: 10 }]} unit="children" />} qs={[q('How many children take the bus?', [5, 25, 20], 25), q('Which way is the least used?', ['walk', 'car', 'train'], 'train'), q('How many children were asked altogether?', [70, 14, 60], 70)]} />),
   ]),
   section(C13, 'think', 'Did Felix read the graph correctly?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('key', 'Check the key', 'TB 2B p. 99', () => (
@@ -280,7 +279,7 @@ const c13: Deck[] = [
         scene="sky"
         guide={{ who: 'bolt', text: 'Read the key, then count.' }}
         cards={[
-          { head: 'the key', body: 'one picture can stand for 2, 5 or 10 things', visual: <Sprite name="heart" size={3} /> },
+          { head: 'the key', body: 'one picture can stand for 2, 5 or 10 things', visual: <Sprite name="smiley" size={3} /> },
           { head: 'tally marks', body: 'count in fives', visual: <TallyChart title="" rows={[{ label: 'eight', n: 8 }]} /> },
         ]}
       />
@@ -291,10 +290,10 @@ const c13: Deck[] = [
 
 const c13Tries: Deck[] = [
   letsTry(C13, 1, 'making', '95', 'Read and make picture graphs', { scene: 'sea', sprites: ['whale'] },
-    [s('a', 'Let’s Try 1', 'TB 2B p. 95', () => <AskAbout tag="picture graph" scene="sea" visual={<ScaledGraph title="Animals at the aquarium" icon="octopus" per={2} rows={[{ label: 'octopus', n: 5 }, { label: 'squid', n: 8 }, { label: 'jellyfish', n: 11 }]} unit="animals" />} qs={[q('How many octopuses are there?', [5, 3, 10], 5), q('How many jellyfish are there?', [11, 6, 22], 11), q('How many fewer octopuses than squid?', [3, 13, 2], 3)]} />)],
-    [s('m1', 'Each picture stands for 10', 'more', () => <AskAbout tag="picture graph" scene="garden" visual={<ScaledGraph title="Seed packets sold" icon="acorn" per={10} rows={[{ label: 'Monday', n: 30 }, { label: 'Tuesday', n: 55 }]} unit="packets" />} qs={[q('How many were sold on Tuesday?', [55, 5, 50], 55)]} />)]),
+    [s('a', 'Let’s Try 1', 'TB 2B p. 95', () => <AskAbout tag="picture graph" scene="sea" visual={<ScaledGraph title="Sea animals in our mural" icon="octopus" per={2} rows={[{ label: 'octopus', n: 5, icon: 'octopus' }, { label: 'dolphin', n: 8, icon: 'dolphin' }, { label: 'whale', n: 11, icon: 'whale' }]} unit="animals" />} qs={[q('How many octopuses are there?', [5, 3, 10], 5), q('How many whales are there?', [11, 6, 22], 11), q('How many fewer octopuses than dolphins?', [3, 13, 2], 3)]} />)],
+    [s('m1', 'Each picture stands for 10', 'more', () => <AskAbout tag="picture graph" scene="garden" visual={<ScaledGraph title="Acorns collected" icon="acorn" per={10} rows={[{ label: 'Monday', n: 30 }, { label: 'Tuesday', n: 55 }]} unit="acorns" />} qs={[q('How many acorns were collected on Tuesday?', [55, 5, 50], 55)]} />)]),
   letsTry(C13, 2, 'tally', '97', 'Tally charts', { scene: 'park', sprites: ['parrot'] },
-    [s('a', 'Let’s Try 2', 'TB 2B p. 97', () => <TallyCount seen={['plum', 'starfruit', 'plum', 'acorn', 'plum', 'starfruit', 'acorn', 'plum', 'starfruit', 'plum', 'acorn', 'starfruit'] as SpriteName[]} kinds={[{ sprite: 'plum', label: 'plums' }, { sprite: 'starfruit', label: 'starfruits' }, { sprite: 'acorn', label: 'acorns' }]} />)],
+    [s('a', 'Let’s Try 2', 'TB 2B p. 97', () => <TallyCount seen={['plum', 'starfruit', 'plum', 'acorn', 'plum', 'starfruit', 'acorn', 'plum', 'starfruit', 'plum', 'acorn', 'starfruit'] as SpriteName[]} kinds={[{ sprite: 'plum', label: 'plums' }, { sprite: 'starfruit', label: 'starfruits' }, { sprite: 'acorn', label: 'acorns' }]} noun="item" />)],
     [s('m1', 'Read the tallies', 'more', () => <AskAbout tag="tally chart" scene="park" visual={<TallyChart title="Goals scored" rows={[{ label: 'Red team', n: 13 }, { label: 'Blue team', n: 8 }]} />} qs={[q('How many more goals did Red score?', [5, 21, 3], 5)]} />)]),
 ]
 
@@ -470,7 +469,7 @@ const c14Tries: Deck[] = [
 
 const tools: Deck[] = [
   tool(C12, 'p2-beakers', 'Measuring beakers', 'Read and compare litres.', 'litres', 'kitchen', ['dolphin'], () => <AskAbout tag="litres" scene="kitchen" visual={row(<><MeasureJug litres={2} label="A" /><MeasureJug litres={4} label="B" colour={SOUP} /><MeasureJug litres={1} label="C" colour={SYRUP} /></>)} qs={[q('Which beaker has the most?', ['A', 'B', 'C'], 'B'), q('How much more is in B than in A?', ['2 ℓ', '6 ℓ', '3 ℓ'], '2 ℓ'), q('How much in all three?', ['7 ℓ', '6 ℓ', '8 ℓ'], '7 ℓ')]} />),
-  tool(C13, 'p2-tally', 'Tally counter', 'Tap each animal once to tally it.', 'tally', 'park', ['owl'], () => <TallyCount seen={['owl', 'parrot', 'owl', 'butterfly', 'owl', 'parrot', 'butterfly', 'owl', 'parrot', 'owl', 'butterfly', 'owl'] as SpriteName[]} kinds={[{ sprite: 'owl', label: 'owls' }, { sprite: 'parrot', label: 'parrots' }, { sprite: 'butterfly', label: 'butterflies' }]} />),
+  tool(C13, 'p2-tally', 'Tally counter', 'Tap each animal once to tally it.', 'tally', 'park', ['owl'], () => <TallyCount seen={['owl', 'parrot', 'owl', 'butterfly', 'owl', 'parrot', 'butterfly', 'owl', 'parrot', 'owl', 'butterfly', 'owl'] as SpriteName[]} kinds={[{ sprite: 'owl', label: 'owls' }, { sprite: 'parrot', label: 'parrots' }, { sprite: 'butterfly', label: 'butterflies' }]} noun="animal" />),
   tool(C14, 'p2-solids', '3-D shapes', 'Name the shapes and count their faces.', 'know', 'toyshop', ['dice'], () => <SolidAsk items={[{ kind: 'cube', ask: 'name' }, { kind: 'cone', ask: 'name' }, { kind: 'cylinder', ask: 'flat' }, { kind: 'sphere', ask: 'curved' }]} />),
 ]
 

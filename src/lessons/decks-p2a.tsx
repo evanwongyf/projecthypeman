@@ -434,7 +434,7 @@ const c3: Deck[] = [
         ]}
       />
     )),
-    s('kids', 'Taller or shorter than 1 m?', 'TB 2A p. 75', () => <MetreChart unit="m" max={2} items={[{ name: 'metre ruler', m: 1, colour: '#ffd23f' }, { name: 'Ruby', m: 1.2, sprite: 'jessie', colour: '#ffb3c8' }, { name: 'Jun', m: 0.9, sprite: 'ravi', colour: '#c9e7ff' }]} qs={[q('Who is taller than 1 m?', ['Ruby', 'Jun'], 'Ruby'), q('Who is shorter than 1 m?', ['Ruby', 'Jun'], 'Jun')]} />),
+    s('kids', 'Taller or shorter than 1 m?', 'TB 2A p. 75', () => <MetreChart unit="m" max={2} items={[{ name: 'metre ruler', m: 1, colour: '#ffd23f' }, { name: 'Jessie', m: 1.2, sprite: 'jessie', colour: '#ffb3c8' }, { name: 'Kai', m: 0.9, sprite: 'ravi', colour: '#c9e7ff' }]} qs={[q('Who is taller than 1 m?', ['Jessie', 'Kai'], 'Jessie'), q('Who is shorter than 1 m?', ['Jessie', 'Kai'], 'Kai')]} />),
     s('about', 'About how many metres?', 'TB 2A pp. 76–77', () => <MetreChart tall={false} items={[{ name: 'mural', m: 3, colour: '#e3f6ff' }, { name: 'canoe', m: 4, colour: '#ffd9a0' }, { name: 'gate (tall)', m: 2, colour: '#e8b06a' }]} qs={[q('About how long is the mural?', ['3 m', '30 m', '3 cm'], '3 m'), q('About how long is the canoe?', ['4 m', '40 m', '4 cm'], '4 m'), q('About how tall is the school gate?', ['2 m', '20 m', '2 cm'], '2 m')]} />, ['With only one metre ruler, mark where it ends, then move it along.']),
   ]),
   section(C3, 'compare', 'Taller, tallest; longer, longest; how many metres more?', { scene: 'park', sprites: ['rocket', 'cactus'] }, [
@@ -525,7 +525,7 @@ const c4: Deck[] = [
       />
     )),
     s('drinks', 'How many popsicles?', 'TB 2A p. 89', () => <EqualGroups groups={6} each={2} sprite="popsicle" holder="box" groupName="packs" intro="There are 6 packs of 2 popsicles." />),
-    s('hats', '8 drums, 3 sticks each', 'TB 2A p. 90', () => <EqualGroups groups={8} each={3} sprite="paintbrush" holder="box" groupName="drums" things="drumsticks" intro="There are 8 drums. Each drum has 3 drumsticks." />, ['3 × 8 = 8 × 3 = 24.']),
+    s('hats', '8 tins, 3 whistles each', 'TB 2A p. 90', () => <EqualGroups groups={8} each={3} sprite="whistle" holder="tin" groupName="tins" things="whistles" intro="There are 8 tins. Each tin has 3 whistles." />, ['3 × 8 = 8 × 3 = 24.']),
   ]),
   section(C4, 'div', 'Divide: put into equal groups. Groups of 5, or 4 equal groups?', { scene: 'class', sprites: ['ravi', 'jessie'] }, [
     s('groups5', 'Groups of 5', 'TB 2A p. 92', () => <EqualGroups groups={4} each={5} sprite="jessie" holder="row" groupName="teams" things="children" intro="20 children make teams of 5." times={false} />, ['There are 4 teams.']),

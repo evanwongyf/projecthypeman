@@ -21,7 +21,7 @@ const q = (ask: string, options: (string | number)[], answer: string | number): 
 const W = (name: string): Weighed => ({ name, sprite: 'weight' as SpriteName })
 const T = (sprite: SpriteName, size = 2.6): Weighed => ({ name: sprite, sprite, size })
 
-export type TableTheme = { n: number; sprite: SpriteName; group: string; groups: string; thing: string; things: string; scene: 'sky' | 'kitchen' | 'park' | 'class' | 'garden' | 'toyshop' }
+export type TableTheme = { n: number; sprite: SpriteName; group: string; groups: string; thing: string; things: string; scene: 'sky' | 'kitchen' | 'park' | 'class' | 'garden' | 'toyshop'; holder?: string }
 
 /** The three sections every times table gets: build the table, n more and n less, multiply and divide. */
 export function tableSections(ch: Chapter, th: TableTheme, pages: { t: string; more: string; md: string }) {
@@ -34,7 +34,7 @@ export function tableSections(ch: Chapter, th: TableTheme, pages: { t: string; m
           scene={th.scene}
           cast={[{ who: 'jessie', x: 14 }, { who: 'bolt', x: 80, flip: true }]}
           lines={[
-            { who: 'jessie', text: `Each ${group} has *${n}* ${things}. How many ${things} in 3 ${groups}?`, show: <GroupsView groups={3} each={n} sprite={sprite} size={n > 5 ? 1.2 : 1.6} /> },
+            { who: 'jessie', text: `Each ${group} has *${n}* ${things}. How many ${things} in 3 ${groups}?`, show: <GroupsView groups={3} each={n} sprite={sprite} holder={th.holder ?? 'box'} size={n > 5 ? 1.2 : 1.6} /> },
             { who: 'bolt', text: `Count in ${n}s: ${n}, ${n * 2}, ${n * 3}. *3 × ${n} = ${n * 3}*.` },
             { who: 'jessie', text: `Let’s build the whole table of ${n}!` },
           ]}
@@ -72,7 +72,7 @@ export function tableSections(ch: Chapter, th: TableTheme, pages: { t: string; m
     ]),
     section(ch, `md${n}`, `Multiply and divide by ${n}: one picture, four equations, and word problems.`, { scene: th.scene, sprites: [sprite, sprite] }, [
       s('family', 'One picture, four equations', `TB ${ch.book} ${pages.md}`, () => <TimesFamily groups={6} each={n} sprite={sprite} holder={group} things={things} />),
-      s('times', `How many ${things}?`, `TB ${ch.book} ${pages.md}`, () => <AskAbout tag={`multiply by ${n}`} scene={th.scene} intro={`There are ${n} ${things} in each ${group}. There are 7 ${groups}.`} visual={<GroupsView groups={7} each={n} sprite={sprite} size={n > 5 ? 1 : 1.4} />} qs={[q('Which equation?', [`7 × ${n} = ${7 * n}`, `7 + ${n} = ${7 + n}`, `${n} ÷ 7`], `7 × ${n} = ${7 * n}`), q(`How many ${things} altogether?`, near(7 * n, n, n), 7 * n)]} />),
+      s('times', `How many ${things}?`, `TB ${ch.book} ${pages.md}`, () => <AskAbout tag={`multiply by ${n}`} scene={th.scene} intro={`There are ${n} ${things} in each ${group}. There are 7 ${groups}.`} visual={<GroupsView groups={7} each={n} sprite={sprite} holder={th.holder ?? 'box'} size={n > 5 ? 1 : 1.4} />} qs={[q('Which equation?', [`7 × ${n} = ${7 * n}`, `7 + ${n} = ${7 + n}`, `${n} ÷ 7`], `7 × ${n} = ${7 * n}`), q(`How many ${things} altogether?`, near(7 * n, n, n), 7 * n)]} />),
       s('group', `How many ${groups}?`, `TB ${ch.book} ${pages.md}`, () => <DivStory total={7 * n} by={n} mode="group" sprite={sprite} holder={group} things={things} intro={`Pack ${7 * n} ${things} into ${groups} of ${n}.`} />),
       s('share', 'Share equally', `TB ${ch.book} ${pages.md}`, () => <DivStory total={4 * n} by={4} mode="share" sprite={sprite} holder={group} things={things} intro={`Share ${4 * n} ${things} equally into 4 ${groups}.`} />),
       s('quiz', `Multiply and divide by ${n}`, `TB ${ch.book} ${pages.md}`, () => <TableQuiz tables={[n]} mode="mixed" sprite={sprite} />),
@@ -89,7 +89,7 @@ export function tableTries(ch: Chapter, th: TableTheme, first: number, pages: { 
       [s('m1', 'quick-fire', 'more', () => <TableQuiz tables={[n]} mode="mult" sprite={sprite} />)]),
     letsTry(ch, first + 1, `md${n}`, pages.md.replace(/^pp?\. /, ''), `Multiply and divide by ${n}`, { scene: th.scene, sprites: [sprite, sprite] },
       [
-        s('a', `Let’s Try ${first + 1}(a)`, `TB ${ch.book} ${pages.md}`, () => <AskAbout tag="word problem" scene={th.scene} intro={`There are 9 ${groups}. Each ${group} has ${n} ${things}.`} visual={<GroupsView groups={9} each={n} sprite={sprite} size={n > 5 ? 0.9 : 1.2} />} qs={[q(`How many ${things} in all?`, near(9 * n, n, n), 9 * n)]} />),
+        s('a', `Let’s Try ${first + 1}(a)`, `TB ${ch.book} ${pages.md}`, () => <AskAbout tag="word problem" scene={th.scene} intro={`There are 9 ${groups}. Each ${group} has ${n} ${things}.`} visual={<GroupsView groups={9} each={n} sprite={sprite} holder={th.holder ?? 'box'} size={n > 5 ? 0.9 : 1.2} />} qs={[q(`How many ${things} in all?`, near(9 * n, n, n), 9 * n)]} />),
         s('b', `Let’s Try ${first + 1}(b)`, `TB ${ch.book} ${pages.md}`, () => <DivStory total={6 * n} by={n} mode="group" sprite={sprite} holder={group} things={things} intro={`There are ${6 * n} ${things}. Put ${n} in each ${group}.`} />),
         s('c', `Let’s Try ${first + 1}(c)`, `TB ${ch.book} ${pages.md}`, () => <DivStory total={8 * n} by={n} mode="share" sprite={sprite} holder={group} things={things} intro={`Share ${8 * n} ${things} equally among ${n} friends.`} />),
       ],
@@ -155,8 +155,8 @@ const c5: Deck[] = [
         scene="market"
         cast={[{ who: 'ravi', x: 16 }, { who: 'jessie', x: 78, flip: true }]}
         lines={[
-          { who: 'ravi', text: 'Mittens come in pairs. There are *3* pairs: 2 × 3 = *6* mittens.', show: <GroupsView groups={3} each={2} sprite="mitten" size={1.8} /> },
-          { who: 'jessie', text: 'There are *10* stamps on a sheet. *4* sheets: 10 × 4 = *40* stamps.', show: <GroupsView groups={4} each={10} sprite="stamp" size={0.9} /> },
+          { who: 'ravi', text: 'Mittens come in pairs. There are *3* pairs: 2 × 3 = *6* mittens.', show: <GroupsView groups={3} each={2} sprite="mitten" holder="box" size={1.8} /> },
+          { who: 'jessie', text: 'There are *10* stamps on a sheet. *4* sheets: 10 × 4 = *40* stamps.', show: <GroupsView groups={4} each={10} sprite="stamp" holder="box" size={0.9} /> },
           { who: 'ravi', text: 'Can you make other multiplication stories?' },
         ]}
       />
@@ -204,8 +204,8 @@ const c5: Deck[] = [
   section(C5, 'think', 'How do the tables help us in daily life?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('think', 'Which is quicker?', 'TB 2A p. 126', () => (
       <ClaimVote
-        prompt={<>A box has 10 rows of 5 starfruits. <b>How can we find how many?</b></>}
-        visual={<GroupsView groups={10} each={5} sprite="starfruit" size={0.7} />}
+        prompt={<>A crate has 10 rows of 5 starfruits. <b>How can we find how many?</b></>}
+        visual={<GroupsView groups={10} each={5} sprite="starfruit" holder="row" size={0.7} />}
         claims={[
           { who: 'jessie', text: 'Count them one by one.', right: false },
           { who: 'ravi', text: 'Use the table: 10 × 5 = 50.', right: true },
@@ -295,8 +295,8 @@ const c6: Deck[] = [
     s('lighter', 'Lighter by', 'TB 2A p. 143', () => <BarProblem text="Theo weighs 23 kg. His sister is 5 kg lighter. How much does she weigh?" model={<BarModel unit="kg" rows={[{ name: 'Theo', parts: [{ v: 23 }] }, { name: 'sister', parts: [{ v: '?', w: 18, tone: 1 }] }]} />} qs={oneStep(23, 5, '-', () => 'How much does she weigh?', 'kg')} />),
   ]),
   section(C6, 'wordmd', 'Mass word problems: multiplying and dividing.', { scene: 'paper', sprites: ['acorn', 'acorn'] }, [
-    s('times', 'Sacks of yams', 'TB 2A p. 145', () => <AskAbout tag="word problem" scene="kitchen" intro="A sack of yams weighs 5 kg. What is the mass of 3 such sacks?" visual={<GroupsView groups={3} each={1} sprite="acorn" size={3} />} qs={[q('Which working?', ['5 × 3', '5 + 3', '5 − 3'], '5 × 3'), q('What is the mass of 3 sacks?', ['15 kg', '8 kg', '53 kg'], '15 kg')]} />),
-    s('divide', 'Packets of seeds', 'TB 2A p. 145', () => <AskAbout tag="word problem" scene="kitchen" intro="Mrs Koh packs 80 g of seeds equally into 10 packets." visual={<GroupsView groups={10} each={1} sprite="acorn" size={1.6} />} qs={[q('Which working?', ['80 ÷ 10', '80 × 10', '80 − 10'], '80 ÷ 10'), q('How much is in each packet?', ['8 g', '70 g', '800 g'], '8 g')]} />),
+    s('times', 'Three stools', 'TB 2A p. 145', () => <AskAbout tag="word problem" scene="kitchen" intro="A stool weighs 5 kg. What is the mass of 3 stools?" visual={<SpriteRow name="stool" n={3} size={3.4} />} qs={[q('Which working?', ['5 × 3', '5 + 3', '5 − 3'], '5 × 3'), q('What is the mass of 3 stools?', ['15 kg', '8 kg', '53 kg'], '15 kg')]} />),
+    s('divide', 'Jars of acorns', 'TB 2A p. 145', () => <AskAbout tag="word problem" scene="kitchen" intro="Mrs Koh shares 80 g of acorns equally into 10 jars." visual={<GroupsView groups={10} each={1} sprite="acorn" holder="jar" size={1.6} />} qs={[q('Which working?', ['80 ÷ 10', '80 × 10', '80 − 10'], '80 ÷ 10'), q('How much is in each jar?', ['8 g', '70 g', '800 g'], '8 g')]} />),
   ]),
   section(C6, 'around', 'Weighing scales around us.', { scene: 'market', sprites: ['drum', 'koala'] }, [
     s('scales', 'Scales everywhere', 'TB 2A p. 147', () => (
@@ -326,13 +326,13 @@ const c6: Deck[] = [
     )),
     s('leg', 'One leg or two?', 'TB 2A p. 149', () => (
       <ClaimVote
-        prompt={<>Maya stands on the scale in different ways. <b>Does her mass change?</b></>}
+        prompt={<>Jessie stands on the scale in different ways. <b>Does her mass change?</b></>}
         visual={<Dial value={24} max={50} unit="kg" sprite="jessie" />}
         claims={[
-          { who: 'jessie', text: 'She is lighter on one leg.', right: false },
+          { who: 'ravi', text: 'She is lighter on one leg.', right: false },
           { who: 'bolt', text: 'Her mass stays the same, however she stands.', right: true },
         ]}
-        why="Maya is still all on the scale, so her mass is the same: 24 kg."
+        why="All of Jessie is still on the scale, so her mass is the same: 24 kg."
       />
     )),
   ]),
@@ -378,7 +378,7 @@ const c6Tries: Deck[] = [
     [s('a', 'Let’s Try 5(a)', 'TB 2A p. 144', () => <BarProblem text="A toy panda weighs 165 g. A toy rocket weighs 692 g. What is their total mass?" model={<BarModel unit="g" rows={[{ parts: [{ v: 165, label: 'panda' }, { v: 692, label: 'rocket', tone: 1 }] }]} total={{ v: '?' }} />} qs={oneStep(165, 692, '+', () => 'What is the total mass?', 'g')} />), s('b', 'Let’s Try 5(b)', 'TB 2A p. 144', () => <BarProblem text="Ruby weighs 36 kg. She is 8 kg heavier than Anya. How much does Anya weigh?" model={<BarModel unit="kg" rows={[{ name: 'Ruby', parts: [{ v: 36 }] }, { name: 'Anya', parts: [{ v: '?', w: 28, tone: 1 }] }]} />} qs={oneStep(36, 8, '-', () => 'How much does Anya weigh?', 'kg')} />)],
     [s('m1', 'more', 'more', () => <BarProblem text="A crate of tiles weighs 12 kg. A crate of pebbles weighs 9 kg more. How heavy is the crate of pebbles?" model={<BarModel unit="kg" rows={[{ name: 'tiles', parts: [{ v: 12 }] }, { name: 'pebbles', parts: [{ v: 12, tone: 1 }, { v: 9, tone: 3 }] }]} />} qs={oneStep(12, 9, '+', () => 'How heavy is the crate of pebbles?', 'kg')} />)]),
   letsTry(C6, 6, 'wordmd', '146', 'Multiply and divide masses', { scene: 'paper', sprites: ['acorn'] },
-    [s('a', 'Let’s Try 6(a)', 'TB 2A p. 146', () => <AskAbout tag="word problem" scene="kitchen" intro="A packet of oats weighs 2 kg. Grandma buys 6 packets." visual={<GroupsView groups={6} each={1} sprite="acorn" size={2.4} />} qs={[q('How much oats does Grandma buy?', ['12 kg', '8 kg', '3 kg'], '12 kg')]} />), s('b', 'Let’s Try 6(b)', 'TB 2A p. 146', () => <AskAbout tag="word problem" scene="kitchen" intro="Hana has 90 g of raisins. She packs them equally into 10 bags." visual={<GroupsView groups={10} each={1} sprite="acorn" size={1.6} />} qs={[q('How much is in each bag?', ['9 g', '80 g', '900 g'], '9 g')]} />)],
+    [s('a', 'Let’s Try 6(a)', 'TB 2A p. 146', () => <AskAbout tag="word problem" scene="kitchen" intro="A toy panda weighs 2 kg. Grandma buys 6 toy pandas." visual={<SpriteRow name="panda" n={6} size={2.6} />} qs={[q('How heavy are the 6 toy pandas?', ['12 kg', '8 kg', '3 kg'], '12 kg')]} />), s('b', 'Let’s Try 6(b)', 'TB 2A p. 146', () => <AskAbout tag="word problem" scene="kitchen" intro="Hana has 90 g of gems. She puts them equally into 10 tins." visual={<GroupsView groups={10} each={1} sprite="gem" holder="tin" size={1.6} />} qs={[q('How much is in each tin?', ['9 g', '80 g', '900 g'], '9 g')]} />)],
     [s('m1', 'more', 'more', () => <AskAbout tag="word problem" scene="kitchen" intro="Each drum weighs 4 kg. How heavy are 5 drums?" visual={<SpriteRow name="drum" n={5} size={2.4} />} qs={[q('5 drums weigh …', ['20 kg', '9 kg', '45 kg'], '20 kg')]} />)]),
 ]
 
