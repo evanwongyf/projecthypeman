@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Sprite, thing, type SpriteName } from './pixel'
-import { Act, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, NumberPad, SpriteRow, TenFrame, WORDS, Zone, rand, seeded, shuffle, useFlash, useSlide, type Scene } from './kit'
+import { Act, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, NumberPad, SpriteRow, TenFrame, WORDS, Zone, rand, seeded, shuffle, useFlash, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
 
 type Verdict = 'idle' | 'right' | 'wrong'
@@ -189,21 +189,8 @@ export function CountTap({ groups, scene = 'pond' }: { groups: { sprite: SpriteN
 const GALLERY: SpriteName[] = ['owl', 'kite', 'tulip', 'owl', 'snail', 'butterfly', 'lemon', 'acorn', 'gem', 'whistle', 'plum']
 
 export function Gallery({ start = 0 }: { start?: number }) {
-  const { active, onStep } = useSlide()
-  const [n, setN] = useState(start)
-  const step = useCallback(() => {
-    if (n < 10) {
-      setN(n + 1)
-      sfx.tap(n + 1)
-      return true
-    }
-    return false
-  }, [n])
-  useEffect(() => {
-    if (!active) return
-    onStep(step)
-    return () => onStep(null)
-  }, [active, step, onStep])
+  const [at, goTo] = useSteps(11 - start, { onMove: (j) => sfx.tap(start + j) })
+  const n = start + at
 
   const sprite = n === 0 ? 'owl' : GALLERY[n]
   return (
@@ -224,8 +211,7 @@ export function Gallery({ start = 0 }: { start?: number }) {
               className={`lx-strip-cell ${k === n ? 'is-on' : ''}`}
               onClick={(e) => {
                 e.stopPropagation()
-                setN(k)
-                sfx.tap(k)
+                goTo(k - start)
               }}
             >
               {k}

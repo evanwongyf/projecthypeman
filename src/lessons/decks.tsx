@@ -89,6 +89,16 @@ export const CHAPTER: Chapter = {
   ],
 }
 
+const row = (children: ReactNode) => <div style={{ display: 'flex', gap: '0.8em', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>{children}</div>
+/** Things with their counting numbers underneath: the last number tells how many. */
+const counted = (s: SpriteName, n: number) => row(<>{[...Array(n)].map((_, i) => <div key={i} style={{ display: 'grid', justifyItems: 'center', gap: '0.2em' }}><Sprite name={s} size={3} /><b style={{ fontSize: '1.6em', color: i === n - 1 ? '#e8423f' : undefined }}>{i + 1}</b></div>)}</>)
+/** Two rows of counters, matched one to one. */
+const matched = (a: number, b: number) => (
+  <div style={{ display: 'grid', gap: '0.6em' }}>
+    <div style={{ display: 'flex', gap: '0.6em' }}>{[...Array(a)].map((_, i) => <Sprite key={i} name="counterYellow" size={2.4} />)}</div>
+    <div style={{ display: 'flex', gap: '0.6em' }}>{[...Array(b)].map((_, i) => <Sprite key={i} name="counterRed" size={2.4} />)}</div>
+  </div>
+)
 const note = (dollars: number) => (
   <div style={{ display: 'flex', gap: '0.4em', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '24em' }}>
     {[...Array(dollars)].map((_, i) => (
@@ -138,10 +148,10 @@ const countDeck: Deck = {
             { sprite: 'duck', x: 64, y: 61, size: 2.4 },
           ]}
           lines={[
-            { who: 'pip', text: 'Welcome to my pond! There are *so many* things to count here.' },
-            { who: 'bolt', text: 'Beep boop! I am Bolt. My counting chip is brand new. Can you help me count?' },
-            { who: 'jessie', text: 'What can we count? I can see ducks, butterflies… what else can you see?' },
-            { who: 'pip', text: 'Let’s count *all* of them. One at a time!' },
+            { who: 'pip', text: 'Welcome to my pond! There are *so many* things to count here.', show: <div style={{ display: 'grid', gap: '0.6em', justifyItems: 'center' }}><SpriteRow name="duck" n={3} size={2.8} /><SpriteRow name="butterfly" n={3} size={2.4} /></div> },
+            { who: 'bolt', text: 'Beep boop! I am Bolt. My counting chip is brand new. Can you help me count?', show: row(<>{[1, 2, 3].map((n) => <NumCard key={n} n={n} size={5} />)}<div className="lx-bignum"><span>?</span></div></>) },
+            { who: 'jessie', text: 'What can we count? I can see ducks, butterflies… what else can you see?', show: row(<><Sprite name="duck" size={3.4} /><Sprite name="butterfly" size={3} /><Sprite name="lily" size={3.4} /><div className="lx-bignum"><span>?</span></div></>) },
+            { who: 'pip', text: 'Let’s count *all* of them. One at a time!', show: counted("duck", 3) },
           ]}
         />
       ),
@@ -296,8 +306,8 @@ const orderDeck: Deck = {
           scene="rail"
           cast={[{ who: 'ravi', x: 16 }, { who: 'bolt', x: 46 }, { who: 'pip', x: 76, flip: true }]}
           lines={[
-            { who: 'ravi', text: 'The Number Train is here! Let’s count *forward*: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10!' },
-            { who: 'bolt', text: 'Now count *backward* for blast-off: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1!' },
+            { who: 'ravi', text: 'The Number Train is here! Let’s count *forward*: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10!', show: row(<>{[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <NumCard key={n} n={n} size={3.2} />)}</>) },
+            { who: 'bolt', text: 'Now count *backward* for blast-off: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1!', show: row(<>{[10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((n) => <NumCard key={n} n={n} size={3.2} />)}<Sprite name="rocket" size={3.4} /></>) },
             { who: 'pip', text: 'What comes *after* 4?', show: <NumCard n={4} size={8} /> },
             { who: 'pip', text: '5! 5 comes after 4. 5 is *1 more* than 4.', show: <div style={{ display: 'flex', gap: '1em' }}><NumCard n={4} size={8} /><NumCard n={5} size={8} /></div> },
             { who: 'ravi', text: 'What comes *before* 2? It is 1! 1 is *1 less* than 2.', show: <div style={{ display: 'flex', gap: '1em' }}><NumCard n={1} size={8} /><NumCard n={2} size={8} /></div> },
@@ -417,11 +427,11 @@ const compareDeck: Deck = {
           scene="class"
           cast={[{ who: 'ravi', x: 14 }, { who: 'jessie', x: 40 }, { who: 'bolt', x: 72, flip: true }]}
           lines={[
-            { who: 'ravi', text: 'I have *more* counters than you, Jessie!' },
-            { who: 'jessie', text: 'No way! *I* have more!' },
-            { who: 'bolt', text: 'Beep! Let’s line them up and *match* them, one to one.' },
+            { who: 'ravi', text: 'I have *more* counters than you, Jessie!', show: <SpriteRow name="counterYellow" n={6} size={2} /> },
+            { who: 'jessie', text: 'No way! *I* have more!', show: <SpriteRow name="counterRed" n={4} size={3.6} /> },
+            { who: 'bolt', text: 'Beep! Let’s line them up and *match* them, one to one.', show: matched(6, 4) },
             { who: 'bolt', text: 'The row with counters left over has *more*. The other row has *fewer*.', show: <div style={{ display: 'grid', gap: '0.6em' }}><div style={{ display: 'flex', gap: '0.6em' }}>{[...Array(6)].map((_, i) => <Sprite key={i} name="counterYellow" size={2.4} />)}</div><div style={{ display: 'flex', gap: '0.6em' }}>{[...Array(4)].map((_, i) => <Sprite key={i} name="counterRed" size={2.4} />)}</div></div> },
-            { who: 'jessie', text: 'And if every counter has a partner, we have *the same number*!' },
+            { who: 'jessie', text: 'And if every counter has a partner, we have *the same number*!', show: matched(4, 4) },
           ]}
         />
       ),
@@ -541,9 +551,9 @@ const storyDeck: Deck = {
           cast={[{ who: 'bolt', x: 44 }]}
           props={[{ sprite: 'star', x: 20, y: 14, size: 1.6 }, { sprite: 'star', x: 74, y: 22, size: 1.2 }]}
           lines={[
-            { who: null, text: 'One night, a little robot zoomed across the sky…' },
-            { who: 'bolt', text: 'Whoooa! *CRASH!* Bzzt… Where am I?' },
-            { who: 'bolt', text: 'Oh no! My *number chip* fell out! I can’t count anymore! What comes after 1? Bzzt!' },
+            { who: null, text: 'One night, a little robot zoomed across the sky…', show: row(<><Sprite name="star" size={2} /><Sprite name="bolt" size={5} /><Sprite name="star" size={1.6} /></>) },
+            { who: 'bolt', text: 'Whoooa! *CRASH!* Bzzt… Where am I?', show: <div className="lx-bignum"><span>CRASH!</span><em>bzzt…</em></div> },
+            { who: 'bolt', text: 'Oh no! My *number chip* fell out! I can’t count anymore! What comes after 1? Bzzt!', show: row(<><NumCard n={1} size={7} /><div className="lx-bignum"><span>?</span></div></>) },
           ]}
         />
       ),
@@ -557,9 +567,9 @@ const storyDeck: Deck = {
           scene="pond"
           cast={[{ who: 'pip', x: 16 }, { who: 'bolt', x: 70, flip: true }]}
           lines={[
-            { who: 'pip', text: 'Don’t worry, Bolt! We will teach you all the numbers from *0 to 10*.' },
+            { who: 'pip', text: 'Don’t worry, Bolt! We will teach you all the numbers from *0 to 10*.', show: row(<>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <NumCard key={n} n={n} size={3} />)}</>) },
             { who: 'pip', text: 'How many ducks are in this box?', show: <TenFrame filled={0} size={3.4} /> },
-            { who: 'bolt', text: 'There are… none?' },
+            { who: 'bolt', text: 'There are… none?', show: <TenFrame filled={0} size={3.4} /> },
             { who: 'pip', text: 'Yes! *Zero* means there is nothing at all.', show: <div className="lx-bignum"><span>0</span><em>zero</em></div> },
           ]}
         />
@@ -582,7 +592,7 @@ const storyDeck: Deck = {
           cast={[{ who: 'ravi', x: 18 }, { who: 'bolt', x: 66, flip: true }]}
           lines={[
             { who: 'ravi', text: 'Numbers always go in the *same order*. Each one is *1 more* than the one before.', show: <div style={{ display: 'flex', gap: '0.4em' }}>{[1, 2, 3, 4, 5].map((n) => <NumCard key={n} n={n} size={5} />)}</div> },
-            { who: 'bolt', text: 'But my train is missing a number! Can you fix it?' },
+            { who: 'bolt', text: 'But my train is missing a number! Can you fix it?', show: row(<><NumCard n={1} size={5} /><NumCard n={2} size={5} /><div className="lx-bignum"><span>?</span></div><NumCard n={4} size={5} /><NumCard n={5} size={5} /></>) },
           ]}
         />
       ),
@@ -597,7 +607,7 @@ const storyDeck: Deck = {
           scene="market"
           cast={[{ who: 'jessie', x: 18 }, { who: 'bolt', x: 66, flip: true }]}
           lines={[
-            { who: 'bolt', text: 'Mmm! Cupcakes! Can I buy one? It costs *$5*.' },
+            { who: 'bolt', text: 'Mmm! Cupcakes! Can I buy one? It costs *$5*.', show: row(<><Sprite name="cupcake" size={5} /><span className="lx-say"><b>$5</b></span></>) },
             { who: 'jessie', text: 'Let’s count your dollars, one note at a time: $1, $2, $3, $4, $5!', show: note(5) },
           ]}
         />
@@ -613,9 +623,9 @@ const storyDeck: Deck = {
           scene="class"
           cast={[{ who: 'pip', x: 16 }, { who: 'bolt', x: 70, flip: true }]}
           lines={[
-            { who: 'bolt', text: 'I have 3 batteries. Pip has 5 flies. Who has *more*?', show: <div style={{ display: 'grid', gap: '0.6em' }}><SpriteRow name="star" n={3} size={2.6} /><SpriteRow name="ladybug" n={5} size={2.6} /></div> },
-            { who: 'pip', text: 'I have more! *5 is greater than 3*. And 3 is smaller than 5.' },
-            { who: 'bolt', text: 'Let me try another one!' },
+            { who: 'bolt', text: 'I have *3* stars. Pip has *5* ladybugs. Who has *more*?', show: <div style={{ display: 'grid', gap: '0.6em' }}><SpriteRow name="star" n={3} size={2.6} /><SpriteRow name="ladybug" n={5} size={2.6} /></div> },
+            { who: 'pip', text: 'I have more! *5 is greater than 3*. And 3 is smaller than 5.', show: row(<><NumCard n={5} size={6} /><span className="lx-say">is greater than</span><NumCard n={3} size={6} /></>) },
+            { who: 'bolt', text: 'Let me try another one! I have *4* stars and Pip has *2* ladybugs. Now *I* have more!', show: <div style={{ display: 'grid', gap: '0.6em', justifyItems: 'center' }}><SpriteRow name="star" n={4} size={2.6} /><SpriteRow name="ladybug" n={2} size={2.6} /></div> },
           ]}
         />
       ),
@@ -631,10 +641,10 @@ const storyDeck: Deck = {
           cast={[{ who: 'pip', x: 10 }, { who: 'jessie', x: 34 }, { who: 'bolt', x: 56 }, { who: 'ravi', x: 80, flip: true }]}
           lines={[
             { who: 'bolt', text: 'Ding! My number chip is working again! 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10!', show: <Sprite name="trophy" size={6} /> },
-            { who: 'jessie', text: 'Remember: count each thing *once*. The *last number* tells how many.' },
-            { who: 'ravi', text: 'Numbers go in order. *1 more*, *1 less*.' },
-            { who: 'pip', text: 'And when we compare: *more* or *fewer* things, *greater* or *smaller* numbers. Ribbit!' },
-            { who: 'bolt', text: 'Thank you, friends! Beep boop! THE END.' },
+            { who: 'jessie', text: 'Remember: count each thing *once*. The *last number* tells how many.', show: counted("apple", 4) },
+            { who: 'ravi', text: 'Numbers go in order. *1 more*, *1 less*.', show: row(<><NumCard n={4} size={5} /><NumCard n={5} size={6.5} /><NumCard n={6} size={5} /></>) },
+            { who: 'pip', text: 'And when we compare: *more* or *fewer* things, *greater* or *smaller* numbers. Ribbit!', show: <div style={{ display: 'grid', gap: '0.6em', justifyItems: 'center' }}><SpriteRow name="star" n={3} size={2.6} /><SpriteRow name="ladybug" n={5} size={2.6} /></div> },
+            { who: 'bolt', text: 'Thank you, friends! Beep boop! THE END.', show: row(<><Sprite name="star" size={2.4} /><Sprite name="trophy" size={5} /><Sprite name="star" size={2.4} /></>) },
           ]}
         />
       ),

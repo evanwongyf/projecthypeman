@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import './shapes.css'
 import './ch789.css'
 import { Sprite, thing, type SpriteName } from './pixel'
-import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, TenFrame, Zone, rand, shuffle, useCheck, useFlash, useSlide, type Scene } from './kit'
+import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, TenFrame, Zone, rand, shuffle, useCheck, useFlash, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
 
 export const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth']
@@ -17,21 +17,7 @@ export type Person = { sprite: SpriteName; name: string; pal?: Record<string, st
 
 /** Ten in a line; each press names the next position (TB pp. 64–65). */
 export function OrdinalGallery({ people }: { people: Person[] }) {
-  const { active, onStep } = useSlide()
-  const [n, setN] = useState(0)
-  const step = useCallback(() => {
-    if (n < people.length) {
-      setN(n + 1)
-      sfx.tap(n + 1)
-      return true
-    }
-    return false
-  }, [n, people.length])
-  useEffect(() => {
-    if (!active) return
-    onStep(step)
-    return () => onStep(null)
-  }, [active, step, onStep])
+  const [n, goTo] = useSteps(people.length + 1, { onMove: (j) => sfx.tap(j) })
 
   return (
     <Act
@@ -45,8 +31,8 @@ export function OrdinalGallery({ people }: { people: Person[] }) {
       status={n > 0 ? <span className="lx-say">The {ORD[n - 1]} child is <b>{ordShort(n)}</b>.</span> : <span className="lx-dim">the line starts at the front</span>}
       tools={
         <>
-          <Btn onClick={() => setN(people.length)}>show all</Btn>
-          <Btn tone="warn" onClick={() => setN(0)}>
+          <Btn onClick={() => goTo(people.length)}>show all</Btn>
+          <Btn tone="warn" onClick={() => goTo(0)}>
             reset
           </Btn>
         </>
@@ -76,14 +62,14 @@ export type PosQ = { ask: string; answer: number; kind: 'tap' | 'pos'; from: 'fr
  * the line starts from.
  */
 export function Positions({ items, front, frontLabel, questions, scene = 'park', title, leave }: { items: Person[]; front: 'left' | 'right'; frontLabel?: string; questions: PosQ[]; scene?: Scene; title: ReactNode; leave?: { name: string; questions: PosQ[] } }) {
-  const { report } = useSlide()
+  const { report, student } = useSlide()
   const [left, setLeft] = useState(false)
   const line = left && leave ? items.filter((p) => p.name !== leave.name) : items
   const qs = left && leave ? leave.questions : questions
-  const [qi, setQi] = useState(0)
   const [from, setFrom] = useState<'left' | 'right' | null>(null)
   const [pick, setPick] = useState<number | null>(null)
   const [score, setScore] = useState<boolean[]>([])
+  const [qi, setQi] = useSteps(qs.length + 1, { fromEnd: false, reach: student ? score.length : undefined, onMove: () => setPick(null) })
   const [flash, setFlash] = useFlash()
   const q = qs[qi]
   const done = qi >= qs.length
@@ -346,21 +332,8 @@ export function Rods({ n, colour = '#3d7be0' }: { n: number; colour?: string }) 
 
 /** 11 to 20 (TB pp. 76–77): press → for one more. */
 export function Gallery20({ from = 10 }: { from?: number }) {
-  const { active, onStep } = useSlide()
-  const [n, setN] = useState(from)
-  const step = useCallback(() => {
-    if (n < 20) {
-      setN(n + 1)
-      sfx.tap(n - 9)
-      return true
-    }
-    return false
-  }, [n])
-  useEffect(() => {
-    if (!active) return
-    onStep(step)
-    return () => onStep(null)
-  }, [active, step, onStep])
+  const [at, goTo2] = useSteps(21 - from, { onMove: (j) => sfx.tap(from + j - 9) })
+  const n = from + at
   const ones = n - 10
   return (
     <Act
@@ -374,7 +347,7 @@ export function Gallery20({ from = 10 }: { from?: number }) {
       tools={
         <div className="lx-strip">
           {[...Array(11).keys()].map((k) => (
-            <button type="button" key={k} className={`lx-strip-cell ${k + 10 === n ? 'is-on' : ''}`} onClick={(e) => (e.stopPropagation(), setN(k + 10), sfx.tap(k))}>
+            <button type="button" key={k} className={`lx-strip-cell ${k + 10 === n ? 'is-on' : ''}`} onClick={(e) => (e.stopPropagation(), goTo2(k + 10 - from))}>
               {k + 10}
             </button>
           ))}

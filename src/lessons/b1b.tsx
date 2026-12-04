@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import './b1b.css'
 import { Sprite, thing, type SpriteName } from './pixel'
-import { Act, Btn, BondDiagram, Confetti, Draggable, Feedback, NumberPad, Zone, rand, shuffle, useCheck, useSlide, type Scene } from './kit'
+import { Act, Btn, BondDiagram, Confetti, Draggable, Feedback, NumberPad, Zone, rand, shuffle, useCheck, useSlide, useSteps, type Scene } from './kit'
 import { TensOnesPad } from './hundred'
 import { sfx } from './sfx'
 
@@ -41,10 +41,10 @@ export type AskQ = {
 }
 
 function useAsk(qs: AskQ[], onDone?: () => void) {
-  const { report } = useSlide()
-  const [qi, setQi] = useState(0)
+  const { report, student } = useSlide()
   const [first, setFirst] = useState<boolean[]>([])
   const [pick, setPick] = useState<string | number | null>(null)
+  const [qi, setQi] = useSteps(qs.length + 1, { fromEnd: false, reach: student ? first.length : undefined, onMove: () => setPick(null) })
   const done = qi >= qs.length
   const q = qs[Math.min(qi, qs.length - 1)]
   function choose(o: string | number) {

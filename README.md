@@ -316,8 +316,13 @@ The choice is remembered per device (`hypeman.lessons.art.v1`).
 
 The player (`src/lessons/Player.tsx`) scales a 16:9 stage to any screen.
 Keys: → / Space / PageDown for next (presentation clickers work), ← for back,
-F fullscreen, G slide overview, N teacher notes, R restart the slide. A story
-line or a concept card takes the "next" press before the slide changes. The
+F fullscreen, G slide overview, N teacher notes, R restart the slide. A slide
+with parts (story lines, concept cards, gallery counts, a set of questions)
+steps through them with the same next and back presses before the slide
+changes; back from the first part opens the previous slide on its last part.
+The current slide's segment on the progress bar splits into one pip per part,
+and any pip can be clicked. All of these use `useSteps` in `kit.tsx`. In a
+student package, next only moves past questions already answered. The
 last slide per deck and student stars are kept in `localStorage`
 (`hypeman.lessons.pos.v1`, `hypeman.lessons.scores.v1`).
 

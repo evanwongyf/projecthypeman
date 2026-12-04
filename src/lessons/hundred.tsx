@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import './ch789.css'
 import { Sprite, type SpriteName } from './pixel'
-import { Act, Btn, Bubble, Confetti, Draggable, Feedback, Zone, shuffle, useCheck, useFlash, useSlide } from './kit'
+import { Act, Btn, Bubble, Confetti, Draggable, Feedback, Zone, shuffle, useCheck, useFlash, useSlide, useSteps } from './kit'
 import { sfx } from './sfx'
 import { Rods } from './twenty'
 
@@ -50,21 +50,8 @@ export function TensOnesPad({ value, onChange, maxTens = 9 }: { value: number | 
 
 /** Counting in tens to 100 (TB pp. 122–123). Press → for 10 more. */
 export function TensGallery() {
-  const { active, onStep } = useSlide()
-  const [t, setT] = useState(1)
-  const step = useCallback(() => {
-    if (t < 10) {
-      setT(t + 1)
-      sfx.tap(t + 1)
-      return true
-    }
-    return false
-  }, [t])
-  useEffect(() => {
-    if (!active) return
-    onStep(step)
-    return () => onStep(null)
-  }, [active, step, onStep])
+  const [at, goTo] = useSteps(10, { onMove: (j) => sfx.tap(j + 1) })
+  const t = at + 1
   return (
     <Act
       tag="count in tens"
@@ -73,7 +60,7 @@ export function TensGallery() {
       tools={
         <div className="lx-strip">
           {[...Array(10)].map((_, k) => (
-            <button type="button" key={k} className={`lx-strip-cell ${k + 1 === t ? 'is-on' : ''}`} style={{ width: '3.4em' }} onClick={(e) => (e.stopPropagation(), setT(k + 1), sfx.tap(k))}>
+            <button type="button" key={k} className={`lx-strip-cell ${k + 1 === t ? 'is-on' : ''}`} style={{ width: '3.4em' }} onClick={(e) => (e.stopPropagation(), goTo(k))}>
               {(k + 1) * 10}
             </button>
           ))}

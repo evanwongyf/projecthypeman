@@ -91,7 +91,7 @@ const c8: Deck[] = [
         lines={[
           { who: 'jessie', text: 'There are *150* cactus pots here and *100* there. Then *82* more arrive!', show: eq('150 + 100 + 82 = 332') },
           { who: 'ravi', text: 'We have *212* packs of seeds. We sell *101* to Mrs Koh and *85* to Mr Chua.', show: eq('212 − 101 − 85 = 26') },
-          { who: 'jessie', text: 'Two steps each time! What addition and subtraction stories can you make?' },
+          { who: 'jessie', text: 'Two steps each time! What addition and subtraction stories can you make?', show: row(<>{eq('? + ? + ? = ?')}{eq('? − ? − ? = ?')}</>) },
         ]}
       />
     )),
@@ -177,8 +177,8 @@ const c9: Deck[] = [
         cast={[{ who: 'ravi', x: 16 }, { who: 'jessie', x: 78, flip: true }]}
         lines={[
           { who: 'ravi', text: 'Each steamer has *3* dumplings. There are *8* steamers: 8 × 3 = *24* dumplings!', show: <GroupsView groups={8} each={3} sprite="dumpling" holder="steamer" size={1} /> },
-          { who: 'jessie', text: 'There are *16* lanterns on strings of 4. 4 × 4 = 16, so there are *4* strings.' },
-          { who: 'ravi', text: 'Can you make other multiplication stories?' },
+          { who: 'jessie', text: 'There are *16* lanterns on strings of 4. 4 × 4 = 16, so there are *4* strings.', show: <GroupsView groups={4} each={4} sprite="lantern" holder="row" size={1.4} /> },
+          { who: 'ravi', text: 'Can you make other multiplication stories?', show: eq('? × ? = ?') },
         ]}
       />
     )),
@@ -234,7 +234,7 @@ const c10: Deck[] = [
         cast={[{ who: 'jessie', x: 16 }, { who: 'bolt', x: 78, flip: true }]}
         lines={[
           { who: 'jessie', text: 'The toy panda costs *$9.80*. The toy rocket costs *$32.45*. The rocket is the *most expensive*!', show: row(<><Sprite name="panda" size={3.6} /><span className="lx-price-tag">$9.80</span><Sprite name="rocket" size={3.6} /><span className="lx-price-tag">$32.45</span></>) },
-          { who: 'bolt', text: 'How much money do we need to buy a drum and a yo-yo?' },
+          { who: 'bolt', text: 'How much money do we need to buy a drum and a yo-yo?', show: row(<><Sprite name="drum" size={3.6} /><span className="lx-say">+</span><Sprite name="yoyo" size={3.2} /><span className="lx-say">= ?</span></>) },
         ]}
       />
     )),
@@ -355,7 +355,7 @@ const c11: Deck[] = [
         lines={[
           { who: 'jessie', text: 'We cut the kueh into *2 equal parts*. Our pieces are the same size. Fair!', show: <FracShape n={2} shaded={1} kind="rect" size={7} colour="#8cd36a" /> },
           { who: 'ravi', text: 'This is *one-quarter* of the roti prata.', show: row(<><FracShape n={4} shaded={1} size={7} colour="#e8b06a" /><Frac n={1} d={4} /></>) },
-          { who: 'jessie', text: 'We are talking about *fractions*! Can you think of other fractions?' },
+          { who: 'jessie', text: 'We are talking about *fractions*! Can you think of other fractions?', show: row(<><Frac n={1} d={2} /><Frac n={1} d={3} /><Frac n={1} d={4} /></>) },
         ]}
       />
     )),

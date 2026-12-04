@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './ch789.css'
 import { Sprite, thing, type SpriteName } from './pixel'
-import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, Zone, rand, seeded, shuffle, useCheck, useFlash, useSlide, type Scene } from './kit'
+import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, Zone, rand, seeded, shuffle, useCheck, useFlash, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
 import type { Person } from './twenty'
 
@@ -64,12 +64,12 @@ export type GraphQ = { ask: string; options: (string | number)[]; answer: string
 
 /** Read a picture graph and answer questions about it (TB pp. 112–115, 119). */
 export function PictureGraph({ graph, questions, bonus, scene = 'class', intro }: { graph: Graph; questions: GraphQ[]; bonus?: { cat: number; label: string }; scene?: Scene; intro?: string }) {
-  const { report } = useSlide()
+  const { report, student } = useSlide()
   const [g, setG] = useState(graph)
   const [bonusDone, setBonusDone] = useState(false)
-  const [qi, setQi] = useState(0)
   const [first, setFirst] = useState<boolean[]>([])
   const [pick, setPick] = useState<string | number | null>(null)
+  const [qi, setQi] = useSteps(questions.length + 1, { fromEnd: false, reach: student ? first.length : undefined, onMove: () => setPick(null) })
   const q = questions[qi]
   const done = qi >= questions.length
 

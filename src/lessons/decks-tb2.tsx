@@ -529,10 +529,10 @@ const c6: Deck[] = [
         scene="park"
         cast={[{ who: 'jessie', x: 16 }, { who: 'ravi', x: 78, flip: true }]}
         lines={[
-          { who: 'jessie', text: 'Look at the tram from the top. How many places are there to sit?', show: <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 2.4em)', gap: '0.4em' }}>{[...Array(24)].map((_, i) => <Sprite key={i} name="stool" size={2} />)}</div> },
-          { who: 'jessie', text: 'Can this tram take *more than 10* people?' },
-          { who: 'ravi', text: 'Can it take *more than 20* people? Make groups of 10 and count on!' },
-          { who: 'ravi', text: 'Look around you. Do you see things where the numbers are from *11 to 20*?' },
+          { who: 'jessie', text: 'Look at the tram from the top. How many places are there to sit?', show: <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 2.4em)', gap: '0.4em' }}>{[...Array(24)].map((_, i) => <Sprite key={i} name="seat" size={2} />)}</div> },
+          { who: 'jessie', text: 'Can this tram take *more than 10* people?', show: <div style={{ display: 'grid', gap: '0.4em' }}>{[10, 10, 4].map((k, r) => <div key={r} style={{ display: 'flex', gap: '0.3em', alignItems: 'center' }}>{[...Array(k)].map((_, i) => <Sprite key={i} name="seat" size={1.8} />)}<b style={{ marginLeft: '0.6em', fontSize: '1.4em' }}>{r === 0 ? 10 : ''}</b></div>)}</div> },
+          { who: 'ravi', text: 'Can it take *more than 20* people? Make groups of 10 and count on!', show: <div style={{ display: 'grid', gap: '0.4em' }}>{[10, 10, 4].map((k, r) => <div key={r} style={{ display: 'flex', gap: '0.3em', alignItems: 'center' }}>{[...Array(k)].map((_, i) => <Sprite key={i} name="seat" size={1.8} />)}<b style={{ marginLeft: '0.6em', fontSize: '1.4em' }}>{[10, 20, 24][r]}</b></div>)}</div> },
+          { who: 'ravi', text: 'Look around you. Do you see things where the numbers are from *11 to 20*?', show: row(<>{[11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((n) => <NumCard key={n} n={n} size={3} />)}</>) },
         ]}
       />
     ), ['Our tram has 24 places to sit. Count by making groups of 10.']),

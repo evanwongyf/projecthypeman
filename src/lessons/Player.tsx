@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTabVisible } from '../lib/tabs-context'
 import { useArtStyle, useLessonFonts } from './art'
 import { Sprite } from './pixel'
-import { Btn, Confetti, SlideCtx, type SlideApi } from './kit'
+import { Btn, Confetti, SlideCtx, type SlideApi, type Stepper } from './kit'
 import { Backdrop } from './scenes'
 import { chapterOf, lessonPath, type Deck } from './decks'
 import { isMuted, setMuted, sfx } from './sfx'
@@ -57,30 +57,50 @@ export function Player({ deck }: { deck: Deck }) {
   const [full, setFull] = useState(false)
   const [nonce, setNonce] = useState(0)
   const root = useRef<HTMLDivElement>(null)
-  const stepFn = useRef<(() => boolean) | null>(null)
+  const stepper = useRef<Stepper | null>(null)
+  const [steps, setSteps] = useState<{ at: number; count: number; reach: number } | null>(null)
+  const [fromEnd, setFromEnd] = useState(false)
 
   const slide = deck.slides[idx]
   const onSummary = student && idx === deck.slides.length
 
+  /** Show slide i; landing at its end when we came back into it. */
   const go = useCallback(
-    (i: number) => {
+    (i: number, atEnd = false) => {
       const n = Math.max(0, Math.min(total - 1, i))
-      if (n !== idx) sfx.whoosh()
+      if (n === idx) return
+      sfx.whoosh()
       setIdx(n)
-      stepFn.current = null
+      setFromEnd(atEnd)
+      stepper.current = null
+      setSteps(null)
       save(POS_KEY, { [deck.id]: n })
     },
     [total, deck.id, idx]
   )
 
+  // Next and back move through a slide's own steps first, then between slides.
   const next = useCallback(() => {
-    if (stepFn.current?.()) return
+    const s = stepper.current
+    if (s) {
+      if (s.hold?.()) return
+      if (s.at < s.reach) return s.go(s.at + 1)
+    }
     go(idx + 1)
   }, [go, idx])
-  const prev = useCallback(() => go(idx - 1), [go, idx])
+  const prev = useCallback(() => {
+    const s = stepper.current
+    if (s && s.at > 0) return s.go(s.at - 1)
+    go(idx - 1, true)
+  }, [go, idx])
 
-  const onStep = useCallback((fn: (() => boolean) | null) => {
-    stepFn.current = fn
+  const onStep = useCallback((s: Stepper | null) => {
+    stepper.current = s
+    setSteps((v) => (s ? (v && v.at === s.at && v.count === s.count && v.reach === s.reach ? v : { at: s.at, count: s.count, reach: s.reach }) : null))
+  }, [])
+  const restart = useCallback(() => {
+    setFromEnd(false)
+    setNonce((x) => x + 1)
   }, [])
 
   const report = useCallback(
@@ -103,7 +123,7 @@ export function Player({ deck }: { deck: Deck }) {
     [slide, deck.id]
   )
 
-  const api: SlideApi = useMemo(() => ({ student, active: visible && !overview, report, onStep, next, scene: slide?.scene }), [student, visible, overview, report, onStep, next, slide])
+  const api: SlideApi = useMemo(() => ({ student, active: visible && !overview, report, onStep, next, fromEnd, scene: slide?.scene }), [student, visible, overview, report, onStep, next, fromEnd, slide])
 
   const toggleFull = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen()
@@ -140,11 +160,11 @@ export function Player({ deck }: { deck: Deck }) {
       else if (k === 'f') toggleFull()
       else if (k === 'n') setNotes((v) => !v)
       else if (k === 'g') setOverview(true)
-      else if (k === 'r') setNonce((x) => x + 1)
+      else if (k === 'r') restart()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [visible, overview, next, prev, go, total, toggleFull])
+  }, [visible, overview, next, prev, go, total, toggleFull, restart])
 
   const stars = deck.slides.filter((s) => s.scored).reduce((sum, s) => sum + starsFor(scores[s.id]), 0)
   const maxStars = deck.slides.filter((s) => s.scored).length * 3
@@ -170,7 +190,7 @@ export function Player({ deck }: { deck: Deck }) {
               <Sprite name="star" size={1} /> {stars} / {maxStars}
             </span>
           )}
-          <button type="button" className="lx-icon-btn" title="Restart this slide (R)" onClick={() => setNonce((x) => x + 1)}>
+          <button type="button" className="lx-icon-btn" title="Restart this slide (R)" onClick={restart}>
             ↺
           </button>
           {!isTool && (
@@ -234,17 +254,32 @@ export function Player({ deck }: { deck: Deck }) {
 
         {!isTool && (
           <div className="lx-nav">
-            <button type="button" className="lx-nav-btn" onClick={prev} disabled={idx === 0} aria-label="Previous slide">
+            <button type="button" className="lx-nav-btn" onClick={prev} disabled={idx === 0 && !(steps && steps.at > 0)} aria-label="Back">
               ◀
             </button>
             <div className="lx-progress">
               {[...Array(total)].map((_, i) => {
                 const s = deck.slides[i]
                 const done = student && s?.scored && scores[s.id] !== undefined
+                if (i === idx && steps)
+                  return (
+                    <div key={i} className={`lx-progress-seg is-on has-steps ${done ? 'is-done' : ''}`} style={{ flexGrow: Math.min(steps.count, 8) }}>
+                      {[...Array(steps.count)].map((_, k) => (
+                        <button
+                          type="button"
+                          key={k}
+                          className={`lx-progress-pip ${k < steps.at ? 'is-past' : ''} ${k === steps.at ? 'is-now' : ''}`}
+                          disabled={k > steps.reach && k > steps.at}
+                          onClick={() => stepper.current?.go(k)}
+                          aria-label={`Slide ${i + 1}, part ${k + 1} of ${steps.count}`}
+                        />
+                      ))}
+                    </div>
+                  )
                 return <button type="button" key={i} className={`lx-progress-seg ${i === idx ? 'is-on' : ''} ${i < idx ? 'is-past' : ''} ${done ? 'is-done' : ''}`} onClick={() => go(i)} aria-label={`Slide ${i + 1}`} />
               })}
             </div>
-            <button type="button" className="lx-nav-btn lx-nav-next" onClick={next} disabled={idx === total - 1} aria-label="Next slide">
+            <button type="button" className="lx-nav-btn lx-nav-next" onClick={next} disabled={idx === total - 1 && !(steps && steps.at < steps.reach)} aria-label="Next">
               ▶
             </button>
           </div>

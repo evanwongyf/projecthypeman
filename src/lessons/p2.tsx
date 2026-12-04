@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import './p2.css'
 import { Sprite, type SpriteName } from './pixel'
-import { Act, Btn, Confetti, Feedback, rand, shuffle, useCheck, useSlide, type Scene } from './kit'
+import { Act, Btn, Confetti, Feedback, rand, shuffle, useCheck, useSlide, useSteps, type Scene } from './kit'
 import { AskAbout, Frac, GroupsView, type AskQ } from './b1b'
 import { ShapeSvg, type ShapeKind } from './shapes'
 import { sfx } from './sfx'
@@ -1072,10 +1072,10 @@ export type PItem = { kind: ShapeKind; colour: string; size?: number; rot?: numb
 
 /** What comes next in the pattern? Choose from the shapes. */
 export function PatternNext({ items }: { items: { seq: PItem[]; choices: PItem[]; answer: number; rule: string }[] }) {
-  const { report } = useSlide()
-  const [qi, setQi] = useState(0)
+  const { report, student } = useSlide()
   const [pick, setPick] = useState<number | null>(null)
   const [first, setFirst] = useState<boolean[]>([])
+  const [qi, setQi] = useSteps(items.length + 1, { fromEnd: false, reach: student ? first.length : undefined, onMove: () => setPick(null) })
   const done = qi >= items.length
   const it = items[Math.min(qi, items.length - 1)]
   const draw = (p: PItem, k: number) => <ShapeSvg key={k} kind={p.kind} colour={p.colour} size={p.size ?? 3.4} rot={p.rot ?? 0} />

@@ -35,8 +35,8 @@ export function tableSections(ch: Chapter, th: TableTheme, pages: { t: string; m
           cast={[{ who: 'jessie', x: 14 }, { who: 'bolt', x: 80, flip: true }]}
           lines={[
             { who: 'jessie', text: `Each ${group} has *${n}* ${things}. How many ${things} in 3 ${groups}?`, show: <GroupsView groups={3} each={n} sprite={sprite} holder={th.holder ?? 'box'} size={n > 5 ? 1.2 : 1.6} /> },
-            { who: 'bolt', text: `Count in ${n}s: ${n}, ${n * 2}, ${n * 3}. *3 × ${n} = ${n * 3}*.` },
-            { who: 'jessie', text: `Let’s build the whole table of ${n}!` },
+            { who: 'bolt', text: `Count in ${n}s: ${n}, ${n * 2}, ${n * 3}. *3 × ${n} = ${n * 3}*.`, show: eq(`3 × ${n} = ${n * 3}`) },
+            { who: 'jessie', text: `Let’s build the whole table of ${n}!`, show: <div style={{ display: 'grid', gap: '0.2em', fontSize: '1.5em', textAlign: 'center' }}>{[1, 2, 3].map((k) => <b key={k}>{k} × {n} = {k * n}</b>)}<b>…</b></div> },
           ]}
         />
       )),
@@ -157,7 +157,7 @@ const c5: Deck[] = [
         lines={[
           { who: 'ravi', text: 'Mittens come in pairs. There are *3* pairs: 2 × 3 = *6* mittens.', show: <GroupsView groups={3} each={2} sprite="mitten" holder="box" size={1.8} /> },
           { who: 'jessie', text: 'There are *10* stamps on a sheet. *4* sheets: 10 × 4 = *40* stamps.', show: <GroupsView groups={4} each={10} sprite="stamp" holder="box" size={0.9} /> },
-          { who: 'ravi', text: 'Can you make other multiplication stories?' },
+          { who: 'ravi', text: 'Can you make other multiplication stories?', show: eq('? × ? = ?') },
         ]}
       />
     )),
@@ -257,7 +257,7 @@ const c6: Deck[] = [
         cast={[{ who: 'jessie', x: 16 }, { who: 'pip', x: 78, flip: true }]}
         lines={[
           { who: 'jessie', text: 'I can find the mass of the starfruits with a *weighing scale*.', show: <Dial value={2} max={10} unit="kg" sprite="starfruit" /> },
-          { who: 'pip', text: 'This drum is the *heaviest*. The plum is *light*! Can you guess how heavy things are?' },
+          { who: 'pip', text: 'This drum is the *heaviest*. The plum is *light*! Can you guess how heavy things are?', show: row(<><div style={{ display: 'grid', justifyItems: 'center' }}><Sprite name="drum" size={4.4} /><span className="lx-say">heaviest</span></div><div style={{ display: 'grid', justifyItems: 'center' }}><Sprite name="plum" size={2.4} /><span className="lx-say">light</span></div></>) },
         ]}
       />
     )),
@@ -394,7 +394,7 @@ const c7: Deck[] = [
         cast={[{ who: 'jessie', x: 16 }, { who: 'bolt', x: 78, flip: true }]}
         lines={[
           { who: 'jessie', text: 'The time is now *12:53 pm*. Our show starts soon!', show: <ClockFace h={12} m={53} size={9} /> },
-          { who: 'bolt', text: 'The star show is *128 min* long. We can also say it is *2 h 8 min* long. Which show is the longest?' },
+          { who: 'bolt', text: 'The star show is *128 min* long. That is the same as *2 h 8 min*!', show: eq('128 min = 2 h 8 min') },
         ]}
       />
     )),

@@ -82,8 +82,8 @@ const c1: Deck[] = [
         cast={[{ who: 'jessie', x: 16 }, { who: 'bolt', x: 78, flip: true }]}
         lines={[
           { who: 'jessie', text: 'Look! There are *3* crates of *100* feathers, *2* packs of *10* feathers and *4* more feathers.', show: <Blocks3 n={324} size={0.75} /> },
-          { who: 'bolt', text: 'That is *300 + 20 + 4 = 324* feathers. Three hundred and twenty-four!' },
-          { who: 'jessie', text: 'The stamps come in sheets of *100*. What else can we count in hundreds?' },
+          { who: 'bolt', text: 'That is *300 + 20 + 4 = 324* feathers. Three hundred and twenty-four!', show: <PlaceChart n={324} /> },
+          { who: 'jessie', text: 'We count big numbers in *hundreds*, *tens* and *ones*. What else can we count in hundreds?', show: <Blocks3 n={100} size={0.9} /> },
         ]}
       />
     ), ['Talk about things that come in big packs: 100 stamps, 100 paper lanterns, 100 seeds.']),
@@ -270,7 +270,7 @@ const c2: Deck[] = [
         lines={[
           { who: 'ravi', text: 'Class 2A folded *78* paper cranes. Class 2B folded *125*. 78 + 125 = *203* paper cranes!', show: eq('78 + 125 = 203') },
           { who: 'jessie', text: 'We sold *132* stamps. The other stall sold *90*. 132 − 90 = *42*. We sold 42 more.', show: eq('132 − 90 = 42') },
-          { who: 'ravi', text: 'Can you make other addition and subtraction stories?' },
+          { who: 'ravi', text: 'Can you make other addition and subtraction stories?', show: row(<>{eq('? + ? = ?')}{eq('? − ? = ?')}</>) },
         ]}
       />
     )),
@@ -415,8 +415,8 @@ const c3: Deck[] = [
         cast={[{ who: 'pip', x: 14 }, { who: 'jessie', x: 80, flip: true }]}
         lines={[
           { who: 'pip', text: 'The tram is *longer* than the canoe. The canoe is about *4 m* long.', show: row(<><Sprite name="tram" size={5} /><span className="lx-say">canoe: about 4 m</span></>) },
-          { who: 'jessie', text: 'This stool is about *1 m* tall? No, it is less than 1 m! Can you guess how tall the windmill is?' },
-          { who: 'pip', text: 'We measure long things in *metres*.' },
+          { who: 'jessie', text: 'This stool is *less than 1 m* tall. Can you guess how tall the windmill is?', show: row(<><Sprite name="stool" size={4.4} /><span className="lx-say">less than 1 m</span></>) },
+          { who: 'pip', text: 'We measure long things in *metres*.', show: row(<><Sprite name="tram" size={5} /><span className="lx-say">metres: <b>m</b></span></>) },
         ]}
       />
     )),
@@ -505,7 +505,7 @@ const c4: Deck[] = [
         lines={[
           { who: 'jessie', text: 'There are *3* groups of *4* kites. 3 × 4 = *12* kites altogether!', show: <GroupsView groups={3} each={4} sprite="kite" size={1.6} /> },
           { who: 'ravi', text: '*10* people wait for the Ferris wheel. *2* people go in each cabin. 10 ÷ 2 = *5* cabins.', show: <GroupsView groups={5} each={2} sprite="ravi" size={1.6} /> },
-          { who: 'jessie', text: 'What multiplication and division stories can you make?' },
+          { who: 'jessie', text: 'What multiplication and division stories can you make?', show: row(<>{eq('? × ? = ?')}{eq('? ÷ ? = ?')}</>) },
         ]}
       />
     )),

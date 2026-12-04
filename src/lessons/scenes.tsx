@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CAST, Sprite, type CastId, type SpriteName } from './pixel'
-import { Character, useSlide, type Scene } from './kit'
+import { Character, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
 
 /** Painted scenery behind a slide: sky, ground and a few pixel props. */
@@ -65,13 +65,27 @@ export type Line = { who: CastId | null; text: string; show?: ReactNode }
 
 /** A story beat: characters on a scene, speaking one line at a time. */
 export function Story({ scene, cast, lines, props = [] }: { scene: Scene; cast: CastSpot[]; lines: Line[]; props?: Prop[] }) {
-  const { active, onStep, next } = useSlide()
-  const [i, setI] = useState(0)
+  const { active, next, fromEnd } = useSlide()
   const [typed, setTyped] = useState(0)
-  const line = lines[Math.min(i, lines.length - 1)]
+  // A line we step back to (or open on from the slide after) is shown whole.
+  const whole = useRef(fromEnd)
+  const [i, goLine] = useSteps(lines.length, {
+    hold: () => {
+      if (typed >= line.text.length) return false
+      setTyped(line.text.length)
+      return true
+    },
+    onMove: (k) => (whole.current = k < i),
+  })
+  const line = lines[i]
 
   useEffect(() => {
     if (!active) return
+    if (whole.current) {
+      whole.current = false
+      setTyped(line.text.length)
+      return
+    }
     setTyped(0)
     const id = window.setInterval(() => {
       setTyped((t) => {
@@ -86,24 +100,6 @@ export function Story({ scene, cast, lines, props = [] }: { scene: Scene; cast: 
     return () => window.clearInterval(id)
   }, [i, active, line.text])
 
-  const step = useCallback(() => {
-    if (typed < line.text.length) {
-      setTyped(line.text.length)
-      return true
-    }
-    if (i < lines.length - 1) {
-      setI(i + 1)
-      return true
-    }
-    return false
-  }, [typed, line.text.length, i, lines.length])
-
-  useEffect(() => {
-    if (!active) return
-    onStep(step)
-    return () => onStep(null)
-  }, [active, step, onStep])
-
   const shown = line.text.slice(0, typed)
   const done = typed >= line.text.length
 
@@ -111,7 +107,7 @@ export function Story({ scene, cast, lines, props = [] }: { scene: Scene; cast: 
   const sayX = cast.find((c) => c.who === line.who)?.x
 
   return (
-    <div className="lx-story" onClick={() => !step() && next()}>
+    <div className="lx-story" onClick={next}>
       <Backdrop scene={scene} />
       {props.map((p, k) => (
         <Sprite key={k} name={p.sprite} size={p.size ?? 2.5} flip={p.flip} className="lx-prop" style={{ position: 'absolute', left: `${p.x}%`, top: `${p.y}%`, animationDelay: `${k * 0.2}s` }} />
@@ -137,6 +133,11 @@ export function Story({ scene, cast, lines, props = [] }: { scene: Scene; cast: 
           {done && <span className="lx-caret">▼</span>}
         </p>
         <span className="lx-dialogue-count">
+          {i > 0 && (
+            <button type="button" className="lx-dialogue-back" onClick={(e) => (e.stopPropagation(), goLine(i - 1))} aria-label="Previous line">
+              ◀
+            </button>
+          )}
           {i + 1}/{lines.length}
         </span>
       </div>
@@ -167,21 +168,8 @@ export type TeachCard = { visual: ReactNode; head: string; body: string }
 
 /** A concept slide whose cards appear one press at a time. */
 export function Teach({ title, cards, scene = 'sky', guide }: { title: string; cards: TeachCard[]; scene?: Scene; guide?: { who: CastId; text: string } }) {
-  const { active, onStep } = useSlide()
-  const [n, setN] = useState(1)
-  const step = useCallback(() => {
-    if (n < cards.length) {
-      setN(n + 1)
-      sfx.flip()
-      return true
-    }
-    return false
-  }, [n, cards.length])
-  useEffect(() => {
-    if (!active) return
-    onStep(step)
-    return () => onStep(null)
-  }, [active, step, onStep])
+  const [shown, show] = useSteps(cards.length, { onMove: () => sfx.flip() })
+  const n = shown + 1
 
   return (
     <div className="lx-teach">
@@ -189,7 +177,7 @@ export function Teach({ title, cards, scene = 'sky', guide }: { title: string; c
       <h2 className="lx-teach-title">{title}</h2>
       <div className="lx-teach-cards">
         {cards.map((c, i) => (
-          <div key={i} className={`lx-teach-card ${i < n ? 'is-in' : ''}`} onClick={() => i >= n && step()}>
+          <div key={i} className={`lx-teach-card ${i < n ? 'is-in' : ''}`} onClick={() => i >= n && show(i)}>
             <div className="lx-teach-visual">{c.visual}</div>
             <h3>{c.head}</h3>
             <p>{c.body}</p>

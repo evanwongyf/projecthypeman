@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Chapter, Deck, SlideDef } from './decks'
-import type { SpriteName } from './pixel'
+import { Sprite, type SpriteName } from './pixel'
 import { BondDiagram, DotCard, NumCard, SpriteRow, type Scene } from './kit'
 import { Story, Teach, Title, type CastSpot } from './scenes'
 import { CountTap, FlashDots, Gallery, NumberTape, NumberTrain, TenFrameBuild } from './counting'
@@ -234,7 +234,7 @@ const c1Opener = section(C1, 'opener', 'What are the different things that we ca
       cast={[{ who: 'pip', x: 14 }, { who: 'jessie', x: 78, flip: true }]}
       props={[{ sprite: 'kite', x: 38, y: 14, size: 2.6 }, { sprite: 'kite', x: 50, y: 8, size: 2.6 }, { sprite: 'kite', x: 62, y: 16, size: 2.6 }]}
       lines={[
-        { who: 'jessie', text: 'Look at the garden! What are the *different things* we can count?' },
+        { who: 'jessie', text: 'Look at the garden! What are the *different things* we can count?', show: row(<><Sprite name="kite" size={3.4} /><Sprite name="tulip" size={3} /><Sprite name="snail" size={3} /><Sprite name="butterfly" size={3} /></>) },
         { who: 'pip', text: 'There are *3* kites.', show: <SpriteRow name="kite" n={3} size={3.4} /> },
         { who: 'jessie', text: '1, 2, 3, 4, 5, 6, 7, 8, 9. There are *9* tulips!', show: <SpriteRow name="tulip" n={9} size={2.4} /> },
       ]}
@@ -373,7 +373,7 @@ const c2Opener = section(C2, 'opener', 'Addition stories around us: jellies and 
       lines={[
         { who: 'ravi', text: 'There are *5* jellies. *3* are pink. *2* are yellow.', show: row(<><SpriteRow name="jelly" n={3} size={3} /><SpriteRow name="jelly" n={2} size={3} pal={YELLOW_LOLLY} /></>) },
         { who: 'bolt', text: '*4* butterflies are flying. *2* butterflies are joining them.', show: row(<><SpriteRow name="butterfly" n={4} size={2.6} /><SpriteRow name="butterfly" n={2} size={2.6} /></>) },
-        { who: 'ravi', text: 'There are *6* butterflies altogether! Can you make other addition stories?' },
+        { who: 'ravi', text: 'There are *6* butterflies altogether! Can you make other addition stories?', show: <SpriteRow name="butterfly" n={6} size={2.8} /> },
       ]}
     />
   ), ['Ask for other addition stories.']),
@@ -429,7 +429,7 @@ const c2Around = section(C2, 'around', 'Stamp savings: giving and keeping stamps
         { who: 'jessie', text: 'Yuna gets *6* stamps every week.', show: <SpriteRow name="stamp" n={6} size={2.6} /> },
         { who: 'ravi', text: 'She gives *1* stamp to a friend at school every day. How many stamps does she give away every week?', show: <SpriteRow name="stamp" n={5} size={2.6} /> },
         { who: 'jessie', text: '*5* school days: *5* stamps. She keeps *1* stamp each week.', show: <BondDiagram a={5} b={1} whole={6} size={1.2} /> },
-        { who: 'ravi', text: 'How many stamps can she keep in *7* weeks?' },
+        { who: 'ravi', text: 'How many stamps can she keep in *7* weeks?', show: <div style={{ display: 'grid', gap: '0.4em', justifyItems: 'center' }}><SpriteRow name="stamp" n={7} size={2.4} /><span className="lx-say">1 stamp each week for 7 weeks</span></div> },
       ]}
     />
   ), ['Talk about giving and keeping. Accept answers that think about holidays.']),
@@ -504,7 +504,7 @@ const c3Opener = section(C3, 'opener', 'Some kites are flying away. Can you make
       cast={[{ who: 'jessie', x: 16 }, { who: 'bolt', x: 76, flip: true }]}
       lines={[
         { who: 'jessie', text: 'Oh no! Some kites are *flying away*.', show: <SpriteRow name="kite" n={10} size={2.4} /> },
-        { who: 'bolt', text: 'There are *6* kites left. Can you make other subtraction stories?' },
+        { who: 'bolt', text: 'There are *6* kites left. Can you make other subtraction stories?', show: <SpriteRow name="kite" n={6} size={2.6} /> },
       ]}
     />
   )),

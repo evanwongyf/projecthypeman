@@ -109,26 +109,26 @@ const awayDeck: Deck = {
           scene="sky"
           guide={{ who: 'bolt', text: 'Forwards and backwards!' }}
           cards={[
-            { head: 'put together', body: '3 beads and 2 beads make 5 beads.', visual: <BondDiagram a={3} b={2} whole={5} size={0.85} /> },
-            { head: 'take apart', body: '5 beads: 3 are blue, 2 are green.', visual: row(<><SpriteRow name="counterYellow" n={3} size={1.8} pal={{ Y: '#3d7be0', y: '#1f4fa8' }} /><SpriteRow name="counterYellow" n={2} size={1.8} pal={{ Y: '#4fc35a', y: '#2e8a3c' }} /></>) },
-            { head: 'take away', body: 'I have 5 beads. I give 2 away. 3 are left.', visual: crossed('counterRed', 5, 2, 2) },
+            { head: 'put together', body: '3 counters and 2 counters make 5 counters.', visual: <BondDiagram a={3} b={2} whole={5} size={0.85} /> },
+            { head: 'take apart', body: '5 counters: 3 are blue, 2 are green.', visual: row(<><SpriteRow name="counterYellow" n={3} size={1.8} pal={{ Y: '#3d7be0', y: '#1f4fa8' }} /><SpriteRow name="counterYellow" n={2} size={1.8} pal={{ Y: '#4fc35a', y: '#2e8a3c' }} /></>) },
+            { head: 'take away', body: 'I have 5 counters. I give 2 away. 3 are left.', visual: crossed('counterRed', 5, 2, 2) },
           ]}
         />
       ),
     },
     {
-      id: 'story-beads',
-      title: 'Story: giving beads away',
+      id: 'story-counters',
+      title: 'Story: giving counters away',
       ref: 'C2.1 · E4',
-      notes: ['Act it out with real objects: “I have 5 beads, take away 2 beads, I will have 3 beads left.”'],
+      notes: ['Act it out with real objects: “I have 5 counters, take away 2 counters, I will have 3 counters left.”'],
       render: () => (
         <Story
           scene="class"
           cast={[{ who: 'jessie', x: 18 }, { who: 'ravi', x: 72, flip: true }]}
           lines={[
-            { who: 'jessie', text: 'I have *5* beads.', show: <SpriteRow name="counterRed" n={5} size={3} /> },
-            { who: 'jessie', text: 'I give Kai *2* beads.', show: crossed('counterRed', 5, 2, 3) },
-            { who: 'ravi', text: 'Now Jessie has *3* beads *left*. 5 take away 2 leaves 3!', show: <BondDiagram a={3} b={2} whole={5} size={1.2} /> },
+            { who: 'jessie', text: 'I have *5* counters.', show: <SpriteRow name="counterRed" n={5} size={3} /> },
+            { who: 'jessie', text: 'I give Kai *2* counters.', show: crossed('counterRed', 5, 2, 3) },
+            { who: 'ravi', text: 'Now Jessie has *3* counters *left*. 5 take away 2 leaves 3!', show: <BondDiagram a={3} b={2} whole={5} size={1.2} /> },
           ]}
         />
       ),
@@ -208,7 +208,7 @@ const minusDeck: Deck = {
             { who: 'ravi', text: 'There were *10* balloons altogether. *4* flew away!', show: crossed('balloon', 10, 4, 2.6) },
             { who: 'bolt', text: 'There are *6* balloons *left*. Beep! How do I write that?', show: <BondDiagram a={6} b={4} whole={10} size={1.2} /> },
             { who: 'ravi', text: 'We use *−* for “minus”. *10 − 4 = 6*. Ten minus four equals six!', show: eq('10 − 4 = 6') },
-            { who: 'bolt', text: 'We can also say: *take away* 4 from 10, or *subtract* 4 from 10. It’s still *6*!' },
+            { who: 'bolt', text: 'We can also say: *take away* 4 from 10, or *subtract* 4 from 10. It’s still *6*!', show: crossed('balloon', 10, 4, 2.6) },
           ]}
         />
       ),
@@ -451,8 +451,8 @@ const storyDeck: Deck = {
           scene="pond"
           cast={[{ who: 'jessie', x: 18 }, { who: 'bolt', x: 74, flip: true }]}
           lines={[
-            { who: 'jessie', text: 'Look, Bolt! *5* butterflies are dancing in the garden.' },
-            { who: 'bolt', text: 'One flew away! Now there is *one less*. *4* are left!' },
+            { who: 'jessie', text: 'Look, Bolt! *5* butterflies are dancing in the garden.', show: <SpriteRow name="butterfly" n={5} size={3} /> },
+            { who: 'bolt', text: 'One flew away! Now there is *one less*. *4* are left!', show: crossed('butterfly', 5, 1, 3) },
           ]}
         />
       ),
@@ -470,7 +470,7 @@ const storyDeck: Deck = {
             { who: 'ravi', text: 'At the party: *4* red balloons and *3* yellow ones. *7* altogether!', show: <BondDiagram a={4} b={3} whole={7} size={1.2} /> },
             { who: 'jessie', text: '4 + 3 = 7 and 3 + 4 = 7.', show: eq('4 + 3 = 7') },
             { who: 'bolt', text: '7 − 4 = 3 and 7 − 3 = 4. A *family of facts*! Beep boop!', show: eq('7 − 4 = 3') },
-            { who: 'pip', text: 'And we still have balloons to take home. Ribbit! THE END.' },
+            { who: 'pip', text: 'And we still have balloons to take home. Ribbit! THE END.', show: balloons(7) },
           ]}
         />
       ),

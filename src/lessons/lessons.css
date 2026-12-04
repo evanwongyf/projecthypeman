@@ -288,6 +288,25 @@
 .lx-progress-seg.is-past { background: #3d7be088; }
 .lx-progress-seg.is-on { background: var(--lx-yellow); }
 .lx-progress-seg.is-done { background: var(--lx-green); }
+.lx-progress-seg.has-steps {
+  display: flex;
+  gap: 2px;
+  padding: 1px;
+  height: 14px;
+  margin-top: -2px;
+  cursor: default;
+}
+.lx-progress-pip {
+  flex: 1;
+  min-width: 6px;
+  border: 0;
+  padding: 0;
+  background: #fff8;
+  cursor: pointer;
+}
+.lx-progress-pip.is-past { background: #3d7be0; }
+.lx-progress-pip.is-now { background: var(--lx-frame); }
+.lx-progress-pip:disabled { opacity: 0.35; cursor: default; }
 
 /* ---------- teacher notes ---------- */
 
@@ -798,8 +817,22 @@
   right: 0.9em;
   top: 0.5em;
   font-size: 0.85em;
-  opacity: 0.5;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: color-mix(in srgb, currentColor 55%, transparent);
 }
+
+.lx-dialogue-back {
+  font: inherit;
+  color: var(--lx-ink);
+  background: transparent;
+  border: 0.15em solid currentColor;
+  padding: 0.05em 0.4em;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.lx-dialogue-back:hover { opacity: 1; }
 
 .lx-caret {
   margin-left: 0.4em;

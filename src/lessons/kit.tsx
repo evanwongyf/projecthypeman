@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfx } from './sfx'
 import { CAST, Sprite, type CastId, type SpriteName } from './pixel'
 
@@ -37,16 +37,66 @@ export type SlideApi = {
   active: boolean
   /** Record a score from 0 to 1 for this slide (student packages). */
   report: (score: number) => void
-  /** Let the slide take "next" presses first (a story stepping through lines). */
-  onStep: (fn: (() => boolean) | null) => void
-  /** Go to the next slide. */
+  /** Let the slide take next and back presses first (story lines, cards, questions). */
+  onStep: (s: Stepper | null) => void
+  /** Go forward: the slide's next step, or the next slide. */
   next: () => void
+  /** The slide was reached by going back, so it opens on its last step. */
+  fromEnd: boolean
   /** The setting this slide asks for, over the activity's own. */
   scene?: Scene
 }
 
-export const SlideCtx = createContext<SlideApi>({ student: false, active: true, report: () => {}, onStep: () => {}, next: () => {} })
+/** The steps inside one slide, shown as pips on the progress bar. */
+export type Stepper = {
+  at: number
+  count: number
+  /** The furthest step "next" may go to (a student must answer first). */
+  reach: number
+  go: (k: number) => void
+  /** Takes a next press before stepping (a line still typing out). */
+  hold?: () => boolean
+}
+
+export const SlideCtx = createContext<SlideApi>({ student: false, active: true, report: () => {}, onStep: () => {}, next: () => {}, fromEnd: false })
 export const useSlide = () => useContext(SlideCtx)
+
+/**
+ * Steps inside a slide. The player's next and back buttons, the arrow keys and the
+ * pips on the progress bar all move through them; back past the first step goes to
+ * the previous slide, which opens on its last step.
+ */
+export function useSteps(
+  count: number,
+  opts: { start?: number; reach?: number; fromEnd?: boolean; hold?: () => boolean; onMove?: (k: number) => void } = {}
+): [number, (k: number) => void] {
+  const { active, onStep, fromEnd } = useSlide()
+  const [k, setK] = useState(() => (opts.fromEnd !== false && fromEnd ? count - 1 : (opts.start ?? 0)))
+  const at = Math.max(0, Math.min(k, count - 1))
+  const o = useRef(opts)
+  const now = useRef(at)
+  useEffect(() => {
+    o.current = opts
+    now.current = at
+  })
+  const go = useCallback(
+    (j: number) => {
+      const n = Math.max(0, Math.min(count - 1, j))
+      if (n === now.current) return
+      now.current = n
+      setK(n)
+      o.current.onMove?.(n)
+    },
+    [count]
+  )
+  const reach = Math.min(count - 1, opts.reach ?? count - 1)
+  useEffect(() => {
+    if (!active || count < 2) return
+    onStep({ at, count, reach, go, hold: () => o.current.hold?.() ?? false })
+    return () => onStep(null)
+  }, [active, at, count, reach, go, onStep])
+  return [at, go]
+}
 
 // ---------------------------------------------------------------------------
 // Drag and drop on pointer events: mouse, touch, pen and interactive boards.

@@ -67,7 +67,7 @@ const c7: Deck[] = [
         lines={[
           { who: 'jessie', text: 'There are *5* lemons in the jar. There are *8* lemons in the crate.', show: row(<><SpriteRow name="lemon" n={5} size={2.2} /><SpriteRow name="lemon" n={8} size={2.2} /></>) },
           { who: 'ravi', text: 'There are *13* lemons altogether! 8 + 5 = 13.', show: eq('8 + 5 = 13') },
-          { who: 'jessie', text: 'How many plums are left in my pot? Can you make other addition and subtraction stories?' },
+          { who: 'jessie', text: 'We use *3* lemons for juice. How many lemons are left? Can you make other addition and subtraction stories?', show: eq('13 − 3 = ?') },
         ]}
       />
     )),
@@ -278,7 +278,7 @@ const c8: Deck[] = [
         cast={[{ who: 'ravi', x: 16 }, { who: 'jessie', x: 78, flip: true }]}
         lines={[
           { who: 'ravi', text: 'Which snack is liked by *most* pupils in the class?', show: row(<><Sprite name="pretzel" size={3} /><Sprite name="dumpling" size={2.6} /><Sprite name="popsicle" size={3} /><Sprite name="jelly" size={3} /></>) },
-          { who: 'jessie', text: 'Let’s ask everyone and make a *picture graph*. What is your favourite snack?' },
+          { who: 'jessie', text: 'Let’s ask everyone and make a *picture graph*. What is your favourite snack?', show: row(<>{([['pretzel', 3], ['dumpling', 2], ['popsicle', 4], ['jelly', 1]] as const).map(([s, n]) => <div key={s} style={{ display: 'grid', justifyItems: 'center', gap: '0.2em' }}>{[...Array(n)].map((_, i) => <Sprite key={i} name="smiley" size={1.4} />)}<Sprite name={s} size={2.4} /></div>)}</>) },
         ]}
       />
     )),
@@ -362,7 +362,7 @@ const c9: Deck[] = [
         lines={[
           { who: 'ravi', text: 'Each crate has *10* plums. 10, 20, 30, 40, 50: *50* plums!', show: <SpriteRow name="plum" n={10} size={2} /> },
           { who: 'jessie', text: 'A net of *20* lemons and *3* more: 20 and 3 make *23*. There are 23 lemons.', show: row(<><div className="lx-pack">20 lemons</div><SpriteRow name="lemon" n={3} size={2.4} /></>) },
-          { who: 'ravi', text: 'There are *22* starfruits and *24* bunches of grapes. There are more bunches of grapes than starfruits. What can we count?' },
+          { who: 'ravi', text: 'There are *22* starfruits and *24* bunches of grapes. There are more bunches of grapes than starfruits. What can we count?', show: row(<><Sprite name="starfruit" size={3.4} /><span className="lx-say"><b>22</b></span><Sprite name="grapes" size={3.4} /><span className="lx-say"><b>24</b></span></>) },
         ]}
       />
     )),
@@ -406,8 +406,8 @@ const c9: Deck[] = [
         cast={[{ who: 'jessie', x: 16 }, { who: 'ravi', x: 78, flip: true }]}
         lines={[
           { who: 'jessie', text: 'Rina hangs *4* big lanterns and *3* small lanterns for her father’s birthday.', show: row(<><SpriteRow name="lantern" n={4} size={3} /><SpriteRow name="lanternsm" n={3} size={2.2} /></>) },
-          { who: 'ravi', text: 'What do the big lanterns and the small lanterns stand for?' },
-          { who: 'jessie', text: 'Each big lantern is *10* years and each small lantern is *1* year. 40 and 3 make *43*. Rina’s father is 43!' },
+          { who: 'ravi', text: 'What do the big lanterns and the small lanterns stand for?', show: row(<><SpriteRow name="lantern" n={4} size={3} /><SpriteRow name="lanternsm" n={3} size={2.2} /><div className="lx-bignum"><span>?</span></div></>) },
+          { who: 'jessie', text: 'Each big lantern is *10* years and each small lantern is *1* year. 40 and 3 make *43*. Rina’s father is 43!', show: row(<><div style={{ display: 'grid', justifyItems: 'center' }}><SpriteRow name="lantern" n={4} size={2.6} /><b>40</b></div><div style={{ display: 'grid', justifyItems: 'center' }}><SpriteRow name="lanternsm" n={3} size={2} /><b>3</b></div>{eq('40 + 3 = 43')}</>) },
         ]}
       />
     )),

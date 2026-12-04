@@ -77,8 +77,8 @@ const bondsDeck: Deck = {
           lines={[
             { who: 'jessie', text: 'We’re at the beach! *2* friends are building a sandcastle.', show: <SpriteRow name="ravi" n={2} size={4} /> },
             { who: 'ravi', text: '*6* friends are playing in the water. How many friends are there *altogether*?', show: groups('jessie', 2, 6) },
-            { who: 'pip', text: '1, 2, 3… 8! There are *8* friends altogether. *2 and 6 make 8.*' },
-            { who: 'bolt', text: 'Beep! Can we make 8 in another way? What about *4 and 4*?' },
+            { who: 'pip', text: '1, 2, 3… 8! There are *8* friends altogether. *2 and 6 make 8.*', show: <BondDiagram a={2} b={6} whole={8} size={1.2} /> },
+            { who: 'bolt', text: 'Beep! Can we make 8 in another way? What about *4 and 4*?', show: <BondDiagram a={4} b={4} whole={8} size={1.2} /> },
           ]}
         />
       ),
@@ -184,7 +184,7 @@ const addDeck: Deck = {
           lines={[
             { who: 'ravi', text: 'I have *4* red apples on this plate.', show: <SpriteRow name="apple" n={4} size={3.4} /> },
             { who: 'bolt', text: 'And I have *3* green apples on mine!', show: <div style={{ filter: 'hue-rotate(115deg)' }}><SpriteRow name="apple" n={3} size={3.4} /></div> },
-            { who: 'ravi', text: 'Let’s put them *together*. How many apples are there *altogether*?' },
+            { who: 'ravi', text: 'Let’s put them *together*. How many apples are there *altogether*?', show: row(<><SpriteRow name="apple" n={4} size={3} /><div style={{ filter: 'hue-rotate(115deg)' }}><SpriteRow name="apple" n={3} size={3} /></div></>) },
             { who: 'bolt', text: '1, 2, 3, 4, 5, 6, 7! *4 and 3 make 7.* There are 7 apples altogether!', show: <BondDiagram a={4} b={3} whole={7} size={1.2} /> },
           ]}
         />
@@ -296,7 +296,7 @@ const plusDeck: Deck = {
           scene="class"
           cast={[{ who: 'jessie', x: 18 }, { who: 'bolt', x: 72, flip: true }]}
           lines={[
-            { who: 'jessie', text: 'I have *3* blue pens and *2* red pens. That’s *5* pens altogether.' },
+            { who: 'jessie', text: 'I have *3* big feathers and *2* small feathers. That’s *5* feathers altogether.', show: row(<><SpriteRow name="feather" n={3} size={3.6} /><SpriteRow name="feather" n={2} size={2.4} /></>) },
             { who: 'bolt', text: 'Beep! *3 and 2 make 5.* Can I write that faster?', show: <BondDiagram a={3} b={2} whole={5} size={1.2} /> },
             { who: 'jessie', text: 'Yes! We use *+* for “plus” and *=* for “equals”.', show: <div className="lx-eq">3 <span>+</span> 2 <span>=</span> 5</div> },
             { who: 'bolt', text: '“Three *plus* two *equals* five!” And 2 + 3 = 5 too!', show: <div className="lx-eq">2 <span>+</span> 3 <span>=</span> 5</div> },
@@ -367,7 +367,7 @@ const plusDeck: Deck = {
             { who: 'jessie', text: 'I get *6* coins of $1 for pocket money every week!', show: coins(6) },
             { who: 'jessie', text: 'I use *1* coin for recess every school day. There are *5* school days.', show: coins(5) },
             { who: 'ravi', text: 'So *5 and 1 make 6*. You save 1 coin each week!', show: <BondDiagram a={5} b={1} whole={6} size={1.2} /> },
-            { who: 'ravi', text: 'How many coins can you save in *7* weeks? What if there is a holiday?' },
+            { who: 'ravi', text: 'How many coins can you save in *7* weeks? What if there is a holiday?', show: <div style={{ display: 'grid', gap: '0.4em', justifyItems: 'center' }}>{coins(7)}<span className="lx-say">1 coin each week for 7 weeks</span></div> },
           ]}
         />
       ),
@@ -431,8 +431,8 @@ const storyDeck: Deck = {
           scene="pond"
           cast={[{ who: 'pip', x: 18 }, { who: 'jessie', x: 72, flip: true }]}
           lines={[
-            { who: 'pip', text: 'Ribbit! Picnic day! I’m packing *8* buns.' },
-            { who: 'jessie', text: 'Let’s put them in two bags. How can we split *8*?' },
+            { who: 'pip', text: 'Ribbit! Picnic day! I’m packing *8* buns.', show: <SpriteRow name="bun" n={8} size={2.8} /> },
+            { who: 'jessie', text: 'Let’s put them in two bags. How can we split *8*?', show: <BondDiagram a="?" b="?" whole={8} size={1.2} /> },
             { who: 'pip', text: '*2 and 6 make 8.* Or *4 and 4*! There are lots of ways!', show: row(<><BondDiagram a={2} b={6} whole={8} size={1} /><BondDiagram a={4} b={4} whole={8} size={1} /></>) },
           ]}
         />
@@ -449,7 +449,7 @@ const storyDeck: Deck = {
           cast={[{ who: 'bolt', x: 18 }, { who: 'ravi', x: 72, flip: true }]}
           lines={[
             { who: 'bolt', text: 'I found *5* shells! Kai found *3* more.', show: groups('shell', 5, 3) },
-            { who: 'ravi', text: 'Count on from 5: *6, 7, 8*. There are *8* shells altogether!' },
+            { who: 'ravi', text: 'Count on from 5: *6, 7, 8*. There are *8* shells altogether!', show: row(<>{[5, 6, 7, 8].map((n) => <NumCard key={n} n={n} size={n === 5 ? 6 : 4.5} />)}</>) },
             { who: 'bolt', text: 'Beep! 5 + 3 = 8. Five *plus* three *equals* eight!', show: <div className="lx-eq">5 <span>+</span> 3 <span>=</span> 8</div> },
           ]}
         />
@@ -481,9 +481,9 @@ const storyDeck: Deck = {
           scene="beach"
           cast={[{ who: 'pip', x: 12 }, { who: 'jessie', x: 36 }, { who: 'bolt', x: 60 }, { who: 'ravi', x: 84, flip: true }]}
           lines={[
-            { who: 'jessie', text: 'Two *parts* make a *whole*. 2 and 6 make 8!' },
-            { who: 'ravi', text: 'To add, *count on* from the bigger number.' },
-            { who: 'bolt', text: '*+* means plus. *=* means equals: the same value on both sides!' },
+            { who: 'jessie', text: 'Two *parts* make a *whole*. 2 and 6 make 8!', show: <BondDiagram a={2} b={6} whole={8} size={1.2} /> },
+            { who: 'ravi', text: 'To add, *count on* from the bigger number.', show: row(<><NumCard n={6} size={6} /><span className="lx-say">7, 8</span></>) },
+            { who: 'bolt', text: '*+* means plus. *=* means equals: the same value on both sides!', show: <div className="lx-eq">6 <span>+</span> 2 <span>=</span> 8</div> },
             { who: 'pip', text: 'And now… *8* buns for *8* friends? Hmm, there are only 4 of us. More for me! Ribbit! THE END.', show: <Sprite name="bun" size={5} /> },
           ]}
         />

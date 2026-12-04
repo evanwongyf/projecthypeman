@@ -68,7 +68,7 @@ const c12: Deck[] = [
         lines={[
           { who: 'jessie', text: 'The teapot holds *more* tea than the flask.', show: row(<><Container v={{ name: 'teapot', shape: 'teapot', fill: 0.85, colour: TEA }} size={6} /><Container v={{ name: 'flask', shape: 'flask', fill: 0.7, colour: TEA }} size={5} /></>) },
           { who: 'ravi', text: 'The barrel of pink syrup holds *10 litres*!', show: <Container v={{ name: 'barrel', shape: 'barrel', fill: 0.8, colour: SYRUP }} size={6} /> },
-          { who: 'jessie', text: 'How can we find out which container holds the most?' },
+          { who: 'jessie', text: 'How can we find out which container holds the most?', show: row(<><Container v={{ name: 'teapot', shape: 'teapot', fill: 0.85, colour: TEA }} size={4.4} /><Container v={{ name: 'flask', shape: 'flask', fill: 0.7, colour: TEA }} size={3.8} /><Container v={{ name: 'barrel', shape: 'barrel', fill: 0.8, colour: SYRUP }} size={4.4} /><div className="lx-bignum"><span>?</span></div></>) },
         ]}
       />
     )),
@@ -214,9 +214,9 @@ const c13: Deck[] = [
         scene="sea"
         cast={[{ who: 'ravi', x: 16 }, { who: 'jessie', x: 78, flip: true }]}
         lines={[
-          { who: 'ravi', text: '*12* children like dolphins best. That is a lot of pictures to draw!', show: <ScaledGraph title="Favourite sea animals" icon="smiley" per={2} rows={[{ label: 'dolphin', n: 12 }]} unit="children" /> },
-          { who: 'jessie', text: 'Let one picture stand for *2* children. Then we draw only *6* pictures.' },
-          { who: 'ravi', text: 'What else can our picture graph tell us?' },
+          { who: 'ravi', text: '*12* children like dolphins best. That is a lot of pictures to draw!', show: <div style={{ display: 'flex', gap: '0.3em', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '22em' }}>{[...Array(12)].map((_, i) => <Sprite key={i} name="smiley" size={2.2} />)}</div> },
+          { who: 'jessie', text: 'Let one picture stand for *2* children. Then we draw only *6* pictures.', show: <ScaledGraph title="Favourite sea animals" icon="smiley" per={2} rows={[{ label: 'dolphin', n: 12 }]} unit="children" /> },
+          { who: 'ravi', text: 'What else can our picture graph tell us?', show: <ScaledGraph title="Favourite sea animals" icon="smiley" per={2} rows={[{ label: 'octopus', n: 8 }, { label: 'dolphin', n: 12 }, { label: 'whale', n: 6 }]} unit="children" /> },
         ]}
       />
     )),
@@ -332,7 +332,7 @@ const c14: Deck[] = [
         lines={[
           { who: 'jessie', text: 'The mural has a *pattern*: square, triangle, square, triangle …', show: row(<>{(['square', 'triangle', 'square', 'triangle', 'square'] as const).map((k, i) => <ShapeSvg key={i} kind={k} colour={i % 2 ? B : R} size={2.4} />)}</>) },
           { who: 'ravi', text: 'The dice is a *cube*. The drum is a *cylinder*.', show: row(<><Sprite name="dice" size={4} />{solidRow(['cube'], 4)}<Sprite name="drum" size={4} />{solidRow(['cylinder'], 4)}</>) },
-          { who: 'jessie', text: 'What other shapes and patterns can you find?' },
+          { who: 'jessie', text: 'What other shapes and patterns can you find?', show: solidRow(['cuboid', 'cone', 'sphere', 'cylinder'], 3) },
         ]}
       />
     )),

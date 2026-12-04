@@ -1008,7 +1008,7 @@ const c15: Deck[] = [
               text: 'A jelly and a pretzel. That will be *90¢*. Thank you!',
               show: <CashRow cs={[50, 20, 20]} size={1.2} />,
             },
-            { who: 'jessie', text: 'What can you buy with $1?' },
+            { who: 'jessie', text: 'What can you buy with $1?', show: row(<><CashRow cs={[100]} size={1.4} /><Sprite name="jelly" size={3} /><Sprite name="pretzel" size={3} /><Sprite name="popsicle" size={3} /></>) },
           ]}
         />
       )),
