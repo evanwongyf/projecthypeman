@@ -10,11 +10,32 @@ import type {
   HomeworkQuestion,
   Relationship,
   RelationshipKind,
+  RouteLeg,
   SeatingPlan,
   Student,
+  TravelMode,
   SubmissionState,
   TerminalData,
 } from './types'
+
+/** A OneMap search hit. */
+export type Place = { label: string; address: string; postal: string; lat: number; lng: number }
+
+/** One journey OneMap returned, with where it sits in the student's log. */
+export type PlannedJourney = {
+  travel: TravelMode
+  durationS: number
+  distanceM: number
+  walkS?: number
+  waitS?: number
+  transfers?: number
+  fare?: string
+  legs: RouteLeg[]
+  routeId: string
+  /** False when the same path was already logged; it was counted again instead. */
+  isNew: boolean
+  seen: number
+}
 
 async function send<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init)
@@ -57,8 +78,18 @@ export const api = {
       ccas: string[]
       interests: string[]
       characteristics: string[]
+      /** null clears it; the server looks the postal code up on OneMap. */
+      address: { line1: string; line2?: string; postal: string } | null
     }>
-  ) => send<Student>(`/api/students/${id}`, json('PATCH', body)),
+  ) => send<Student & { geocodeError?: string }>(`/api/students/${id}`, json('PATCH', body)),
+
+  // ---- OneMap, through the server so the access token stays there ----
+  searchPlaces: (q: string) => send<{ results: Place[] }>(`/api/onemap/search?q=${encodeURIComponent(q)}`),
+  /** Plan journeys to a student's address; every distinct path is logged on their record. */
+  planJourneys: (body: { studentId: string; from: { lat: number; lng: number; label: string }; travel: TravelMode; date?: string; time?: string }) =>
+    send<{ journeys: PlannedJourney[] }>('/api/journeys', json('POST', body)),
+  deleteJourney: (studentId: string, routeId: string) =>
+    send<{ ok: true }>(`/api/journeys/${studentId}/${routeId}`, { method: 'DELETE' }),
   deleteStudent: (id: string) => send<{ ok: true }>(`/api/students/${id}`, { method: 'DELETE' }),
 
   addEntry: (studentId: string, kind: 'notes' | 'incidents', text: string) =>

@@ -2,6 +2,7 @@ import { Suspense, lazy } from 'react'
 import { Route } from 'react-router-dom'
 import { StudentsPage } from './pages/StudentsPage'
 import { StudentProfilePage } from './pages/StudentProfilePage'
+import { StudentSectionPage } from './pages/StudentSectionPage'
 import { ClassesPage } from './pages/ClassesPage'
 import { ClassDetailPage } from './pages/ClassDetailPage'
 import { PointsPage } from './pages/PointsPage'
@@ -34,6 +35,7 @@ export const pageRoutes = (
     <Route path="/" element={null} />
     <Route path="/students" element={<StudentsPage />} />
     <Route path="/students/:studentId" element={<StudentProfilePage />} />
+    <Route path="/students/:studentId/:section" element={<StudentSectionPage />} />
     <Route path="/classes" element={<ClassesPage />} />
     <Route path="/classes/:classId" element={<ClassDetailPage />} />
     <Route path="/classes/:classId/points" element={<PointsPage />} />

@@ -1,6 +1,8 @@
 import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
+import { search } from './_shared/onemap.js'
 import { deletePhoto, mutate } from './_shared/store.js'
+import type { Address } from './_shared/types.js'
 
 export default async (req: Request, context: { params: { id: string } }) => {
   const guard = await requireSession(req)
@@ -46,6 +48,35 @@ export default async (req: Request, context: { params: { id: string } }) => {
     ccas?: string[]
     interests?: string[]
     characteristics?: string[]
+    /** null clears it. */
+    address?: { line1?: string; line2?: string; postal?: string } | null
+  }
+
+  // An address is looked up before the write, so the slow call to OneMap
+  // never holds the data blob open. A postal code OneMap cannot place is
+  // still saved, just without a point on the map.
+  let address: Address | null | undefined
+  let geocodeError: string | undefined
+  if (body.address === null) address = null
+  else if (body.address) {
+    const line1 = (body.address.line1 ?? '').trim().slice(0, 160)
+    const line2 = (body.address.line2 ?? '').trim().slice(0, 160) || undefined
+    const postal = (body.address.postal ?? '').replace(/\D/g, '')
+    if (!line1 && !postal) address = null
+    else {
+      if (postal && postal.length !== 6) return Response.json({ error: 'A Singapore postal code has six digits.' }, { status: 400 })
+      address = { line1, line2, postal }
+      if (postal) {
+        try {
+          const hits = await search(postal)
+          const hit = hits.find((h) => h.postal === postal) ?? hits[0]
+          if (hit) Object.assign(address, { lat: hit.lat, lng: hit.lng, label: hit.address || hit.label })
+          else geocodeError = `OneMap has no place for postal code ${postal}.`
+        } catch (err) {
+          geocodeError = err instanceof Error ? err.message : 'OneMap could not be reached.'
+        }
+      }
+    }
   }
 
   /** Trimmed, de-duplicated, capped — these are chips, not prose. */
@@ -67,6 +98,8 @@ export default async (req: Request, context: { params: { id: string } }) => {
     if (body.ccas !== undefined) student.ccas = tags(body.ccas)
     if (body.interests !== undefined) student.interests = tags(body.interests)
     if (body.characteristics !== undefined) student.characteristics = tags(body.characteristics)
+    if (address === null) delete student.address
+    else if (address) student.address = address
     if (body.birthday !== undefined) student.birthday = body.birthday.trim() || undefined
     if (body.classId !== undefined) {
       if (body.classId !== null && !data.classes.some((c) => c.id === body.classId)) return { error: 'class' as const }
@@ -97,7 +130,7 @@ export default async (req: Request, context: { params: { id: string } }) => {
     if (result.error === 'class') return Response.json({ error: 'Class not found.' }, { status: 404 })
     return Response.json({ error: 'A full name is required.' }, { status: 400 })
   }
-  return Response.json(result.student)
+  return Response.json(geocodeError ? { ...result.student, geocodeError } : result.student)
 }
 
 export const config: Config = { path: '/api/students/:id', method: ['PATCH', 'DELETE'] }

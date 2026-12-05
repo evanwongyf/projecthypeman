@@ -55,6 +55,71 @@ export const SEATING_MAX = 12
 export const SEATING_DEFAULT_ROWS = 7
 export const SEATING_DEFAULT_COLS = 7
 
+/** Where a student lives. The postal code is what OneMap geocodes; the lines
+ *  are kept as the teacher typed them. */
+export type Address = {
+  line1: string
+  line2?: string
+  postal: string
+  /** Set when OneMap found the postal code. */
+  lat?: number
+  lng?: number
+  /** OneMap's own name for the place, e.g. the block and road. */
+  label?: string
+}
+
+/** How a journey was asked for: OneMap's public transport (any, bus only,
+ *  train only), or a single street mode. */
+export const TRAVEL_MODES = ['pt', 'bus', 'rail', 'walk', 'cycle', 'drive'] as const
+export type TravelMode = (typeof TRAVEL_MODES)[number]
+
+/** One stretch of a journey on one mode: a walk, a bus ride, a train ride. */
+export type RouteLeg = {
+  /** WALK, BUS, SUBWAY, TRAM (LRT), CYCLE or DRIVE. */
+  mode: string
+  /** Bus service number or MRT/LRT line code, e.g. "167" or "EW". */
+  line?: string
+  lineName?: string
+  from: string
+  to: string
+  fromCode?: string
+  toCode?: string
+  distanceM: number
+  durationS: number
+  /** Stops passed on a ride, not counting where you board. */
+  stops?: number
+  /** Google-encoded polyline, precision 5. */
+  path: string
+  /** Turn-by-turn, for walks and street modes. */
+  steps?: { text: string; street?: string; distanceM: number }[]
+}
+
+/** A journey OneMap returned, logged against the student. Two journeys with
+ *  the same signature are the same path, so it is counted again, not stored
+ *  twice. */
+export type SavedRoute = {
+  id: string
+  signature: string
+  travel: TravelMode
+  fromLabel: string
+  fromLat: number
+  fromLng: number
+  toLabel: string
+  toLat: number
+  toLng: number
+  durationS: number
+  distanceM: number
+  walkS?: number
+  waitS?: number
+  transfers?: number
+  fare?: string
+  legs: RouteLeg[]
+  createdAt: string
+  /** How many times this exact path has come back from OneMap. */
+  seen: number
+  lastSeenAt: string
+}
+
 export type ClassRoom = {
   id: string
   name: string
@@ -78,6 +143,9 @@ export type Student = {
   relationships: Relationship[]
   notes: Entry[]
   incidents: Entry[]
+  address?: Address
+  /** Journeys to the address, unique by path, newest first. */
+  routes: SavedRoute[]
   createdAt: string
 }
 

@@ -15,8 +15,10 @@ import { Field, FieldGroup } from '../Field'
 import { IconPlus, IconTrash } from '../Icons'
 import { Modal } from '../Modal'
 import { Select } from '../Select'
+import { SeeAll } from './Journeys'
 
-export function Relationships({ student }: { student: Student }) {
+/** `limit` caps the list for the profile summary; `seeAllTo` links to the whole of it. */
+export function Relationships({ student, limit, seeAllTo }: { student: Student; limit?: number; seeAllTo?: string }) {
   const { data, reload } = useData()
   const [adding, setAdding] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
@@ -63,11 +65,13 @@ export function Relationships({ student }: { student: Student }) {
         </p>
       ) : (
         <ul className="divide-y" style={{ borderColor: 'var(--line-soft)' }}>
-          {list.map((r) => (
+          {(limit ? list.slice(0, limit) : list).map((r) => (
             <RelationshipRow key={r.id} rel={r} onRemove={() => remove(r.id)} busy={busy === r.id} />
           ))}
         </ul>
       )}
+
+      {seeAllTo && limit && list.length > limit && <SeeAll to={seeAllTo} count={list.length} />}
 
       {adding && <RelationshipForm student={student} onClose={() => setAdding(false)} />}
     </section>

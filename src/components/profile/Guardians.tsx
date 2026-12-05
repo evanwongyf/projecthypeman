@@ -5,9 +5,20 @@ import type { Guardian } from '../../lib/types'
 import { Field } from '../Field'
 import { IconEdit, IconPlus, IconTrash } from '../Icons'
 import { Modal } from '../Modal'
+import { SeeAll } from './Journeys'
 
 /** Parent and guardian contacts for one student. */
-export function Guardians({ studentId, guardians }: { studentId: string; guardians: Guardian[] }) {
+export function Guardians({
+  studentId,
+  guardians,
+  limit,
+  seeAllTo,
+}: {
+  studentId: string
+  guardians: Guardian[]
+  limit?: number
+  seeAllTo?: string
+}) {
   const { reload } = useData()
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState<Guardian | null>(null)
@@ -43,7 +54,7 @@ export function Guardians({ studentId, guardians }: { studentId: string; guardia
         </p>
       ) : (
         <ul className="divide-y" style={{ borderColor: 'var(--line-soft)' }}>
-          {guardians.map((g) => (
+          {(limit ? guardians.slice(0, limit) : guardians).map((g) => (
             <li key={g.id} className="group px-5 py-3.5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -82,6 +93,8 @@ export function Guardians({ studentId, guardians }: { studentId: string; guardia
           ))}
         </ul>
       )}
+
+      {seeAllTo && limit && guardians.length > limit && <SeeAll to={seeAllTo} count={guardians.length} />}
 
       {adding && <GuardianForm studentId={studentId} onClose={() => setAdding(false)} />}
       {editing && <GuardianForm studentId={studentId} guardian={editing} onClose={() => setEditing(null)} />}

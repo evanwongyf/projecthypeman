@@ -23,6 +23,7 @@ function migrate(data: TerminalData): TerminalData {
     s.relationships ??= []
     s.notes ??= []
     s.incidents ??= []
+    s.routes ??= []
     for (const r of s.relationships) r.notes ??= []
   }
   return data

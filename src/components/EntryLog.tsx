@@ -4,6 +4,7 @@ import { useData } from '../lib/data-context'
 import { formatStamp } from '../lib/format'
 import type { Entry } from '../lib/types'
 import { IconCheck, IconPlus, IconTrash } from './Icons'
+import { SeeAll } from './profile/Journeys'
 
 /**
  * Notes and incidents share this log: one entry per note, each stamped with the
@@ -16,6 +17,8 @@ export function EntryLog({
   title,
   placeholder,
   tone,
+  limit,
+  seeAllTo,
 }: {
   studentId: string
   kind: 'notes' | 'incidents'
@@ -23,6 +26,9 @@ export function EntryLog({
   title: string
   placeholder: string
   tone?: string
+  /** Show only the newest few, with a link to the rest. */
+  limit?: number
+  seeAllTo?: string
 }) {
   const { reload } = useData()
   const [text, setText] = useState('')
@@ -117,7 +123,7 @@ export function EntryLog({
         </p>
       ) : (
         <ul className="divide-y" style={{ borderColor: 'var(--line-soft)' }}>
-          {entries.map((entry) => (
+          {(limit ? entries.slice(0, limit) : entries).map((entry) => (
             <li key={entry.id} className="group flex items-start gap-3 px-5 py-4">
               {/* The timestamp is the spine of the log. */}
               <span
@@ -140,6 +146,8 @@ export function EntryLog({
           ))}
         </ul>
       )}
+
+      {seeAllTo && limit && entries.length > limit && <SeeAll to={seeAllTo} count={entries.length} />}
     </section>
   )
 }

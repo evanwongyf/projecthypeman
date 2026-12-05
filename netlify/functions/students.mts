@@ -31,6 +31,7 @@ export default async (req: Request) => {
     relationships: [],
     notes: [],
     incidents: [],
+    routes: [],
     createdAt: nowIso(),
   }
 
