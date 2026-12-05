@@ -207,7 +207,7 @@ switches mode and brings that mode's tabs back as they were.
 ## Lessons
 
 Teaching → Lessons is a library of interactive teaching assets, organised as
-a path: Lessons → level (P1 or P2) → **TB-based** or **TLG-based** (a toggle on the
+a path: Lessons → level (P1, P2 or P3) → **TB-based** or **TLG-based** (a toggle on the
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
@@ -241,13 +241,37 @@ level page) → chapter → deck. The address follows it, e.g.
   read, shade and compare, containers and measuring beakers in litres, picture
   graphs with a key and tally charts, shape patterns and 3-D solids.
 
+- **P3, TB-based** follows Primary Mathematics Textbooks 3A and 3B, all
+  thirteen chapters: 3A (Numbers to 10 000, Addition and Subtraction, Money,
+  Multiplication Tables of 6, 7, 8 and 9, Multiplication and Division, More
+  Word Problems, Bar Graphs) and 3B (Angles, Perpendicular and Parallel Lines,
+  Fractions, Length, Mass and Volume, Area and Perimeter, Time), built the
+  same way: 200 decks, with a deck per section, a deck per Let's Try (the
+  book's numbers, then "try more"), and a toolkit. The P3 activities live in
+  `src/lessons/p3.tsx` and `p3.css`: number discs and a thousands chart,
+  comparing on number lines, the column method to 10 000 and in dollars and
+  cents (renaming across zeros, every step in the book's words, answers typed
+  on a keypad), counting on to make $1, $10 and $100, multiplying in columns
+  and long division with remainders laid out the book's way, sharing with
+  some left over, bar graphs (standing, lying, double, with a dotted reading
+  line), angles to sort and an angle maker, perpendicular and parallel lines
+  on a grid (worked out from the coordinates, not typed in), fraction bars for
+  equivalence, simplest form, ordering and adding, a tape, a kilogram dial
+  and beakers, part-whole bars for converting units, figures on a grid whose
+  area and perimeter count themselves, an area builder, a clock with a second
+  hand, a stopwatch, the 24-hour clock and timelines for durations.
+
   The maths and the numbers are the book's, but the people, things and
   stories are our own: no character name or object from Textbook 1A or 1B appears
   (Nora, Owen, Aisha, Yuna, Faris, Arjun, Zhiwei, Nurul…; lemons, plums,
   dumplings, gems, marbles, owls, pandas, a tram, a number caterpillar…), and
   the P2 decks avoid the names and objects of all four books (Maya, Theo, Hana,
   Felix, Mrs Koh and Uncle Jun with starfruits, pretzels, lanterns, kueh,
-  prata, teapots and go-karts).
+  prata, teapots and go-karts). The P3 decks keep to the same rule for 3A and
+  3B: none of the books' names, and their objects (rulers, marbles, muffins,
+  mugs, table lamps, ribbons, glasses, a dental clinic, a Swiss roll) are
+  swapped for our own (yo-yos, stickers, paper kites, teacups, streamers, a
+  choir, a cake roll).
   `FRESH` in `pixel.tsx` is the book-free pool the random activities draw
   from, and the shared activities take props (things, names, wording) so the
   TB decks can pass their own while the TLG decks keep the defaults.
@@ -332,7 +356,10 @@ Decks are plain data: `src/lessons/decks.tsx` (TLG Chapter 1, and the
 helpers), `decks-tb2.tsx` (TB 1A Chapters 4–6) and `decks-tb3.tsx` (TB 1A
 Chapters 7–9); for P2, `decks-p2a.tsx` (2A Chapters 1–4), `decks-p2a2.tsx`
 (2A Chapters 5–7, and the `tableSections` helper every times table uses),
-`decks-p2b.tsx` (2B Chapters 8–11) and `decks-p2b2.tsx` (2B Chapters 12–14). A deck belongs to a chapter and is a
+`decks-p2b.tsx` (2B Chapters 8–11) and `decks-p2b2.tsx` (2B Chapters 12–14);
+for P3, `decks-p3a.tsx` (3A Chapters 1–4), `decks-p3a2.tsx` (3A Chapters
+5–7), `decks-p3b.tsx` (3B Chapters 8–10) and `decks-p3b2.tsx` (3B Chapters
+11–13). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 `subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`

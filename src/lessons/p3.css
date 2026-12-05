@@ -1,0 +1,121 @@
+/* ===========================================================================
+   Primary 3: numbers to 10 000, money, long division, bar graphs, angles,
+   lines, fraction bars, measures, area and perimeter, time.
+   =========================================================================== */
+
+/* number discs and the place-value chart */
+.lx-discs { display: flex; gap: 0.6em; align-items: flex-end; padding: 0.6em 0.8em; background: rgb(255 255 255 / 0.92); border: 0.18em solid var(--lx-ink); }
+.lx-disc-col { display: flex; flex-wrap: wrap-reverse; gap: 0.2em; width: 5.4em; min-height: 2.4em; align-content: flex-start; justify-content: center; }
+.lx-discs.is-cols .lx-disc-col { border-right: 0.1em dashed #c2c9d8; padding-right: 0.4em; }
+.lx-discs.is-cols .lx-disc-col:last-child { border-right: 0; }
+.lx-disc { display: grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 50%; border: 0.12em solid var(--lx-ink); font-size: 0.62em; font-weight: 800; letter-spacing: -0.04em; box-shadow: 0 0.12em 0 var(--lx-ink); }
+.lx-disc.is-1000 { font-size: 0.5em; width: 3em; height: 3em; }
+.lx-disc.is-100 { font-size: 0.56em; width: 2.7em; height: 2.7em; }
+.lx-thchart { display: grid; border: 0.18em solid var(--lx-ink); background: #fff; }
+.lx-thchart-col { display: grid; justify-items: center; border-right: 0.1em solid var(--lx-ink); }
+.lx-thchart-col:last-child { border-right: 0; }
+.lx-thchart-col span { width: 100%; padding: 0.15em; background: #ffd9a0; text-align: center; font-weight: 700; font-size: 0.78em; border-bottom: 0.1em solid var(--lx-ink); }
+.lx-thchart-col b { padding: 0.15em; font-family: var(--lx-display); font-size: 1.8em; }
+.lx-thchart-col.is-hi { background: #fff1b3; }
+.lx-pv4 { display: flex; align-items: center; justify-content: center; gap: 1.2em; flex-wrap: wrap; }
+.lx-pv4.is-stack { flex-direction: column; gap: 0.7em; }
+.lx-nline { width: 40em; max-width: 78vw; background: rgb(255 255 255 / 0.92); border: 0.16em solid var(--lx-ink); }
+
+/* keypad */
+.lx-keypad { display: grid; gap: 0.35em; justify-items: center; }
+.lx-keypad-label { font-size: 0.8em; font-weight: 700; color: #4a5470; }
+.lx-keypad-show { min-width: 5em; padding: 0.1em 0.5em; background: #fff; border: 0.16em solid var(--lx-ink); font-family: var(--lx-display); font-size: 1.5em; text-align: center; }
+.lx-keypad-keys { display: grid; grid-template-columns: repeat(3, 2.1em); gap: 0.25em; }
+.lx-keypad-keys .lx-pad-key { width: 2.1em; height: 2.1em; font-size: 0.9em; }
+.lx-pad-key.is-soft { background: #eef1f6; }
+.lx-answer-col { display: grid; gap: 0.6em; justify-items: center; }
+.lx-answer-two { grid-template-columns: auto auto; }
+.lx-answer-two > .lx-btn { grid-column: 1 / -1; }
+.lx-col-grid.is-money .is-dot { position: relative; justify-self: stretch; text-align: center; }
+.lx-col-grid.is-money .is-dot::after { content: '.'; position: absolute; right: -0.2em; bottom: 0.05em; color: var(--lx-ink); }
+.lx-col-steps { max-width: 28em; }
+
+/* long division */
+.lx-ldiv { display: grid; align-items: center; justify-items: center; padding: 0.5em 0.8em; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); font-family: var(--lx-display); font-size: 1.4em; }
+.lx-ldiv > span { min-height: 1.3em; }
+.lx-ldiv-q { color: #1f8a3a; font-size: 0.95em; }
+.lx-ldiv-by { justify-self: end; padding-right: 0.2em; }
+.lx-ldiv-top { width: 100%; text-align: center; border-top: 0.12em solid var(--lx-ink); }
+.lx-ldiv-top.is-first { border-left: 0.12em solid var(--lx-ink); border-top-left-radius: 0.4em; }
+.lx-ldiv-sub { width: 100%; text-align: center; border-bottom: 0.1em solid var(--lx-ink); color: #3a4466; }
+
+/* share with remainder */
+.lx-share { display: flex; flex-wrap: wrap; gap: 0.7em; justify-content: center; max-width: 42em; }
+.lx-share-group { display: flex; flex-wrap: wrap; gap: 0.15em; max-width: 9em; padding: 0.45em; background: rgb(255 255 255 / 0.92); border: 0.16em solid var(--lx-ink); border-radius: 0.6em; }
+.lx-share-left { display: flex; flex-wrap: wrap; gap: 0.15em; align-items: center; padding: 0.45em; border: 0.16em dashed var(--lx-red); border-radius: 0.6em; background: #ffe3e0; }
+.lx-share-left small { width: 100%; font-weight: 800; color: var(--lx-red); }
+
+/* counting on to make up an amount */
+.lx-jumps { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0.3em; padding: 0.8em; background: rgb(255 255 255 / 0.92); border: 0.18em solid var(--lx-ink); }
+.lx-jump { display: flex; align-items: center; gap: 0.3em; }
+.lx-jump-at { padding: 0.2em 0.5em; background: #ffd23f; border: 0.14em solid var(--lx-ink); font-family: var(--lx-display); font-size: 1.15em; }
+.lx-jump-at.is-end { background: #b7e86a; }
+.lx-jump-add { padding: 0 0.3em; color: #2a7bd5; font-weight: 800; }
+.lx-jump-add::after { content: ' →'; color: var(--lx-ink); }
+
+/* bar graphs */
+.lx-bargraph { display: grid; gap: 0.3em; justify-items: center; padding: 0.6em 0.8em; background: #fff; border: 0.18em solid var(--lx-ink); }
+.lx-bargraph figcaption { font-family: var(--lx-display); font-size: 1.05em; }
+.lx-bargraph svg { width: min(34em, 86vw); }
+.lx-bargraph-key { display: flex; gap: 1em; font-weight: 700; font-size: 0.85em; }
+.lx-bargraph-key i { display: inline-block; width: 1em; height: 1em; margin-right: 0.3em; vertical-align: -0.15em; border: 0.1em solid var(--lx-ink); }
+
+/* angles and lines */
+.lx-angle { background: #fff; border: 0.16em solid var(--lx-ink); border-radius: 0.6em; }
+.lx-angle-row { display: flex; align-items: center; justify-content: center; gap: 1.6em; flex-wrap: wrap; }
+.lx-angle-ref { display: grid; justify-items: center; gap: 0.2em; color: #5a6478; }
+.lx-angle-ctl { display: grid; gap: 0.7em; justify-items: center; }
+.lx-angle-ctl input { width: 16em; accent-color: #3f81e8; }
+.lx-angle-chips { display: flex; gap: 0.4em; flex-wrap: wrap; justify-content: center; }
+.lx-angle-name { padding: 0.2em 0.7em; font-family: var(--lx-display); font-size: 1.5em; border: 0.16em solid var(--lx-ink); background: #fff; }
+.lx-angle-name.is-acute { background: #c9e7ff; }
+.lx-angle-name.is-right { background: #c8f0c0; }
+.lx-angle-name.is-obtuse { background: #ffd9a0; }
+.lx-gridlines { max-width: 78vw; background: #fff; border: 0.16em solid var(--lx-ink); }
+
+/* fraction bars */
+.lx-fbars { display: grid; gap: 0.2em; max-width: 92%; padding: 0.5em; background: rgb(255 255 255 / 0.92); border: 0.18em solid var(--lx-ink); }
+.lx-fbar { display: flex; height: 2.4em; border: 0.12em solid var(--lx-ink); }
+.lx-fbar span { flex: 1; display: grid; place-items: center; border-right: 0.1em solid var(--lx-ink); font-size: 0.7em; overflow: hidden; }
+.lx-fbar span:last-child { border-right: 0; }
+.lx-fbar.is-whole { background: #ffe9a8; }
+.lx-fbar.is-whole span { font-weight: 800; font-size: 0.9em; }
+
+/* measures */
+.lx-pwbar { display: grid; gap: 0.3em; width: 32em; max-width: 78vw; }
+.lx-pwbar-total { padding: 0.2em; text-align: center; font-family: var(--lx-display); font-size: 1.2em; border-bottom: 0.14em solid var(--lx-ink); }
+.lx-pwbar-row { display: flex; border: 0.16em solid var(--lx-ink); background: #fff; }
+.lx-pwbar-row span { display: grid; justify-items: center; padding: 0.5em 0.3em; background: #c9e7ff; border-right: 0.12em solid var(--lx-ink); }
+.lx-pwbar-row span.is-part { background: #ffd9a0; border-right: 0; }
+.lx-pwbar-row b { font-family: var(--lx-display); font-size: 1.15em; }
+.lx-tape { width: 40em; max-width: 78vw; }
+.lx-dial-wrap { display: grid; justify-items: center; }
+.lx-dial-top { padding: 0.3em 1em; background: #e6e9f0; border: 0.16em solid var(--lx-ink); border-bottom: 0; border-radius: 0.4em 0.4em 0 0; }
+.lx-dial { width: 14em; height: 14em; }
+.lx-beaker-wrap { display: grid; justify-items: center; gap: 0.3em; }
+.lx-beaker { width: 11em; background: rgb(255 255 255 / 0.9); border: 0.14em solid var(--lx-ink); border-radius: 0.5em; }
+
+/* area and perimeter */
+.lx-gridfig { display: grid; gap: 0.3em; justify-items: center; margin: 0; padding: 0.5em; background: #fff; border: 0.16em solid var(--lx-ink); }
+.lx-gridfig svg { max-width: 80vw; }
+.lx-gridfig figcaption { display: flex; gap: 0.8em; align-items: baseline; }
+.lx-gridfig figcaption small { color: #5a6478; }
+.lx-rectap { display: grid; place-items: center; padding: 2em 3.5em 1em 1em; }
+.lx-rectap-box { position: relative; background: #ffd9a0; border: 0.2em solid var(--lx-ink); }
+.lx-rectap-box span { position: absolute; font-weight: 800; white-space: nowrap; }
+.lx-rectap-box .is-top { top: -1.6em; left: 50%; transform: translateX(-50%); }
+.lx-rectap-box .is-side { right: -0.4em; top: 50%; transform: translate(100%, -50%); }
+.lx-areabuild { width: min(30em, 86vw); background: #fff; border: 0.16em solid var(--lx-ink); }
+
+/* time */
+.lx-clock { filter: drop-shadow(0 0.2em 0 var(--lx-ink)); }
+.lx-clock-pair { display: flex; align-items: center; justify-content: center; gap: 1.6em; flex-wrap: wrap; }
+.lx-digital { display: grid; gap: 0.3em; justify-items: center; padding: 0.5em 1em; background: #1d2238; color: #9cff8a; border: 0.2em solid #000; border-radius: 0.4em; }
+.lx-digital span { font-family: ui-monospace, Consolas, monospace; font-size: 2.2em; font-weight: 800; letter-spacing: 0.06em; }
+.lx-digital small { color: #ffd23f; font-weight: 700; }
+.lx-timeline { width: 40em; max-width: 78vw; background: rgb(255 255 255 / 0.92); border: 0.16em solid var(--lx-ink); }
