@@ -15,6 +15,64 @@ const legs = (f: string, y = 16.2, h = 5.8, w = 2.7): Shape[] => [rc(5.6, y, w, 
 /** A side-on body: the barrel every farm and jungle animal is built on. */
 const barrel = (f: string, cx = 13, cy = 12.4, rx = 7.6, ry = 5.4): Shape => el(cx, cy, rx, ry, f)
 
+/**
+ * A child of the cast, built on the same skeleton as `Face` in
+ * `cce/Face.tsx` with its calm look and resting arms. Listed back to front
+ * as that component draws it: neck, then arms (ink laid under the sleeve so
+ * the outline keeps one weight round the bend), torso and collar, ears,
+ * head, hair, and the face on top.
+ */
+function person(p: { skin: string; hair: string; hair2: string; top: string; top2: string; sleeve?: string; hairdo: 'bunches' | 'short' }): CartoonDef {
+  const sleeve = p.sleeve ?? p.top
+  const arms = ['M30 104Q16 118 14 134', 'M70 104Q84 118 86 134']
+  const hands: [number, number][] = [
+    [14, 134],
+    [86, 134],
+  ]
+  const hair: Shape[] =
+    p.hairdo === 'bunches'
+      ? [
+          pa('M20 44c0-17 13-28 30-28s30 11 30 28c-6-10-16-15-30-15s-24 5-30 15z', p.hair, { sw: 2.4 }),
+          ln('M30 30c5-6 12-9 20-9', p.hair2, 2.6),
+          ci(22, 37, 3.2, C.pink, { sw: 1.6 }),
+          ci(78, 37, 3.2, C.pink, { sw: 1.6 }),
+        ]
+      : [
+          pa('M21 44c0-17 13-28 29-28s29 11 29 28c-5-11-12-16-20-13-6 2-10 5-18 4-9-1-14 2-20 9z', p.hair, { sw: 2.4 }),
+          ln('M30 30c5-6 12-9 20-9', p.hair2, 2.6),
+        ]
+  const eyeAt = (x: number): Shape[] => [el(x, 50, 6.8, 7.2, C.white, { sw: 1.6 }), dot(x + 0.4, 50.4, 3.2, INK), dot(x - 0.8, 49, 1.1, C.white)]
+  return {
+    box: [100, 150],
+    s: [
+      // neck, with the shadow the jaw casts and its two sides
+      pa('M41 72h18v14c0 6 2 10 6 13H35c4-3 6-7 6-13z', p.skin, { s: null }),
+      pa('M40 84q10 10 20 0v7q-10 9 -20 0z', '#000000', { s: null, op: 0.14 }),
+      ln('M41 80v6c0 6-2 10-6 13M59 80v6c0 6 2 10 6 13', INK, 2.6),
+      // arms and hands
+      ...arms.flatMap((d) => [ln(d, INK, 16), ln(d, sleeve, 11)]),
+      ...hands.map(([x, y]) => ci(x, y, 6.6, p.skin, { sw: 2.4 })),
+      // torso and collar
+      pa('M50 96c15 0 24 10 25 26l3 28H22l3-28c1-16 10-26 25-26z', p.top, { sw: 2.6 }),
+      pa('M50 96c6 0 11 1 15 3l-15 13-15-13c4-2 9-3 15-3z', p.top2, { sw: 1.8 }),
+      // bunches sit behind the head, tied off at the sides
+      ...(p.hairdo === 'bunches' ? [ci(14, 38, 10, p.hair, { sw: 2.2 }), ci(86, 38, 10, p.hair, { sw: 2.2 })] : []),
+      // ears and head
+      el(17, 56, 6, 8, p.skin, { sw: 2.2 }),
+      el(83, 56, 6, 8, p.skin, { sw: 2.2 }),
+      pa('M50 16c19 0 30 13 30 33 0 22-13 40-30 40S20 71 20 49c0-20 11-33 30-33z', p.skin, { sw: 2.6 }),
+      ...hair,
+      // brows, eyes, nose and mouth
+      ln('M30 34h14', INK, 3),
+      ln('M56 34h14', INK, 3),
+      ...eyeAt(37),
+      ...eyeAt(63),
+      { k: 'l', d: 'M50 58q3 5 -1 7', s: INK, sw: 1.8, op: 0.7 },
+      ln('M38 70q12 7 24 0', INK, 2.6),
+    ],
+  }
+}
+
 export const CARTOON_LIFE: Record<string, CartoonDef> = {
   // ---- the cast -----------------------------------------------------------
   pip: {
@@ -50,34 +108,13 @@ export const CARTOON_LIFE: Record<string, CartoonDef> = {
       rc(18.2, 16.8, 3.2, 3.6, C.silver, 1.4),
     ],
   },
-  jessie: {
-    box: [20, 24],
-    s: [
-      // Jessie: bunches, blue pinafore.
-      ci(3.6, 7.4, 2.6, C.hair),
-      ci(16.4, 7.4, 2.6, C.hair),
-      pa('M10 1.2c5 0 7.4 3.4 7.4 7.2S14.6 15 10 15 2.6 12.2 2.6 8.4 5 1.2 10 1.2z', C.hair),
-      rc(8.3, 13.2, 3.4, 4.8, C.skin, 1.2),
-      pa('M10 4.4c3.6 0 5.6 2.6 5.6 6S13.4 15.4 10 15.4 4.4 13.4 4.4 10.4 6.4 4.4 10 4.4z', C.skin),
-      ...eyes(7.4, 12.6, 9.4, 1.5),
-      smile(10, 12, 1.9, 0.9),
-      pa('M10 17.2c4 0 6.4 2.3 6.9 6.8H3.1c.5-4.5 2.9-6.8 6.9-6.8z', C.blue),
-      pa('M10 17.2c1.4 0 2.4.3 3.2.8L10 21.6l-3.2-3.6c.8-.5 1.8-.8 3.2-.8z', C.white, { sw: 0.6 }),
-    ],
-  },
-  ravi: {
-    box: [20, 24],
-    s: [
-      // Ravi: dark hair, white tee.
-      pa('M10 1.2c5 0 7.6 3.2 7.6 7.4 0 2-.6 3.4-1.4 4.4-.6-3.4-3-4.4-6.2-4.4S4.4 9.6 3.8 13c-.8-1-1.4-2.4-1.4-4.4C2.4 4.4 5 1.2 10 1.2z', C.black),
-      rc(8.3, 13.4, 3.4, 4.8, C.skinD, 1.2),
-      pa('M10 4.6c3.6 0 5.8 2.6 5.8 6.2S13.6 15.6 10 15.6 4.2 13.4 4.2 10.8 6.4 4.6 10 4.6z', C.skinD),
-      ...eyes(7.4, 12.6, 9.8, 1.5),
-      smile(10, 12.4, 1.9, 0.9),
-      pa('M10 17.4c4 0 6.4 2.3 6.9 6.6H3.1c.5-4.3 2.9-6.6 6.9-6.6z', C.white),
-      ln('M10 18v2.8', INK, 0.7),
-    ],
-  },
+  // Jessie and Kai are drawn the way the Character and Citizenship cast is
+  // (`cce/Face.tsx`): a standing figure with neck, arms and hands, torso and
+  // collar, ears, brows and a nose, in that file's 100 x 150 box and line
+  // weights, so a child in a maths deck and a child in an episode read as
+  // the same hand.
+  jessie: person({ skin: C.skin, hair: C.hair, hair2: '#6e4630', top: C.blue, top2: C.white, sleeve: C.white, hairdo: 'bunches' }),
+  ravi: person({ skin: C.skinD, hair: C.black, hair2: '#3a3a48', top: C.white, top2: C.silver, hairdo: 'short' }),
 
   // ---- water ---------------------------------------------------------------
   duck: {
