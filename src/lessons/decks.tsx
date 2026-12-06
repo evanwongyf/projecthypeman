@@ -30,7 +30,7 @@ import { P6_CHAPTERS_A, P6_DECKS_A } from './decks-p6a'
 import { P6_CHAPTERS_B, P6_DECKS_B } from './decks-p6b'
 import { P6_CHAPTERS_C, P6_DECKS_C } from './decks-p6c'
 import { TEACH } from './teach-all'
-import { TeachFrame } from './teach'
+import { TeachFrame, teachScene } from './teach'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
 export type SlideDef = {
@@ -785,7 +785,7 @@ function withTeaching(decks: Deck[]): Deck[] {
       title: 'Now let’s practise',
       render: () => <Title kicker="You have learnt the idea" title="Now let’s practise" sub={d.title} scene={d.cover.scene} cast={[{ who: 'pip', x: 26 }, { who: 'bolt', x: 70, flip: true }]} />,
     }
-    const framed = teach.map((t) => ({ ...t, render: () => <TeachFrame deck={d.id} scene={d.cover.scene}>{t.render()}</TeachFrame> }))
+    const framed = teach.map((t, i) => ({ ...t, render: () => <TeachFrame deck={d.id} scene={t.scene ?? teachScene(d.cover.scene, d.id, i)}>{t.render()}</TeachFrame> }))
     return { ...d, minutes: d.minutes + Math.round(teach.length * 2.5), slides: [d.slides[0], ...framed, practise, ...d.slides.slice(1)] }
   })
 }
