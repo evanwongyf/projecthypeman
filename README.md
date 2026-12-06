@@ -382,12 +382,13 @@ how the table is built, its patterns and tricks, and the matching division facts
 
 The content for each textbook is in its own file: `teach-1a.tsx`, `teach-1b.tsx`,
 `teach-2a.tsx`, `teach-2b.tsx`, `teach-3a.tsx`, `teach-3b.tsx`, `teach-4a.tsx`,
-`teach-4b.tsx`, `teach-5a.tsx` and `teach-5b.tsx`. Each file
+`teach-4b.tsx`, `teach-5a.tsx`, `teach-5b.tsx` and `teach-6.tsx`. Each file
 is keyed by section deck id. `teach-all.ts` merges them, and `withTeaching` in
 `decks.tsx` puts the slides into each deck and adds their time to its minutes.
-P1 to P5 are complete. P4 and P5 reuse their own pictures: place-value charts,
+P1 to P6 are complete, every section of every textbook. P4 to P6 reuse their own pictures: place-value charts,
 rounding lines, protractors, line graphs, pie charts, nets, fraction areas,
-rate arrows, percentage grids and bars, cubes and cuboids, and angle and
+rate arrows, percentage grids and bars, cubes and cuboids, unit bars and
+ratio chains, circles and sectors, balances and boxes of unknowns, and angle and
 triangle figures drawn to scale (the triangle helpers `tri` and `trapPts` live
 in `p5g.tsx` so the decks and the teaching slides share them).
 
