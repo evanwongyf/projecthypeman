@@ -351,27 +351,33 @@ export function colSnaps(a: number, b: number, op: '+' | '-', money = false): Sn
 }
 
 /** A number keypad: type the answer digit by digit. Money shows as dollars and cents. */
-export function KeyPad({ value, onChange, money, label }: { value: string; onChange: (v: string) => void; money?: boolean; label?: string }) {
+export function KeyPad({ value, onChange, money, label, dot }: { value: string; onChange: (v: string) => void; money?: boolean; label?: string; dot?: boolean }) {
   const show = value === '' ? '?' : money ? dollars(Number(value)) : value
+  const room = value.length < (dot ? 9 : 6)
   return (
     <div className="lx-keypad">
       {label && <span className="lx-keypad-label">{label}</span>}
       <span className="lx-keypad-show">{show}</span>
       <div className="lx-keypad-keys">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
-          <button type="button" key={d} className="lx-pad-key" onClick={(e) => (e.stopPropagation(), value.length < 6 && onChange(value + d), sfx.tap(d))}>
+          <button type="button" key={d} className="lx-pad-key" onClick={(e) => (e.stopPropagation(), room && onChange(value === '0' && dot ? `${d}` : value + d), sfx.tap(d))}>
             {d}
           </button>
         ))}
         <button type="button" className="lx-pad-key is-soft" onClick={(e) => (e.stopPropagation(), onChange(''))}>
           C
         </button>
-        <button type="button" className="lx-pad-key" onClick={(e) => (e.stopPropagation(), value.length < 6 && value !== '' && onChange(value + 0), sfx.tap(0))}>
+        <button type="button" className="lx-pad-key" onClick={(e) => (e.stopPropagation(), room && (value !== '' || dot) && value !== '0' && onChange(value + 0), sfx.tap(0))}>
           0
         </button>
         <button type="button" className="lx-pad-key is-soft" onClick={(e) => (e.stopPropagation(), onChange(value.slice(0, -1)))}>
           ⌫
         </button>
+        {dot && (
+          <button type="button" className="lx-pad-key is-dotkey" onClick={(e) => (e.stopPropagation(), room && !value.includes('.') && onChange((value === '' ? '0' : value) + '.'))}>
+            .
+          </button>
+        )}
       </div>
     </div>
   )
@@ -613,7 +619,7 @@ export function MulColumn({ a: a0, b: b0, story, digits = 3 }: { a?: number; b?:
             <span />
             {idx.map((i) => (
               <span key={`h${i}`} className="lx-col-h">
-                {['O', 'T', 'H', 'Th'][i]}
+                {['O', 'T', 'H', 'Th', 'TTh'][i]}
               </span>
             ))}
             <span />
@@ -676,11 +682,11 @@ function divSteps(a: number, b: number): DivStep[] {
  * Long division by a 1-digit number, with or without a remainder (3A pp.
  * 105–118): the book's bracket layout, filled in one place at a time.
  */
-export function LongDiv({ a: a0, b: b0, story, remainder = 'any', digits = 3 }: { a?: number; b?: number; story?: ReactNode; remainder?: 'yes' | 'no' | 'any'; digits?: 2 | 3 }) {
+export function LongDiv({ a: a0, b: b0, story, remainder = 'any', digits = 3 }: { a?: number; b?: number; story?: ReactNode; remainder?: 'yes' | 'no' | 'any'; digits?: 2 | 3 | 4 }) {
   const fresh = () => {
     for (let t = 0; t < 200; t++) {
       const b = rand(2, 9)
-      const a = rand(digits === 3 ? 100 : 20, digits === 3 ? 999 : 99)
+      const a = rand(10 ** (digits - 1) * 2, 10 ** digits - 1)
       if (a < b * 2) continue
       if (remainder === 'any' || (remainder === 'yes') === a % b > 0) return { a, b }
     }

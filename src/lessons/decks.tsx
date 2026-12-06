@@ -18,6 +18,10 @@ import { P3_CHAPTERS_A, P3_DECKS_A } from './decks-p3a'
 import { P3_CHAPTERS_A2, P3_DECKS_A2 } from './decks-p3a2'
 import { P3_CHAPTERS_B, P3_DECKS_B } from './decks-p3b'
 import { P3_CHAPTERS_B2, P3_DECKS_B2 } from './decks-p3b2'
+import { P4_CHAPTERS_A, P4_DECKS_A } from './decks-p4a'
+import { P4_CHAPTERS_A2, P4_DECKS_A2 } from './decks-p4a2'
+import { P4_CHAPTERS_B, P4_DECKS_B } from './decks-p4b'
+import { P4_CHAPTERS_B2, P4_DECKS_B2 } from './decks-p4b2'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
 export type SlideDef = {
@@ -71,6 +75,7 @@ export const LEVELS = [
   { id: 'p1', name: 'Primary 1', short: 'P1' },
   { id: 'p2', name: 'Primary 2', short: 'P2' },
   { id: 'p3', name: 'Primary 3', short: 'P3' },
+  { id: 'p4', name: 'Primary 4', short: 'P4' },
 ]
 
 export const SOURCES: Record<Source, { name: string; blurb: string }> = {
@@ -753,9 +758,9 @@ const tools: Deck[] = [
   tool('tool-memory', 'Memory pairs', 'Team game: match dot cards to numerals.', 'space', ['trophy'], () => <MemoryPairs />, ['C1.3']),
 ]
 
-export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5, ...P2_CHAPTERS_A, ...P2_CHAPTERS_A2, ...P2_CHAPTERS_B, ...P2_CHAPTERS_B2, ...P3_CHAPTERS_A, ...P3_CHAPTERS_A2, ...P3_CHAPTERS_B, ...P3_CHAPTERS_B2]
+export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5, ...P2_CHAPTERS_A, ...P2_CHAPTERS_A2, ...P2_CHAPTERS_B, ...P2_CHAPTERS_B2, ...P3_CHAPTERS_A, ...P3_CHAPTERS_A2, ...P3_CHAPTERS_B, ...P3_CHAPTERS_B2, ...P4_CHAPTERS_A, ...P4_CHAPTERS_A2, ...P4_CHAPTERS_B, ...P4_CHAPTERS_B2]
 
-export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2, ...P3_DECKS_A, ...P3_DECKS_A2, ...P3_DECKS_B, ...P3_DECKS_B2]
+export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2, ...P3_DECKS_A, ...P3_DECKS_A2, ...P3_DECKS_B, ...P3_DECKS_B2, ...P4_DECKS_A, ...P4_DECKS_A2, ...P4_DECKS_B, ...P4_DECKS_B2]
 
 export function findDeck(id: string | undefined) {
   return DECKS.find((d) => d.id === id)

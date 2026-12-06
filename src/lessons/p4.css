@@ -1,0 +1,160 @@
+/* ===========================================================================
+   Primary 4: numbers to 100 000 and rounding, factors and multiples, long
+   multiplication, tables and line graphs, mixed numbers, angles with a
+   protractor, rectangles and squares, decimals, pie charts, composite
+   figures, nets folded in 3D, and symmetry.
+   =========================================================================== */
+
+/* number discs and place-value charts, from ten thousands to thousandths */
+.p4-discs .lx-disc-col { width: 5em; }
+.p4-discs .p4-disc { width: 2.9em; height: 2.9em; font-size: 0.5em; }
+.p4-disc-ones { border-right: 0.25em solid var(--lx-ink) !important; }
+.p4-pvchart .lx-thchart-col span { font-size: 0.7em; }
+.p4-pvchart .p4-ones b { position: relative; }
+.p4-pvchart .p4-ones b::after { content: '.'; position: absolute; right: -0.55em; bottom: 0; color: #c2261f; }
+.p4-pvchart .p4-dec { background: #f3f8ff; }
+.p4-pvchart .p4-dec.is-hi { background: #fff1b3; }
+
+/* number lines */
+.p4-nline { max-width: 80vw; background: rgb(255 255 255 / 0.94); border: 0.16em solid var(--lx-ink); }
+.p4-nline text { font-family: var(--lx-clean); }
+.p4-roundline { display: grid; justify-items: center; }
+
+/* factors: tiles to tap and rows of dots */
+.p4-factor { display: flex; gap: 1.4em; align-items: flex-start; justify-content: center; flex-wrap: wrap; width: 100%; }
+.p4-factor-tiles { display: grid; grid-template-columns: repeat(10, 2.2em); gap: 0.25em; }
+.p4-tile { width: 2.2em; height: 2.2em; display: grid; place-items: center; background: #fff; border: 0.14em solid var(--lx-ink); border-radius: 0.35em; font-family: var(--lx-clean); font-weight: 800; font-size: 0.95em; color: var(--lx-ink); cursor: pointer; box-shadow: 0 0.12em 0 var(--lx-ink); }
+.p4-tile.is-yes { background: #b7e86a; }
+.p4-tile.is-no { background: #ffd2cc; }
+.p4-tile.is-pick { background: #ffe58a; outline: 0.18em solid #e0a800; }
+.p4-factor-see { display: grid; gap: 0.6em; justify-items: center; max-width: 24em; }
+.p4-factor-say { margin: 0; padding: 0.4em 0.7em; background: #fff; border: 0.14em solid var(--lx-ink); border-radius: 0.4em; font-size: 0.95em; text-align: center; }
+.p4-factor-say.is-yes { background: #e6f8d8; }
+.p4-factor-say.is-no { background: #ffe9e6; }
+.p4-pairs { display: flex; flex-wrap: wrap; gap: 0.4em; justify-content: center; }
+.p4-pairs span { padding: 0.15em 0.6em; background: #fff1b3; border: 0.14em solid var(--lx-ink); border-radius: 1em; font-family: var(--lx-clean); font-weight: 800; }
+.p4-dotrows { display: grid; gap: 0.3em; padding: 0.6em; background: #fff; border: 0.14em solid var(--lx-ink); border-radius: 0.5em; }
+.p4-dotrow { display: flex; gap: 0.3em; }
+.p4-dotrow i { display: block; width: 1em; height: 1em; border-radius: 50%; border: 0.1em solid var(--lx-ink); }
+.p4-common { display: grid; gap: 1em; }
+.p4-crow { display: grid; gap: 0.35em; }
+.p4-crow-name { font-weight: 800; }
+.p4-crow-tiles { display: flex; flex-wrap: wrap; gap: 0.3em; }
+.p4-crow-tiles .p4-tile { width: 2.6em; }
+.p4-hchart { display: grid; grid-template-columns: repeat(10, 2.1em); gap: 0.15em; padding: 0.4em; background: #fff; border: 0.16em solid var(--lx-ink); }
+.p4-hchart span { display: grid; place-items: center; height: 1.8em; border: 0.08em solid #c8cfdd; font-family: var(--lx-clean); font-weight: 700; font-size: 0.85em; }
+.p4-pickers { display: flex; flex-wrap: wrap; gap: 0.25em; align-items: center; }
+.p4-pickers-gap { padding: 0 0.4em; font-weight: 800; }
+
+/* multiplying by tens and by 2-digit numbers */
+.p4-tens { display: flex; align-items: center; gap: 0.5em; flex-wrap: wrap; justify-content: center; padding: 0.8em 1em; background: #fff; border: 0.18em solid var(--lx-ink); }
+.p4-tens-n { padding: 0.15em 0.5em; background: #fff1b3; border: 0.14em solid var(--lx-ink); font-family: var(--lx-clean); font-weight: 800; font-size: 1.4em; }
+.p4-tens-n.is-end { background: #b7e86a; }
+.p4-tens-op { color: #2a63c9; font-weight: 800; }
+.p4-split { font-family: var(--lx-clean); font-weight: 800; font-size: 1.2em; }
+.p4-split .is-t, .lx-col-grid .p4-t { color: #c2410c; }
+.p4-split .is-o, .lx-col-grid .p4-o { color: #2a63c9; }
+.p4-areamul { display: grid; gap: 0.2em; width: 26em; max-width: 80vw; font-family: var(--lx-clean); }
+.p4-areamul-top { display: flex; margin-left: 3em; font-weight: 800; text-align: center; }
+.p4-areamul-row { display: flex; align-items: stretch; min-height: 6em; }
+.p4-areamul-side { width: 3em; display: grid; place-items: center; font-weight: 800; }
+.p4-areamul-box { display: grid; place-content: center; text-align: center; border: 0.16em solid var(--lx-ink); font-weight: 700; }
+.p4-areamul-box + .p4-areamul-box { border-left: 0; }
+.p4-areamul-box b { font-size: 1.3em; }
+.p4-areamul-box.is-t { background: #ffd9a0; }
+.p4-areamul-box.is-o { background: #c9e7ff; }
+
+/* before and after models */
+.p4-ba { display: grid; gap: 0.7em; }
+.p4-ba-row { display: flex; align-items: center; gap: 0.7em; }
+.p4-ba-tag { width: 4.6em; padding: 0.25em; text-align: center; background: #ffd23f; border: 0.14em solid var(--lx-ink); font-family: var(--lx-clean); font-weight: 800; }
+.p4-ba-tag.is-after { background: #78e4f5; }
+.p4-ba-note { font-family: var(--lx-clean); font-weight: 700; text-align: center; }
+.p4-ba .lx-barmodel { padding: 0.6em 1em; }
+
+/* tables */
+.p4-table { margin: 0; display: grid; gap: 0.3em; justify-items: center; }
+.p4-table figcaption { font-family: var(--lx-display); font-size: 1em; }
+.p4-table table { border-collapse: collapse; background: #fff; border: 0.18em solid var(--lx-ink); font-family: var(--lx-clean); }
+.p4-table th, .p4-table td { padding: 0.35em 0.7em; border: 0.1em solid var(--lx-ink); text-align: center; }
+.p4-table thead th { background: #ffd9a0; font-weight: 800; }
+.p4-table tbody th { background: #eef4ff; font-weight: 800; text-align: left; }
+.p4-table td { font-weight: 700; font-size: 1.05em; }
+.p4-table td.is-q { color: #c2261f; background: #fff1f0; }
+.p4-table td.is-hi { outline: 0.2em solid #e8423f; outline-offset: -0.2em; background: #fff1b3; }
+.p4-linegraph svg { width: min(34em, 86vw); }
+.p4-linegraph text, .p4-pie text, .p4-rfig text { font-family: var(--lx-clean); }
+
+/* fractions */
+.p4-pies { display: flex; gap: 0.5em; flex-wrap: wrap; justify-content: center; }
+.p4-fstrip { display: flex; gap: 0.4em; align-items: center; flex-wrap: wrap; justify-content: center; }
+.p4-fstrip-label { min-width: 3.4em; font-family: var(--lx-clean); font-weight: 800; }
+.p4-fstrip-bar { height: 2em; background: #fff; }
+.p4-fstrip-bar span { flex: 1; border-right: 0.1em solid var(--lx-ink); }
+.p4-fstrip-bar span:last-child { border-right: 0; }
+.p4-dotset { display: flex; gap: 0.5em; flex-wrap: wrap; justify-content: center; max-width: 30em; padding: 0.6em; background: #fff; border: 0.16em solid var(--lx-ink); }
+.p4-dotset-group { display: flex; gap: 0.25em; padding: 0.25em; }
+.p4-dotset-group.is-ring { border: 0.14em dashed #2a63c9; border-radius: 1em; }
+.p4-dotset i { display: block; width: 1.3em; height: 1.3em; border-radius: 50%; border: 0.12em solid var(--lx-ink); }
+.p4-sgroups { display: flex; gap: 0.5em; flex-wrap: wrap; justify-content: center; max-width: 40em; }
+.p4-sgroup { display: flex; flex-wrap: wrap; gap: 0.1em; max-width: 8em; padding: 0.35em; background: rgb(255 255 255 / 0.9); border: 0.14em solid var(--lx-ink); border-radius: 0.5em; }
+.p4-sgroup.is-on { background: #fff1b3; outline: 0.2em solid #e0a800; }
+
+/* angles and the protractor */
+.p4-angle { background: #fff; }
+.p4-protract { max-width: 80vw; background: #fff; border: 0.16em solid var(--lx-ink); border-radius: 0.6em; }
+.p4-slider { width: 22em; max-width: 70vw; accent-color: #e8423f; }
+
+/* grids for drawing */
+.p4-grid { max-width: 80vw; background: #fff; border: 0.16em solid var(--lx-ink); }
+
+/* decimals */
+.p4-hgrid { background: #fff; }
+.p4-seq { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; justify-content: center; max-width: 40em; }
+.p4-seq span { padding: 0.25em 0.55em; background: #fff; border: 0.16em solid var(--lx-ink); box-shadow: 0 0.15em 0 var(--lx-ink); font-family: var(--lx-clean); font-weight: 800; font-size: 1.25em; }
+.p4-seq span.is-q { background: #ffe58a; color: #c2261f; }
+.p4-seq small { width: 100%; text-align: center; color: #2a63c9; font-weight: 800; }
+.lx-col-grid.is-dec .is-dot { position: relative; justify-self: stretch; text-align: center; }
+.lx-col-grid.is-dec .is-dot::after { content: '.'; position: absolute; right: -0.2em; bottom: 0.05em; color: #c2261f; }
+.p4-ddiv { font-size: 1.5em; }
+.p4-ddiv .p4-pt { position: relative; }
+.p4-ddiv .p4-pt::after { content: '.'; position: absolute; right: -0.15em; bottom: 0; color: #c2261f; }
+.p4-ddiv .p4-added { color: #9aa3b5; }
+
+/* pie charts */
+.p4-pie { margin: 0; display: grid; gap: 0.3em; justify-items: center; padding: 0.5em 0.8em; background: #fff; border: 0.18em solid var(--lx-ink); }
+.p4-pie figcaption { font-family: var(--lx-display); font-size: 1em; }
+.p4-pie svg { max-width: 70vw; }
+
+/* composite figures */
+.p4-rfig { max-width: 80vw; background: #fff; border: 0.16em solid var(--lx-ink); border-radius: 0.4em; }
+
+/* solids, isometric drawings and nets */
+.p4-solid { background: #fff; border: 0.14em solid var(--lx-ink); border-radius: 0.5em; }
+.p4-iso { max-width: 80vw; background: #fff; border: 0.16em solid var(--lx-ink); }
+.p4-netwrap { display: grid; justify-items: center; gap: 1em; perspective: 60em; }
+.p4-netstage { width: 22em; height: 18em; display: grid; place-items: center; transform-style: preserve-3d; transition: transform 0.6s ease; }
+.p4-netroot { position: relative; transform-style: preserve-3d; font-size: 1.7em; }
+.p4-netface { position: absolute; inset: 0; display: grid; place-items: center; outline: 0.06em solid var(--lx-ink); box-shadow: inset 0 0 0 0.05em rgb(0 0 0 / 0.35); opacity: 0.94; backface-visibility: visible; }
+.p4-netface span { font-family: var(--lx-clean); font-weight: 800; font-size: 0.45em; }
+.p4-netkid { position: absolute; transform-style: preserve-3d; }
+.p4-netkid > .p4-netface { transform-style: preserve-3d; }
+.p4-netflat { display: inline-grid; place-items: center; padding: 3.4em; background: #fff; border: 0.14em solid var(--lx-ink); border-radius: 0.4em; }
+.p4-netflat .p4-netroot { font-size: 1em; }
+
+/* symmetry */
+.p4-cellfig { max-width: 80vw; background: #fff; border: 0.16em solid var(--lx-ink); }
+.p4-fold { position: relative; max-width: 80vw; background: #fff; border: 0.16em solid var(--lx-ink); perspective: 50em; }
+.p4-fold-grid, .p4-fold-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.p4-fold-line { z-index: 3; }
+.p4-fold-half { position: absolute; inset: 0; opacity: 0.8; }
+.p4-fold-half.is-flap { z-index: 2; transition: transform 1.1s ease; opacity: 0.7; }
+.p4-glyph { background: #fff; border: 0.16em solid var(--lx-ink); border-radius: 0.4em; }
+
+/* Big diagrams inside the small Teach cards: shrink to fit the card. */
+.lx-teach-card { min-width: 0; }
+.lx-teach-visual { max-width: 100%; overflow: hidden; }
+.lx-teach-visual svg { max-width: 100%; max-height: 8.8em; }
+.lx-teach-visual :is(.p4-table, .lx-thchart, .lx-discs, .lx-pv4, .lx-bargraph, .p4-areamul, .p4-dotrows, .p4-hchart, .p4-dotset, .p4-pies, .p4-ba, .p4-netflat, .p4-roundline, .p4-protract) { zoom: 0.62; }
+.lx-teach-visual :is(.lx-pv4, .p4-ba) :is(.p4-table, .lx-thchart, .lx-discs, .lx-pv4, .lx-bargraph, .p4-pies) { zoom: 1; }
+.lx-teach-visual :is(.lx-thchart, .lx-discs) { zoom: 0.46; }

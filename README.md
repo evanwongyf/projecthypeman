@@ -207,7 +207,7 @@ switches mode and brings that mode's tabs back as they were.
 ## Lessons
 
 Teaching → Lessons is a library of interactive teaching assets, organised as
-a path: Lessons → level (P1, P2 or P3) → **TB-based** or **TLG-based** (a toggle on the
+a path: Lessons → level (P1, P2, P3 or P4) → **TB-based** or **TLG-based** (a toggle on the
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
@@ -261,6 +261,26 @@ level page) → chapter → deck. The address follows it, e.g.
   area and perimeter count themselves, an area builder, a clock with a second
   hand, a stopwatch, the 24-hour clock and timelines for durations.
 
+- **P4, TB-based** follows Primary Mathematics Textbooks 4A and 4B, all
+  fourteen chapters: 4A (Numbers to 100 000, Factors and Multiples, Four
+  Operations of Whole Numbers, Tables and Line Graphs, Fractions (I) and (II),
+  Angles, Rectangles and Squares) and 4B (Decimals, Four Operations of
+  Decimals, Pie Charts, Area and Perimeter, Nets, Symmetry), built the same
+  way: 199 decks, with a deck per section (every chapter has a Mathematics
+  Around Us deck of real-life problems: stadium seats, bus timetables, ticket
+  prices, unit prices, sale discounts, recipes, ramps, flooring budgets, food
+  waste, packaging), a deck per Let's Try, and a toolkit. The P4 activities
+  live in `src/lessons/p4.tsx` (place value, rounding on number lines, factor
+  finders with rows of dots, a multiples chart, long multiplication, an area
+  model, unit and before-and-after models, tables, line graphs to read and
+  plot, mixed numbers with pies, fraction strips and lines, fractions of a
+  set), `src/lessons/p4b.tsx` (naming angles, a protractor to measure and
+  draw with, squares and rectangles on a grid, hundred grids and decimal
+  place value, decimal columns, multiplying and dividing decimals past the
+  decimal point, pie charts, composite figures with split-and-add and
+  take-away, solids, isometric drawings, nets that fold in 3D, a fold test
+  and symmetric figures to complete) and `p4.css`.
+
   The maths and the numbers are the book's, but the people, things and
   stories are our own: no character name or object from Textbook 1A or 1B appears
   (Nora, Owen, Aisha, Yuna, Faris, Arjun, Zhiwei, Nurul…; lemons, plums,
@@ -271,7 +291,7 @@ level page) → chapter → deck. The address follows it, e.g.
   3B: none of the books' names, and their objects (rulers, marbles, muffins,
   mugs, table lamps, ribbons, glasses, a dental clinic, a Swiss roll) are
   swapped for our own (yo-yos, stickers, paper kites, teacups, streamers, a
-  choir, a cake roll).
+  choir, a cake roll). The P4 decks do the same for 4A and 4B.
   `FRESH` in `pixel.tsx` is the book-free pool the random activities draw
   from, and the shared activities take props (things, names, wording) so the
   TB decks can pass their own while the TLG decks keep the defaults.
@@ -359,7 +379,9 @@ Chapters 7–9); for P2, `decks-p2a.tsx` (2A Chapters 1–4), `decks-p2a2.tsx`
 `decks-p2b.tsx` (2B Chapters 8–11) and `decks-p2b2.tsx` (2B Chapters 12–14);
 for P3, `decks-p3a.tsx` (3A Chapters 1–4), `decks-p3a2.tsx` (3A Chapters
 5–7), `decks-p3b.tsx` (3B Chapters 8–10) and `decks-p3b2.tsx` (3B Chapters
-11–13). A deck belongs to a chapter and is a
+11–13); for P4, `decks-p4a.tsx` (4A Chapters 1–4), `decks-p4a2.tsx` (4A
+Chapters 5–8), `decks-p4b.tsx` (4B Chapters 9–11) and `decks-p4b2.tsx` (4B
+Chapters 12–14). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 `subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`

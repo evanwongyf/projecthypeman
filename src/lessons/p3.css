@@ -28,6 +28,7 @@
 .lx-keypad-keys { display: grid; grid-template-columns: repeat(3, 2.1em); gap: 0.25em; }
 .lx-keypad-keys .lx-pad-key { width: 2.1em; height: 2.1em; font-size: 0.9em; }
 .lx-pad-key.is-soft { background: #eef1f6; }
+.lx-keypad-keys .lx-pad-key.is-dotkey { grid-column: 2; font-size: 1.1em; }
 .lx-answer-col { display: grid; gap: 0.6em; justify-items: center; }
 .lx-answer-two { grid-template-columns: auto auto; }
 .lx-answer-two > .lx-btn { grid-column: 1 / -1; }
