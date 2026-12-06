@@ -11,3 +11,4 @@ dist/
 sc.txt
 ok.txt
 .DS_Store
+bun.lock
