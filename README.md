@@ -207,7 +207,7 @@ switches mode and brings that mode's tabs back as they were.
 ## Lessons
 
 Teaching → Lessons is a library of interactive teaching assets, organised as
-a path: Lessons → level (P1, P2, P3, P4 or P5) → **TB-based** or **TLG-based** (a toggle on the
+a path: Lessons → level (P1, P2, P3, P4, P5 or P6) → **TB-based** or **TLG-based** (a toggle on the
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
@@ -306,6 +306,27 @@ level page) → chapter → deck. The address follows it, e.g.
   crossing lines and points, a four-sided-figure lab; unit cubes on an
   isometric grid, cuboids, tanks of water and top, front and side views) and
   `p5.css`. The P5 decks keep to the same rule: none of the books' names.
+
+- **P6, TB-based** follows Primary Mathematics Textbook 6, all eight
+  chapters (Fractions, Ratio, Percentage, Angles in Geometrical Figures,
+  Circles, Volume of Cube and Cuboid, Average, Algebra): 104 decks, with a
+  deck per section, a deck per Let's Try and a toolkit. The Mathematics Around
+  Us decks are built on realistic artefacts drawn in code
+  (`src/lessons/around6.tsx`): a detergent bottle and capfuls, pizzas and a
+  pizza menu priced by diameter, cordial labels, a map with a scale bar,
+  screen shapes, bicycle gears, a sale poster, a phone battery and a download
+  bar, a newspaper clipping, a hawker stall's price notice, signs shaped like
+  regular polygons, a ladder against a wall, a running track, a bike computer,
+  an observation wheel, courier parcel rates, a seven-day forecast, a
+  step-counter week, a taxi meter, a spreadsheet formula, a cash register and
+  matchstick patterns. The activities live in `src/lessons/p6.tsx` (fraction
+  division bars, unit bars and ratio tables, a mixing tool, before-and-after
+  percentage bars, circles that roll out their circumference, sectors that
+  rearrange into a near-rectangle, quarter circles on a grid, a tank that fills
+  minute by minute, a cube resizer for square and cube roots, towers to level
+  for the average, algebra tiles, a balance scale for solving equations, an
+  expression evaluator and a magic square in x) and `p6.css`. The P6 decks
+  keep to the same rule: none of the book's names.
 
   The maths and the numbers are the book's, but the people, things and
   stories are our own: no character name or object from Textbook 1A or 1B appears
@@ -409,7 +430,8 @@ for P3, `decks-p3a.tsx` (3A Chapters 1–4), `decks-p3a2.tsx` (3A Chapters
 Chapters 5–8), `decks-p4b.tsx` (4B Chapters 9–11) and `decks-p4b2.tsx` (4B
 Chapters 12–14); for P5, `decks-p5a.tsx` (5A Chapters 1–3), `decks-p5a2.tsx`
 (5A Chapters 4–6), `decks-p5b.tsx` (5B Chapters 7–9) and `decks-p5b2.tsx` (5B
-Chapters 10–12). A deck belongs to a chapter and is a
+Chapters 10–12); for P6, `decks-p6a.tsx` (Chapters 1–3), `decks-p6b.tsx`
+(Chapters 4–5) and `decks-p6c.tsx` (Chapters 6–8). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 `subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`

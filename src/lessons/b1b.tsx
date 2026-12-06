@@ -26,9 +26,10 @@ export function Frac({ n, d }: { n: number | string; d: number | string }) {
 }
 
 export function withFracs(o: ReactNode): ReactNode {
-  if (typeof o !== 'string' || !/\d\/\d/.test(o)) return o
-  return o.split(/(\d+\/\d+)/).map((part, i) => {
-    const m = /^(\d+)\/(\d+)$/.exec(part)
+  if (typeof o !== 'string' || !/(\d|\b[a-z])\/\d/.test(o)) return o
+  // Numbers over numbers, and from P6 a letter over a number: 3/4, p/3, 6w/5.
+  return o.split(/((?:\d+[a-z]?|\b[a-z])\/\d+)/).map((part, i) => {
+    const m = /^(\d+[a-z]?|[a-z])\/(\d+)$/.exec(part)
     return m ? <Frac key={i} n={m[1]} d={m[2]} /> : part
   })
 }

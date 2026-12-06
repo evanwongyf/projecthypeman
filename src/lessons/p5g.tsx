@@ -51,6 +51,8 @@ export type FigSpec = {
   grid?: boolean
   dotgrid?: boolean
   polys?: { pts: P[]; fill?: string; stroke?: string; dash?: boolean; sw?: number; open?: boolean }[]
+  /** Any SVG path (circles, arcs, sectors), drawn in order; `under` ones go before the polygons. */
+  paths?: { d: string; fill?: string; stroke?: string; dash?: boolean; sw?: number; under?: boolean }[]
   segs?: { a: P; b: P; colour?: string; dash?: boolean; sw?: number; arrow?: boolean }[]
   /** Equal-side ticks and parallel arrows on a side. */
   marks?: { a: P; b: P; ticks?: number; arrows?: number; colour?: string }[]
@@ -118,6 +120,9 @@ export function figBody(spec: FigSpec) {
           {[...Array(Math.floor(w) + 1)].flatMap((_, i) => [...Array(Math.floor(h) + 1)].map((__, j) => <circle key={`d${i}-${j}`} cx={i} cy={j} r={sw * 0.7} />))}
         </g>
       )}
+      {(spec.paths ?? []).filter((p) => p.under).map((p, i) => (
+        <path key={`pu${i}`} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
+      ))}
       {(spec.polys ?? []).map((p, i) =>
         p.open ? (
           <polyline key={`p${i}`} points={p.pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
@@ -125,6 +130,9 @@ export function figBody(spec: FigSpec) {
           <polygon key={`p${i}`} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill ?? '#ffe9b8'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
         )
       )}
+      {(spec.paths ?? []).filter((p) => !p.under).map((p, i) => (
+        <path key={`pa${i}`} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
+      ))}
       {(spec.arcs ?? []).map((a, i) => {
         const r = a.r ?? 1.1 * k
         const arc = arcPath(a.at, a.a, a.b, r, a.big)
@@ -745,7 +753,7 @@ export const cuboidCubes = (l: number, b: number, h: number, upto = Infinity): C
  * along the edges. `water` fills it to that height; `layers` draws the unit
  * lines on the faces.
  */
-export function Box({ l, b, h, labels, water, size = 11, colour = '#ffd9a0', glass = false, grid = false, dots = false, label }: { l: number; b: number; h: number; labels?: [ReactNode, ReactNode, ReactNode]; water?: number; size?: number; colour?: string; glass?: boolean; grid?: boolean; dots?: boolean; label?: ReactNode }) {
+export function Box({ l, b, h, labels, water, size = 11, colour = '#ffd9a0', glass = false, grid = false, dots = false, label, shade }: { l: number; b: number; h: number; labels?: [ReactNode, ReactNode, ReactNode]; water?: number; size?: number; colour?: string; glass?: boolean; grid?: boolean; dots?: boolean; label?: ReactNode; shade?: 'top' | 'front' | 'side' }) {
   const pts = [iso(0, 0, 0), iso(l, 0, 0), iso(l, b, 0), iso(0, b, 0), iso(0, 0, h), iso(l, 0, h), iso(l, b, h), iso(0, b, h)]
   const k = Math.max(l, b, h) / 10
   const sw = Math.max(0.05, 0.07 * k)
@@ -805,6 +813,7 @@ export function Box({ l, b, h, labels, water, size = 11, colour = '#ffd9a0', gla
             <polygon points={face(top)} fill={`color-mix(in srgb, ${colour} 70%, white)`} />
             <polygon points={face(right)} fill={`color-mix(in srgb, ${colour} 80%, black)`} />
             <polygon points={face(front)} fill={colour} />
+            {shade && <polygon points={face(shade === 'top' ? top : shade === 'front' ? front : right)} fill="#ff8cb6" fillOpacity={0.85} />}
             <g stroke={INK} strokeWidth={sw * 0.5} fill="none" opacity={0.7}>
               {lines}
             </g>
