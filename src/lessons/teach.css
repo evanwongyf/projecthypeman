@@ -429,3 +429,7 @@
 .tc-col > .tv-fbar { width: 100% !important; max-width: 24em; }
 /* Graph titles and labels in teaching slides use the clean font too. */
 .tc figcaption, .tc svg text, .tc .lx-graph-title { font-family: var(--lx-clean); font-weight: 800; }
+/* Wide P4+ charts shrink to fit the picture panel. */
+.tc-visual .p4-pvchart, .tc-side-pic .p4-pvchart { font-size: 0.64em; }
+.tc .lx-thchart b, .tc .lx-thchart span { font-family: var(--lx-clean); font-weight: 800; }
+.tc-visual .lx-thchart { max-width: 100%; }

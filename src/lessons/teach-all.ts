@@ -5,6 +5,8 @@ import { TEACH_2A } from './teach-2a'
 import { TEACH_2B } from './teach-2b'
 import { TEACH_3A } from './teach-3a'
 import { TEACH_3B } from './teach-3b'
+import { TEACH_4A } from './teach-4a'
+import { TEACH_4B } from './teach-4b'
 
 /** Teaching slides by section deck id; decks.tsx puts them before each section's activities. */
-export const TEACH: Record<string, SlideDef[]> = { ...TEACH_1A, ...TEACH_1B, ...TEACH_2A, ...TEACH_2B, ...TEACH_3A, ...TEACH_3B }
+export const TEACH: Record<string, SlideDef[]> = { ...TEACH_1A, ...TEACH_1B, ...TEACH_2A, ...TEACH_2B, ...TEACH_3A, ...TEACH_3B, ...TEACH_4A, ...TEACH_4B }
