@@ -102,8 +102,8 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
     ex('eq-what', 'Equivalent fractions', [
       ['1/2 of a bar is shaded. Cut each part into 2: now *2/4* is shaded. It is the *same amount*.', <Col key="a"><FBar d={2} shade={1} name="1/2" /><FBar d={4} shade={2} colour={BLUE} name="2/4" /></Col>],
       ['Cut each part into 4: *4/8*. 1/2, 2/4 and 4/8 are *equivalent fractions*.', <Col key="b"><FBar d={2} shade={1} name="1/2" /><FBar d={4} shade={2} colour={BLUE} name="2/4" /><FBar d={8} shade={4} colour={GREEN} name="4/8" /></Col>],
-      ['To find one, *multiply the numerator and the denominator by the same number*: 1/2 = (1 × 3)/(2 × 3) = *3/6*.', <Eq key="c">1/2 = 3/6</Eq>],
-      ['Or *divide both by the same number*: 6/9 = (6 ÷ 3)/(9 ÷ 3) = *2/3*.', <Eq key="d">6/9 = 2/3</Eq>],
+      ['To find one, *multiply the numerator and the denominator by the same number*: 1 × 3 = 3 on top, 2 × 3 = 6 below, so 1/2 = *3/6*.', <Eq key="c">1/2 = 3/6</Eq>],
+      ['Or *divide both by the same number*: 6 ÷ 3 = 2 on top, 9 ÷ 3 = 3 below, so 6/9 = *2/3*.', <Eq key="d">6/9 = 2/3</Eq>],
       ['Fill in a missing number: 2/3 = ?/12. 3 × *4* = 12, so 2 × 4 = *8*. 2/3 = 8/12.', <Eq key="e">2/3 = 8/12</Eq>],
     ]),
     wo('eq-wo', 'Do the same to both numbers', ['2/3 = 4/12 (only the bottom × 4)', <Col key="w"><FBar d={3} shade={2} /><FBar d={12} shade={4} colour={RED} /></Col>], ['2/3 = 8/12 (both × 4)', <Col key="r"><FBar d={3} shade={2} /><FBar d={12} shade={8} colour={GREEN} /></Col>], 'Cutting each part into 4 makes 4 times as many parts and 4 times as many shaded parts.'),

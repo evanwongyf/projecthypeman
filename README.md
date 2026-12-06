@@ -381,12 +381,15 @@ arrays, fraction bars and circles, grids, rulers, picture graphs and tables.
 how the table is built, its patterns and tricks, and the matching division facts.
 
 The content for each textbook is in its own file: `teach-1a.tsx`, `teach-1b.tsx`,
-`teach-2a.tsx`, `teach-2b.tsx`, `teach-3a.tsx`, `teach-3b.tsx`, `teach-4a.tsx` and
-`teach-4b.tsx`. Each file
+`teach-2a.tsx`, `teach-2b.tsx`, `teach-3a.tsx`, `teach-3b.tsx`, `teach-4a.tsx`,
+`teach-4b.tsx`, `teach-5a.tsx` and `teach-5b.tsx`. Each file
 is keyed by section deck id. `teach-all.ts` merges them, and `withTeaching` in
 `decks.tsx` puts the slides into each deck and adds their time to its minutes.
-P1 to P4 are complete; P4 reuses the P4 pictures (place-value charts, rounding
-lines, protractors, line graphs, pie charts, nets and symmetric figures).
+P1 to P5 are complete. P4 and P5 reuse their own pictures: place-value charts,
+rounding lines, protractors, line graphs, pie charts, nets, fraction areas,
+rate arrows, percentage grids and bars, cubes and cuboids, and angle and
+triangle figures drawn to scale (the triangle helpers `tri` and `trapPts` live
+in `p5g.tsx` so the decks and the teaching slides share them).
 
 Decimals always keep their leading zero: write $0.80 and 0.5, never .80 or .5.
 

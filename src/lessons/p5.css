@@ -80,8 +80,8 @@
 /* --- fractions ------------------------------------------------------------ */
 .p5-share, .p5-farea { display: grid; justify-items: center; gap: 0.4em; margin: 0; font-family: var(--lx-clean); }
 .p5-share-pies { display: flex; flex-wrap: wrap; gap: 0.4em; justify-content: center; max-width: 30em; }
-.p5-share figcaption, .p5-farea figcaption { display: grid; justify-items: center; gap: 0.1em; font-size: 1.2em; font-weight: 800; }
-.p5-share figcaption small, .p5-farea figcaption small { font-size: 0.6em; font-weight: 700; color: #4a5470; }
+.p5-share figcaption, .p5-farea figcaption { display: block; text-align: center; font-size: 1.2em; font-weight: 800; }
+.p5-share figcaption small, .p5-farea figcaption small { display: block; margin-top: 0.3em; font-size: 0.6em; font-weight: 700; color: #4a5470; }
 .p5-fatool { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 1em; font-family: var(--lx-clean); }
 .p5-fstep { display: grid; justify-items: center; gap: 0.2em; padding: 0.4em 0.6em; background: #fff; border: 0.14em solid var(--lx-ink); }
 .p5-fstep > span { font-size: 0.72em; font-weight: 800; color: #4a5470; }

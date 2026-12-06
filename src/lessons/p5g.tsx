@@ -942,3 +942,69 @@ export function Views({ cubes, which = ['top', 'front', 'side'] }: { cubes: Cube
     </div>
   )
 }
+
+/** Where a ray from p (degrees anticlockwise from east) meets a ray from q. */
+export function meet(p: P, d1: number, q: P, d2: number): P {
+  const u: P = [Math.cos((d1 * Math.PI) / 180), -Math.sin((d1 * Math.PI) / 180)]
+  const v: P = [Math.cos((d2 * Math.PI) / 180), -Math.sin((d2 * Math.PI) / 180)]
+  const cr = (a: P, b: P) => a[0] * b[1] - a[1] * b[0]
+  const qp: P = [q[0] - p[0], q[1] - p[1]]
+  const t = cr(qp, v) / cr(u, v)
+  return [p[0] + t * u[0], p[1] + t * u[1]]
+}
+
+/** Move a list of points so the figure starts at (pad, pad), and give its size. */
+export function fit(pts: P[], pad = 1): { at: (p: P) => P; w: number; h: number } {
+  const xs = pts.map((p) => p[0])
+  const ys = pts.map((p) => p[1])
+  const x0 = Math.min(...xs) - pad
+  const y0 = Math.min(...ys) - pad
+  return { at: (p) => [p[0] - x0, p[1] - y0], w: Math.max(...xs) - x0 + pad, h: Math.max(...ys) - y0 + pad }
+}
+
+export type Corner = { text?: string; right?: boolean; colour?: string }
+
+/**
+ * A triangle drawn from two of its angles: base corners first, top corner last.
+ * Corner labels are arcs; `right` draws the square mark; `ticks` marks equal sides.
+ */
+export function tri(a: number, b: number, o: { names?: [string, string, string]; L?: number; at?: [Corner?, Corner?, Corner?]; ticks?: [number, number][]; fill?: string; extra?: (at: (p: P) => P, pts: [P, P, P]) => Partial<FigSpec> } = {}): FigSpec {
+  const L = o.L ?? 10
+  const A: P = [0, 0]
+  const B: P = [L, 0]
+  const C = meet(A, a, B, 180 - b)
+  const f = fit([A, B, C])
+  const pts = [A, B, C].map(f.at) as [P, P, P]
+  const [pa, pb, pc] = pts
+  const nb = [[pb, pc], [pc, pa], [pa, pb]] as [P, P][]
+  const corners = o.at ?? []
+  const arcs: NonNullable<FigSpec['arcs']> = []
+  const rights: NonNullable<FigSpec['rights']> = []
+  corners.forEach((c, i) => {
+    if (!c) return
+    if (c.right) rights.push({ at: pts[i], a: nb[i][0], b: nb[i][1] })
+    else arcs.push({ at: pts[i], a: nb[i][0], b: nb[i][1], text: c.text, colour: c.colour, r: 1.1 })
+  })
+  const ex = o.extra?.(f.at, pts) ?? {}
+  return {
+    w: f.w,
+    h: f.h,
+    polys: [{ pts, fill: o.fill ?? '#ffe9b8' }, ...(ex.polys ?? [])],
+    arcs: [...arcs, ...(ex.arcs ?? [])],
+    rights: [...rights, ...(ex.rights ?? [])],
+    marks: [...(o.ticks ?? []).map(([i, j]) => ({ a: pts[i], b: pts[j], ticks: 1 })), ...(ex.marks ?? [])],
+    pts: [...(o.names ?? ['A', 'B', 'C']).map((n, i) => ({ at: pts[i], name: n })), ...(ex.pts ?? [])],
+    segs: ex.segs,
+    dims: ex.dims,
+    texts: ex.texts,
+  }
+}
+
+/** A trapezium with its top parallel to its base, drawn from its two base angles. */
+export function trapPts(dAng: number, cAng: number, base = 10, h = 4): [P, P, P, P] {
+  const D: P = [1, h + 1]
+  const C: P = [1 + base, h + 1]
+  const A: P = [D[0] + h / Math.tan((dAng * Math.PI) / 180), 1]
+  const B: P = [C[0] - h / Math.tan((cAng * Math.PI) / 180), 1]
+  return [A, B, C, D]
+}
