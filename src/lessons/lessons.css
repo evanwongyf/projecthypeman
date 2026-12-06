@@ -47,6 +47,9 @@
   /* The label face. In the retro set the display face already reads as one,
      so only the cartoon set gives it a face of its own. */
   --lx-mono: var(--lx-display);
+  /* Models (bar models, number bonds, part-whole bars) are read closely, so
+     they use a plain, smooth face instead of the pixel one. */
+  --lx-clean: 'Segoe UI Variable Display', 'Segoe UI', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   display: flex;
   flex-direction: column;
   gap: 10px;

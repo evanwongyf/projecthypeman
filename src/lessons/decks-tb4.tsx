@@ -409,7 +409,7 @@ const c10: Deck[] = [
           </>
         }
         bar={{ kind: 'whole', parts: [6, 3], total: '?' }}
-        labels={['red', 'yellow']}
+        labels={['red tulips', 'yellow tulips']}
         op="+"
         answer={9}
         unit="tulips"
@@ -459,7 +459,7 @@ const c10: Deck[] = [
           </>
         }
         bar={{ kind: 'whole', parts: [4, '?'], total: 15 }}
-        labels={['given', 'left']}
+        labels={['marbles given', 'marbles left']}
         op="-"
         answer={11}
         unit="marbles"
@@ -879,7 +879,7 @@ const c10Tries: Deck[] = [
             </>
           }
           bar={{ kind: 'whole', parts: [15, 5], total: '?' }}
-          labels={['rockets', 'drums']}
+          labels={['toy rockets', 'toy drums']}
           op="+"
           answer={20}
           unit="toys"
@@ -941,7 +941,7 @@ const c10Tries: Deck[] = [
             </>
           }
           bar={{ kind: 'whole', parts: [9, '?'], total: 12 }}
-          labels={['red', 'yellow']}
+          labels={['red tulips', 'yellow tulips']}
           op="-"
           answer={3}
           unit="tulips"
@@ -958,7 +958,7 @@ const c10Tries: Deck[] = [
             </>
           }
           bar={{ kind: 'whole', parts: [25, '?'], total: 52 }}
-          labels={['eaten', 'left']}
+          labels={['dumplings eaten', 'dumplings left']}
           op="-"
           answer={27}
           unit="dumplings"

@@ -1,8 +1,8 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import './p2.css'
 import { Sprite, type SpriteName } from './pixel'
 import { Act, Btn, Confetti, Feedback, rand, shuffle, useCheck, useSlide, useSteps, type Scene } from './kit'
-import { AskAbout, Frac, GroupsView, type AskQ } from './b1b'
+import { AskAbout, Frac, GroupsView, withFracs, type AskQ } from './b1b'
 import { ShapeSvg, type ShapeKind } from './shapes'
 import { sfx } from './sfx'
 
@@ -414,22 +414,25 @@ export function BarModel({ rows, total, unit = '' }: { rows: BarRow[]; total?: {
   const max = Math.max(...rows.map((r) => r.parts.reduce((s, p) => s + (p.w ?? (typeof p.v === 'number' ? p.v : 0)), 0)))
   const scale = 26 / (max || 1)
   const fmt = (v: number | string) => (typeof v !== 'number' ? v : unit === '$' ? `$${v}` : unit ? `${v} ${unit}` : `${v}`)
+  // The name column is as wide as the longest name, so full names fit on one line.
+  const longest = Math.max(0, ...rows.map((r) => (r.name ?? '').length))
+  const nameW = longest ? `${Math.max(5, longest * 0.62 + 1)}em` : '0em'
   return (
-    <div className="lx-barmodel">
+    <div className="lx-barmodel" style={{ '--bar-name': nameW } as CSSProperties}>
       {rows.map((r, i) => (
         <div key={i} className="lx-bar-row">
           {r.name && <span className="lx-bar-name">{r.name}</span>}
           {r.parts.map((p, k) => (
             <div key={k} className={`lx-bar lx-bar-${p.tone ?? k % 2}`} style={{ width: `${(p.w ?? (typeof p.v === 'number' ? p.v : 0)) * scale}em` }}>
-              <b>{fmt(p.v)}</b>
+              <b>{withFracs(fmt(p.v))}</b>
               {p.label && <small>{p.label}</small>}
             </div>
           ))}
         </div>
       ))}
       {total && (
-        <div className="lx-bar-brace" style={{ width: `${(total.of ?? max) * scale}em`, marginLeft: rows[0].name ? '5em' : 0 }}>
-          <b>{fmt(total.v)}</b>
+        <div className="lx-bar-brace" style={{ width: `${(total.of ?? max) * scale}em`, marginLeft: rows[0].name ? 'var(--bar-name)' : 0 }}>
+          <b>{withFracs(fmt(total.v))}</b>
         </div>
       )}
     </div>

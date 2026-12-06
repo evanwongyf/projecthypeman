@@ -52,7 +52,13 @@
 .lx-bar-1 { background: #ffd6a0; }
 .lx-bar-gap { background: #fff; border-style: dashed; }
 .lx-bar-brace { margin-top: 1em; padding-top: 0.3em; border-top: 0.16em solid var(--lx-ink); text-align: center; font-family: var(--lx-display); }
-.lx-bar-name { width: 5em; font-weight: 700; }
+.lx-bar-name { flex: none; width: var(--bar-name, 5em); padding-right: 0.5em; font-weight: 700; line-height: 1.15; }
+/* Models use the smooth face, never the pixel one. */
+.lx-barmodel, .lx-barmodel *, .lx-bond, .lx-bond *, .lx-pwbar, .lx-pwbar * { font-family: var(--lx-clean) !important; font-variant-numeric: tabular-nums; }
+.lx-barmodel b, .lx-bond b, .lx-pwbar b { font-weight: 800; letter-spacing: 0; }
+.lx-bar b { font-size: 1.15em; }
+.lx-bar small { font-size: 0.85em; font-weight: 600; }
+.lx-bar-brace b { font-size: 1.2em; }
 
 /* length */
 .lx-measure { display: grid; gap: 0.6em; padding: 1em; background: rgb(255 255 255 / 0.92); border: 0.2em solid var(--lx-ink); box-shadow: 0 0.25em 0 var(--lx-ink); }
