@@ -394,6 +394,33 @@ in `p5g.tsx` so the decks and the teaching slides share them).
 
 Decimals always keep their leading zero: write $0.80 and 0.5, never .80 or .5.
 
+#### The retro look, characters and callouts
+
+Teaching slides use the same retro style as the activities. Each one sits
+on its deck's own scene (`TeachFrame` in `teach.tsx`, added by `withTeaching`).
+It has a pixel title plaque with the slide kind, and the picture sits in a
+retro window with a "step k of n" bar. Lines of working appear as numbered
+cards with a pointer on the current one. Answers slam in as stamps, wrong
+and right ways get ✗ and ✓ stamps, and Remember cards flip over.
+
+A character from the cast stands at the bottom and says a remark for each step
+in a speech bubble that types itself out: Pip, Bolt, Jessie or Kai. The
+remarks live apart from the maths, in `teach-remarks.ts`, which merges
+`remarks-p1.ts` to `remarks-p6.ts`.
+
+- **Keys:** each entry is keyed `'deckId/slideId'` and has one item per beat.
+- **Speaker:** start a remark with `pip:`, `bolt:`, `jessie:` or `kai:` to
+  choose who says it.
+- **Callouts:** an item can be `[remark, ...callouts]`, which pins callouts
+  round the picture. Start a callout with `<`, `>`, `^` or `_` to put it on the
+  left, right, top or bottom. Then add `!` to make it pink, or `+` to make it
+  green.
+- **Defaults:** Worked, Watch out, Remember and Check slides get sensible lines
+  from the cast when the registry has none.
+
+Inside an `Eq` picture, `[[part|note]]` draws an arrow and a note under that
+part, and `[[part^note]]` puts them above it.
+
 ### Asset sets: Retro and Cartoon
 
 The Lessons landing page carries an **Assets** toggle, and it re-draws every
