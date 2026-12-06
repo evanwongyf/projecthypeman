@@ -29,6 +29,7 @@ import { P5_CHAPTERS_B2, P5_DECKS_B2 } from './decks-p5b2'
 import { P6_CHAPTERS_A, P6_DECKS_A } from './decks-p6a'
 import { P6_CHAPTERS_B, P6_DECKS_B } from './decks-p6b'
 import { P6_CHAPTERS_C, P6_DECKS_C } from './decks-p6c'
+import { TEACH } from './teach-all'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
 export type SlideDef = {
@@ -769,7 +770,25 @@ const tools: Deck[] = [
 
 export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5, ...P2_CHAPTERS_A, ...P2_CHAPTERS_A2, ...P2_CHAPTERS_B, ...P2_CHAPTERS_B2, ...P3_CHAPTERS_A, ...P3_CHAPTERS_A2, ...P3_CHAPTERS_B, ...P3_CHAPTERS_B2, ...P4_CHAPTERS_A, ...P4_CHAPTERS_A2, ...P4_CHAPTERS_B, ...P4_CHAPTERS_B2, ...P5_CHAPTERS_A, ...P5_CHAPTERS_A2, ...P5_CHAPTERS_B, ...P5_CHAPTERS_B2, ...P6_CHAPTERS_A, ...P6_CHAPTERS_B, ...P6_CHAPTERS_C]
 
-export const DECKS: Deck[] = [countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2, ...P3_DECKS_A, ...P3_DECKS_A2, ...P3_DECKS_B, ...P3_DECKS_B2, ...P4_DECKS_A, ...P4_DECKS_A2, ...P4_DECKS_B, ...P4_DECKS_B2, ...P5_DECKS_A, ...P5_DECKS_A2, ...P5_DECKS_B, ...P5_DECKS_B2, ...P6_DECKS_A, ...P6_DECKS_B, ...P6_DECKS_C]
+/**
+ * A section deck opens with its title, then the teaching slides for that
+ * section (explain, worked examples, mistakes, summary, checks), then a
+ * divider, then the activities to practise.
+ */
+function withTeaching(decks: Deck[]): Deck[] {
+  return decks.map((d) => {
+    const teach = TEACH[d.id]
+    if (!teach?.length) return d
+    const practise: SlideDef = {
+      id: 't-practise',
+      title: 'Now let’s practise',
+      render: () => <Title kicker="You have learnt the idea" title="Now let’s practise" sub={d.title} scene={d.cover.scene} cast={[{ who: 'pip', x: 26 }, { who: 'bolt', x: 70, flip: true }]} />,
+    }
+    return { ...d, minutes: d.minutes + Math.round(teach.length * 2.5), slides: [d.slides[0], ...teach, practise, ...d.slides.slice(1)] }
+  })
+}
+
+export const DECKS: Deck[] = withTeaching([countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2, ...P3_DECKS_A, ...P3_DECKS_A2, ...P3_DECKS_B, ...P3_DECKS_B2, ...P4_DECKS_A, ...P4_DECKS_A2, ...P4_DECKS_B, ...P4_DECKS_B2, ...P5_DECKS_A, ...P5_DECKS_A2, ...P5_DECKS_B, ...P5_DECKS_B2, ...P6_DECKS_A, ...P6_DECKS_B, ...P6_DECKS_C])
 
 export function findDeck(id: string | undefined) {
   return DECKS.find((d) => d.id === id)

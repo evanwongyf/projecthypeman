@@ -358,6 +358,36 @@ drawn in code: the characters (Pip, Bolt, Jessie, Kai) and every object come
 in **two asset sets**, and the 8-bit sounds are generated with WebAudio
 (`src/lessons/sfx.ts`).
 
+### Teaching slides
+
+Every TB section deck teaches before the class practises. After the title
+slide come teaching slides, then a "Now let's practise" slide, then the
+activities. Each teaching slide builds up one step at a time on the arrow keys,
+so the teacher can talk through each idea as it appears. There are five kinds:
+
+- **Teach** explains an idea beat by beat, with a picture that changes at each beat.
+- **Worked example** shows the question, each line of working with the reason
+  for it, and then the answer.
+- **Watch out** sets a common mistake beside the right way, then says why.
+- **Remember** lists the key ideas and words.
+- **Check** asks the class questions, and each answer is revealed only after they try.
+
+`src/lessons/teach.tsx` holds the slide kinds and short builders (`ex`, `wk`,
+`wo`, `rem`, `chk`), and `teach.css` styles them. The pictures are in
+`teach-vis.tsx`: ten-frames, number bonds, number lines, base-ten blocks,
+place-value charts, column sums with carrying and renaming, long division,
+arrays, fraction bars and circles, grids, rulers, picture graphs and tables.
+`teach-tables.tsx` builds the teaching slides for any times table from 2 to 10:
+how the table is built, its patterns and tricks, and the matching division facts.
+
+The content for each textbook is in its own file: `teach-1a.tsx`, `teach-1b.tsx`,
+`teach-2a.tsx`, `teach-2b.tsx`, `teach-3a.tsx` and `teach-3b.tsx`. Each file
+is keyed by section deck id. `teach-all.ts` merges them, and `withTeaching` in
+`decks.tsx` puts the slides into each deck and adds their time to its minutes.
+P1 to P3 are complete.
+
+Decimals always keep their leading zero: write $0.80 and 0.5, never .80 or .5.
+
 ### Asset sets: Retro and Cartoon
 
 The Lessons landing page carries an **Assets** toggle, and it re-draws every

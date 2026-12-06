@@ -385,7 +385,7 @@ const c10: Deck[] = [
       />
     )),
     s('count', 'How much?', 'TB 2B p. 35', () => <CountMoney items={[{ cs: [1000, 500, 200, 20, 10, 5], what: 'toy drum', sprite: 'drum' }, { cs: [500, 100, 50, 20, 20], what: 'yo-yo', sprite: 'yoyo' }]} />, ['Count on from $10: $15, $17, $17.20, $17.30, $17.35.']),
-    s('write', 'Write the amount', 'TB 2B p. 36', () => <AskAbout tag="dollars and cents" scene="market" visual={row(<><Sprite name="rocket" size={4} /><Sprite name="crown" size={4} /><Sprite name="kite" size={4} /></>)} qs={[q('A toy rocket costs 28 dollars. We write …', ['$28', '$2.80', '$0.28'], '$28'), q('A crown costs 29 dollars and 95 cents. We write …', ['$29.95', '$2995', '$29.09'], '$29.95'), q('A kite costs 12 dollars and 5 cents. We write …', ['$12.05', '$12.50', '$125'], '$12.05')]} />, ['5 cents is written .05, not .5.']),
+    s('write', 'Write the amount', 'TB 2B p. 36', () => <AskAbout tag="dollars and cents" scene="market" visual={row(<><Sprite name="rocket" size={4} /><Sprite name="crown" size={4} /><Sprite name="kite" size={4} /></>)} qs={[q('A toy rocket costs 28 dollars. We write …', ['$28', '$2.80', '$0.28'], '$28'), q('A crown costs 29 dollars and 95 cents. We write …', ['$29.95', '$2995', '$29.09'], '$29.95'), q('A kite costs 12 dollars and 5 cents. We write …', ['$12.05', '$12.50', '$125'], '$12.05')]} />, ['5 cents is written $0.05, not $0.5 or $0.50 (that is 50 cents).']),
   ]),
   section(C10, 'convert', '$1 = 100¢. Change cents to dollars and cents, and back.', { scene: 'market', sprites: ['gem'] }, [
     s('teach', '100 cents make a dollar', 'TB 2B p. 37', () => (

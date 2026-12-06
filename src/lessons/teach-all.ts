@@ -1,0 +1,10 @@
+import type { SlideDef } from './decks'
+import { TEACH_1A } from './teach-1a'
+import { TEACH_1B } from './teach-1b'
+import { TEACH_2A } from './teach-2a'
+import { TEACH_2B } from './teach-2b'
+import { TEACH_3A } from './teach-3a'
+import { TEACH_3B } from './teach-3b'
+
+/** Teaching slides by section deck id; decks.tsx puts them before each section's activities. */
+export const TEACH: Record<string, SlideDef[]> = { ...TEACH_1A, ...TEACH_1B, ...TEACH_2A, ...TEACH_2B, ...TEACH_3A, ...TEACH_3B }
