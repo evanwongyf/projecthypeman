@@ -10,6 +10,7 @@ import { SeqFill } from './hundred'
 import { OrderNumbers } from './twenty'
 import { AskAbout, EqualGroups, GroupsView, Routes, type AskQ } from './b1b'
 import { BarModel, BarProblem, Blocks3, Column, CountPacks, DivStory, MetreChart, OddEven, PlaceChart, PlaceStep, PlaceValue, SymbolCompare, TimesFamily, near, oneStep, words } from './p2'
+import { DataBoard, InfoSign, Receipt, Scoreboard, ShelfLabel, ShelfRow, Signpost, Snap } from './around'
 
 /**
  * Primary Mathematics Textbook 2A, chapters 1 to 4: Numbers to 1000,
@@ -191,8 +192,82 @@ const c1: Deck[] = [
     )),
     s('big', 'Odd and even greater than 100', 'TB 2A p. 23', () => <AskAbout tag="odd and even" scene="paper" visual={<Sprite name="mitten" size={5} />} qs={[q('Is 245 odd or even?', ['odd', 'even'], 'odd'), q('Is 708 odd or even?', ['odd', 'even'], 'even'), q('Which is an even number?', [513, 820, 377], 820), q('Which is an odd number?', [462, 990, 139], 139)]} />),
   ]),
-  section(C1, 'around', 'Big numbers at the aquarium: what do they mean?', { scene: 'sea', sprites: ['whale', 'dolphin', 'octopus'] }, [
-    s('aquarium', 'At the aquarium', 'TB 2A p. 24', () => <AskAbout tag="mathematics around us" scene="sea" intro="The aquarium sign says: 846 sea animals · 312 kinds · 25 tanks." visual={row(<><Sprite name="whale" size={4} /><Sprite name="dolphin" size={4} /><Sprite name="octopus" size={4} /></>)} qs={[q('How many sea animals are there?', [846, 864, 486], 846), q('What does the 8 in 846 stand for?', [8, 80, 800], 800), q('Which is greater: 846 or 312?', [846, 312], 846)]} />, ['What do these numbers tell us? Where else do you see 3-digit numbers?']),
+  section(C1, 'around', 'Three-digit numbers on real signs: an aquarium board, a ticket counter and a park signpost.', { scene: 'sea', sprites: ['whale', 'dolphin', 'octopus'] }, [
+    s('aquarium', 'The board at the aquarium', 'TB 2A p. 24', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="sea"
+        intro="This board is on the wall as you walk in."
+        visual={
+          <InfoSign
+            title="Riverside Aquarium"
+            sub="what is in the building"
+            tone="blue"
+            rows={[
+              { label: 'sea animals', value: '846' },
+              { label: 'kinds of animal', value: '312' },
+              { label: 'tanks', value: '25' },
+              { label: 'litres in the big tank', value: '900' },
+            ]}
+            note="Feeding time 2.30 pm at the big tank"
+          />
+        }
+        qs={[
+          q('How many sea animals are there?', [846, 864, 486], 846),
+          q('What does the 8 in 846 stand for?', [8, 80, 800], 800),
+          q('Which is greater: 846 or 312?', [846, 312], 846),
+          q('What does the 3 in 312 stand for?', [3, 30, 300], 300),
+          q('Which number on the board has no tens?', [900, 846, 312], 900),
+        ]}
+      />
+    ), ['Where else do you see 3-digit numbers? Block numbers, bus numbers, prices, page numbers.']),
+    s('tickets', 'At the ticket counter', 'TB 2A p. 24', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The counter keeps a tally of the tickets it has sold today."
+        visual={
+          <DataBoard
+            title="Tickets sold today"
+            sub="counter 1"
+            head={['ticket', 'sold']}
+            rows={[['child', '235'], ['adult', '408'], ['family', '126']]}
+            foot="counted at 4 pm"
+          />
+        }
+        qs={[
+          q('How many child tickets were sold?', [235, 253, 325], 235),
+          q('What does the 4 in 408 stand for?', [4, 40, 400], 400),
+          q('Which number has no tens?', [408, 235, 126], 408),
+          q('Which is the smallest number on the board?', [126, 235, 408], 126),
+          q('Put them in order, smallest first. Which is in the middle?', [235, 126, 408], 235),
+        ]}
+      />
+    )),
+    s('signpost', 'The signpost in the park', 'TB 2A p. 24', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="park"
+        intro="Outside the aquarium, a signpost gives the distances in metres."
+        visual={
+          <Signpost
+            arms={[
+              { place: 'Dolphin pool', dist: '250 m' },
+              { place: 'Turtle beach', dist: '175 m', dir: 'left' },
+              { place: 'Café', dist: '90 m', tone: 'blue' },
+              { place: 'Car park', dist: '430 m', dir: 'left', tone: 'blue' },
+            ]}
+          />
+        }
+        qs={[
+          q('Which place is the furthest away?', ['Car park', 'Dolphin pool', 'Turtle beach'], 'Car park'),
+          q('Which place is the nearest?', ['Café', 'Turtle beach', 'Dolphin pool'], 'Café'),
+          q('Which distance is not a 3-digit number?', ['90 m', '175 m', '250 m'], '90 m'),
+          q('What does the 1 in 175 stand for?', [1, 10, 100], 100),
+          q('Is 250 greater or smaller than 430?', ['smaller', 'greater'], 'smaller'),
+        ]}
+      />
+    )),
   ]),
   section(C1, 'think', 'Roman numerals: another way to write numbers.', { scene: 'paper', sprites: ['crown'] }, [
     s('roman', 'Roman numerals', 'TB 2A p. 25', () => (
@@ -328,8 +403,80 @@ const c2: Deck[] = [
     s('more-than', 'How many more?', 'TB 2A p. 67', () => <BarProblem text="A shop sold 124 kites on Tuesday and 135 kites on Wednesday. How many more kites were sold on Wednesday?" model={<BarModel rows={[{ name: 'Tuesday', parts: [{ v: 124 }] }, { name: 'Wednesday', parts: [{ v: 124, tone: 1 }, { v: '?', w: 11, tone: 3 }] }]} />} qs={oneStep(135, 124, '-', () => 'How many more on Wednesday?')} />),
     s('fewer', 'Find the bigger number', 'TB 2A p. 67', () => <BarProblem text="A shop sold 463 lanterns on Thursday. That was 214 fewer than on Friday. How many lanterns were sold on Friday?" model={<BarModel rows={[{ name: 'Thursday', parts: [{ v: 463 }] }, { name: 'Friday', parts: [{ v: 463, tone: 1 }, { v: 214, tone: 3 }] }]} />} qs={oneStep(463, 214, '+', () => 'How many were sold on Friday?')} />, ['Friday is the longer bar: 463 + 214.']),
   ]),
-  section(C2, 'around', 'Team points on sports day: adding and subtracting in real life.', { scene: 'field', sprites: ['trophy', 'trophy'] }, [
-    s('points', 'Sports day points', 'TB 2A p. 69', () => <AskAbout tag="mathematics around us" scene="field" intro="Team points: Red 345 · Blue 528 · Green 467 · Yellow 290." visual={<Sprite name="trophy" size={6} />} qs={[q('How many more points does Blue have than Red?', [183, 173, 873], 183), q('Red and Yellow together have how many points?', [635, 535, 645], 635), q('Green wins 60 more points. What is its score now?', [527, 467, 537], 527)]} />, ['Where else do we add and subtract big numbers? Shops, games, scores.']),
+  section(C2, 'around', 'Adding and taking away in real places: a scoreboard, a book sale and a reading log.', { scene: 'field', sprites: ['trophy', 'trophy'] }, [
+    s('points', 'The sports day scoreboard', 'TB 2A p. 69', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="field"
+        intro="The scoreboard by the field, after the morning events."
+        visual={
+          <Scoreboard
+            title="Sports Day · total points"
+            rows={[
+              { team: 'Red', score: 345, colour: '#e8423f' },
+              { team: 'Blue', score: 528, colour: '#3d7be0' },
+              { team: 'Green', score: 467, colour: '#4fc35a' },
+              { team: 'Yellow', score: 290, colour: '#ffd23f' },
+            ]}
+            foot="after 9 of 12 events"
+          />
+        }
+        qs={[
+          q('How many more points does Blue have than Red?', [183, 173, 873], 183),
+          q('Red and Yellow together have how many points?', [635, 535, 645], 635),
+          q('Green wins 60 more points. What is its score now?', [527, 467, 537], 527),
+          q('Which team is in the lead?', ['Blue', 'Green', 'Red'], 'Blue'),
+          q('How many points behind Blue is Yellow?', [238, 248, 338], 238),
+        ]}
+      />
+    ), ['Where else do we add and take away big numbers? Shops, games, scores, savings.']),
+    s('sale', 'The second-hand book sale', 'TB 2A p. 69', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The school sold second-hand books to raise money for the library."
+        visual={
+          <Receipt
+            shop="BOOK SALE · HALL"
+            addr="Saturday morning"
+            lines={[
+              { qty: 1, item: 'Books brought in', amount: '620' },
+              { qty: 1, item: 'Books sold', amount: '455' },
+              { qty: 1, item: 'Books left over', amount: '?' },
+            ]}
+            note="left-over books go to the library"
+          />
+        }
+        qs={[
+          q('How many books were left over?', [165, 175, 265], 165),
+          q('If 40 more are sold in the afternoon, how many are left?', [125, 135, 205], 125),
+          q('How many books were sold if 620 came in and 85 were left?', [535, 545, 705], 535),
+          q('Another class brings 150 more books. How many came in altogether?', [770, 760, 670], 770),
+        ]}
+      />
+    )),
+    s('reading', 'The reading log', 'TB 2A p. 69', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="Three classes keep a log of the pages they have read this term."
+        visual={
+          <DataBoard
+            title="Pages read this term"
+            sub="2 Resilience, 2 Respect, 2 Care"
+            head={['class', 'pages']}
+            rows={[['2 Resilience', '384'], ['2 Respect', '519'], ['2 Care', '276']]}
+            foot="target for each class: 500 pages"
+          />
+        }
+        qs={[
+          q('Which class has passed the target?', ['2 Respect', '2 Resilience', '2 Care'], '2 Respect'),
+          q('How many more pages does 2 Resilience need to reach 500?', [116, 126, 216], 116),
+          q('How many pages have 2 Resilience and 2 Care read together?', [660, 650, 760], 660),
+          q('How many more pages has 2 Respect read than 2 Care?', [243, 233, 343], 243),
+        ]}
+      />
+    ), ['Checking against a target is subtraction with a purpose: how far still to go?']),
   ]),
   section(C2, 'think', 'Who did the subtraction correctly? Find the mistake.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('who', 'Who is correct?', 'TB 2A p. 70', () => (
@@ -446,7 +593,7 @@ const c3: Deck[] = [
     s('taller', 'How much taller?', 'TB 2A p. 80', () => <BarProblem text="Leo is 129 cm tall. Felix is 141 cm tall. How much taller is Felix than Leo?" model={<BarModel unit="cm" rows={[{ name: 'Leo', parts: [{ v: 129 }] }, { name: 'Felix', parts: [{ v: 129, tone: 1 }, { v: '?', w: 12, tone: 3 }] }]} />} qs={oneStep(141, 129, '-', () => 'How much taller is Felix?', 'cm')} />),
     s('walk', 'How far altogether?', 'TB 2A p. 81', () => <BarProblem text="Anya walked 36 m from the tram stop to the school gate, then 105 m from the gate to the pool. How far did she walk?" model={<BarModel unit="m" rows={[{ parts: [{ v: 36, label: 'stop to gate' }, { v: 105, label: 'gate to pool', tone: 1 }] }]} total={{ v: '?' }} />} qs={oneStep(36, 105, '+', () => 'How far did she walk?', 'm')} />),
   ]),
-  section(C3, 'around', 'What is being measured around us?', { scene: 'field', sprites: ['kite', 'rocket'] }, [
+  section(C3, 'around', 'Centimetres and metres on real labels: a sports day notice, a shop shelf and a park signpost.', { scene: 'field', sprites: ['kite', 'rocket'] }, [
     s('measure', 'Things we measure', 'TB 2A p. 83', () => (
       <Teach
         title="What is being measured?"
@@ -459,7 +606,58 @@ const c3: Deck[] = [
         ]}
       />
     )),
-    s('longer', 'Which is longer?', 'TB 2A p. 83', () => <AskAbout tag="cm or m" scene="paper" intro="Scarf A is 79 cm long. Scarf B is 2 m long." visual={eq('79 cm  ?  2 m')} qs={[q('2 m is how many cm?', [200, 20, 2], 200), q('Which scarf is longer?', ['Scarf A', 'Scarf B'], 'Scarf B')]} />, ['Change both to the same unit: 2 m = 200 cm.']),
+    s('notice', 'The sports day notice', 'TB 2A p. 83', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="field"
+        intro="The PE teacher pins this up by the field."
+        visual={
+          <InfoSign
+            title="Sports Day · the races"
+            sub="measured with the long tape"
+            rows={[
+              { label: 'sprint', value: '50 m' },
+              { label: 'long race', value: '100 m' },
+              { label: 'bean bag throw line', value: '8 m' },
+              { label: 'length of one bean bag', value: '15 cm' },
+            ]}
+            note="the field is 90 m long"
+          />
+        }
+        qs={[
+          q('Which is measured in centimetres?', ['the bean bag', 'the sprint', 'the field'], 'the bean bag'),
+          q('How much longer is the long race than the sprint?', [50, 150, 40], 50),
+          q('Two sprints laid end to end make …', ['100 m', '50 m', '150 m'], '100 m'),
+          q('Is the field long enough for the 100 m race?', ['no, it is 10 m too short', 'yes, with 10 m to spare'], 'no, it is 10 m too short'),
+        ]}
+      />
+    )),
+    s('shelf', 'Lengths on a shop shelf', 'TB 2A p. 83', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Shops print the length right on the label."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="stationery shelf" caption="Short things are in centimetres; long things are in metres." width={25}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Ruler" size="30 cm" price="$1.20" unit="plastic, clear" />
+                <ShelfLabel item="Sticky tape" size="roll of 25 m" price="$2.50" unit="$0.10 per metre" />
+                <ShelfLabel item="Pencil" size="18 cm" price="$0.60" unit="HB" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          q('Which is longer: the ruler or the pencil?', ['the ruler', 'the pencil'], 'the ruler'),
+          q('How much longer?', ['12 cm', '48 cm', '22 cm'], '12 cm'),
+          q('The tape is 25 m. How many centimetres is 1 m?', [100, 10, 1000], 100),
+          q('Three rulers end to end measure …', ['90 cm', '60 cm', '9 m'], '90 cm'),
+          q('Which would you measure in metres?', ['the tape', 'the pencil', 'the ruler'], 'the tape'),
+        ]}
+      />
+    )),
+    s('longer', 'Which is longer?', 'TB 2A p. 83', () => <AskAbout tag="cm or m" scene="paper" intro="Scarf A is 79 cm long. Scarf B is 2 m long." visual={eq('79 cm  ?  2 m')} qs={[q('2 m is how many cm?', [200, 20, 2], 200), q('Which scarf is longer?', ['Scarf A', 'Scarf B'], 'Scarf B'), q('How much longer is Scarf B?', ['121 cm', '21 cm', '131 cm'], '121 cm')]} />, ['Change both to the same unit: 2 m = 200 cm.']),
   ]),
   section(C3, 'think', 'Which is the shortest way to finish all the jobs?', { scene: 'park', sprites: ['heart'] }, [
     s('path', 'The shortest way', 'TB 2A p. 84', () => <Routes place="pool" routes={[{ name: 'A', colour: '#e8423f', pts: [[0, 6], [0, 0], [10, 0], [10, 3]] }, { name: 'B', colour: '#3d7be0', pts: [[0, 6], [5, 6], [5, 3], [10, 3]] }, { name: 'C', colour: '#2e8a3c', pts: [[0, 6], [10, 6], [10, 3]] }]} qs={[q('Which way is the shortest?', ['A', 'B', 'C'], 'B'), q('Which way is the longest?', ['A', 'B', 'C'], 'A')]} />, ['B is 11 squares, C is 13, A is 19. Is the shortest way always the best way?']),
@@ -568,9 +766,65 @@ const c4: Deck[] = [
       />
     )),
   ]),
-  section(C4, 'around', 'Steamers of dumplings and tins of pretzels.', { scene: 'kitchen', sprites: ['dumpling', 'pretzel'] }, [
-    s('boxes', 'How many steamers?', 'TB 2A p. 100', () => <AskAbout tag="mathematics around us" scene="kitchen" intro="Big steamers hold 4 dumplings. Small steamers hold 2." visual={<SpriteRow name="dumpling" n={20} size={1.6} wrap />} qs={[q('How many big steamers for 20 dumplings?', [4, 5, 10], 5), q('How many small steamers for 20 dumplings?', [5, 10, 20], 10)]} />),
-    s('tins', 'How many pretzels?', 'TB 2A p. 100', () => <AskAbout tag="mathematics around us" scene="kitchen" intro="Each tin has 5 pretzels. There are 6 tins." visual={<GroupsView groups={6} each={5} sprite="pretzel" holder="box" size={1.1} />} qs={[q('How many pretzels altogether?', [25, 30, 11], 30)]} />),
+  section(C4, 'around', 'Equal groups on menus, labels and party plans: steamers, tins, trays and tables.', { scene: 'kitchen', sprites: ['dumpling', 'pretzel'] }, [
+    s('boxes', 'How many steamers?', 'TB 2A p. 100', () => <AskAbout tag="mathematics around us" scene="kitchen" intro="Big steamers hold 4 dumplings. Small steamers hold 2." visual={<SpriteRow name="dumpling" n={20} size={1.6} wrap />} qs={[q('How many big steamers for 20 dumplings?', [4, 5, 10], 5), q('How many small steamers for 20 dumplings?', [5, 10, 20], 10), q('Which needs fewer steamers?', ['the big ones', 'the small ones'], 'the big ones')]} />),
+    s('tins', 'How many pretzels?', 'TB 2A p. 100', () => <AskAbout tag="mathematics around us" scene="kitchen" intro="Each tin has 5 pretzels. There are 6 tins." visual={<GroupsView groups={6} each={5} sprite="pretzel" holder="box" size={1.1} />} qs={[q('How many pretzels altogether?', [25, 30, 11], 30), q('If 2 tins are eaten, how many pretzels are left?', [20, 25, 15], 20)]} />),
+    s('menu', 'The dim sum menu', 'TB 2A p. 100', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The stall writes how many pieces come in each basket."
+        visual={
+          <DataBoard
+            title="Rise Dim Sum"
+            sub="pieces in each basket"
+            head={['basket', 'pieces', 'price']}
+            rows={[
+              ['Prawn dumpling', '4', '$4'],
+              ['Char siew bun', '3', '$3'],
+              ['Egg tart', '2', '$3'],
+              ['Chee cheong fun', '5', '$5'],
+            ]}
+            foot="baskets are not split"
+          />
+        }
+        qs={[
+          q('How many pieces are in 3 baskets of prawn dumplings?', [12, 7, 9], 12),
+          q('How many pieces are in 4 baskets of egg tarts?', [8, 6, 10], 8),
+          q('5 baskets of char siew bun hold how many pieces?', [15, 8, 12], 15),
+          q('A family wants 20 prawn dumplings. How many baskets?', [5, 4, 6], 5),
+          q('Two baskets of chee cheong fun cost …', ['$10', '$5', '$7'], '$10'),
+        ]}
+      />
+    )),
+    s('party', 'Setting the party tables', 'TB 2A p. 100', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The class is setting out tables for the party."
+        visual={
+          <InfoSign
+            title="Class party plan"
+            sub="2 Resilience"
+            tone="red"
+            rows={[
+              { label: 'tables', value: '6' },
+              { label: 'chairs at each table', value: '5' },
+              { label: 'cups in each pack', value: '10' },
+              { label: 'packs of cups bought', value: '3' },
+            ]}
+            note="one cup for each child, please"
+          />
+        }
+        qs={[
+          q('How many chairs are there altogether?', [30, 11, 25], 30),
+          q('How many cups were bought?', [30, 13, 20], 30),
+          q('Is there a cup for every chair?', ['yes, exactly 30 of each', 'no, too few cups'], 'yes, exactly 30 of each'),
+          q('If one more table of 5 is added, how many chairs?', [35, 30, 36], 35),
+          q('How many packs of cups would 35 children need?', [4, 3, 5], 4),
+        ]}
+      />
+    ), ['35 children need 4 packs: 3 packs is only 30, and the extra 5 still need a cup.']),
   ]),
   section(C4, 'think', 'Canoe groups and uneven piles: think it through.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('canoes', 'Canoe groups', 'TB 2A p. 101', () => <AskAbout tag="thinking aloud" scene="sea" intro="18 children go canoeing. There are 5 canoes. Each canoe takes at most 4 children." visual={<SpriteRow name="ravi" n={18} size={1.6} wrap />} qs={[q('Can every canoe have 4 children?', ['yes', 'no, only 16 fit like that'], 'no, only 16 fit like that'), q('Which way works?', ['4, 4, 4, 3, 3', '4, 4, 4, 4, 4', '5, 5, 4, 4, 0'], '4, 4, 4, 3, 3')]} />, ['There are many ways. Try 4, 4, 4, 4, 2 too.']),

@@ -8,6 +8,7 @@ import { chapter, letsTry, s, section, tool } from './decks-tb'
 import { ClaimVote } from './shapes'
 import { AskAbout, ClockFace, GroupsView, ReadClock, SkipCount, hm, type AskQ } from './b1b'
 import { BalanceAsk, BarModel, BarProblem, Dial, DivStory, HowLong, ReadScale, TableQuiz, TimesFamily, TimesTable, near, oneStep, type Weighed } from './p2'
+import { DataBoard, DepartureBoard, InfoSign, Receipt, ShelfLabel, ShelfRow, Snap } from './around'
 
 /**
  * Primary Mathematics Textbook 2A, chapters 5 to 7: Multiplication Tables of
@@ -199,7 +200,58 @@ const c5: Deck[] = [
         ]}
       />
     )),
-    s('clock', 'Fives on the clock', 'TB 2A p. 126', () => <AskAbout tag="mathematics around us" scene="class" intro="The table of 5 helps us tell the time!" visual={<ClockFace h={3} m={35} size={11} fives />} qs={[q('The minute hand points to 7. How many minutes is that?', [7, 35, 30], 35), q('What is the time?', ['3:35', '7:15', '3:07'], '3:35')]} />),
+    s('clock', 'Fives on the clock', 'TB 2A p. 126', () => <AskAbout tag="mathematics around us" scene="class" intro="The table of 5 helps us tell the time!" visual={<ClockFace h={3} m={35} size={11} fives />} qs={[q('The minute hand points to 7. How many minutes is that?', [7, 35, 30], 35), q('What is the time?', ['3:35', '7:15', '3:07'], '3:35'), q('The minute hand points to 9. How many minutes?', [45, 9, 40], 45)]} />),
+    s('shelf', 'Packs of twos, fives and tens', 'TB 2A p. 125', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Shops pack things in twos, fives and tens because they are easy to count."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="packs on the shelf" caption="Read the pack size, then skip-count." width={26}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Socks" size="pack of 2" price="$3.00" unit="$1.50 a sock" />
+                <ShelfLabel item="Yoghurt" size="pack of 5" price="$4.50" unit="$0.90 a pot" />
+                <ShelfLabel item="Eggs" size="tray of 10" price="$3.40" unit="$0.34 an egg" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          q('How many socks are in 6 packs?', [12, 8, 10], 12),
+          q('How many pots of yoghurt are in 4 packs?', [20, 9, 15], 20),
+          q('How many eggs are in 3 trays?', [30, 13, 20], 30),
+          q('You need 25 pots of yoghurt. How many packs?', [5, 4, 6], 5),
+          q('How much do 3 packs of socks cost?', ['$9.00', '$6.00', '$3.00'], '$9.00'),
+        ]}
+      />
+    )),
+    s('bus', 'Fives and tens at the bus stop', 'TB 2A p. 126', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="rail"
+        intro="The bus stop panel says how often each bus comes."
+        visual={
+          <DepartureBoard
+            title="Bus stop 41029 · Mango Road"
+            now="08:00"
+            cols={['bus', 'every', 'next']}
+            rows={[
+              ['Bus 27', '5 min', '08:05'],
+              ['Bus 61', '10 min', '08:10'],
+              ['Bus 8', '2 min', '08:02 now'],
+            ]}
+            foot="first bus 05:30 · last bus 23:50"
+          />
+        }
+        qs={[
+          q('Bus 27 comes every 5 minutes. How many come in half an hour?', [6, 5, 10], 6),
+          q('How many Bus 61s come in an hour?', [6, 10, 5], 6),
+          q('How many Bus 8s come in 10 minutes?', [5, 2, 10], 5),
+          q('Bus 27 leaves at 08:05. When is the one after that?', ['08:10', '08:07', '08:15'], '08:10'),
+        ]}
+      />
+    ), ['Every timetable is a skip-count: that is why the tables of 2, 5 and 10 are so useful.']),
   ]),
   section(C5, 'think', 'How do the tables help us in daily life?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('think', 'Which is quicker?', 'TB 2A p. 126', () => (
@@ -311,6 +363,58 @@ const c6: Deck[] = [
         ]}
       />
     )),
+    s('labels', 'Mass printed on the packet', 'TB 2A p. 147', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Every packet in the shop has its mass printed on it."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="dry goods shelf" caption="Grams for small packets, kilograms for big bags." width={26}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Rice" size="5 kg bag" price="$8.95" unit="$1.79 per kg" />
+                <ShelfLabel item="Sugar" size="1 kg pack" price="$2.20" unit="$2.20 per kg" />
+                <ShelfLabel item="Butter" size="250 g block" price="$4.10" unit="$1.64 per 100 g" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          q('Which is measured in grams?', ['the butter', 'the rice', 'the sugar'], 'the butter'),
+          q('1 kg is how many grams?', [1000, 100, 10], 1000),
+          q('Four blocks of butter make …', ['1 kg', '500 g', '2 kg'], '1 kg'),
+          q('How much heavier is the rice bag than the sugar pack?', ['4 kg', '5 kg', '6 kg'], '4 kg'),
+          q('Two bags of rice weigh …', ['10 kg', '5 kg', '7 kg'], '10 kg'),
+        ]}
+      />
+    )),
+    s('market', 'At the wet market scale', 'TB 2A p. 147', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The stall weighs what you choose and prints a slip."
+        visual={
+          <Receipt
+            shop="RISE WET MARKET"
+            addr="Stall 14 · fruit and vegetables"
+            lines={[
+              { qty: 1, item: 'Potatoes', note: 'weighed: 2 kg', amount: '$3.00' },
+              { qty: 1, item: 'Long beans', note: 'weighed: 500 g', amount: '$1.50' },
+              { qty: 1, item: 'Mangoes', note: 'weighed: 1 kg 200 g', amount: '$6.00' },
+            ]}
+            total="$10.50"
+            note="weighed on a scale checked in March"
+          />
+        }
+        qs={[
+          q('Which item is the heaviest?', ['potatoes', 'mangoes', 'long beans'], 'potatoes'),
+          q('500 g is the same as …', ['half a kilogram', 'five kilograms', 'a tenth of a kilogram'], 'half a kilogram'),
+          q('1 kg 200 g is how many grams?', [1200, 120, 102], 1200),
+          q('How much heavier are the potatoes than the long beans?', ['1 kg 500 g', '1 kg', '500 g'], '1 kg 500 g'),
+          q('What is the mass of everything bought?', ['3 kg 700 g', '3 kg 200 g', '4 kg'], '3 kg 700 g'),
+        ]}
+      />
+    ), ['Add kilograms to kilograms and grams to grams, then rename 1000 g as 1 kg.']),
   ]),
   section(C6, 'think', 'Is bigger always heavier? Does standing on one leg change your mass?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('bigger', 'Bigger means heavier?', 'TB 2A p. 148', () => (
@@ -434,8 +538,89 @@ const c7: Deck[] = [
     )),
     s('quiz', 'Change it', 'TB 2A p. 163', () => <AskAbout tag="converting time" scene="class" visual={<ClockFace h={1} m={0} size={9} />} qs={[q('2 h = ? min', [120, 200, 60], 120), q('1 h 25 min = ? min', [85, 125, 65], 85), q('105 min = ?', ['1 h 45 min', '1 h 5 min', '10 h 5 min'], '1 h 45 min'), q('90 min = ?', ['1 h 30 min', '9 h', '1 h 90 min'], '1 h 30 min')]} />),
   ]),
-  section(C7, 'around', 'Timetables for the planetarium shows.', { scene: 'night', sprites: ['rocket'] }, [
-    s('times', 'Show times', 'TB 2A p. 164', () => <AskAbout tag="mathematics around us" scene="night" intro="Space Trip: 2:30 pm · Star Hunt: 2:50 pm · Moon Walk: 4:10 pm. Each show lasts 1 h 20 min." visual={<Sprite name="rocket" size={6} />} qs={[q('Space Trip starts at 2:30 pm. When does it end?', ['3:50 pm', '3:30 pm', '4:30 pm'], '3:50 pm'), q('Which show starts last?', ['Space Trip', 'Star Hunt', 'Moon Walk'], 'Moon Walk')]} />),
+  section(C7, 'around', 'Times printed for the public: a planetarium, a school day and a library.', { scene: 'night', sprites: ['rocket'] }, [
+    s('times', 'The planetarium show times', 'TB 2A p. 164', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="night"
+        intro="The board in the foyer. Every show lasts 1 hour 20 minutes."
+        visual={
+          <DataBoard
+            title="Planetarium · today's shows"
+            sub="dome theatre"
+            head={['show', 'starts', 'ends']}
+            rows={[
+              ['Space Trip', '2:30 pm', '3:50 pm'],
+              ['Star Hunt', '2:50 pm', '?'],
+              ['Moon Walk', '4:10 pm', '?'],
+            ]}
+            foot="doors close 5 minutes before the start"
+          />
+        }
+        qs={[
+          q('Space Trip starts at 2:30 pm. When does it end?', ['3:50 pm', '3:30 pm', '4:30 pm'], '3:50 pm'),
+          q('When does Star Hunt end?', ['4:10 pm', '3:50 pm', '4:20 pm'], '4:10 pm'),
+          q('When does Moon Walk end?', ['5:30 pm', '5:10 pm', '5:50 pm'], '5:30 pm'),
+          q('Which show starts last?', ['Moon Walk', 'Space Trip', 'Star Hunt'], 'Moon Walk'),
+          q('The doors for Moon Walk close at …', ['4:05 pm', '4:15 pm', '4:10 pm'], '4:05 pm'),
+        ]}
+      />
+    )),
+    s('school', 'The school day', 'TB 2A p. 164', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The timetable on the classroom wall."
+        visual={
+          <DataBoard
+            title="2 Resilience · Monday"
+            sub="classroom timetable"
+            head={['lesson', 'from', 'to']}
+            rows={[
+              ['Assembly', '7:30 am', '7:45 am'],
+              ['English', '7:45 am', '8:45 am'],
+              ['Mathematics', '8:45 am', '9:45 am'],
+              ['Recess', '9:45 am', '10:15 am'],
+              ['Art', '10:15 am', '11:15 am'],
+            ]}
+            foot="school ends at 1:30 pm"
+          />
+        }
+        qs={[
+          q('How long is assembly?', ['15 min', '30 min', '45 min'], '15 min'),
+          q('How long is the mathematics lesson?', ['1 h', '45 min', '1 h 30 min'], '1 h'),
+          q('How long is recess?', ['30 min', '15 min', '1 h'], '30 min'),
+          q('How long is it from the start of English to the end of art?', ['3 h 30 min', '3 h', '4 h'], '3 h 30 min'),
+          q('Art ends at 11:15 am. How long until school ends?', ['2 h 15 min', '2 h', '1 h 15 min'], '2 h 15 min'),
+        ]}
+      />
+    )),
+    s('library', 'The library notice', 'TB 2A p. 164', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The notice on the library door."
+        visual={
+          <InfoSign
+            title="Rise Community Library"
+            sub="opening hours"
+            rows={[
+              { label: 'Monday to Friday', value: '10 am – 8 pm' },
+              { label: 'Saturday', value: '9 am – 6 pm' },
+              { label: 'Sunday', value: 'closed' },
+              { label: 'story time, Saturday', value: '10:30 am' },
+            ]}
+            note="books are due back after 3 weeks"
+          />
+        }
+        qs={[
+          q('How many hours is the library open on a Tuesday?', [10, 8, 12], 10),
+          q('How many hours is it open on a Saturday?', [9, 10, 8], 9),
+          q('Story time starts at 10:30 am and lasts 45 minutes. When does it end?', ['11:15 am', '11:30 am', '10:45 am'], '11:15 am'),
+          q('You borrow a book on 3 March. When is it due?', ['24 March', '17 March', '6 March'], '24 March'),
+        ]}
+      />
+    ), ['Count on in hours first, then the extra minutes.']),
   ]),
   section(C7, 'think', 'Is it the same time? Think about am and pm.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('think', 'Who is correct?', 'TB 2A p. 164', () => (

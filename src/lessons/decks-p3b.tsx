@@ -7,6 +7,28 @@ import { chapter, letsTry, s, section, tool } from './decks-tb'
 import { ClaimVote } from './shapes'
 import { AskAbout, Frac, type AskQ } from './b1b'
 import { AngleMaker, AngleSort, AngleSvg, EquivFind, FracAddSub, FracBars, FracOrder, GridLines, LinePairs, SimplifyIt, WhichLine, opts } from './p3'
+import { ClockFace } from './b1b'
+import { FracShape } from './p2'
+import {
+  AngleHunt,
+  Bottles,
+  DataBoard,
+  ESTATE_MAP,
+  FLAT_PLAN,
+  MapAsk,
+  MapPairHunt,
+  PLAYGROUND_ANGLES,
+  PLAYGROUND_ART,
+  PlanAsk,
+  RecipeCard,
+  SCHOOL_PLAN,
+  STREET_ANGLES,
+  STREET_ART,
+  ShelfLabel,
+  ShelfRow,
+  Snap,
+  TOWN_MAP,
+} from './around'
 
 /**
  * Primary Mathematics Textbook 3B, chapters 8 to 10: Angles, Perpendicular
@@ -106,8 +128,81 @@ const c8: Deck[] = [
     s('sort', 'Sort the angles', 'TB 3B pp. 6–7', () => <AngleSort items={[{ deg: 90, rot: 20 }, { deg: 30, rot: 60 }, { deg: 150 }, { deg: 70, rot: 200 }, { deg: 90, rot: 135 }, { deg: 115, rot: 40 }]} />, ['Turning the page does not change the angle.']),
     s('maker', 'Make an angle', 'TB 3B p. 6', () => <AngleMaker />),
   ]),
-  section(C8, 'around', 'Find right angles, acute angles and obtuse angles around the school.', { scene: 'park', sprites: ['kite'] }, [
-    s('find', 'Angles around us', 'TB 3B p. 7', () => <AskAbout tag="mathematics around us" scene="park" visual={row(<><Sprite name="kite" size={4} /><Sprite name="book" size={4} /><Sprite name="umbrella" size={4} /></>)} qs={[w('The corner of a book is …', 'a right angle', 'an acute angle', 'an obtuse angle'), w('The top tip of a kite is …', 'an acute angle', 'a right angle', 'an obtuse angle'), w('A clock shows 4 o’clock. The hands make …', 'an obtuse angle', 'a right angle', 'an acute angle'), w('A clock shows 3 o’clock. The hands make …', 'a right angle', 'an acute angle', 'an obtuse angle')]} />, ['Hunt for angles in the classroom with a paper right-angle tester.']),
+  section(C8, 'around', 'Angles are everywhere once you look: in the playground, on the street, on a clock and in a staircase.', { scene: 'park', sprites: ['kite', 'book'] }, [
+    s('playground', 'Angle hunt: the playground', 'TB 3B p. 7', () => (
+      <AngleHunt
+        title="Rise Park playground"
+        art={PLAYGROUND_ART}
+        spots={PLAYGROUND_ANGLES}
+        caption="Seven corners are ringed. Tap one and say what kind of angle it makes."
+      />
+    ), ['Give each pair a paper right-angle tester: fold a scrap of paper twice and the corner is a right angle.', 'The lamp post is the one everybody is sure about. The see-saw changes as it tips — ask why that is.']),
+    s('street', 'Angle hunt: the street corner', 'TB 3B p. 7', () => (
+      <AngleHunt
+        title="Mango Road at Fig Street"
+        art={STREET_ART}
+        spots={STREET_ANGLES}
+        caption="A shophouse roof, a window, a railing, a traffic-light post and a ladder leaning on a wall."
+      />
+    ), ['The leaning ladder makes an acute angle on one side and an obtuse angle on the other: both are there.']),
+    s('clock', 'Angles on the clock', 'TB 3B p. 7', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The two hands of a clock make an angle, and it changes all day."
+        visual={(qi) => {
+          const times: [number, number][] = [[3, 0], [4, 0], [1, 0], [6, 0], [9, 0]]
+          const [h, m] = times[Math.min(qi, times.length - 1)]
+          return (
+            <Snap title="classroom clock" kicker={`${h}:${String(m).padStart(2, '0')}`} caption="Look at the angle between the hour hand and the minute hand.">
+              <div style={{ display: 'grid', placeItems: 'center', padding: '0.6em' }}>
+                <ClockFace h={h} m={m} size={12} />
+              </div>
+            </Snap>
+          )
+        }}
+        qs={[
+          w('At 3 o’clock the hands make …', 'a right angle', 'an acute angle', 'an obtuse angle'),
+          w('At 4 o’clock the hands make …', 'an obtuse angle', 'a right angle', 'an acute angle'),
+          w('At 1 o’clock the hands make …', 'an acute angle', 'a right angle', 'an obtuse angle'),
+          w('At 6 o’clock the hands make …', 'a straight line', 'a right angle', 'an acute angle'),
+          w('At 9 o’clock the hands make …', 'a right angle', 'an acute angle', 'an obtuse angle'),
+        ]}
+      />
+    ), ['Every hour mark is 30°. Children do not need the number, but counting hour marks is a good check.']),
+    s('ramp', 'Steps, ramps and roofs', 'TB 3B p. 7', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="paper"
+        intro="Builders choose angles on purpose."
+        visual={
+          <Snap title="three things a builder makes" caption="A wheelchair ramp, a staircase and a roof.">
+            <svg viewBox="0 0 160 66" style={{ width: '100%' }}>
+              <rect x={0} y={0} width={160} height={66} fill="#eaf3fb" />
+              <rect x={0} y={54} width={160} height={12} fill="#cfd6e6" />
+              {/* ramp */}
+              <path d="M6 54 L48 54 L48 44 Z" fill="#d7d2c4" stroke="#1d2238" strokeWidth={1} />
+              <text x={27} y={62} fontSize={5} fontWeight={800} textAnchor="middle" fill="#3a4466">ramp</text>
+              {/* stairs */}
+              {[0, 1, 2, 3].map((i) => (
+                <rect key={i} x={62 + i * 7} y={54 - (i + 1) * 5} width={7} height={(i + 1) * 5} fill="#e4ddcc" stroke="#1d2238" strokeWidth={0.9} />
+              ))}
+              <text x={76} y={62} fontSize={5} fontWeight={800} textAnchor="middle" fill="#3a4466">steps</text>
+              {/* roof */}
+              <rect x={110} y={34} width={40} height={20} fill="#f0e3cd" stroke="#1d2238" strokeWidth={1} />
+              <path d="M106 34 L130 20 L154 34 Z" fill="#c8705a" stroke="#1d2238" strokeWidth={1} />
+              <text x={130} y={62} fontSize={5} fontWeight={800} textAnchor="middle" fill="#3a4466">roof</text>
+            </svg>
+          </Snap>
+        }
+        qs={[
+          w('The slope of the ramp meets the ground at …', 'an acute angle', 'a right angle', 'an obtuse angle'),
+          w('Each step meets the next at …', 'a right angle', 'an acute angle', 'an obtuse angle'),
+          w('The two slopes of the roof meet at …', 'an obtuse angle', 'a right angle', 'an acute angle'),
+          w('A gentler ramp would make an angle that is …', 'smaller', 'bigger', 'the same'),
+        ]}
+      />
+    ), ['A ramp has to be gentle, so its angle is small. A staircase can be steep, so its angles are right angles.']),
   ]),
   section(C8, 'think', 'Tangram pieces: how many right angles?', { scene: 'paper', sprites: ['gem'] }, [
     s('tangram', 'Thinking aloud', 'TB 3B p. 8', () => <ClaimVote prompt={<>A square is cut into two triangles along a diagonal. <b>How many right angles do the two triangles have altogether?</b></>} visual={<svg viewBox="0 0 120 120" width="160"><rect x="10" y="10" width="100" height="100" fill="#ffd9a0" stroke="#1d2238" strokeWidth="3" /><line x1="10" y1="110" x2="110" y2="10" stroke="#e8423f" strokeWidth="3" strokeDasharray="6 4" /></svg>} claims={[{ who: 'pip', text: '4, like the square.', right: false }, { who: 'ravi', text: '2: one in each triangle. The other corners are cut in half.', right: true }]} why="Each triangle keeps one whole corner of the square. The two cut corners become acute angles." />),
@@ -245,8 +340,85 @@ const c9: Deck[] = [
     )),
     s('which', 'Horizontal, vertical or neither?', 'TB 3B p. 18', () => <AskAbout tag="horizontal and vertical" scene="paper" visual={<GridLines segs={[seg([1, 1], [5, 1], 'AB'), seg([7, 1], [7, 5], 'CD'), seg([1, 3], [4, 5], 'EF')]} cols={9} rows={6} />} qs={[w('Line AB is …', 'horizontal', 'vertical', 'neither'), w('Line CD is …', 'vertical', 'horizontal', 'neither'), w('Line EF is …', 'neither', 'horizontal', 'vertical'), w('AB and CD are …', 'perpendicular', 'parallel', 'neither')]} />),
   ]),
-  section(C9, 'around', 'A floor plan and a city map: parallel and perpendicular streets.', { scene: 'rail', sprites: ['car', 'bus'] }, [
-    s('map', 'Streets', 'TB 3B p. 19', () => <AskAbout tag="mathematics around us" scene="rail" intro="A map of a housing estate." visual={<GridLines segs={[seg([0, 1], [9, 1], 'AB'), seg([0, 5], [9, 5], 'CD'), seg([3, 0], [3, 6], 'EF'), seg([5, 0], [8, 6], 'GH')]} cols={9} rows={6} />} qs={[w('Which street is parallel to AB?', 'CD', 'EF', 'GH'), w('Which street is perpendicular to AB?', 'EF', 'CD', 'GH'), w('GH and AB are …', 'neither', 'parallel', 'perpendicular')]} />, ['Look at a street map of your neighbourhood. Which roads look parallel?']),
+  section(C9, 'around', 'Real maps and real plans: the roads of an estate, a town centre, a flat and a school block.', { scene: 'rail', sprites: ['car', 'bus'] }, [
+    s('estate', 'The estate map', 'TB 3B p. 19', () => (
+      <MapAsk
+        spec={ESTATE_MAP}
+        title="Nutmeg Rise"
+        kicker="estate map · 1 square = 100 m"
+        caption="The road you are asked about is traced in red; the one you compare it with is blue."
+        intro="This is the map at the foot of the block."
+        keyItems={[
+          { swatch: '#e8423f', text: 'the road in the question' },
+          { swatch: '#1f6fd0', text: 'the road you compare it with' },
+          { swatch: '#e8423f', dash: true, text: 'a right angle where they cross' },
+        ]}
+        qs={[
+          { ...w('Which road is parallel to Mango Road?', 'Clove Road', 'Fig Street', 'Kopi Lane'), trace: ['mango', 'clove'], marks: { parallel: [['mango', 'clove']] } },
+          { ...w('Which road is perpendicular to Mango Road?', 'Fig Street', 'Clove Road', 'Nutmeg Walk'), trace: ['mango', 'fig'], marks: { perpendicular: [['mango', 'fig']] } },
+          { ...w('Fig Street and Durian Avenue are …', 'parallel', 'perpendicular', 'neither'), trace: ['fig', 'durian'], marks: { parallel: [['fig', 'durian']] } },
+          { ...w('Kopi Lane and Clove Road are …', 'neither', 'parallel', 'perpendicular'), trace: ['kopi', 'clove'] },
+          { ...w('Nutmeg Walk is parallel to Mango Road and to …', 'Clove Road', 'Durian Avenue', 'Kopi Lane'), trace: ['nutmeg', 'clove', 'mango'], marks: { parallel: [['nutmeg', 'clove']] } },
+          { ...w('Walking up Fig Street you cross Mango Road at …', 'a right angle', 'an acute angle', 'an obtuse angle'), trace: ['fig', 'mango'], marks: { perpendicular: [['fig', 'mango']] } },
+        ]}
+      />
+    ), ['Bring up a map of the school’s own estate afterwards. Which roads are parallel? Which cross at right angles?']),
+    s('hunt', 'Find the pairs yourself', 'TB 3B p. 19', () => (
+      <MapPairHunt
+        spec={ESTATE_MAP}
+        title="Nutmeg Rise"
+        kicker="tap two roads"
+        caption="Tap a road to trace it. Tap a second one and the map tells you how the pair is related."
+        want={{ parallel: 3, perpendicular: 3, neither: 1 }}
+      />
+    ), ['There are three roads running across and two running up and down, so there are plenty of pairs.', 'Kopi Lane is the only road on the slant: every pair with it is “neither”.']),
+    s('town', 'A town centre', 'TB 3B p. 19', () => (
+      <MapAsk
+        spec={TOWN_MAP}
+        title="Riverside"
+        kicker="town centre · 1 square = 200 m"
+        caption="A railway line, a river, three straight roads and one on the slant."
+        intro="Riverside is the next stop up the line."
+        qs={[
+          { ...w('The railway line and Station Road are …', 'parallel', 'perpendicular', 'neither'), trace: ['rail', 'station'], marks: { parallel: [['rail', 'station']] } },
+          { ...w('Which road crosses Station Road at a right angle?', 'Bridge Road', 'Market Street', 'Old Mill Road'), trace: ['station', 'bridge'], marks: { perpendicular: [['station', 'bridge']] } },
+          { ...w('Old Mill Road and Station Road are …', 'neither', 'parallel', 'perpendicular'), trace: ['mill', 'station'] },
+          { ...w('Temple Street is parallel to …', 'Bridge Road', 'Market Street', 'the railway line'), trace: ['temple', 'bridge'], marks: { parallel: [['temple', 'bridge']] } },
+          { ...w('Market Street and Temple Street are …', 'perpendicular', 'parallel', 'neither'), trace: ['market', 'temple'], marks: { perpendicular: [['market', 'temple']] } },
+        ]}
+      />
+    )),
+    s('flat', 'The plan of a flat', 'TB 3B p. 19', () => (
+      <PlanAsk
+        plan={FLAT_PLAN}
+        title="Blk 101 Mango Road, #05-12"
+        kicker="floor plan · 12 m by 8 m"
+        caption="The outside walls are AB, BC, CD and DA. Inside, PQ divides the flat and RS and TU make the rooms."
+        intro="Builders draw a flat from above."
+        qs={[
+          { ...w('Wall AB is parallel to …', 'CD', 'BC', 'PQ'), trace: ['AB', 'CD'], marks: { parallel: [['AB', 'CD']] } },
+          { ...w('Wall PQ is perpendicular to …', 'AB', 'BC', 'DA'), trace: ['PQ', 'AB'], marks: { perpendicular: [['PQ', 'AB']] } },
+          { ...w('How many pairs of parallel walls does the outside of the flat have?', 2, 1, 4), trace: ['AB', 'CD', 'BC', 'DA'], marks: { parallel: [['AB', 'CD'], ['BC', 'DA']] } },
+          { ...w('Wall RS is parallel to AB and to …', 'TU', 'PQ', 'BC'), trace: ['RS', 'TU'], marks: { parallel: [['RS', 'TU']] } },
+          { ...w('A wall that is perpendicular to AB must be perpendicular to …', 'CD', 'DA', 'nothing else'), trace: ['PQ', 'AB', 'CD'], marks: { perpendicular: [['PQ', 'CD']] } },
+        ]}
+      />
+    ), ['A plan is just a view from above. Parallel walls on the plan really are parallel in the flat.']),
+    s('school', 'Our own classroom block', 'TB 3B p. 19', () => (
+      <PlanAsk
+        plan={SCHOOL_PLAN}
+        title="Level 3 classroom block"
+        kicker="floor plan"
+        caption="The corridor runs between walls CD and EF. GH and JK divide the three rooms."
+        intro="This is the level the Primary 3 classes are on."
+        qs={[
+          { ...w('The corridor walls CD and EF are …', 'parallel', 'perpendicular', 'neither'), trace: ['CD', 'EF'], marks: { parallel: [['CD', 'EF']] } },
+          { ...w('Wall GH meets wall AB at …', 'a right angle', 'an acute angle', 'an obtuse angle'), trace: ['GH', 'AB'], marks: { perpendicular: [['GH', 'AB']] } },
+          { ...w('Walls GH and JK are …', 'parallel', 'perpendicular', 'neither'), trace: ['GH', 'JK'], marks: { parallel: [['GH', 'JK']] } },
+          { ...w('Wall LM is perpendicular to AB, CD and …', 'EF', 'GH', 'JK'), trace: ['LM', 'EF'], marks: { perpendicular: [['LM', 'EF']] } },
+        ]}
+      />
+    ), ['Walk the corridor afterwards and point at the real walls the plan is showing.']),
   ]),
   section(C9, 'think', 'Cracks in a wall: are the lines parallel?', { scene: 'class', sprites: ['brick'] }, [
     s('cracks', 'Thinking aloud', 'TB 3B p. 20', () => <ClaimVote prompt={<>Two lines look like they will not meet on the page. <b>Are they parallel?</b></>} visual={<GridLines segs={[seg([0, 1], [9, 2], 'AB'), seg([0, 5], [9, 4], 'CD')]} cols={9} rows={6} />} claims={[{ who: 'pip', text: 'Yes: they do not touch.', right: false }, { who: 'jessie', text: 'No: they get closer, so drawn longer they would meet.', right: true }]} why="Parallel lines stay the same distance apart. These come closer together, so they would meet if drawn longer." />),
@@ -367,8 +539,119 @@ const c10: Deck[] = [
     s('related', 'Related denominators', 'TB 3B pp. 39–40', () => <FracAddSub items={[{ a: [1, 4], b: [1, 8], op: '+' }, { a: [1, 2], b: [1, 6], op: '+' }, { a: [3, 4], b: [1, 2], op: '-' }, { a: [5, 6], b: [1, 3], op: '-' }]} />, ['1/4 = 2/8, so 1/4 + 1/8 = 3/8.']),
     s('one', 'Make a whole', 'TB 3B p. 40', () => <AskAbout tag="add and subtract fractions" scene="kitchen" visual={<FracBars rows={[{ d: 5, shaded: 3 }]} />} qs={[w('3/5 of a pizza is eaten. What fraction is left?', '2/5', '3/5', '1/5'), w('1 − 3/8 = ?', '5/8', '3/8', '4/8'), w('1/2 + 1/2 = ?', '1', '2/4', '1/4')]} />),
   ]),
-  section(C10, 'around', 'Recipes and measuring cups: fractions in the kitchen.', { scene: 'kitchen', sprites: ['cup', 'egg'] }, [
-    s('recipe', 'In the kitchen', 'TB 3B p. 41', () => <AskAbout tag="mathematics around us" scene="kitchen" intro="A pancake recipe uses 3/4 cup of flour and 1/4 cup of sugar." visual={row(<><Sprite name="cup" size={4} /><Sprite name="egg" size={4} /></>)} qs={[w('How much flour and sugar altogether?', '1 cup', '4/8 cup', '3/4 cup'), w('How much more flour than sugar?', '1/2 cup', '1 cup', '1/4 cup'), w('Half a recipe needs how much sugar?', '1/8 cup', '1/2 cup', '1/4 cup')]} />, ['2/4 is right too, but give it in simplest form: 1/2.']),
+  section(C10, 'around', 'Fractions on a recipe card, on a shelf label, on a drink bottle and in a class survey.', { scene: 'kitchen', sprites: ['cup', 'egg'] }, [
+    s('recipe', 'The recipe card', 'TB 3B p. 41', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="kitchen"
+        intro="Every amount on this card is a fraction of a cup."
+        visual={
+          <RecipeCard
+            title="Pandan pancakes"
+            serves="makes 8 · 20 minutes"
+            items={[
+              { amount: <>3/4 cup</>, what: 'plain flour' },
+              { amount: <>1/4 cup</>, what: 'sugar' },
+              { amount: <>1/2 cup</>, what: 'coconut milk' },
+              { amount: <>1/4 cup</>, what: 'pandan juice' },
+              { amount: <>2</>, what: 'eggs' },
+            ]}
+            steps={['Mix the flour and the sugar.', 'Pour in the coconut milk and the pandan juice.', 'Fry one ladle at a time.']}
+          />
+        }
+        qs={[
+          w('How much flour and sugar altogether?', '1 cup', '4/8 cup', '3/4 cup'),
+          w('How much more flour than sugar?', '1/2 cup', '1 cup', '1/4 cup'),
+          w('How much liquid altogether: coconut milk and pandan juice?', '3/4 cup', '2/6 cup', '1/2 cup'),
+          w('Half a recipe would need how much sugar?', '1/8 cup', '1/2 cup', '1/4 cup'),
+          w('Which two amounts on the card are the same?', 'sugar and pandan juice', 'flour and sugar', 'flour and coconut milk'),
+        ]}
+      />
+    ), ['2/4 is right too, but give it in simplest form: 1/2.', 'Cooks like quarters and halves because a measuring cup is marked that way.']),
+    s('jug', 'What is left in the bottle?', 'TB 3B p. 41', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="kitchen"
+        intro="Three drinks on the kitchen shelf, each part used up."
+        visual={
+          <Snap title="the kitchen shelf" caption="Shade in your head: how much of each bottle is left?">
+            <div style={{ padding: '0.8em', background: '#fff' }}>
+              <Bottles
+                items={[
+                  { label: 'barley water', ml: 1000, of: 750, tone: '#f0c35a' },
+                  { label: 'soya milk', ml: 1000, of: 500, tone: '#f3ead3', shape: 'carton' },
+                  { label: 'sugar cane', ml: 1000, of: 250, tone: '#9fd16a' },
+                ]}
+              />
+            </div>
+          </Snap>
+        }
+        qs={[
+          w('The barley water bottle holds 1 litre and 750 ml is left. What fraction is left?', '3/4', '1/4', '1/2'),
+          w('What fraction of the soya milk is left?', '1/2', '1/4', '3/4'),
+          w('What fraction of the sugar cane juice is left?', '1/4', '1/2', '3/4'),
+          w('Barley water and sugar cane together: how much of a litre?', '1', '3/4', '1/2'),
+          w('How much more barley water than sugar cane, as a fraction of a bottle?', '1/2', '1/4', '3/4'),
+        ]}
+      />
+    )),
+    s('label', 'Half price at the mini-mart', 'TB 3B p. 41', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The shelf labels use fractions of a pack and fractions off the price."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="shelf labels" caption="Fractions turn up on price tickets as often as in exercise books.">
+            <div style={{ padding: '0.8em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Wholemeal loaf" size="800 g" price="$2.40" unit="$0.30 per 100 g" />
+                <ShelfLabel item="Kaya" size="400 g jar" price="$1.60" offer="1/2 price" was="$3.20" unit="$0.40 per 100 g" />
+                <ShelfLabel item="Orange juice" size="1 litre" price="$2.70" unit="$0.27 per 100 ml" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          w('The kaya was $3.20 and is now half price. How much is it?', '$1.60', '$2.20', '$0.80'),
+          w('A quarter of the 800 g loaf is …', '200 g', '400 g', '100 g'),
+          w('Half the litre of juice is …', '500 ml', '250 ml', '750 ml'),
+          w('1/2 of the jar is 200 g. 1/4 of the jar is …', '100 g', '200 g', '50 g'),
+          w('Is 1/2 price the same as 2/4 price?', 'yes', 'no'),
+        ]}
+      />
+    ), ['“Half price” and “2/4 price” mean the same thing; shops write the simplest form.']),
+    s('survey', 'A fraction of the class', 'TB 3B p. 41', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="3 Resilience has 24 pupils. This is how they come to school."
+        visual={(qi, done) => (
+          <div style={{ display: 'grid', gap: '0.7em', justifyItems: 'center' }}>
+            <DataBoard
+              title="How 3 Resilience comes to school"
+              sub="24 pupils, counted on Monday"
+              head={['how', 'pupils', 'fraction of the class']}
+              rows={[
+                ['walk', 12, '12/24 = 1/2'],
+                ['bus', 6, '6/24 = 1/4'],
+                ['car', 4, '4/24 = 1/6'],
+                ['bicycle', 2, '2/24 = 1/12'],
+              ]}
+              hiRow={done ? undefined : Math.min(qi, 3)}
+              foot="every fraction is written in its simplest form"
+            />
+            <FracShape n={24} shaded={12} kind="bar" size={18} colour="#4fc35a" />
+          </div>
+        )}
+        qs={[
+          w('What fraction of the class walks?', '1/2', '1/4', '1/3'),
+          w('What fraction comes by bus?', '1/4', '1/2', '1/6'),
+          w('What fraction comes by bus or by car?', '5/12', '1/4', '1/2'),
+          w('Walking and bus together make what fraction?', '3/4', '1/2', '2/3'),
+          w('What fraction does not walk?', '1/2', '1/4', '3/4'),
+        ]}
+      />
+    ), ['Count your own class the same way tomorrow and write each answer in its simplest form.']),
   ]),
   section(C10, 'think', 'Is 1/2 of a small pizza the same as 1/2 of a big one?', { scene: 'kitchen', sprites: ['tart'] }, [
     s('pizza', 'Thinking aloud', 'TB 3B pp. 42–43', () => <ClaimVote prompt={<>Dev ate <Frac n={1} d={2} /> of a small pizza. Zara ate <Frac n={1} d={4} /> of a big pizza. <b>Did Dev eat more?</b></>} visual={row(<><FracBars rows={[{ d: 2, shaded: 1 }]} width={10} /><FracBars rows={[{ d: 4, shaded: 1, colour: '#78e4f5' }]} width={24} /></>)} claims={[{ who: 'pip', text: 'Yes, 1/2 is always more than 1/4.', right: false }, { who: 'jessie', text: 'Not always: we can only compare fractions of the same whole.', right: true }]} why="Fractions compare fairly only when the wholes are the same size. 1/4 of a big pizza can be more than 1/2 of a small one." />),

@@ -8,6 +8,7 @@ import { ClaimVote } from './shapes'
 import { AskAbout, type AskQ } from './b1b'
 import { BarModel, BarProblem, ScaledGraph } from './p2'
 import { BarGraph, Discs, LongDiv, MulColumn, ReadBarGraph, ShareLeft, opts, type BarSeries } from './p3'
+import { DataBoard, DepartureBoard, InfoSign, LiftPanel, Snap } from './around'
 
 /**
  * Primary Mathematics Textbook 3A, chapters 5 to 7: Multiplication and
@@ -115,8 +116,88 @@ const c5: Deck[] = [
     s('515', '3 digits with remainder', 'TB 3A p. 117', () => <LongDiv a={515} b={4} />, ['515 ÷ 4 = 128 R 3.']),
     s('more', 'More: remainders', 'TB 3A pp. 114–118 · more', () => <LongDiv remainder="yes" />),
   ]),
-  section(C5, 'around', 'Floors in a block, seats at a food centre.', { scene: 'rail', sprites: ['bus', 'tram'] }, [
-    s('block', 'Around us', 'TB 3A p. 119', () => <AskAbout tag="mathematics around us" scene="rail" intro="A block of flats has 12 storeys with 8 flats on each storey. A food centre has 135 seats at tables of 4." visual={row(<>{eq('12 × 8')}{eq('135 ÷ 4')}</>)} qs={[w('How many flats are there?', 96, 20, 86), w('How many full tables of 4 are there?', 33, 34, 31), w('How many seats are left at a table that is not full?', 3, 1, 4)]} />, ['135 ÷ 4 = 33 R 3: 33 full tables and one table of 3.']),
+  section(C5, 'around', 'Multiplying and dividing in the places we pass every day: a block of flats, a food centre, a bus and a car park.', { scene: 'rail', sprites: ['bus', 'tram'] }, [
+    s('block', 'How many flats in the block?', 'TB 3A p. 119', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="rail"
+        intro="The notice in the lift lobby tells you how the block is built."
+        visual={
+          <div style={{ display: 'flex', gap: '1.2em', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <InfoSign
+              title="Blk 1024 Mango Road"
+              sub="lift lobby notice"
+              tone="blue"
+              rows={[
+                { label: 'storeys', value: '12' },
+                { label: 'flats on each storey', value: '8' },
+                { label: 'lifts', value: '2' },
+                { label: 'bicycle bays', value: '96' },
+              ]}
+              note="Town council office: #01-04"
+              posts={false}
+            />
+            <LiftPanel floors={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} at={5} />
+          </div>
+        }
+        qs={[
+          w('How many flats are there in the block?', 96, 20, 86),
+          w('How many flats are on the bottom 5 storeys?', 40, 48, 35),
+          w('There is one bicycle bay for each flat. Is that right?', 'yes, 96 of each', 'no, too few bays', 'no, too many bays'),
+          w('If a third lift were added, each lift would serve how many flats?', 32, 48, 24),
+        ]}
+      />
+    )),
+    s('food', 'Tables at the food centre', 'TB 3A p. 119', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The food centre has 135 seats, and every table seats 4."
+        visual={
+          <DataBoard
+            title="Rise Food Centre"
+            sub="seating, counted by the cleaner"
+            head={['', 'number']}
+            rows={[['seats', '135'], ['seats at each table', '4'], ['full tables', '?'], ['seats left over', '?']]}
+            foot="135 ÷ 4 = ? remainder ?"
+          />
+        }
+        qs={[
+          w('How many full tables of 4 are there?', 33, 34, 31),
+          w('How many seats are left at the table that is not full?', 3, 1, 4),
+          w('How many tables does the centre need altogether?', 34, 33, 35),
+          w('If every table seated 6 instead, how many full tables would there be?', 22, 23, 21),
+          w('And how many seats would be left over then?', 3, 1, 5),
+        ]}
+      />
+    ), ['135 ÷ 4 = 33 R 3: 33 full tables and one table with only 3 people at it.']),
+    s('bus', 'Buses for the trip', 'TB 3A p. 119', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="rail"
+        intro="Primary 3 is going to the bird park. The coach company sends its timetable."
+        visual={
+          <DepartureBoard
+            title="Coaches · school trip"
+            now="07:50"
+            cols={['coach', 'seats', 'leaves']}
+            rows={[
+              ['Coach A', 45, '08:00'],
+              ['Coach B', 45, '08:05'],
+              ['Coach C', 45, '08:10 now'],
+            ]}
+            foot="152 pupils and 8 teachers are going"
+          />
+        }
+        qs={[
+          w('How many seats do the three coaches have altogether?', 135, 125, 145),
+          w('152 pupils and 8 teachers: how many people are going?', 160, 158, 152),
+          w('Are three coaches enough?', 'no, 25 people would have no seat', 'yes, with 25 seats to spare', 'yes, exactly'),
+          w('How many coaches of 45 seats are needed for 160 people?', 4, 3, 5),
+          w('With 4 coaches, how many seats would be empty?', 20, 25, 15),
+        ]}
+      />
+    ), ['The remainder still has to travel: round the number of coaches up, never down.']),
   ]),
   section(C5, 'think', 'Seats in cars: is the answer the quotient, or one more?', { scene: 'class', sprites: ['car'] }, [
     s('cars', 'How many cars?', 'TB 3A p. 120', () => <ClaimVote prompt={<>26 children go on a trip. Each car takes 4 children. <b>How many cars are needed?</b></>} visual={eq('26 ÷ 4 = 6 R 2')} claims={[{ who: 'pip', text: '6 cars.', right: false }, { who: 'ravi', text: '7 cars: 6 full cars and 1 more for the 2 left.', right: true }]} why="6 cars take 24 children. The 2 left over still need a car: 7 cars." />),
@@ -276,8 +357,78 @@ const c7: Deck[] = [
     s('double', 'Two bars for each class', 'TB 3A pp. 147–148', () => <ReadBarGraph graph={CHOIR} intro="Blue bars are boys, pink bars are girls." focus={[{ cat: 2, series: 0 }, { cat: 1, series: 1 }]} qs={[w('How many boys from 5C are in the choir?', 10, 7, 5), w('How many girls from 5B are in the choir?', 9, 6, 8), w('How many pupils from 5A are in the choir?', 14, 8, 2), w('Which classes have more girls than boys in the choir?', '5B and 5D', '5A and 5C', '5C only')]} />, ['Read the key: which colour is which?']),
     s('make', 'Draw the bars', 'TB 3A p. 148', () => <AskAbout tag="make a bar graph" scene="class" intro="Hours spent on activities at home in a week: reading 6, games 10, chores 4, music 8." visual={(_, done) => <BarGraph title="My week at home" cats={['reading', 'games', 'chores', 'music']} series={[{ name: 'hours', colour: '#b7e86a', values: done ? [6, 10, 4, 8] : [6, 0, 0, 0] }]} step={2} max={12} axis="Hours" catAxis="Activity" />} qs={[w('The scale goes up in 2s. Which line does the games bar reach?', 10, 5, 12), w('Which bar is the shortest?', 'chores', 'reading', 'music'), w('How many hours altogether?', 28, 26, 24)]} />),
   ]),
-  section(C7, 'around', 'How do pupils in 3B get to school?', { scene: 'rail', sprites: ['bus', 'car', 'tram'] }, [
-    s('transport', 'Getting to school', 'TB 3A p. 149', () => <ReadBarGraph graph={{ title: 'How pupils in 3B get to school', cats: ['walk', 'bus', 'MRT', 'car', 'cycle'], series: [{ name: 'pupils', colour: '#ffd23f', values: [8, 12, 6, 10, 2] }], step: 2, axis: 'Number of pupils', catAxis: 'Way' }} intro="Collect your class’s data too!" qs={[w('How do most pupils get to school?', 'bus', 'car', 'walk'), w('How many pupils are in 3B?', 38, 36, 12), w('How many more come by bus than by MRT?', 6, 18, 2)]} />, ['Collect data from your class, choose a scale, then draw the graph.']),
+  section(C7, 'around', 'Graphs start life as a tally sheet: how we travel, what the canteen sells, how hot the week was.', { scene: 'rail', sprites: ['bus', 'car', 'tram'] }, [
+    s('tally', 'Before the graph: the tally sheet', 'TB 3A p. 149', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="3B counted hands up, one way at a time. This is the sheet the monitor filled in."
+        visual={
+          <DataBoard
+            title="How we get to school"
+            sub="3B · counted on Monday morning"
+            head={['way', 'tally', 'pupils']}
+            rows={[
+              ['walk', '|||| |||', '8'],
+              ['bus', '|||| |||| ||', '12'],
+              ['MRT', '|||| |', '6'],
+              ['car', '|||| ||||', '10'],
+              ['cycle', '||', '2'],
+            ]}
+            foot="every fifth stroke goes across the other four"
+          />
+        }
+        qs={[
+          w('How many pupils walk?', 8, 7, 9),
+          w('Which way has the longest tally?', 'bus', 'car', 'walk'),
+          w('How many pupils are in 3B?', 38, 36, 12),
+          w('How many more come by bus than by MRT?', 6, 18, 2),
+          w('A scale of 2 is chosen for the graph. How many steps tall is the bus bar?', 6, 12, 3),
+        ]}
+      />
+    ), ['Tally marks are counted in fives, so the sheet is quick to total.']),
+    s('transport', 'The graph that comes out of it', 'TB 3A p. 149', () => (
+      <ReadBarGraph
+        graph={{ title: 'How pupils in 3B get to school', cats: ['walk', 'bus', 'MRT', 'car', 'cycle'], series: [{ name: 'pupils', colour: '#ffd23f', values: [8, 12, 6, 10, 2] }], step: 2, axis: 'Number of pupils', catAxis: 'Way' }}
+        intro="The same numbers, drawn."
+        qs={[
+          w('How do most pupils get to school?', 'bus', 'car', 'walk'),
+          w('How many pupils are in 3B?', 38, 36, 12),
+          w('How many more come by bus than by MRT?', 6, 18, 2),
+          w('Which two ways together make 18 pupils?', 'bus and MRT', 'walk and car', 'car and MRT'),
+          w('Is the graph easier to read than the tally sheet?', 'yes, the tallest bar jumps out', 'no, they are the same'),
+        ]}
+      />
+    ), ['Collect data from your own class, choose a scale, then draw the graph.']),
+    s('canteen', 'What the canteen sold', 'TB 3A p. 149', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The drinks stall counted what it sold in one week."
+        visual={
+          <div style={{ display: 'grid', gap: '0.7em', justifyItems: 'center' }}>
+            <Snap title="Drinks stall" kicker="week 7" caption="The stall keeps the count so it knows what to order." width={24}>
+              <div style={{ padding: '0.5em', background: '#fff' }}>
+                <DataBoard
+                  title="Cups sold"
+                  head={['drink', 'cups']}
+                  rows={[['barley', '85'], ['soya milk', '60'], ['lemon tea', '45'], ['bandung', '30']]}
+                  foot="220 cups in the week"
+                />
+              </div>
+            </Snap>
+            <BarGraph title="Cups sold in week 7" cats={['barley', 'soya', 'tea', 'bandung']} series={[{ name: 'cups', colour: '#5ec8ff', values: [85, 60, 45, 30] }]} step={10} axis="Cups sold" catAxis="Drink" />
+          </div>
+        }
+        qs={[
+          w('Which drink sold the most?', 'barley', 'soya milk', 'lemon tea'),
+          w('How many more cups of barley than bandung?', 55, 45, 65),
+          w('How many cups were sold altogether?', 220, 210, 230),
+          w('With a scale of 10, how tall is the soya milk bar?', '6 steps', '60 steps', '5 steps'),
+          w('The stall wants to drop its worst seller. Which is it?', 'bandung', 'lemon tea', 'soya milk'),
+        ]}
+      />
+    )),
   ]),
   section(C7, 'think', 'Which scale makes the graph easy to read?', { scene: 'class', sprites: ['star'] }, [
     s('scale', 'Choose a scale', 'TB 3A pp. 150–151', () => <ClaimVote prompt={<>Books borrowed each month from our library go up to <b>48</b>. Which scale should we use?</>} visual={eq('0 – 48')} claims={[{ who: 'pip', text: 'Steps of 1: 48 lines!', right: false }, { who: 'jessie', text: 'Steps of 4 or 5: about 10 to 12 lines.', right: true }, { who: 'bolt', text: 'Steps of 50: just one line.', right: false }]} why="Too many lines are hard to read; too few hide the differences. Pick a step that gives about 10 lines." />),

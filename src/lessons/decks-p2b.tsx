@@ -6,9 +6,10 @@ import { Story, Teach } from './scenes'
 import { Quiz } from './comparing'
 import { chapter, letsTry, s, section, tool } from './decks-tb'
 import { ClaimVote } from './shapes'
-import { AskAbout, CashRow, CountMoney, Frac, GroupsView, Shop, type AskQ } from './b1b'
+import { AskAbout, CashRow, ClockFace, CountMoney, Frac, GroupsView, Shop, type AskQ } from './b1b'
 import { BarModel, BarProblem, FracAsk, FracCompare, FracShape, ShadeIt, TableQuiz, TimesTable, oneStep } from './p2'
 import { tableSections, tableTries, type TableTheme } from './decks-p2a2'
+import { DataBoard, InfoSign, Receipt, RecipeCard, ShelfLabel, ShelfRow, Snap } from './around'
 
 /**
  * Primary Mathematics Textbook 2B, chapters 8 to 11: Addition and
@@ -107,8 +108,87 @@ const c8: Deck[] = [
     s('girls', 'Find the part first', 'TB 2B p. 10', () => <BarProblem text="There are 630 children in the hall. 215 are boys and the rest are girls. How many more girls than boys are there?" model={<BarModel rows={[{ parts: [{ v: 215, label: 'boys' }, { v: '?', w: 415, label: 'girls', tone: 1 }] }]} total={{ v: 630 }} />} qs={[q('Step 1: How many girls are there?', ['415', '845', '215'], '415'), q('Step 2: How many more girls than boys?', ['200', '630', '415'], '200')]} />),
     s('tins', 'Two classes against one', 'TB 2B p. 11', () => <BarProblem text="For a recycling drive, Class A collected 102 tins, Class B collected 123 tins and Class C collected 300 tins. How many more tins did Class C collect than Classes A and B together?" model={<BarModel rows={[{ name: 'A and B', parts: [{ v: 102, label: 'A' }, { v: 123, label: 'B', tone: 1 }] }, { name: 'C', parts: [{ v: 300, tone: 2 }] }]} />} qs={[q('Step 1: How many did A and B collect?', ['225', '423', '21'], '225'), q('Step 2: How many more did C collect?', ['75', '525', '177'], '75')]} />),
   ]),
-  section(C8, 'around', 'Do we have enough money? Plan a shopping trip.', { scene: 'market', sprites: ['lantern', 'kite', 'drum'] }, [
+  section(C8, 'around', 'Planning what you can afford: a shop, a price list, a receipt and a savings card.', { scene: 'market', sprites: ['lantern', 'kite', 'drum'] }, [
     s('budget', 'Enough money?', 'TB 2B p. 12', () => <Shop items={[{ name: 'lantern', sprite: 'lantern', price: 4500 }, { name: 'kite', sprite: 'kite', price: 3800 }, { name: 'drum', sprite: 'drum', price: 5200 }]} intro="We have $90 to spend." qs={[q('The lantern and the kite cost …', ['$83', '$73', '$97'], '$83'), q('Can we buy the lantern and the drum?', ['yes', 'no, $97 is more than $90'], 'no, $97 is more than $90'), q('Change from $90 for the lantern and the kite?', ['$7', '$17', '$83'], '$7')]} />),
+    s('list', 'The stall price list', 'TB 2B p. 12', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The festival stall pins up its prices."
+        visual={
+          <DataBoard
+            title="Festival stall"
+            sub="hand-made things"
+            head={['thing', 'price']}
+            rows={[['paper lantern', '$45'], ['kite', '$38'], ['drum', '$52'], ['wooden top', '$16']]}
+            foot="cash only · no change over $50"
+          />
+        }
+        qs={[
+          q('Which is the most expensive?', ['drum', 'lantern', 'kite'], 'drum'),
+          q('A kite and a wooden top cost …', ['$54', '$44', '$64'], '$54'),
+          q('How much more is the drum than the kite?', ['$14', '$24', '$10'], '$14'),
+          q('With $90, can you buy a drum and a kite?', ['yes, with $0 left', 'no, it is $90 exactly', 'no, too dear'], 'yes, with $0 left'),
+          q('Two wooden tops cost …', ['$32', '$16', '$36'], '$32'),
+        ]}
+      />
+    )),
+    s('receipt', 'What the receipt says', 'TB 2B p. 12', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="This is the slip the stall gave us. Check it."
+        visual={
+          <Receipt
+            shop="FESTIVAL STALL 7"
+            addr="Rise Park · Saturday"
+            lines={[
+              { qty: 1, item: 'Paper lantern', amount: '$45' },
+              { qty: 1, item: 'Kite', amount: '$38' },
+              { qty: 2, item: 'Wooden top', each: '$16', amount: '$32' },
+            ]}
+            total="$115"
+            paid="$120"
+            change="$5"
+            note="thank you · happy festival"
+          />
+        }
+        qs={[
+          q('How much did the two wooden tops cost?', ['$32', '$16', '$30'], '$32'),
+          q('Add the lines. Is the total right?', ['yes, $115', 'no, it is $105', 'no, it is $125'], 'yes, $115'),
+          q('Is the change right?', ['yes, $5', 'no, it is $15', 'no, it is $4'], 'yes, $5'),
+          q('Without the kite, what would the total have been?', ['$77', '$87', '$67'], '$77'),
+        ]}
+      />
+    )),
+    s('savings', 'The savings card', 'TB 2B p. 12', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="Mei Ling saves a little every week and stamps her card."
+        visual={
+          <InfoSign
+            title="My savings card"
+            sub="towards a $90 bicycle"
+            tone="brown"
+            rows={[
+              { label: 'week 1', value: '$18' },
+              { label: 'week 2', value: '$25' },
+              { label: 'week 3', value: '$14' },
+              { label: 'saved so far', value: '$57' },
+            ]}
+            note="target $90"
+          />
+        }
+        qs={[
+          q('How much has she saved in weeks 1 and 2?', ['$43', '$33', '$53'], '$43'),
+          q('Is the “saved so far” line right?', ['yes, $57', 'no, it is $47', 'no, it is $67'], 'yes, $57'),
+          q('How much more does she need?', ['$33', '$43', '$23'], '$33'),
+          q('If she saves $20 in week 4, how much will she have?', ['$77', '$67', '$87'], '$77'),
+          q('Saving $20 a week, in which week does she reach $90?', ['week 6', 'week 5', 'week 7'], 'week 6'),
+        ]}
+      />
+    ), ['Week 5 reaches $77 and week 6 reaches $97, so she can buy it in week 6.']),
   ]),
   section(C8, 'think', 'Does the order matter? Work backwards to the start.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('order', 'Does the order matter?', 'TB 2B p. 13', () => (
@@ -198,6 +278,58 @@ const c9: Deck[] = [
         ]}
       />
     )),
+    s('packs', 'Threes and fours on the shelf', 'TB 2B p. 29', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Shops pack things in threes and fours too."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="multipacks" caption="Read the pack size, then count up in threes or fours." width={26}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Yoghurt drink" size="pack of 3" price="$2.40" unit="$0.80 each" />
+                <ShelfLabel item="Bread rolls" size="pack of 4" price="$2.00" unit="$0.50 each" />
+                <ShelfLabel item="Tissue boxes" size="pack of 3" price="$3.60" unit="$1.20 each" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          q('How many yoghurt drinks are in 5 packs?', [15, 8, 12], 15),
+          q('How many bread rolls are in 7 packs?', [28, 24, 11], 28),
+          q('How many tissue boxes are in 6 packs?', [18, 9, 24], 18),
+          q('You need 20 bread rolls. How many packs?', [5, 4, 6], 5),
+          q('How much do 3 packs of yoghurt drink cost?', ['$7.20', '$4.80', '$2.40'], '$7.20'),
+        ]}
+      />
+    )),
+    s('tables', 'Tables at the food centre', 'TB 2B p. 29', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The food centre counts its seats by the table."
+        visual={
+          <DataBoard
+            title="Rise Food Centre"
+            sub="tables and stools"
+            head={['area', 'tables', 'stools at each', 'stools']}
+            rows={[
+              ['by the drinks stall', '8', '4', '32'],
+              ['by the fruit stall', '7', '3', '21'],
+              ['outside', '9', '4', '?'],
+            ]}
+            foot="all the stools have 4 legs"
+          />
+        }
+        qs={[
+          q('How many stools are outside?', [36, 32, 13], 36),
+          q('How many stools are there altogether?', [89, 79, 99], 89),
+          q('How many stools are by the fruit stall?', [21, 10, 28], 21),
+          q('A stool has 4 legs. How many legs do the 9 outside tables’ stools have?', [144, 36, 40], 144),
+          q('Which area seats the most people?', ['outside', 'by the drinks stall', 'by the fruit stall'], 'outside'),
+        ]}
+      />
+    ), ['The last column is the times table doing a day job: tables × stools.']),
   ]),
   section(C9, 'think', 'Pack 12 pretzels in equal tins: how many ways? Add some to pack in fours.', { scene: 'kitchen', sprites: ['pretzel', 'pretzel'] }, [
     s('ways', 'Many ways to pack', 'TB 2B p. 30', () => <AskAbout tag="thinking aloud" scene="kitchen" intro="Pack 12 pretzels into tins with the same number in each tin." visual={<SpriteRow name="pretzel" n={12} size={1.8} wrap />} qs={[q('Which is one way?', ['3 tins of 4', '5 tins of 3', '4 tins of 4'], '3 tins of 4'), q('Which is another way?', ['6 tins of 2', '5 tins of 2', '7 tins of 2'], '6 tins of 2'), q('Can we use 5 tins?', ['yes', 'no'], 'no')]} />, ['1 × 12, 2 × 6, 3 × 4, 4 × 3, 6 × 2, 12 × 1.']),
@@ -284,8 +416,64 @@ const c10: Deck[] = [
     s('divide', 'Every week', 'TB 2B p. 46', () => <AskAbout tag="word problem" scene="class" intro="Leo saved $80 in 10 weeks. He saved the same amount each week." visual={<CashRow cs={[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]} size={0.6} />} qs={[q('How much did he save each week?', ['$8', '$70', '$90'], '$8')]} />, ['$80 ÷ 10 = $8.']),
     s('share', 'Share it', 'TB 2B p. 47', () => <AskAbout tag="word problem" scene="class" intro="4 friends share $20 equally." visual={<CashRow cs={[500, 500, 500, 500]} size={0.7} />} qs={[q('How much does each friend get?', ['$5', '$16', '$24'], '$5')]} />, ['$20 ÷ 4 = $5.']),
   ]),
-  section(C10, 'around', 'Shopping at the snack bar: what does it cost?', { scene: 'market', sprites: ['pretzel', 'popsicle'] }, [
+  section(C10, 'around', 'Dollars and cents on a menu board, a receipt and a canteen card.', { scene: 'market', sprites: ['pretzel', 'popsicle'] }, [
     s('menu', 'The snack bar menu', 'TB 2B p. 48', () => <Shop items={[{ name: 'pretzel', sprite: 'pretzel', price: 250 }, { name: 'popsicle', sprite: 'popsicle', price: 180 }, { name: 'dumplings', sprite: 'dumpling', price: 420 }, { name: 'jelly', sprite: 'jelly', price: 150 }]} intro="Snack bar prices." qs={[q('Which is the cheapest?', ['pretzel', 'popsicle', 'jelly'], 'jelly'), q('A pretzel and a jelly cost …', ['$4.00', '$3.50', '$2.65'], '$4.00'), q('Change from $5 for the dumplings?', ['80¢', '$1.80', '20¢'], '80¢')]} />),
+    s('board', 'The board above the counter', 'TB 2B p. 48', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="The same prices, written the way the shop writes them."
+        visual={
+          <DataBoard
+            title="Rise Snack Bar"
+            sub="prices in dollars and cents"
+            head={['snack', 'price', 'in cents']}
+            rows={[
+              ['Pretzel', '$2.50', '250¢'],
+              ['Popsicle', '$1.80', '180¢'],
+              ['Dumplings (4)', '$4.20', '420¢'],
+              ['Jelly cup', '$1.50', '150¢'],
+            ]}
+            foot="exact change is appreciated"
+          />
+        }
+        qs={[
+          q('$2.50 is how many cents?', [250, 25, 2500], 250),
+          q('A popsicle and a jelly cup cost …', ['$3.30', '$3.20', '$2.30'], '$3.30'),
+          q('How much more are the dumplings than the pretzel?', ['$1.70', '$1.80', '$2.70'], '$1.70'),
+          q('Two popsicles cost …', ['$3.60', '$2.60', '$3.80'], '$3.60'),
+          q('Change from $10 for dumplings and a pretzel?', ['$3.30', '$4.30', '$2.30'], '$3.30'),
+        ]}
+      />
+    )),
+    s('receipt', 'Check the snack bar receipt', 'TB 2B p. 48', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Four friends bought snacks together."
+        visual={
+          <Receipt
+            shop="RISE SNACK BAR"
+            addr="Rise Park · 3.15 pm"
+            lines={[
+              { qty: 2, item: 'Popsicle', each: '$1.80', amount: '$3.60' },
+              { qty: 1, item: 'Pretzel', amount: '$2.50' },
+              { qty: 1, item: 'Jelly cup', amount: '$1.50' },
+            ]}
+            total="$7.60"
+            paid="$10.00"
+            change="$2.40"
+            note="come back soon"
+          />
+        }
+        qs={[
+          q('How much were the two popsicles?', ['$3.60', '$1.80', '$3.80'], '$3.60'),
+          q('Is the total right?', ['yes, $7.60', 'no, it is $7.50', 'no, it is $8.60'], 'yes, $7.60'),
+          q('Is the change right?', ['yes, $2.40', 'no, it is $3.40', 'no, it is $2.50'], 'yes, $2.40'),
+          q('If they split the bill four ways, how much each?', ['$1.90', '$2.00', '$1.80'], '$1.90'),
+        ]}
+      />
+    ), ['$7.60 ÷ 4 = $1.90. Splitting a bill is where dividing money starts.']),
   ]),
   section(C10, 'think', 'The same number of each note; five coins that make $1.80.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('notes', 'Same number of each note', 'TB 2B p. 48', () => (
@@ -418,6 +606,66 @@ const c11: Deck[] = [
         ]}
       />
     )),
+    s('recipe', 'Fractions on a recipe card', 'TB 2B p. 65', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="kitchen"
+        intro="Every amount on this card is a fraction of a cup."
+        visual={
+          <RecipeCard
+            title="Kueh lapis"
+            serves="makes 12 slices"
+            items={[
+              { amount: <>1/2 cup</>, what: 'rice flour' },
+              { amount: <>1/4 cup</>, what: 'sugar' },
+              { amount: <>1/2 cup</>, what: 'coconut milk' },
+              { amount: <>1/4 cup</>, what: 'water' },
+            ]}
+            steps={['Mix the flour and the sugar.', 'Pour in the coconut milk and water.', 'Steam one thin layer at a time.']}
+          />
+        }
+        qs={[
+          q('Which two amounts are the same?', ['flour and coconut milk', 'sugar and flour', 'water and flour'], 'flour and coconut milk'),
+          q('Which amount is the smallest?', ['1/4 cup', '1/2 cup', 'they are the same'], '1/4 cup'),
+          q('Is 1/2 a cup more or less than 1/4 of a cup?', ['more', 'less'], 'more'),
+          q('Two 1/4 cups of water fill …', ['1/2 a cup', '1/4 of a cup', '2 cups'], '1/2 a cup'),
+          q('The kueh is cut into 12 slices. You eat 6. What fraction is that?', ['1/2', '1/4', '1/3'], '1/2'),
+        ]}
+      />
+    )),
+    s('clock', 'Fractions on the clock and the pizza box', 'TB 2B p. 65', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="kitchen"
+        intro="The same fractions, in two very different places."
+        visual={
+          <div style={{ display: 'flex', gap: '1.4em', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <Snap title="half past five" width={13}>
+              <div style={{ display: 'grid', placeItems: 'center', padding: '0.5em', background: '#fff' }}>
+                <ClockFace h={5} m={30} size={8} />
+              </div>
+            </Snap>
+            <Snap title="one pizza, cut in four" width={13}>
+              <div style={{ display: 'grid', placeItems: 'center', padding: '0.5em', background: '#fff' }}>
+                <FracShape n={4} shaded={1} size={7} colour="#f0a24a" />
+              </div>
+            </Snap>
+            <Snap title="one kueh, cut in eight" width={13}>
+              <div style={{ display: 'grid', placeItems: 'center', padding: '0.5em', background: '#fff' }}>
+                <FracShape n={8} shaded={3} kind="rect" size={7} colour="#8cd36a" />
+              </div>
+            </Snap>
+          </div>
+        }
+        qs={[
+          q('Half past five is how much of an hour after five?', ['half', 'a quarter', 'a whole'], 'half'),
+          q('The pizza is cut into 4 equal parts. One part is …', ['a quarter', 'a half', 'a third'], 'a quarter'),
+          q('Three of the eight kueh pieces are taken. What fraction is that?', ['3/8', '3/5', '1/3'], '3/8'),
+          q('Which is bigger: 1/4 of the pizza or 1/8 of the kueh tray?', ['1/4 of the pizza', '1/8 of the kueh tray'], '1/4 of the pizza'),
+          q('How many quarter-hours are there in one hour?', [4, 2, 60], 4),
+        ]}
+      />
+    ), ['The more equal parts a whole is cut into, the smaller each part is.']),
   ]),
   section(C11, 'think', 'Did Theo add correctly? Explain your thinking.', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('add', 'Did Theo add correctly?', 'TB 2B p. 65', () => (

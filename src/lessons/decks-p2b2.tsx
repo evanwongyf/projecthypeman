@@ -6,6 +6,7 @@ import { chapter, letsTry, s, section, tool } from './decks-tb'
 import { ClaimVote, ShapeSvg } from './shapes'
 import { AskAbout, type AskQ } from './b1b'
 import { BarModel, BarProblem, Container, MeasureJug, MugRow, PatternNext, ScaledGraph, Solid, SolidAsk, TallyChart, TallyCount, oneStep, type PItem, type SolidKind } from './p2'
+import { Bottles, DataBoard, InfoSign, ShelfLabel, ShelfRow, Snap, STREET_ART } from './around'
 
 /**
  * Primary Mathematics Textbook 2B, chapters 12 to 14: Volume, Picture Graphs
@@ -141,6 +142,61 @@ const c12: Deck[] = [
         ]}
       />
     )),
+    s('bottles', 'What the label says', 'TB 2B p. 84', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="kitchen"
+        intro="Every drink in the fridge says how much it holds."
+        visual={
+          <Snap title="the fridge door" caption="Small drinks are in millilitres; big ones are in litres." width={26}>
+            <div style={{ padding: '0.8em', background: '#fff' }}>
+              <Bottles
+                items={[
+                  { label: 'water', ml: 1500, of: 1500, tone: '#9fd4f0' },
+                  { label: 'soya milk', ml: 1000, of: 1000, shape: 'carton', tone: '#f3ead3' },
+                  { label: 'barley', ml: 500, of: 500, tone: '#f0c35a' },
+                  { label: 'canned drink', ml: 330, of: 330, shape: 'can', tone: '#e8423f' },
+                ]}
+              />
+            </div>
+          </Snap>
+        }
+        qs={[
+          q('Which drink holds the most?', ['the water', 'the soya milk', 'the barley'], 'the water'),
+          q('1 litre is how many millilitres?', [1000, 100, 10], 1000),
+          q('Two 500 ml bottles of barley make …', ['1 litre', 'half a litre', '2 litres'], '1 litre'),
+          q('How much more does the water bottle hold than the soya milk?', ['500 ml', '1 litre', '250 ml'], '500 ml'),
+          q('Which one would you measure in millilitres, not litres?', ['the canned drink', 'the water', 'the soya milk'], 'the canned drink'),
+        ]}
+      />
+    )),
+    s('pool', 'Big volumes: the pool and the tank', 'TB 2B p. 84', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="Some containers hold far more than a bottle."
+        visual={
+          <InfoSign
+            title="Rise Swimming Complex"
+            sub="how much water we use"
+            tone="blue"
+            rows={[
+              { label: 'learners’ pool', value: '90 000 ℓ' },
+              { label: 'main pool', value: '600 000 ℓ' },
+              { label: 'a bath at home', value: '80 ℓ' },
+              { label: 'a short shower', value: '35 ℓ' },
+            ]}
+            note="please shower before you swim"
+          />
+        }
+        qs={[
+          q('Which holds the most water?', ['the main pool', 'the learners’ pool', 'a bath'], 'the main pool'),
+          q('How much less water does a shower use than a bath?', ['45 ℓ', '35 ℓ', '115 ℓ'], '45 ℓ'),
+          q('Two baths use how much water?', ['160 ℓ', '80 ℓ', '140 ℓ'], '160 ℓ'),
+          q('Which would you measure in litres rather than millilitres?', ['a bath', 'a spoonful', 'a cup of tea'], 'a bath'),
+        ]}
+      />
+    ), ['Point out that taking a shower instead of a bath saves 45 litres: the maths has a reason.']),
   ]),
   section(C12, 'think', 'Can you measure 4 litres with only a 3 ℓ and a 5 ℓ container?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('beakers', 'Fill and pour', 'TB 2B p. 85', () => <AskAbout tag="thinking aloud" scene="kitchen" intro="Owen has a 5 ℓ tub and a 2 ℓ flask. He wants exactly 3 ℓ of water." visual={row(<><MeasureJug litres={5} max={5} label="5 ℓ tub" /><MeasureJug litres={2} max={5} label="2 ℓ flask" /></>)} qs={[q('Fill the tub, then pour from it into the flask until the flask is full. What is left in the tub?', ['3 ℓ', '2 ℓ', '7 ℓ'], '3 ℓ')]} />, ['5 ℓ − 2 ℓ = 3 ℓ.']),
@@ -256,8 +312,45 @@ const c13: Deck[] = [
     s('read', 'Read the tally chart', 'TB 2B p. 97', () => <AskAbout tag="tally chart" scene="park" visual={<TallyChart title="Rides at the fun fair" rows={[{ label: 'carousel', n: 14 }, { label: 'go-kart', n: 9 }, { label: 'swing', n: 17 }]} />} qs={[q('How many children went on the go-kart?', [9, 14, 17], 9), q('Which ride was the most popular?', ['carousel', 'go-kart', 'swing'], 'swing'), q('How many more on the carousel than the go-kart?', [5, 23, 3], 5)]} />),
     s('tograph', 'From tally chart to picture graph', 'TB 2B p. 97', () => <AskAbout tag="tally chart" scene="park" intro="Each picture stands for 2 children." visual={row(<><TallyChart title="Snacks we like" rows={[{ label: 'pretzel', n: 8, sprite: 'pretzel' }, { label: 'popsicle', n: 6, sprite: 'popsicle' }]} /><ScaledGraph title="Snacks we like" icon="smiley" per={2} rows={[{ label: 'pretzel', n: 8 }, { label: 'popsicle', n: 6 }]} unit="children" /></>)} qs={[q('How many pictures for pretzel?', [4, 8, 2], 4), q('How many pictures for popsicle?', [3, 6, 12], 3)]} />),
   ]),
-  section(C13, 'around', 'Picture graphs around us: at the library, the canteen, the bus stop.', { scene: 'class', sprites: ['tram'] }, [
-    s('around', 'How do we get to school?', 'TB 2B p. 98', () => <AskAbout tag="mathematics around us" scene="class" visual={<ScaledGraph title="How we get to school" icon="smiley" per={5} rows={[{ label: 'walk', n: 15 }, { label: 'bus', n: 25 }, { label: 'car', n: 20 }, { label: 'train', n: 10 }]} unit="children" />} qs={[q('How many children take the bus?', [5, 25, 20], 25), q('Which way is the least used?', ['walk', 'car', 'train'], 'train'), q('How many children were asked altogether?', [70, 14, 60], 70)]} />),
+  section(C13, 'around', 'From a tally sheet to a picture graph: how we travel, what the library lends, what the canteen sells.', { scene: 'class', sprites: ['tram'] }, [
+    s('tally', 'The sheet it starts on', 'TB 2B p. 98', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="Before the graph there is always a count. Four classes were asked."
+        visual={
+          <DataBoard
+            title="How we get to school"
+            sub="70 children, four classes"
+            head={['way', 'children', 'pictures at 5 each']}
+            rows={[['walk', '15', '3'], ['bus', '25', '5'], ['car', '20', '4'], ['train', '10', '2']]}
+            foot="each picture on the graph stands for 5 children"
+          />
+        }
+        qs={[
+          q('How many pictures will the bus row need?', [5, 25, 4], 5),
+          q('How many children does one picture stand for?', [5, 1, 10], 5),
+          q('How many children were asked altogether?', [70, 14, 60], 70),
+          q('If 30 children came by bus, how many pictures?', [6, 5, 30], 6),
+        ]}
+      />
+    )),
+    s('around', 'The picture graph', 'TB 2B p. 98', () => <AskAbout tag="mathematics around us" scene="class" visual={<ScaledGraph title="How we get to school" icon="smiley" per={5} rows={[{ label: 'walk', n: 15 }, { label: 'bus', n: 25 }, { label: 'car', n: 20 }, { label: 'train', n: 10 }]} unit="children" />} qs={[q('How many children take the bus?', [5, 25, 20], 25), q('Which way is the least used?', ['walk', 'car', 'train'], 'train'), q('How many children were asked altogether?', [70, 14, 60], 70), q('How many more come by bus than by train?', [15, 10, 20], 15)]} />),
+    s('library', 'What the library lent out', 'TB 2B p. 98', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The library counts the books it lends in a week."
+        visual={<ScaledGraph title="Books borrowed in week 7" icon="book" per={10} rows={[{ label: 'stories', n: 60 }, { label: 'facts', n: 40 }, { label: 'comics', n: 80 }, { label: 'poems', n: 20 }]} unit="books" />}
+        qs={[
+          q('How many comics were borrowed?', [80, 8, 60], 80),
+          q('How many books does one picture stand for?', [10, 1, 5], 10),
+          q('Which kind was borrowed least?', ['poems', 'facts', 'stories'], 'poems'),
+          q('How many more comics than facts?', [40, 30, 50], 40),
+          q('How many books were borrowed altogether?', [200, 180, 220], 200),
+        ]}
+      />
+    ), ['A bigger “per picture” number makes the graph shorter. Ask which scale is easier to read.']),
   ]),
   section(C13, 'think', 'Did Felix read the graph correctly?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('key', 'Check the key', 'TB 2B p. 99', () => (
@@ -410,6 +503,52 @@ const c14: Deck[] = [
         ]}
       />
     )),
+    s('street', 'Shapes in the street', 'TB 2B p. 119', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="park"
+        intro="A street corner is full of 3-D shapes once you look for them."
+        visual={
+          <Snap title="Mango Road at Fig Street" caption="Shophouses, a traffic-light box, a lamp post, windows and a ladder." width={32}>
+            <svg viewBox="0 0 160 100" style={{ width: '100%', display: 'block' }}>
+              {STREET_ART}
+            </svg>
+          </Snap>
+        }
+        qs={[
+          q('The traffic-light box is shaped like a …', ['cuboid', 'cylinder', 'sphere'], 'cuboid'),
+          q('The lamp post is shaped like a …', ['cylinder', 'cuboid', 'cone'], 'cylinder'),
+          q('How many faces does a cuboid have?', [6, 4, 8], 6),
+          q('Which shape rolls: the post or the box?', ['the post', 'the box'], 'the post'),
+          q('A window is a flat rectangle. Is a rectangle 2-D or 3-D?', ['2-D', '3-D'], '2-D'),
+        ]}
+      />
+    )),
+    s('shop', 'Shapes on the shop shelf', 'TB 2B p. 119', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Packaging is where cuboids, cylinders and cones really live."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="the packaging aisle" caption="Which shape is each package?" width={26}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Biscuit tin" size="round tin, 400 g" price="$4.80" unit="a cylinder" />
+                <ShelfLabel item="Cereal box" size="box, 500 g" price="$5.20" unit="a cuboid" />
+                <ShelfLabel item="Ice cream cone" size="pack of 6" price="$3.60" unit="a cone" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          q('The biscuit tin is a …', ['cylinder', 'cuboid', 'cone'], 'cylinder'),
+          q('The cereal box is a …', ['cuboid', 'cylinder', 'sphere'], 'cuboid'),
+          q('Which of the three can be stacked most easily?', ['the cereal box', 'the ice cream cone', 'none of them'], 'the cereal box'),
+          q('How many flat faces does the biscuit tin have?', [2, 1, 6], 2),
+          q('Which shape has a point at one end?', ['the cone', 'the cylinder', 'the cuboid'], 'the cone'),
+        ]}
+      />
+    ), ['Bring in real packaging and sort it into cuboids, cylinders, cones and spheres.']),
   ]),
   section(C14, 'think', 'Which shape does not belong? Can a cone stack?', { scene: 'class', sprites: ['jessie', 'ravi'] }, [
     s('odd', 'Which does not belong?', 'TB 2B p. 120', () => (

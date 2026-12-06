@@ -1,0 +1,168 @@
+/* ===========================================================================
+   Mathematics Around Us: realistic artefacts.
+   Street maps, floor plans, notice boards, till receipts, shelf labels,
+   departure boards, scoreboards, recipe cards, signposts and data boards —
+   the things the maths actually lives on, drawn to look like the real thing.
+   =========================================================================== */
+
+/* --- the frame every artefact sits in: a photo or a printed sheet --------- */
+.lx-snap { display: grid; justify-items: stretch; gap: 0; margin: 0; background: #fff; border: 0.18em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink), 0 0.9em 1.6em rgb(0 0 0 / 0.22); }
+.lx-snap-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.8em; padding: 0.3em 0.6em; background: var(--lx-ink); color: #fff; font-size: 0.72em; font-weight: 800; letter-spacing: 0.02em; }
+.lx-snap-bar b { font-family: var(--lx-display); font-size: 1.05em; font-weight: 400; }
+.lx-snap-bar span { opacity: 0.72; font-weight: 700; }
+.lx-snap-body { padding: 0.4em; background: #f2eee3; }
+.lx-snap-body > svg { display: block; width: 100%; height: auto; }
+.lx-snap-cap { padding: 0.3em 0.6em 0.4em; background: #fff; border-top: 0.12em dashed #c6ccda; font-size: 0.74em; color: #3a4466; text-align: center; }
+.lx-snap.is-plain { background: transparent; border: 0; box-shadow: none; }
+.lx-snap.is-plain .lx-snap-body { padding: 0; background: transparent; }
+
+/* --- street map and floor plan -------------------------------------------- */
+.lx-map { display: block; width: 100%; height: auto; background: #f4efe2; }
+.lx-map text { font-family: var(--lx-body); paint-order: stroke; stroke: #fffdf7; stroke-width: 0.55; stroke-linejoin: round; }
+.lx-map .lx-map-road-name { font-size: 2.1px; font-weight: 800; fill: #4a5470; letter-spacing: 0.02em; }
+.lx-map .lx-map-area-name { font-size: 2.2px; font-weight: 800; fill: #5c6a46; }
+.lx-map .lx-map-pin-name { font-size: 2.2px; font-weight: 800; fill: var(--lx-ink); }
+.lx-map .lx-map-hit { cursor: pointer; }
+.lx-map .lx-map-hit:hover { stroke: rgb(232 66 63 / 0.3); }
+.lx-maplegend { display: flex; flex-wrap: wrap; gap: 0.2em 1em; padding: 0.35em 0.6em; background: #fff; border-top: 0.12em solid var(--lx-ink); font-size: 0.72em; font-weight: 700; }
+.lx-maplegend i { display: inline-block; width: 1.6em; height: 0.42em; margin-right: 0.35em; vertical-align: 0.1em; border: 0.09em solid var(--lx-ink); }
+.lx-maplegend i.is-dash { border-style: dashed; }
+
+/* --- pick-two-roads hunt -------------------------------------------------- */
+.lx-pairhunt { display: grid; gap: 0.6em; justify-items: center; }
+.lx-pairhunt-row { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; justify-content: center; }
+.lx-pick { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.15em 0.6em; background: #fff; border: 0.16em solid var(--lx-ink); box-shadow: 0 0.14em 0 var(--lx-ink); font-weight: 800; font-size: 0.86em; }
+.lx-pick i { width: 1.1em; height: 0.34em; border: 0.08em solid var(--lx-ink); }
+.lx-pick.is-empty { color: #8b93a6; border-style: dashed; box-shadow: none; }
+.lx-pairhunt-verdict { padding: 0.2em 0.8em; border: 0.16em solid var(--lx-ink); font-family: var(--lx-display); font-size: 1.2em; }
+.lx-pairhunt-verdict.is-parallel { background: #cfe8ff; }
+.lx-pairhunt-verdict.is-perpendicular { background: #cdf0cf; }
+.lx-pairhunt-verdict.is-neither { background: #ffd9d6; }
+.lx-pairhunt-found { display: grid; gap: 0.2em; font-size: 0.78em; font-weight: 700; }
+.lx-pairhunt-found li { list-style: none; }
+.lx-pairhunt-found li.is-on::before { content: '✓ '; color: #1f8a3a; }
+.lx-pairhunt-found li:not(.is-on)::before { content: '· '; color: #8b93a6; }
+
+/* --- notice board / info sign --------------------------------------------- */
+.lx-sign { position: relative; display: grid; width: min(30em, 88vw); background: #fff; border: 0.22em solid var(--lx-ink); box-shadow: 0 0.35em 0 var(--lx-ink); }
+.lx-sign-head { display: grid; gap: 0.1em; padding: 0.45em 0.7em; background: #1c6b4a; color: #fff; text-align: center; }
+.lx-sign-head b { font-family: var(--lx-display); font-size: 1.15em; font-weight: 400; letter-spacing: 0.02em; }
+.lx-sign-head small { font-size: 0.74em; opacity: 0.88; }
+.lx-sign.is-blue .lx-sign-head { background: #1f4f8f; }
+.lx-sign.is-red .lx-sign-head { background: #a3302c; }
+.lx-sign.is-brown .lx-sign-head { background: #6b4a24; }
+.lx-sign-rows { display: grid; }
+.lx-sign-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8em; padding: 0.3em 0.7em; border-bottom: 0.1em dotted #b9c0d0; font-size: 0.92em; }
+.lx-sign-row:last-child { border-bottom: 0; }
+.lx-sign-row span { font-weight: 700; color: #3a4466; }
+.lx-sign-row b { font-family: var(--lx-display); font-size: 1.2em; font-weight: 400; }
+.lx-sign-note { padding: 0.35em 0.7em; background: #fff7d9; border-top: 0.14em solid var(--lx-ink); font-size: 0.78em; font-weight: 700; }
+.lx-sign-bolt { position: absolute; width: 0.5em; height: 0.5em; border-radius: 50%; background: #9aa3b5; border: 0.1em solid var(--lx-ink); }
+.lx-sign-posts { display: flex; justify-content: space-around; width: min(30em, 88vw); }
+.lx-sign-posts i { width: 0.7em; height: 1.6em; background: #9aa3b5; border: 0.16em solid var(--lx-ink); border-top: 0; }
+
+/* --- till receipt --------------------------------------------------------- */
+.lx-receipt { width: min(22em, 80vw); padding: 0.8em 0.9em 0; background: #fffdf5; border: 0.14em solid #d8d2c0; box-shadow: 0 0.3em 0.9em rgb(0 0 0 / 0.2); font-family: var(--lx-display); font-size: 0.78em; line-height: 1.5; }
+.lx-receipt h4 { margin: 0; font-size: 1.25em; font-weight: 400; text-align: center; letter-spacing: 0.04em; }
+.lx-receipt .lx-r-addr { margin: 0.1em 0 0.5em; font-family: var(--lx-body); font-size: 0.9em; text-align: center; color: #6b7285; }
+.lx-receipt hr { border: 0; border-top: 0.14em dashed #b7b0a0; margin: 0.4em 0; }
+.lx-r-line { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 0.3em; }
+.lx-r-line small { grid-column: 2; font-family: var(--lx-body); font-size: 0.86em; color: #6b7285; }
+.lx-r-tot { display: grid; grid-template-columns: 1fr auto; gap: 0.3em; }
+.lx-r-tot.is-big { font-size: 1.2em; }
+.lx-r-tot.is-big span:last-child { background: var(--lx-yellow); padding: 0 0.2em; }
+.lx-r-zig { display: block; width: 100%; height: 0.7em; margin-top: 0.4em; }
+
+/* --- supermarket shelf label --------------------------------------------- */
+.lx-shelf { display: flex; flex-wrap: wrap; gap: 0.7em; justify-content: center; align-items: stretch; }
+.lx-label { display: grid; width: 11em; background: #fff; border: 0.16em solid var(--lx-ink); box-shadow: 0 0.2em 0 var(--lx-ink); overflow: hidden; }
+.lx-label-top { padding: 0.25em 0.4em; background: #ffe24a; border-bottom: 0.14em solid var(--lx-ink); font-weight: 800; font-size: 0.82em; line-height: 1.15; }
+.lx-label-top small { display: block; font-weight: 700; color: #4a5470; font-size: 0.86em; }
+.lx-label-price { display: flex; align-items: baseline; justify-content: center; gap: 0.1em; padding: 0.1em 0.3em; font-family: var(--lx-display); }
+.lx-label-price i { font-style: normal; font-size: 0.8em; }
+.lx-label-price b { font-size: 2em; font-weight: 400; }
+.lx-label-unit { padding: 0 0.4em 0.2em; font-size: 0.72em; font-weight: 700; color: #4a5470; text-align: center; }
+.lx-label-bar { display: flex; gap: 0.07em; align-items: flex-end; height: 1.5em; padding: 0.2em 0.4em; background: #fff; border-top: 0.1em solid #cfd6e6; }
+.lx-label-bar i { flex: 1; background: var(--lx-ink); }
+.lx-label.is-offer .lx-label-top { background: #ff5a4f; color: #fff; }
+.lx-label.is-offer .lx-label-top small { color: #ffe9e7; }
+
+/* --- departure board ----------------------------------------------------- */
+.lx-depboard { width: min(34em, 92vw); background: #10172c; border: 0.22em solid var(--lx-ink); box-shadow: 0 0.35em 0 var(--lx-ink); overflow: hidden; }
+.lx-depboard-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0.3em 0.7em; background: #1d2a4d; color: #ffd23f; font-weight: 800; font-size: 0.82em; }
+.lx-depboard-head b { font-family: var(--lx-display); font-size: 1.1em; font-weight: 400; }
+.lx-depboard-grid { display: grid; font-family: var(--lx-display); font-size: 0.8em; color: #ffc93d; }
+.lx-depboard-grid > span { padding: 0.28em 0.6em; border-bottom: 0.08em solid #2a3659; white-space: nowrap; }
+.lx-depboard-grid > span.is-head { color: #8fa4d8; font-family: var(--lx-body); font-weight: 800; font-size: 0.92em; background: #16203c; }
+.lx-depboard-grid > span.is-num { text-align: right; }
+.lx-depboard-grid > span.is-hi { background: #2d3f74; color: #fff; }
+.lx-depboard-grid > span.is-dim { color: #6c7ba5; }
+.lx-depboard-foot { padding: 0.25em 0.7em; background: #1d2a4d; color: #8fa4d8; font-size: 0.72em; font-weight: 700; }
+
+/* --- scoreboard ---------------------------------------------------------- */
+.lx-score { width: min(30em, 90vw); background: #16203c; border: 0.22em solid var(--lx-ink); box-shadow: 0 0.35em 0 var(--lx-ink); }
+.lx-score-head { padding: 0.35em; background: #e8423f; color: #fff; text-align: center; font-family: var(--lx-display); font-size: 1.05em; }
+.lx-score-row { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 0.5em; align-items: center; padding: 0.3em 0.7em; border-bottom: 0.08em solid #2a3659; color: #fff; }
+.lx-score-row i { width: 1.2em; height: 1.2em; border: 0.14em solid #fff; }
+.lx-score-row span { font-weight: 800; }
+.lx-score-row b { font-family: var(--lx-display); font-size: 1.5em; font-weight: 400; color: #ffd23f; letter-spacing: 0.04em; }
+.lx-score-foot { padding: 0.3em 0.7em; background: #1d2a4d; color: #8fa4d8; font-size: 0.74em; font-weight: 700; text-align: center; }
+
+/* --- recipe card --------------------------------------------------------- */
+.lx-recipe { width: min(26em, 88vw); background: #fffdf2; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); }
+.lx-recipe-head { display: grid; gap: 0.1em; padding: 0.45em 0.7em; background: #f6c26b; border-bottom: 0.16em solid var(--lx-ink); }
+.lx-recipe-head b { font-family: var(--lx-display); font-size: 1.1em; font-weight: 400; }
+.lx-recipe-head small { font-weight: 700; color: #6b4a24; }
+.lx-recipe ul { margin: 0; padding: 0.5em 0.9em; list-style: none; display: grid; gap: 0.22em; }
+.lx-recipe li { display: grid; grid-template-columns: 6.4em 1fr; gap: 0.5em; align-items: baseline; font-size: 0.92em; }
+.lx-recipe li em { font-style: normal; font-weight: 800; text-align: right; background: #fff3cf; padding: 0 0.25em; }
+.lx-recipe ol { margin: 0; padding: 0.3em 0.9em 0.6em 2em; border-top: 0.12em dashed #cdc6b0; display: grid; gap: 0.2em; font-size: 0.86em; }
+
+/* --- signpost ------------------------------------------------------------ */
+.lx-signpost { display: grid; justify-items: center; }
+.lx-signpost-arms { display: grid; gap: 0.3em; }
+.lx-signpost-arm { display: flex; align-items: center; gap: 0.6em; padding: 0.22em 0.9em; background: #1c6b4a; color: #fff; border: 0.16em solid var(--lx-ink); box-shadow: 0 0.18em 0 var(--lx-ink); font-weight: 800; min-width: 15em; }
+.lx-signpost-arm b { margin-left: auto; font-family: var(--lx-display); font-size: 1.15em; font-weight: 400; }
+.lx-signpost-arm.is-left { clip-path: polygon(1.1em 0, 100% 0, 100% 100%, 1.1em 100%, 0 50%); padding-left: 1.6em; }
+.lx-signpost-arm.is-right { clip-path: polygon(0 0, calc(100% - 1.1em) 0, 100% 50%, calc(100% - 1.1em) 100%, 0 100%); padding-right: 1.6em; }
+.lx-signpost-arm.is-blue { background: #1f4f8f; }
+.lx-signpost-post { width: 0.8em; height: 4.5em; background: #9aa3b5; border: 0.16em solid var(--lx-ink); border-top: 0; }
+
+/* --- a printed data board: timetables, fare charts, price lists ---------- */
+.lx-dboard { width: max-content; max-width: 92vw; background: #fff; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); overflow: auto; }
+.lx-dboard-head { padding: 0.35em 0.7em; background: var(--lx-ink); color: #fff; font-family: var(--lx-display); font-size: 0.98em; }
+.lx-dboard-head small { display: block; font-family: var(--lx-body); font-size: 0.72em; opacity: 0.8; }
+.lx-dboard table { border-collapse: collapse; width: 100%; font-size: 0.86em; }
+.lx-dboard th, .lx-dboard td { padding: 0.24em 0.7em; border: 0.08em solid #c6ccda; text-align: left; white-space: nowrap; }
+.lx-dboard th { background: #eef1f6; font-weight: 800; }
+.lx-dboard td.is-num, .lx-dboard th.is-num { text-align: right; font-family: var(--lx-display); }
+.lx-dboard tr.is-hi td { background: #fff3b8; }
+.lx-dboard td.is-hi { background: #ffe24a; font-weight: 800; }
+.lx-dboard-foot { padding: 0.28em 0.7em; background: #f6f7fa; border-top: 0.1em solid #c6ccda; font-size: 0.74em; font-weight: 700; color: #4a5470; }
+
+/* --- lift panel ---------------------------------------------------------- */
+.lx-liftpanel { display: grid; grid-template-columns: 1fr; gap: 0.45em; padding: 0.7em; background: #cfd6e6; border: 0.2em solid var(--lx-ink); box-shadow: 0 0.3em 0 var(--lx-ink); }
+.lx-liftpanel-read { padding: 0.15em; background: #10172c; color: #ffc93d; font-family: var(--lx-display); font-size: 1.5em; text-align: center; border: 0.14em solid var(--lx-ink); }
+.lx-liftpanel-keys { display: grid; grid-template-columns: repeat(2, 2.6em); gap: 0.35em; }
+.lx-liftpanel-key { display: grid; place-items: center; height: 2.6em; border-radius: 50%; background: #eef1f6; border: 0.14em solid var(--lx-ink); font-weight: 800; font-size: 0.9em; }
+.lx-liftpanel-key.is-on { background: #ffd23f; box-shadow: inset 0 0 0 0.2em #fff; }
+
+/* --- bottles and jugs on a shelf ---------------------------------------- */
+.lx-bottles { display: flex; gap: 0.9em; align-items: flex-end; justify-content: center; flex-wrap: wrap; }
+.lx-bottle { display: grid; justify-items: center; gap: 0.2em; }
+.lx-bottle svg { display: block; }
+.lx-bottle span { padding: 0 0.3em; background: #fff; border: 0.12em solid var(--lx-ink); font-size: 0.74em; font-weight: 800; }
+
+/* --- angle hunt over a scene -------------------------------------------- */
+.lx-ahunt { display: grid; gap: 0.5em; justify-items: center; }
+.lx-ahunt .lx-snap-body > svg { display: block; width: 100%; height: auto; background: #dff0fb; }
+.lx-ahunt .lx-ahunt-spot { cursor: pointer; }
+.lx-ahunt .lx-ahunt-spot circle { fill: rgb(232 66 63 / 0.18); stroke: #e8423f; stroke-width: 0.9; stroke-dasharray: 2.4 1.8; }
+.lx-ahunt .lx-ahunt-spot.is-done circle { fill: rgb(47 138 66 / 0.2); stroke: #2f8a42; stroke-dasharray: none; }
+.lx-ahunt .lx-ahunt-spot.is-now circle { fill: rgb(255 210 63 / 0.4); stroke: var(--lx-ink); stroke-dasharray: none; }
+.lx-ahunt-tally { display: flex; gap: 0.5em; flex-wrap: wrap; justify-content: center; font-size: 0.82em; font-weight: 800; }
+.lx-ahunt-tally span { padding: 0.1em 0.6em; background: #fff; border: 0.14em solid var(--lx-ink); }
+
+/* An artefact inside an AskAbout keeps its size instead of being squeezed. */
+.lx-b-visual > .lx-snap, .lx-b-visual > div > .lx-snap { flex: 0 0 auto; }
+.lx-b-visual .lx-dboard, .lx-b-visual .lx-receipt, .lx-b-visual .lx-depboard, .lx-b-visual .lx-score, .lx-b-visual .lx-recipe, .lx-b-visual .lx-sign { flex: 0 0 auto; }

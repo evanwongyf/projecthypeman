@@ -8,6 +8,7 @@ import { ClaimVote } from './shapes'
 import { AskAbout, type AskQ } from './b1b'
 import { BarModel, BarProblem } from './p2'
 import { AreaBuilder, AreaPerim, Beaker, ClockSec, Clock24, Convert, GridFigure, KgDial, RectAP, ReadBeaker, Stopwatch, Tape, TimeLine, TimeProblem, compound, opts, rectCells, t24 } from './p3'
+import { DataBoard, DepartureBoard, FLAT_PLAN, FloorPlan, InfoSign, PlanAsk, SCHOOL_PLAN, Snap } from './around'
 
 /**
  * Primary Mathematics Textbook 3B, chapters 11 to 13: Length, Mass and
@@ -363,8 +364,87 @@ const c12: Deck[] = [
     s('same', 'Same area, different perimeter', 'TB 3B p. 96', () => <RectAP items={[{ l: 6, b: 6, unit: 'cm', what: 'the square' }, { l: 9, b: 4, unit: 'cm', what: 'the rectangle' }]} />, ['Both have area 36 cm². Their perimeters are 24 cm and 26 cm.']),
     s('builder', 'Build a figure', 'TB 3B p. 97', () => <AreaBuilder />, ['Make a figure with area 8 square units. What is the smallest perimeter you can make?']),
   ]),
-  section(C12, 'around', 'Measuring a bookmark and a coaster.', { scene: 'class', sprites: ['coin'] }, [
-    s('note', 'Around us', 'TB 3B p. 98', () => <RectAP items={[{ l: 13, b: 6, unit: 'cm', what: 'the bookmark' }, { l: 10, b: 10, unit: 'cm', what: 'the square coaster' }]} />, ['Measure a book cover, your desk or a tile and work out its area.']),
+  section(C12, 'around', 'Area and perimeter of things you can put your hands on: a bookmark, a classroom floor, a flat, a hall.', { scene: 'class', sprites: ['coin'] }, [
+    s('note', 'A bookmark and a coaster', 'TB 3B p. 98', () => <RectAP items={[{ l: 13, b: 6, unit: 'cm', what: 'the bookmark' }, { l: 10, b: 10, unit: 'cm', what: 'the square coaster' }]} />, ['Measure a book cover, your desk or a tile and work out its area.']),
+    s('flat', 'How big is the flat?', 'TB 3B p. 98', () => (
+      <PlanAsk
+        plan={FLAT_PLAN}
+        title="Blk 101 Mango Road, #05-12"
+        kicker="floor plan · 12 m by 8 m"
+        caption="An estate agent puts the length and the breadth on every plan."
+        intro="A plan is drawn to scale, so you can work the sizes out."
+        tag="mathematics around us"
+        qs={[
+          { ...w('What is the area of the whole flat?', '96 m²', '20 m²', '40 m²') },
+          { ...w('What is the perimeter of the whole flat?', '40 m', '96 m', '20 m') },
+          { ...w('The living room is 6 m by 4 m. Its area is …', '24 m²', '10 m²', '20 m²'), trace: ['AB', 'DA'] },
+          { ...w('Skirting board goes all the way round the living room. How many metres?', '20 m', '24 m', '10 m') },
+          { ...w('Which is bigger: a 6 m by 4 m living room, or a 5 m by 5 m one?', 'the 5 m by 5 m one', 'the 6 m by 4 m one', 'they are the same'),
+          },
+        ]}
+      />
+    ), ['Same perimeter, different area: 6 × 4 = 24 and 5 × 5 = 25, but both have a perimeter of 20 m.']),
+    s('classroom', 'Tiles on the classroom floor', 'TB 3B p. 98', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The caretaker's note about re-tiling the Primary 3 rooms."
+        visual={
+          <div style={{ display: 'flex', gap: '1em', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <InfoSign
+              title="Re-tiling Level 3"
+              sub="caretaker's note"
+              tone="brown"
+              rows={[
+                { label: 'classroom length', value: '9 m' },
+                { label: 'classroom breadth', value: '7 m' },
+                { label: 'tile size', value: '1 m by 1 m' },
+                { label: 'rooms to do', value: '2' },
+              ]}
+              note="spare tiles in the store room"
+              posts={false}
+            />
+            <Snap title="Level 3 block" kicker="floor plan" width={20}>
+              <FloorPlan {...SCHOOL_PLAN} />
+            </Snap>
+          </div>
+        }
+        qs={[
+          w('How many tiles does one classroom need?', 63, 56, 72),
+          w('What is the perimeter of one classroom?', '32 m', '63 m', '16 m'),
+          w('How many tiles for both classrooms?', 126, 116, 130),
+          w('Skirting goes round both rooms. How many metres?', '64 m', '32 m', '126 m'),
+          w('A 10 m by 7 m art room needs how many more tiles than a classroom?', 7, 9, 3),
+        ]}
+      />
+    )),
+    s('hall', 'The hall and the court', 'TB 3B p. 98', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="field"
+        intro="Two rectangles marked out at school."
+        visual={
+          <DataBoard
+            title="Measured with the long tape"
+            sub="Thursday, by the PE teacher"
+            head={['place', 'length', 'breadth']}
+            rows={[
+              ['school hall', '25 m', '16 m'],
+              ['basketball court', '20 m', '12 m'],
+              ['sandpit', '6 m', '4 m'],
+            ]}
+            foot="all of them are rectangles"
+          />
+        }
+        qs={[
+          w('What is the area of the hall?', '400 m²', '41 m²', '82 m²'),
+          w('What is the perimeter of the basketball court?', '64 m', '240 m', '32 m'),
+          w('How much bigger is the hall than the court, in area?', '160 m²', '140 m²', '180 m²'),
+          w('The sandpit is edged with wood. How many metres of wood?', '20 m', '24 m', '10 m'),
+          w('How many sandpits would fit inside the court, by area?', 10, 8, 12),
+        ]}
+      />
+    ), ['Area is covered space, perimeter is the walk round the edge. Ask which one each question wants.']),
   ]),
   section(C12, 'think', 'Two 2 m square mats side by side: what happens to area and perimeter?', { scene: 'class', sprites: ['cushion'] }, [
     s('rugs', 'Thinking aloud', 'TB 3B p. 99', () => <ClaimVote prompt={<>Two square play mats with sides of 2 m are put side by side. <b>Is the new perimeter 2 × 8 m = 16 m?</b></>} visual={<GridFigure cells={rectCells(4, 2)} cols={4} rows={2} unit="1 m by 1 m" />} claims={[{ who: 'pip', text: 'Yes: 8 m + 8 m.', right: false }, { who: 'ravi', text: 'No: the sides that touch are inside now. It is 4 + 2 + 4 + 2 = 12 m.', right: true }]} why="The area doubles to 8 m², but the perimeter is 12 m: the two touching sides are no longer on the outside." />),
@@ -480,8 +560,90 @@ const c13: Deck[] = [
     s('start', 'Starting time', 'TB 3B p. 109', () => <TimeProblem items={[{ text: 'Rui En baked for 1 h 10 min and then decorated for 55 min. She finished at 15 45. When did she start?', start: [13, 40], mins: 125, find: 'start' }]} />, ['Count back from the finishing time.']),
     s('duration', 'Duration', 'TB 3B p. 110', () => <TimeProblem items={[{ text: 'A concert runs from 10 35 to 13 10. How long is it?', start: [10, 35], mins: m(13, 10) - m(10, 35), find: 'duration' }, { text: 'A party runs from 19 30 to 23 15. How long is it?', start: [19, 30], mins: m(23, 15) - m(19, 30), find: 'duration' }]} />),
   ]),
-  section(C13, 'around', 'Train timetables and the sunset.', { scene: 'rail', sprites: ['tram'] }, [
-    s('timetable', 'Around us', 'TB 3B p. 111', () => <AskAbout tag="mathematics around us" scene="rail" intro="The last train leaves at 23 15. The sun sets at 19 08." visual={row(<><div className="lx-digital"><span>23 15</span></div><Sprite name="tram" size={3.4} /></>)} qs={[w('What is 23 15 in the 12-hour clock?', '11:15 pm', '11:15 am', '3:15 pm'), w('What is 19 08 in the 12-hour clock?', '7:08 pm', '9:08 pm', '7:08 am'), w('How long is it from sunset to the last train?', '4 h 7 min', '4 h 53 min', '3 h 7 min')]} />, ['Where do you see the 24-hour clock? Train stations, airports, bus stops.']),
+  section(C13, 'around', 'The 24-hour clock lives on boards: a station, an airport, a cinema and a swimming pool.', { scene: 'rail', sprites: ['tram'] }, [
+    s('station', 'The departure board', 'TB 3B p. 111', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="rail"
+        intro="Every time on this board is written the 24-hour way."
+        visual={
+          <DepartureBoard
+            title="Riverside · departures"
+            now="19 08"
+            cols={['to', 'departs', 'platform']}
+            rows={[
+              ['Nutmeg Rise', '19 25', '1'],
+              ['Pandan Park', '20 40', '2'],
+              ['Hill Garden', '21 55', '1'],
+              ['Nutmeg Rise', '23 15', '2 last'],
+            ]}
+            foot="sunset today 19 08 · last train 23 15"
+          />
+        }
+        qs={[
+          w('What is 23 15 in the 12-hour clock?', '11:15 pm', '11:15 am', '3:15 pm'),
+          w('What is 19 25 in the 12-hour clock?', '7:25 pm', '9:25 pm', '7:25 am'),
+          w('How long is it from now (19 08) to the last train?', '4 h 7 min', '4 h 53 min', '3 h 7 min'),
+          w('How long between the 20 40 train and the 21 55 train?', '1 h 15 min', '1 h 25 min', '1 h 5 min'),
+          w('You arrive at 20 50. How long until the next train?', '1 h 5 min', '55 min', '1 h 15 min'),
+        ]}
+      />
+    ), ['Where do you see the 24-hour clock? Stations, airports, bus stops, hospital appointment cards.']),
+    s('cinema', 'Show times', 'TB 3B p. 111', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="night"
+        intro="The cinema prints its times the 24-hour way so there is no mixing up morning and evening."
+        visual={
+          <DataBoard
+            title="Riverside Cinema · today"
+            sub="screen 2"
+            head={['film', 'starts', 'runs for', 'ends']}
+            rows={[
+              ['Sea Dragons', '13 30', '1 h 50 min', '15 20'],
+              ['Kite Runner', '16 05', '2 h 10 min', '?'],
+              ['Night Market', '19 40', '1 h 35 min', '?'],
+            ]}
+            foot="please be seated 10 minutes before the start"
+          />
+        }
+        qs={[
+          w('When does Kite Runner end?', '18 15', '18 05', '17 15'),
+          w('When does Night Market end?', '21 15', '21 25', '20 15'),
+          w('How long is the gap between the end of Sea Dragons and the start of Kite Runner?', '45 min', '35 min', '1 h 5 min'),
+          w('Be seated 10 min early for Night Market: when should you sit down?', '19 30', '19 50', '19 35'),
+          w('What is 19 40 in the 12-hour clock?', '7:40 pm', '9:40 pm', '7:40 am'),
+        ]}
+      />
+    )),
+    s('pool', 'Opening hours at the pool', 'TB 3B p. 111', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The notice on the gate of the swimming complex."
+        visual={
+          <InfoSign
+            title="Rise Swimming Complex"
+            sub="opening hours"
+            tone="blue"
+            rows={[
+              { label: 'Monday to Friday', value: '06 30 – 21 30' },
+              { label: 'Saturday and Sunday', value: '08 00 – 22 00' },
+              { label: 'lane swimming only', value: '06 30 – 08 00' },
+              { label: 'pool cleaning (closed)', value: '12 00 – 13 00' },
+            ]}
+            note="last entry 30 minutes before closing"
+          />
+        }
+        qs={[
+          w('How long is the pool open on a Monday, before taking cleaning off?', '15 h', '14 h', '16 h'),
+          w('Cleaning closes it for an hour. How long is it really open on a Monday?', '14 h', '15 h', '13 h'),
+          w('How long is lane swimming in the morning?', '1 h 30 min', '2 h', '1 h'),
+          w('What is the last entry time on a Saturday?', '21 30', '22 00', '21 00'),
+          w('What is 21 30 in the 12-hour clock?', '9:30 pm', '11:30 pm', '9:30 am'),
+        ]}
+      />
+    ), ['Durations that cross noon are easier if you jump to 12 00 first, then carry on.']),
   ]),
   section(C13, 'think', 'Late night: a show that crosses midnight.', { scene: 'night', sprites: ['star'] }, [
     s('midnight', 'Thinking aloud', 'TB 3B p. 112', () => <TimeProblem items={[{ text: 'A movie starts at 22 05. Ads run for 30 min, then the movie lasts 2 h 15 min. When does it end?', start: [22, 5], mins: 30 + 135, find: 'end' }, { text: 'Mr Rahman’s flight left at 21 40 after a 40 min check-in and a 1 h 35 min wait. When did he arrive at the airport?', start: [19, 25], mins: 135, find: 'start' }]} />, ['After 23 59 comes 00 00 of the next day.']),

@@ -10,6 +10,7 @@ import { OrderNumbers } from './twenty'
 import { AskAbout, CashRow, type AskQ } from './b1b'
 import { BarModel, BarProblem, PlaceChart, TableQuiz, TimesFamily, TimesTable } from './p2'
 import { ColumnN, Compare4, CountDiscs, Discs, MakeUp, MoreLess, NumberLine, PlaceValue4, ThChart, opts, words4 } from './p3'
+import { DataBoard, InfoSign, LiftPanel, Receipt, ShelfLabel, ShelfRow, Signpost, Snap } from './around'
 
 /**
  * Primary Mathematics Textbook 3A, chapters 1 to 4: Numbers to 10 000,
@@ -193,8 +194,107 @@ const c1: Deck[] = [
     s('fives', 'A pattern of two rules', 'TB 3A p. 18', () => <AskAbout tag="number patterns" scene="paper" intro="4000, 4005, 4015, 4020, 4030, 4035, …" visual={eq('+5, +10, +5, +10 …')} qs={[w('What is the rule?', '5 more, then 10 more', '5 more', '10 more'), w('What comes after 4035?', 4045, 4040, 4050), w('And after that?', 4050, 4055, 4060)]} />),
     s('7203', 'Count back', 'TB 3A p. 18', () => <SeqFill seq={[7203, 7103, 7003, 6903, 6803, 6703]} hidden={[2, 3]} title="100 less each time" />),
   ]),
-  section(C1, 'around', 'Big numbers on the island: how far, how many, how tall?', { scene: 'beach', sprites: ['boat', 'tree'] }, [
-    s('island', 'Numbers around us', 'TB 3A p. 20', () => <AskAbout tag="mathematics around us" scene="beach" intro="A board at the nature park says: 2480 trees · 1306 birds counted · 9785 visitors last month." visual={row(<><Sprite name="tree" size={4} /><Sprite name="parrot" size={4} /><Sprite name="jessie" size={4} /></>)} qs={[w('How many birds were counted?', 1306, 1360, 1036), w('What does the 9 in 9785 stand for?', 9000, 900, 90), w('Which number is the greatest?', 9785, 2480, 1306), w('How do we say 2480?', words4(2480), words4(2408), words4(2840))]} />, ['Find a big number at home: a block number, a price, a phone step counter.']),
+  section(C1, 'around', 'Big numbers are posted on boards, signposts, lift panels and notices all over the island.', { scene: 'beach', sprites: ['boat', 'tree'] }, [
+    s('board', 'The notice at the nature park', 'TB 3A p. 20', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="beach"
+        intro="This board stands at the gate of the nature park."
+        visual={
+          <InfoSign
+            title="Pandan Nature Park"
+            sub="counted by the rangers last month"
+            rows={[
+              { label: 'trees in the park', value: '2480' },
+              { label: 'birds counted', value: '1306' },
+              { label: 'visitors last month', value: '9785' },
+              { label: 'metres of boardwalk', value: '1075' },
+            ]}
+            note="Open 7 am to 7 pm · free entry"
+          />
+        }
+        qs={[
+          w('How many birds were counted?', 1306, 1360, 1036),
+          w('What does the 9 in 9785 stand for?', 9000, 900, 90),
+          w('Which number on the board is the greatest?', 9785, 2480, 1306),
+          w('How do we say 2480?', words4(2480), words4(2408), words4(2840)),
+          w('The boardwalk is 1075 m. What does the 0 stand for?', '0 hundreds', '0 tens', '0 thousands'),
+          w('Which number is the smallest?', 1075, 1306, 2480),
+        ]}
+      />
+    ), ['Find a big number on the way home: a block number, a bus number, a price, a step counter.']),
+    s('signpost', 'How far is it?', 'TB 3A p. 20', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="field"
+        intro="A signpost at the junction gives four distances in metres."
+        visual={
+          <Signpost
+            arms={[
+              { place: 'Boardwalk', dist: '1075 m' },
+              { place: 'Bird hide', dist: '1750 m', dir: 'left' },
+              { place: 'Mangrove walk', dist: '2408 m' },
+              { place: 'Car park', dist: '940 m', dir: 'left', tone: 'blue' },
+            ]}
+          />
+        }
+        qs={[
+          w('Which place is the furthest away?', 'Mangrove walk', 'Bird hide', 'Boardwalk'),
+          w('Which place is the nearest?', 'Car park', 'Boardwalk', 'Bird hide'),
+          w('How do we say 2408?', words4(2408), words4(2480), words4(2048)),
+          w('Put in order, nearest first: 1075, 1750, 940.', '940, 1075, 1750', '940, 1750, 1075', '1075, 940, 1750'),
+          w('Which distance has a 7 in the hundreds place?', '1750 m', '1075 m', '2408 m'),
+        ]}
+      />
+    )),
+    s('lift', 'Numbers in the lift', 'TB 3A p. 20', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="Not every number counts something. Some are names."
+        visual={
+          <Snap title="Blk 1024 Mango Road" kicker="lift panel" caption="The lift is at level 7. The block number is 1024." width={18}>
+            <div style={{ display: 'grid', placeItems: 'center', padding: '0.6em', background: '#fff' }}>
+              <LiftPanel floors={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} at={7} lit={[12]} />
+            </div>
+          </Snap>
+        }
+        qs={[
+          w('Does the block number 1024 tell us how many of something?', 'no, it is a name', 'yes, 1024 flats', 'yes, 1024 floors'),
+          w('How do we say 1024?', words4(1024), words4(1240), words4(1204)),
+          w('What does the 1 in 1024 stand for?', 1000, 100, 10),
+          w('The lift is at level 7 and is going to level 12. How many levels up?', 5, 4, 19),
+        ]}
+      />
+    ), ['Numbers that name things (block, bus, flat) and numbers that count things look the same but do different jobs.']),
+    s('parks', 'Four parks, four counts', 'TB 3A p. 20', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="park"
+        intro="The island's parks printed their visitor counts for one month."
+        visual={
+          <DataBoard
+            title="Visitors in June"
+            sub="published by the parks office"
+            head={['park', 'visitors', 'in words']}
+            rows={[
+              ['Pandan Nature Park', '9785', words4(9785)],
+              ['Rise Park', '3070', words4(3070)],
+              ['Riverside Park', '4209', words4(4209)],
+              ['Hill Garden', '980', words4(980)],
+            ]}
+            foot="counted at the gate"
+          />
+        }
+        qs={[
+          w('Which park had the most visitors?', 'Pandan Nature Park', 'Riverside Park', 'Rise Park'),
+          w('Which park had the fewest?', 'Hill Garden', 'Rise Park', 'Riverside Park'),
+          w('In 3070, what does the 3 stand for?', 3000, 300, 30),
+          w('Put the four counts in order, greatest first. Which comes second?', 4209, 3070, 9785),
+          w('Which count has no hundreds?', 3070, 4209, 9785),
+        ]}
+      />
+    )),
   ]),
   section(C1, 'think', 'Make the greatest and smallest numbers with four digit cards.', { scene: 'paper', sprites: ['dice'] }, [
     s('cards', 'Digit cards', 'TB 3A p. 20', () => <AskAbout tag="thinking aloud" scene="paper" intro="Use each card once: 4, 0, 7, 2." visual={row(<>{eq('4')}{eq('0')}{eq('7')}{eq('2')}</>)} qs={[w('What is the greatest 4-digit number you can make?', 7420, 7402, 4720), w('What is the smallest 4-digit number you can make?', 2047, 247, 2074), w('What is the greatest even number you can make?', 7420, 7402, 7240)]} />, ['A 4-digit number cannot start with 0. Put the biggest digit in the biggest place.']),
@@ -330,8 +430,87 @@ const c2: Deck[] = [
     )),
     s('sub', 'Subtract in your head', 'TB 3A p. 47', () => <Mental items={[{ a: 71, b: 23, op: '-', how: '71 − 20 = 51, then 51 − 3' }, { a: 67, b: 38, op: '-', how: '67 − 40 = 27, then add back 2' }, { a: 91, b: 66, op: '-', how: '91 − 70 = 21, then add back 4' }]} />),
   ]),
-  section(C2, 'around', 'Visitors to the bird park, three months in a row.', { scene: 'park', sprites: ['parrot', 'parrot'] }, [
-    s('visitors', 'Visitors', 'TB 3A p. 48', () => <AskAbout tag="mathematics around us" scene="park" intro="Visitors to a bird show: May 880 · June 2171 · July 6843." visual={<BarModel rows={[{ parts: [{ v: 880, label: 'May' }, { v: 2171, label: 'June', tone: 1 }, { v: 6843, label: 'July', tone: 2 }] }]} total={{ v: '?' }} />} qs={[w('How many visitors came in the three months?', 9894, 9784, 8894), w('How many more came in July than in June?', 4672, 4772, 9014), w('In which month did the fewest come?', 'May', 'June', 'July')]} />, ['Why might July be busiest? The school holidays!']),
+  section(C2, 'around', 'Adding and subtracting big numbers: gate counts, car parks and a school collection.', { scene: 'park', sprites: ['parrot', 'parrot'] }, [
+    s('visitors', 'Visitors to the bird show', 'TB 3A p. 48', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="park"
+        intro="The bird park prints its gate count every month."
+        visual={(qi, done) => (
+          <div style={{ display: 'grid', gap: '0.7em', justifyItems: 'center' }}>
+            <DataBoard
+              title="Bird show · visitors"
+              sub="counted at the turnstile"
+              head={['month', 'visitors']}
+              rows={[['May', '880'], ['June', '2171'], ['July', '6843']]}
+              hiRow={done ? undefined : Math.min(qi, 2)}
+              foot="July is the school holidays"
+            />
+            <BarModel rows={[{ parts: [{ v: 880, label: 'May' }, { v: 2171, label: 'June', tone: 1 }, { v: 6843, label: 'July', tone: 2 }] }]} total={{ v: '?' }} />
+          </div>
+        )}
+        qs={[
+          w('How many visitors came in the three months?', 9894, 9784, 8894),
+          w('How many more came in July than in June?', 4672, 4772, 9014),
+          w('In which month did the fewest come?', 'May', 'June', 'July'),
+          w('May and June together came to …', 3051, 2951, 3151),
+          w('The park hoped for 10 000 in the three months. How many short was it?', 106, 206, 116),
+        ]}
+      />
+    ), ['Why might July be busiest? The school holidays!']),
+    s('carpark', 'The car park sign', 'TB 3A p. 48', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="rail"
+        intro="The sign at the entrance counts the empty lots as cars come and go."
+        visual={
+          <InfoSign
+            title="Riverside Car Park"
+            sub="lots free right now"
+            tone="blue"
+            rows={[
+              { label: 'Level 1', value: '245' },
+              { label: 'Level 2', value: '1380' },
+              { label: 'Level 3', value: '906' },
+              { label: 'lots in the whole car park', value: '4000' },
+            ]}
+            note="Free for the first 30 minutes"
+          />
+        }
+        qs={[
+          w('How many lots are free on Levels 1 and 2 together?', 1625, 1525, 1635),
+          w('How many lots are free altogether?', 2531, 2431, 2631),
+          w('How many lots are taken?', 1469, 1569, 1369),
+          w('How many more lots are free on Level 2 than on Level 3?', 474, 484, 574),
+        ]}
+      />
+    )),
+    s('collection', 'The school collection', 'TB 3A p. 48', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="Three levels collected drink cans for recycling."
+        visual={
+          <DataBoard
+            title="Can collection · term 3"
+            sub="cans brought in, counted on Friday"
+            head={['level', 'cans', 'running total']}
+            rows={[
+              ['Primary 3', '1245', '1245'],
+              ['Primary 4', '2078', '3323'],
+              ['Primary 5', '1650', '4973'],
+            ]}
+            foot="target for the school: 5000 cans"
+          />
+        }
+        qs={[
+          w('How many cans did Primary 3 and Primary 4 bring?', 3323, 3223, 3423),
+          w('How many cans altogether?', 4973, 4873, 5073),
+          w('How many more cans are needed to reach 5000?', 27, 37, 127),
+          w('How many more did Primary 4 bring than Primary 5?', 428, 328, 438),
+        ]}
+      />
+    ), ['The “running total” column is exactly what adding in a column does, one row at a time.']),
   ]),
   section(C2, 'think', 'Two ways to work out 91 − 69 in your head. Which do you like?', { scene: 'class', sprites: ['star'] }, [
     s('91-69', 'Thinking aloud', 'TB 3A p. 48', () => <ClaimVote prompt={<>Work out <b>91 − 69</b> in your head.</>} visual={eq('91 − 69')} claims={[{ who: 'ravi', text: '91 − 70 = 21, then add back 1: 22.', right: true }, { who: 'pip', text: '91 − 60 = 31, then 31 − 9 = 22.', right: true }, { who: 'bolt', text: '91 − 69 = 38, because 9 − 1 = 8 and 9 − 6 = 3.', right: false }]} why="Both ways give 22. Subtracting each digit the wrong way round does not work." />),
@@ -442,8 +621,90 @@ const c3: Deck[] = [
     s('saved', 'How much more?', 'TB 3A p. 67', () => <BarProblem text="Nadia saved $37.40. Wei Jie saved $28.50. How much more did Nadia save?" model={<BarModel rows={[{ name: 'Nadia', parts: [{ v: '$37.40', w: 37 }] }, { name: 'Wei Jie', parts: [{ v: '$28.50', w: 28, tone: 1 }, { v: '?', w: 9, tone: 3 }] }]} />} qs={[w('How much more did Nadia save?', '$8.90', '$9.90', '$65.90')]} />),
     s('more', 'How much did it cost?', 'TB 3A p. 68', () => <BarProblem text="A storybook costs $12.65. A puzzle costs $5.60 more than the storybook. How much does the puzzle cost?" model={<BarModel rows={[{ name: 'book', parts: [{ v: '$12.65', w: 13 }] }, { name: 'puzzle', parts: [{ v: '$12.65', w: 13, tone: 1 }, { v: '$5.60', w: 6, tone: 3 }] }]} />} qs={[w('How much does the puzzle cost?', '$18.25', '$7.05', '$17.25')]} />),
   ]),
-  section(C3, 'around', 'Shopping at the mini-mart: prices, totals and change.', { scene: 'market', sprites: ['bread', 'egg', 'juice'] }, [
-    s('mart', 'At the mini-mart', 'TB 3A p. 69', () => <AskAbout tag="mathematics around us" scene="market" intro="Bread $2.70 · eggs $3.45 · juice $4.20." visual={row(<><Sprite name="bread" size={3.4} /><Sprite name="egg" size={3.4} /><Sprite name="juice" size={3.4} /></>)} qs={[w('How much are the bread and the eggs?', '$6.15', '$5.15', '$6.05'), w('How much more is the juice than the bread?', '$1.50', '$1.70', '$6.90'), w('Mrs Chandran buys all three with a $20 note. What is her change?', '$9.65', '$10.35', '$10.65')]} />, ['Look for prices at home or at a shop. Estimate the total first.']),
+  section(C3, 'around', 'Money leaves a paper trail: shelf labels, a till receipt, a price list and a canteen board.', { scene: 'market', sprites: ['bread', 'egg', 'juice'] }, [
+    s('labels', 'Reading the shelf labels', 'TB 3A p. 69', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="Three labels on the shelf edge at the mini-mart."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="shelf labels" caption="The big price is what you pay. The small line tells you the price per unit." width={26}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Wholemeal bread" size="400 g loaf" price="$2.70" unit="$0.68 per 100 g" />
+                <ShelfLabel item="Eggs" size="tray of 10" price="$3.45" unit="about $0.35 each" />
+                <ShelfLabel item="Orange juice" size="1 litre" price="$4.20" unit="$0.42 per 100 ml" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          w('How much are the bread and the eggs?', '$6.15', '$5.15', '$6.05'),
+          w('How much more is the juice than the bread?', '$1.50', '$1.70', '$6.90'),
+          w('Which costs the most?', 'orange juice', 'eggs', 'bread'),
+          w('Two loaves of bread cost …', '$5.40', '$4.40', '$5.20'),
+          w('Mrs Chandran buys all three with a $20 note. What is her change?', '$9.65', '$10.35', '$10.65'),
+        ]}
+      />
+    ), ['Estimate first: $3 + $3 + $4 is about $10, so the change is about $10.']),
+    s('receipt', 'Check the receipt', 'TB 3A p. 69', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="This is the receipt she was handed. Check it line by line."
+        visual={
+          <Receipt
+            shop="NUTMEG MINI-MART"
+            addr="12 Mango Road · Tue 6 Dec"
+            lines={[
+              { qty: 1, item: 'Wholemeal bread', amount: '$2.70' },
+              { qty: 1, item: 'Eggs, tray of 10', amount: '$3.45' },
+              { qty: 1, item: 'Orange juice 1 l', amount: '$4.20' },
+              { qty: 2, item: 'Kaya bun', each: '$0.90', amount: '$1.80' },
+            ]}
+            total="$12.15"
+            paid="$20.00"
+            change="$7.85"
+            note="thank you · do come again"
+          />
+        }
+        qs={[
+          w('How much did the two kaya buns cost?', '$1.80', '$0.90', '$1.60'),
+          w('Add the four lines. Is the total right?', 'yes, $12.15', 'no, it is $12.50', 'no, it is $11.15'),
+          w('She paid with a $20 note. Is the change right?', 'yes, $7.85', 'no, it is $8.85', 'no, it is $7.75'),
+          w('Without the juice, what would the total have been?', '$7.95', '$8.95', '$7.85'),
+          w('What is the most expensive single item?', 'orange juice', 'eggs', 'bread'),
+        ]}
+      />
+    ), ['Adding a column of money is exactly column addition with a dot in it. Line the dots up.']),
+    s('canteen', 'The canteen price board', 'TB 3A p. 69', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The board above the drinks stall in the school canteen."
+        visual={
+          <DataBoard
+            title="Drinks stall"
+            sub="prices from January"
+            head={['drink', 'small', 'large']}
+            rows={[
+              ['Barley water', '$0.60', '$0.90'],
+              ['Soya milk', '$0.80', '$1.20'],
+              ['Iced lemon tea', '$0.90', '$1.40'],
+              ['Bandung', '$1.00', '$1.50'],
+            ]}
+            foot="exact coins please"
+          />
+        }
+        qs={[
+          w('A small barley water and a large soya milk cost …', '$1.80', '$1.50', '$2.00'),
+          w('How much more is a large iced lemon tea than a small one?', '$0.50', '$0.40', '$0.60'),
+          w('Siti has $2. She buys a large bandung. What is her change?', '$0.50', '$1.50', '$0.60'),
+          w('Three small barley waters cost …', '$1.80', '$1.60', '$2.00'),
+          w('With $5, can you buy four large drinks of any kind?', 'no, four large bandung is $6', 'yes, always', 'yes, with $1 left'),
+        ]}
+      />
+    )),
   ]),
   section(C3, 'think', 'Plan a day at the funfair with $25.', { scene: 'park', sprites: ['popcorn', 'balloon', 'shirt'] }, [
     s('fair', 'A day at the funfair', 'TB 3A p. 70', () => <AskAbout tag="thinking aloud" scene="park" intro="Marcus has $25. Ice cream $3.50 · a game $1.20 · a sun hat $9.90." visual={row(<><Sprite name="icecream" size={3.4} /><Sprite name="balloon" size={3.4} /><Sprite name="hat" size={3.4} /></>)} qs={[w('How much do 3 games cost?', '$3.60', '$3.20', '$4.60'), w('He buys an ice cream, 3 games and a sun hat. How much does he spend?', '$17.00', '$16.00', '$15.50'), w('How much does he have left?', '$8.00', '$9.00', '$7.50'), w('Can he also buy a meal for $8.50?', 'no, he is 50¢ short', 'yes, with 50¢ left')]} />, ['There is more than one good plan. Explain yours.']),
@@ -589,8 +850,86 @@ const c4: Deck[] = [
     s('times', 'How many times?', 'TB 3A pp. 89–90', () => <BarProblem text="A long streamer is 15 m. A short streamer is 3 m. How many times as long as the short streamer is the long one?" model={<BarModel rows={[{ name: 'short', parts: [{ v: '3 m', w: 3 }] }, { name: 'long', parts: [...Array(5)].map(() => ({ v: '3 m', w: 3, tone: 1 as const })) }]} />} qs={[w('Which working is correct?', '15 ÷ 3', '15 × 3', '15 − 3'), w('How many times as long?', 5, 12, 45)]} />),
     s('unit', 'Find one unit', 'TB 3A p. 91', () => <BarProblem text="Hui Min has 21 pens. She has 7 times as many pens as Wei Jie. How many pens does Wei Jie have?" model={<BarModel rows={[{ name: 'Wei Jie', parts: [{ v: '?', w: 3 }] }, { name: 'Hui Min', parts: [...Array(7)].map(() => ({ v: '', w: 3, tone: 1 as const })) }]} total={{ v: 21, of: 21 }} />} qs={[w('7 units = 21. 1 unit = ?', 3, 14, 28)]} />),
   ]),
-  section(C4, 'around', 'Which packs should we buy? 15 rolls, in packs of 6 or 8.', { scene: 'market', sprites: ['bread', 'bread'] }, [
-    s('packs', 'Buying packs', 'TB 3A p. 92', () => <AskAbout tag="mathematics around us" scene="market" intro="We need 15 mini rolls for a class party. Rolls come in packs of 6 or packs of 8." visual={row(<><Sprite name="bread" size={3} /><b>6 for $4</b><Sprite name="bread" size={3} /><b>8 for $5</b></>)} qs={[w('How many rolls are in 2 packs of 8?', 16, 14, 10), w('How many rolls in 3 packs of 6?', 18, 9, 12), w('1 pack of 8 and 1 pack of 6 make …', 14, 15, 48), w('Which is enough for 15 people and costs least?', '2 packs of 8 ($10)', '3 packs of 6 ($12)', '1 of each ($9)')]} />, ['1 of each is $9 but only 14 rolls: one person would miss out!']),
+  section(C4, 'around', 'Things come in packs: rolls for a party, seats on a bus, eggs in a tray, chairs in a hall.', { scene: 'market', sprites: ['bread', 'bread'] }, [
+    s('packs', 'Buying packs for the party', 'TB 3A p. 92', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="market"
+        intro="We need 15 mini rolls for the class party."
+        visual={
+          <Snap title="Nutmeg Mini-Mart" kicker="bakery shelf" caption="Two pack sizes, two prices. Which should the class buy?" width={22}>
+            <div style={{ padding: '0.7em', background: '#fff' }}>
+              <ShelfRow>
+                <ShelfLabel item="Mini rolls" size="pack of 6" price="$4.00" unit="about $0.67 each" />
+                <ShelfLabel item="Mini rolls" size="pack of 8" price="$5.00" unit="$0.63 each" offer="bigger pack" />
+              </ShelfRow>
+            </div>
+          </Snap>
+        }
+        qs={[
+          w('How many rolls are in 2 packs of 8?', 16, 14, 10),
+          w('How many rolls in 3 packs of 6?', 18, 9, 12),
+          w('1 pack of 8 and 1 pack of 6 make …', 14, 15, 48),
+          w('Which is enough for 15 people and costs least?', '2 packs of 8 ($10)', '3 packs of 6 ($12)', '1 of each ($9)'),
+          w('How much would 4 packs of 8 cost?', '$20', '$18', '$24'),
+        ]}
+      />
+    ), ['1 of each is $9 but only 14 rolls: one person would miss out!']),
+    s('bus', 'Seats on the bus', 'TB 3A p. 92', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="rail"
+        intro="The notice inside the bus says how the seats are arranged."
+        visual={
+          <InfoSign
+            title="Bus 27"
+            sub="seating notice"
+            tone="blue"
+            rows={[
+              { label: 'rows of seats downstairs', value: '9' },
+              { label: 'seats in each row', value: '4' },
+              { label: 'rows upstairs', value: '7' },
+              { label: 'seats in each row upstairs', value: '4' },
+            ]}
+            note="standing room for 20 · please give up priority seats"
+          />
+        }
+        qs={[
+          w('How many seats are there downstairs?', 36, 32, 40),
+          w('How many seats are there upstairs?', 28, 24, 32),
+          w('How many seats on the whole bus?', 64, 54, 68),
+          w('With the standing room, how many people can the bus carry?', 84, 74, 80),
+          w('Two buses hold how many seated passengers?', 128, 118, 124),
+        ]}
+      />
+    )),
+    s('hall', 'Chairs in the hall', 'TB 3A p. 92', () => (
+      <AskAbout
+        tag="mathematics around us"
+        scene="class"
+        intro="The caretaker writes down how the hall is set out for assembly."
+        visual={
+          <DataBoard
+            title="Hall seating plan"
+            sub="Friday assembly"
+            head={['block', 'rows', 'chairs in a row', 'chairs']}
+            rows={[
+              ['left', '8', '7', '56'],
+              ['middle', '8', '9', '72'],
+              ['right', '8', '7', '56'],
+            ]}
+            foot="teachers sit on 12 extra chairs at the back"
+          />
+        }
+        qs={[
+          w('How many chairs are in the middle block?', 72, 64, 81),
+          w('How many chairs in the left and right blocks together?', 112, 102, 120),
+          w('How many chairs are set out for pupils?', 184, 174, 196),
+          w('With the teachers’ chairs, how many altogether?', 196, 186, 184),
+          w('If each block had 9 rows instead of 8, the middle block would have …', 81, 72, 90),
+        ]}
+      />
+    ), ['The “chairs” column is the row count times the chairs in a row: the table is a times table in disguise.']),
   ]),
   section(C4, 'think', 'Which strategy would you use for 8 × 7?', { scene: 'class', sprites: ['star'] }, [
     s('8x7', 'Thinking aloud', 'TB 3A p. 93', () => <ClaimVote prompt={<>Find <b>8 × 7</b>.</>} visual={eq('8 × 7')} claims={[{ who: 'jessie', text: '7 × 8 is 8 sevens: 5 sevens + 3 sevens = 35 + 21 = 56.', right: true }, { who: 'ravi', text: '8 × 7 = 8 × 10 − 8 × 3 = 80 − 24 = 56.', right: true }, { who: 'pip', text: '8 × 7 = 87.', right: false }]} why="8 × 7 = 56, worked out from facts we know. Putting the digits side by side does not multiply." />),
