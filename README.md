@@ -207,7 +207,7 @@ switches mode and brings that mode's tabs back as they were.
 ## Lessons
 
 Teaching → Lessons is a library of interactive teaching assets, organised as
-a path: Lessons → level (P1, P2, P3 or P4) → **TB-based** or **TLG-based** (a toggle on the
+a path: Lessons → level (P1, P2, P3, P4 or P5) → **TB-based** or **TLG-based** (a toggle on the
 level page) → chapter → deck. The address follows it, e.g.
 `/lessons/p1/tb/1a-c1/tb1a-c1`; old `/lessons/<deck>` links redirect.
 
@@ -280,6 +280,32 @@ level page) → chapter → deck. The address follows it, e.g.
   decimal point, pie charts, composite figures with split-and-add and
   take-away, solids, isometric drawings, nets that fold in 3D, a fold test
   and symmetric figures to complete) and `p4.css`.
+
+- **P5, TB-based** follows Primary Mathematics Textbooks 5A and 5B, all
+  twelve chapters: 5A (Numbers to 10 Million, Four Operations of Whole
+  Numbers, Fraction and Division, Four Operations of Fractions, Area of
+  Triangle, Volume) and 5B (Decimals, Rate, Percentage, Angles, Properties of
+  Triangles, Properties of Parallelogram, Rhombus and Trapezium): 172 decks,
+  with a deck per section, a deck per Let's Try and a toolkit. Every chapter's
+  Mathematics Around Us deck is built on realistic artefacts drawn in code
+  (`src/lessons/around5.tsx`): phone apps (a shopping cart, a spin-and-win
+  wheel, a fitness tracker, an exchange-rate app, phone storage, data plans),
+  a petrol pump and fuel gauge, a utility bill, a car-park sign, a money
+  changer's board, a wet-market scale, sale tags, a café bill with service
+  charge and GST, a bank book, water-efficiency labels and refill packs, and
+  drawings of scissors, a ceiling fan, a yellow box junction, an ironing
+  board, a sailboat, a gable roof, a kite, a hanger, a railing, a truss bridge,
+  a give-way sign and a wind turbine. The activities live in
+  `src/lessons/p5.tsx` (words to 10 million, a broken calculator, digits that
+  slide across place values, order of operations, fractions as division, the
+  fraction-of-a-fraction area model, rate arrows, car-park charges in
+  half-hour blocks, percentage bars, grids and a percentage machine),
+  `src/lessons/p5g.tsx` (figures drawn to scale from the book's angles:
+  triangles with their base, height and related rectangle, a sliding top
+  corner, a triangle to drag, torn-off corners, angle labs for straight lines,
+  crossing lines and points, a four-sided-figure lab; unit cubes on an
+  isometric grid, cuboids, tanks of water and top, front and side views) and
+  `p5.css`. The P5 decks keep to the same rule: none of the books' names.
 
   The maths and the numbers are the book's, but the people, things and
   stories are our own: no character name or object from Textbook 1A or 1B appears
@@ -381,7 +407,9 @@ for P3, `decks-p3a.tsx` (3A Chapters 1–4), `decks-p3a2.tsx` (3A Chapters
 5–7), `decks-p3b.tsx` (3B Chapters 8–10) and `decks-p3b2.tsx` (3B Chapters
 11–13); for P4, `decks-p4a.tsx` (4A Chapters 1–4), `decks-p4a2.tsx` (4A
 Chapters 5–8), `decks-p4b.tsx` (4B Chapters 9–11) and `decks-p4b2.tsx` (4B
-Chapters 12–14). A deck belongs to a chapter and is a
+Chapters 12–14); for P5, `decks-p5a.tsx` (5A Chapters 1–3), `decks-p5a2.tsx`
+(5A Chapters 4–6), `decks-p5b.tsx` (5B Chapters 7–9) and `decks-p5b2.tsx` (5B
+Chapters 10–12). A deck belongs to a chapter and is a
 list of slides, each a title, an optional reference, notes, and a `render`
 returning an activity from `counting.tsx`, `comparing.tsx`, `addition.tsx`,
 `subtraction.tsx`, `tb.tsx`, `shapes.tsx` (Chapter 4), `twenty.tsx`

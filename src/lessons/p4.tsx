@@ -66,8 +66,11 @@ export function digitAt(n: string, e: number): number {
   return Number(f[-e - 1] ?? 0)
 }
 
-const PLACE_NAME: Record<number, string> = { 4: 'Ten thousands', 3: 'Thousands', 2: 'Hundreds', 1: 'Tens', 0: 'Ones', [-1]: 'Tenths', [-2]: 'Hundredths', [-3]: 'Thousandths' }
+const PLACE_NAME: Record<number, string> = { 7: 'Ten millions', 6: 'Millions', 5: 'Hundred thousands', 4: 'Ten thousands', 3: 'Thousands', 2: 'Hundreds', 1: 'Tens', 0: 'Ones', [-1]: 'Tenths', [-2]: 'Hundredths', [-3]: 'Thousandths' }
 export const placeWord: Record<number, [string, string]> = {
+  7: ['ten million', 'ten millions'],
+  6: ['million', 'millions'],
+  5: ['hundred thousand', 'hundred thousands'],
   4: ['ten thousand', 'ten thousands'],
   3: ['thousand', 'thousands'],
   2: ['hundred', 'hundreds'],
@@ -83,6 +86,9 @@ export const placeOf = (k: number, e: number) => `${k} ${placeWord[e][k === 1 ? 
 export const valueAt = (k: number, e: number) => (e >= 0 ? sp(k * 10 ** e) : fix(k / 10 ** -e, -e))
 
 const DISC_COLOUR: Record<number, { bg: string; fg: string; label: string }> = {
+  7: { bg: '#1d2238', fg: '#fff', label: '10 000 000' },
+  6: { bg: '#e8423f', fg: '#fff', label: '1 000 000' },
+  5: { bg: '#3d7be0', fg: '#fff', label: '100 000' },
   4: { bg: '#a565f0', fg: '#fff', label: '10 000' },
   3: { bg: '#ffd23f', fg: INK, label: '1000' },
   2: { bg: '#ff8cb6', fg: INK, label: '100' },
