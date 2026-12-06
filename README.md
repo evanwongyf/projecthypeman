@@ -363,18 +363,41 @@ in **two asset sets**, and the 8-bit sounds are generated with WebAudio
 Every TB section deck teaches before the class practises. After the title
 slide come teaching slides, then a "Now let's practise" slide, then the
 activities. Each teaching slide builds up one step at a time on the arrow keys,
-so the teacher can talk through each idea as it appears. There are five kinds:
+so the teacher can talk through each idea as it appears. There are eight kinds:
 
-- **Teach** explains an idea beat by beat, with a picture that changes at each beat.
+- **Learn** explains an idea beat by beat, with a picture that changes at each beat.
+- **Why it works** gives the reason behind a rule, so it is not just a recipe:
+  why only the ones digit decides parity, why adding fractions cannot make them
+  smaller, why dividing by a fraction makes the answer bigger.
+- **Where we see it** puts the idea somewhere real: money, recipes, maps,
+  timetables, race times.
 - **Worked example** shows the question, each line of working with the reason
   for it, and then the answer.
+- **Two ways** sets two sound methods side by side — columns against
+  round-and-adjust, split-and-add against take-away, equivalent fractions
+  against division — and says when to reach for each.
 - **Watch out** sets a common mistake beside the right way, then says why.
 - **Remember** lists the key ideas and words.
-- **Check** asks the class questions, and each answer is revealed only after they try.
+- **Your turn** asks the class questions, and each answer is revealed only after
+  they try.
 
-`src/lessons/teach.tsx` holds the slide kinds and short builders (`ex`, `wk`,
-`wo`, `rem`, `chk`), and `teach.css` styles them. The pictures are in
-`teach-vis.tsx`: ten-frames, number bonds, number lines, base-ten blocks,
+`src/lessons/teach.tsx` holds the slide kinds and short builders (`ex`, `exWhy`,
+`exReal`, `wk`, `tw`, `wo`, `rem`, `chk`), and `teach.css` styles them.
+
+Every builder takes an optional last argument, either a list of teacher notes or
+`{ notes, ask, scene }`:
+
+- **`notes`** are for the teacher, not the class: what the misconception is,
+  what to demonstrate with real objects, what to say instead.
+- **`ask`** are discussion questions to put to the class while the slide is up.
+- **`scene`** overrides the background for that one slide. Otherwise
+  `teachScene` rotates a deck's slides deterministically through the sixteen
+  scenes, so a long chapter does not sit on one backdrop.
+
+The notes and questions do not show on the slide: they appear in the Player's
+notes panel, which the teacher opens with **N**.
+
+The pictures are in `teach-vis.tsx`: ten-frames, number bonds, number lines, base-ten blocks,
 place-value charts, column sums with carrying and renaming, long division,
 arrays, fraction bars and circles, grids, rulers, picture graphs and tables.
 `teach-tables.tsx` builds the teaching slides for any times table from 2 to 10:
@@ -415,8 +438,10 @@ remarks live apart from the maths, in `teach-remarks.ts`, which merges
   round the picture. Start a callout with `<`, `>`, `^` or `_` to put it on the
   left, right, top or bottom. Then add `!` to make it pink, or `+` to make it
   green.
-- **Defaults:** Worked, Watch out, Remember and Check slides get sensible lines
-  from the cast when the registry has none.
+- **Defaults:** Worked example, Two ways, Watch out, Remember and Your turn
+  slides get sensible lines from the cast when the registry has none. Learn,
+  Why it works and Where we see it show no character at all unless at least one
+  beat has a remark.
 
 Inside an `Eq` picture, `[[part|note]]` draws an arrow and a note under that
 part, and `[[part^note]]` puts them above it.
