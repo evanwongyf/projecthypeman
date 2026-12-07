@@ -15,7 +15,11 @@ import { REMARKS } from './teach-remarks'
  * build up one press at a time, and a character who chips in with a remark.
  *
  *   Explain   a concept, beat by beat, with a picture that changes as it goes
+ *             (also "Why it works" and "Where we see it", the same slide with
+ *             its own plaque, for the reasoning behind a rule and for the
+ *             places in real life where the idea turns up)
  *   Worked    a worked example: the question, each line of working, and why
+ *   TwoWays   one question, two correct methods side by side, and when each helps
  *   WatchOut  a common mistake next to the right way, and why
  *   Remember  the key ideas and words to keep
  *   Check     questions for the class, each answer revealed after they try
@@ -26,6 +30,9 @@ import { REMARKS } from './teach-remarks'
  */
 
 export type Beat = { say: string; show?: ReactNode; remark?: string }
+/** An explaining slide wears one of three plaques: the idea, the reasoning, or the real world. */
+export type ExplainKind = 'explain' | 'why' | 'real'
+export type Way = { name: string; lines: ReactNode[]; show?: ReactNode }
 export type WorkLine = { work: ReactNode; why?: string; show?: ReactNode }
 export type Point = { term?: string; text: string; show?: ReactNode }
 export type CheckQ = { q: string; show?: ReactNode; a: string; how?: string }
@@ -163,7 +170,10 @@ function Guide({ remark, fallback, mood }: { remark?: string; fallback: CastId; 
 
 const KIND: Record<string, { label: string; icon: string; who: CastId }> = {
   explain: { label: 'Learn', icon: '★', who: 'pip' },
+  why: { label: 'Why it works', icon: '∵', who: 'bolt' },
+  real: { label: 'Where we see it', icon: '◎', who: 'jessie' },
   worked: { label: 'Worked example', icon: '✎', who: 'bolt' },
+  two: { label: 'Two ways', icon: '⇄', who: 'ravi' },
   watch: { label: 'Watch out', icon: '!', who: 'jessie' },
   remember: { label: 'Remember', icon: '♥', who: 'ravi' },
   check: { label: 'Your turn', icon: '?', who: 'pip' },
@@ -217,7 +227,7 @@ const state = (i: number, k: number) => (i < k ? 'is-past' : i === k ? 'is-now' 
 // Slides
 // ---------------------------------------------------------------------------
 
-export function Explain({ id, title, beats, show }: { id: string; title: string; beats: Beat[]; show?: ReactNode }) {
+export function Explain({ id, title, beats, show, kind = 'explain' }: { id: string; title: string; beats: Beat[]; show?: ReactNode; kind?: ExplainKind }) {
   const [k] = useSteps(beats.length, { onMove: () => sfx.flip() })
   const entries = useEntries(id)
   const remarks = beats.map((b, i) => b.remark ?? (Array.isArray(entries[i]) ? (entries[i] as (string | null)[])[0] : (entries[i] as string | null | undefined)) ?? undefined)
@@ -225,7 +235,7 @@ export function Explain({ id, title, beats, show }: { id: string; title: string;
   const notes = calloutsOf(entries[k])
   const talks = remarks.some(Boolean)
   return (
-    <Frame kind="explain" title={title} guide={talks ? <Guide remark={remarks[k]} fallback="pip" /> : undefined}>
+    <Frame kind={kind} title={title} guide={talks ? <Guide remark={remarks[k]} fallback={KIND[kind].who} /> : undefined}>
       <div className={`tc-body ${pic.el ? '' : 'is-text'}`}>
         {pic.el && (
           <Board tag={`step ${k + 1} of ${beats.length}`} at={notes.length ? 100 + k : pic.at}>
@@ -274,6 +284,50 @@ export function Worked({ id, title, problem, show, steps, answer }: { id: string
           )}
         </div>
       </div>
+    </Frame>
+  )
+}
+
+/**
+ * One question, two correct methods side by side. The class sees the first
+ * method, then the second, then a line on when each one is the easy choice.
+ * Comparing methods is where the maths stops being a recipe.
+ */
+export function TwoWays({ id, title, problem, a, b, when }: { id: string; title: string; problem: string; a: Way; b: Way; when: string }) {
+  const [k] = useSteps(3, { onMove: (n) => (n === 2 ? sfx.yes() : sfx.flip()) })
+  const extra = useRemarks(id)
+  const remark = [extra[0] ?? `kai: ${a.name} first. Follow every line.`, extra[1] ?? `bolt: Now ${b.name}. Same answer, different road.`, extra[2] ?? when][k]
+  const ways: [Way, boolean][] = [
+    [a, true],
+    [b, k >= 1],
+  ]
+  return (
+    <Frame kind="two" title={title} guide={<Guide remark={remark} fallback="ravi" mood={k === 2 ? 'yay' : undefined} />}>
+      <div className="tc-problem">
+        <span className="tc-problem-tag">Question</span>
+        <p>{md(problem)}</p>
+      </div>
+      <div className="tc-pair is-ways">
+        {ways.map(([w, open], i) => (
+          <div key={i} className={`tc-side is-way ${open ? '' : 'is-hidden'}`}>
+            <div className="tc-side-head">{w.name}</div>
+            {w.show && <div className="tc-side-pic">{w.show}</div>}
+            <ol className="tc-way-lines">
+              {w.lines.map((l, j) => (
+                <li key={j} style={{ animationDelay: `${0.15 + j * 0.25}s` }}>
+                  <div className="tc-math">{md(l)}</div>
+                </li>
+              ))}
+            </ol>
+            {open && <span className="tc-stamp">✓</span>}
+          </div>
+        ))}
+      </div>
+      {k >= 2 && (
+        <div className="tc-whybar">
+          <b>Which one?</b> {md(when)}
+        </div>
+      )}
     </Frame>
   )
 }
@@ -459,14 +513,51 @@ export const an = (pic: ReactNode, ...notes: (string | Callout)[]) => <Note note
 // Slide builders, so the content files stay short.
 // ---------------------------------------------------------------------------
 
-const slide = (id: string, title: string, render: () => ReactNode, notes?: string[]): SlideDef => ({ id: `t-${id}`, title, ref: 'Teach', render, notes })
+/**
+ * The extras a slide may carry: notes for the teacher (shown in the notes
+ * panel with N), questions to ask the class, and a setting of its own so a
+ * run of teaching slides does not sit on one backdrop all lesson.
+ */
+export type Extra = { notes?: string[]; ask?: string[]; scene?: Scene }
+
+/** A bare list of notes is the common case, so a builder takes either. */
+const extraOf = (x?: string[] | Extra): Extra => (Array.isArray(x) ? { notes: x } : (x ?? {}))
+
+const slide = (id: string, title: string, render: () => ReactNode, x?: string[] | Extra): SlideDef => {
+  const e = extraOf(x)
+  return { id: `t-${id}`, title, ref: 'Teach', render, notes: e.notes, ask: e.ask, scene: e.scene }
+}
+
+/**
+ * The backdrop for the nth teaching slide of a deck. A deck's own scene comes
+ * first, then the lesson moves through a few more so twenty minutes of
+ * explaining does not happen in front of one picture. A slide that names its
+ * own scene keeps it.
+ */
+const SCENE_RUN: Scene[] = ['class', 'paper', 'sky', 'park', 'garden', 'pond', 'field', 'market', 'rail', 'farm', 'kitchen', 'toyshop', 'beach']
+
+export function teachScene(own: Scene, deck: string, i: number): Scene {
+  if (i === 0) return own
+  let h = 0
+  for (const c of deck) h = (h * 31 + c.charCodeAt(0)) % 9973
+  const rest = SCENE_RUN.filter((s) => s !== own)
+  return rest[(h + i - 1) % rest.length]
+}
 
 /** Explain a concept beat by beat: [text, picture?, remark?]. */
-export const ex = (id: string, title: string, beats: (string | [string, ReactNode?, string?])[], notes?: string[]) =>
-  slide(id, title, () => <Explain id={id} title={title} beats={beats.map((b) => (typeof b === 'string' ? { say: b } : { say: b[0], show: b[1], remark: b[2] }))} />, notes)
+const explainer =
+  (kind: ExplainKind) =>
+  (id: string, title: string, beats: (string | [string, ReactNode?, string?])[], x?: string[] | Extra) =>
+    slide(id, title, () => <Explain id={id} title={title} kind={kind} beats={beats.map((b) => (typeof b === 'string' ? { say: b } : { say: b[0], show: b[1], remark: b[2] }))} />, x)
+
+export const ex = explainer('explain')
+/** The reasoning behind a rule: why the method is allowed to work. */
+export const exWhy = explainer('why')
+/** The idea out in the world: where a class would meet it outside the book. */
+export const exReal = explainer('real')
 
 /** A worked example: [working, why?, picture?] lines, then the answer. */
-export const wk = (id: string, title: string, problem: string, lines: (string | [ReactNode, string?, ReactNode?])[], answer: string, show?: ReactNode, notes?: string[]) =>
+export const wk = (id: string, title: string, problem: string, lines: (string | [ReactNode, string?, ReactNode?])[], answer: string, show?: ReactNode, x?: string[] | Extra) =>
   slide(
     id,
     title,
@@ -480,23 +571,40 @@ export const wk = (id: string, title: string, problem: string, lines: (string | 
         steps={lines.map((l) => (typeof l === 'string' ? { work: l } : typeof l[0] === 'string' ? { work: l[0], why: l[1] || undefined, show: l[2] } : { work: l[1] ?? '', show: l[0] }))}
       />
     ),
-    notes
+    x
   )
 
 /** A common mistake: the wrong way, the right way, and why. */
-export const wo = (id: string, title: string, wrong: ReactNode | [ReactNode, ReactNode], right: ReactNode | [ReactNode, ReactNode], why: string, notes?: string[]) => {
+export const wo = (id: string, title: string, wrong: ReactNode | [ReactNode, ReactNode], right: ReactNode | [ReactNode, ReactNode], why: string, x?: string[] | Extra) => {
   // A side is its working, or [working, picture]; a picture given as the working moves to the picture slot.
   const side = (x: ReactNode | [ReactNode, ReactNode]) => {
     const [a, b] = Array.isArray(x) && x.length === 2 ? x : [x, undefined]
     return typeof a === 'string' || a === undefined ? { work: a, show: b } : { work: b, show: a }
   }
-  return slide(id, title, () => <WatchOut id={id} title={title} wrong={side(wrong)} right={side(right)} why={why} />, notes)
+  return slide(id, title, () => <WatchOut id={id} title={title} wrong={side(wrong)} right={side(right)} why={why} />, x)
 }
 
 /** The key ideas: [term, text, picture?]. */
-export const rem = (id: string, title: string, points: [string, string, ReactNode?][], notes?: string[]) =>
-  slide(id, title, () => <Remember id={id} title={title} points={points.map(([term, text, show]) => ({ term: term || undefined, text, show }))} />, notes)
+export const rem = (id: string, title: string, points: [string, string, ReactNode?][], x?: string[] | Extra) =>
+  slide(id, title, () => <Remember id={id} title={title} points={points.map(([term, text, show]) => ({ term: term || undefined, text, show }))} />, x)
 
 /** Questions to check: [question, answer, how?, picture?]. */
-export const chk = (id: string, qs: [string, string, string?, ReactNode?][], title?: string) =>
-  slide(id, title ?? 'Your turn', () => <Check id={id} title={title} qs={qs.map(([q, a, how, show]) => ({ q, a, how, show }))} />)
+export const chk = (id: string, qs: [string, string, string?, ReactNode?][], title?: string, x?: string[] | Extra) =>
+  slide(id, title ?? 'Your turn', () => <Check id={id} title={title} qs={qs.map(([q, a, how, show]) => ({ q, a, how, show }))} />, x)
+
+/** Two correct methods for one question, and when each is the easy one. */
+export const tw = (
+  id: string,
+  title: string,
+  problem: string,
+  a: [string, ReactNode[], ReactNode?],
+  b: [string, ReactNode[], ReactNode?],
+  when: string,
+  x?: string[] | Extra
+) =>
+  slide(
+    id,
+    title,
+    () => <TwoWays id={id} title={title} problem={problem} a={{ name: a[0], lines: a[1], show: a[2] }} b={{ name: b[0], lines: b[1], show: b[2] }} when={when} />,
+    x
+  )
