@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { withFracs } from './math-text'
 import { Sprite, type SpriteName } from './pixel'
 
 /**
@@ -405,7 +406,7 @@ export function FBar({ d, shade = 0, colour = '#ff9a2e', w = 26, label, name, fr
   const pw = W / d
   return (
     <div className="tv-fbar" style={{ width: `${w}em` }}>
-      {name && <div className="tv-fbar-name">{name}</div>}
+      {name && <div className="tv-fbar-name">{withFracs(name)}</div>}
       <svg viewBox={`-3 -3 ${W + 6} ${label ? 92 : 66}`}>
         {[...Array(d)].map((_, i) => (
           <g key={i}>

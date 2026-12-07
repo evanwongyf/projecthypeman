@@ -4,6 +4,9 @@ import { Sprite, type SpriteName } from './pixel'
 import { Act, Btn, Feedback, rand, shuffle, useCheck } from './kit'
 import { AskAbout, Frac, type AskQ } from './b1b'
 import { sfx } from './sfx'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
+import { columnWork, divWork, mulWork } from './act-work'
 
 /**
  * Activities for Primary 3 (Textbooks 3A and 3B): numbers to 10 000 with
@@ -433,6 +436,7 @@ export function ColumnN({ a: a0, b: b0, op = '+', story, renaming = 'any', digit
     <Act
       tag={money ? (op === '+' ? 'add money' : 'subtract money') : op === '+' ? 'add in columns' : 'subtract in columns'}
       scene="paper"
+      more={<ActMore at={a * 7 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{fmt(a)} {sign} {fmt(b)}</b>.</>, ...columnWork(a, b, op, { money, fmt }) })} />}
       prompt={story ?? <>Work out <b>{fmt(a)} {sign} {fmt(b)}</b>.</>}
       status={<Feedback state={chk.v} right={`Yes! ${fmt(a)} ${sign} ${fmt(b)} = ${fmt(result)}.`} wrong="Not yet. Try “show me how”, one step at a time." />}
       tools={
@@ -597,6 +601,7 @@ export function MulColumn({ a: a0, b: b0, story, digits = 3 }: { a?: number; b?:
     <Act
       tag="multiply in columns"
       scene="paper"
+      more={<ActMore at={a * 7 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{a} × {b}</b>.</>, ...mulWork(a, b) })} />}
       prompt={story ?? <>Work out <b>{a} × {b}</b>.</>}
       status={<Feedback state={chk.v} right={`Yes! ${a} × ${b} = ${result}. It is about ${near100} × ${b} = ${near100 * b}.`} wrong="Not yet. Try “show me how”." />}
       tools={
@@ -751,6 +756,7 @@ export function LongDiv({ a: a0, b: b0, story, remainder = 'any', digits = 3 }: 
     <Act
       tag={r ? 'divide with remainder' : 'divide'}
       scene="paper"
+      more={<ActMore at={a * 7 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{a} ÷ {b}</b>.</>, ...divWork(a, b) })} />}
       prompt={story ?? <>Work out <b>{a} ÷ {b}</b>.</>}
       status={<Feedback state={chk.v} right={`Yes! ${a} ÷ ${b} = ${quo}${r ? ` R ${r}` : ''}. Check: ${quo} × ${b}${r ? ` + ${r}` : ''} = ${a}.`} wrong="Not yet. Try “show me how”." />}
       tools={
@@ -1028,7 +1034,7 @@ export function AngleMaker() {
   const [deg, setDeg] = useState(60)
   const kind = angleKind(deg)
   return (
-    <Act tag="make an angle" scene="paper" prompt={<>Turn the arm. The more it turns, the bigger the angle. This is an <b>{kind}</b>.</>}>
+    <Act more={<ActMore at={deg} pages={() => taskPages({ task: <>The arm has turned {deg}°. What kind of angle is it?</>, lines: [`A right angle is a square corner: 90° || the one to compare with`, deg === 90 ? `${deg}° = 90° || exactly a square corner` : `${deg}° is ${deg < 90 ? 'less' : 'more'} than 90° || ${deg < 90 ? 'narrower' : 'wider'} than a square corner`, `So it is *${kind}* || ${deg < 90 ? 'smaller than a right angle' : deg === 90 ? 'a square corner' : 'bigger than a right angle'}`], answer: kind, check: [`Hold a paper corner against it || ${deg < 90 ? 'the arm is inside the corner' : deg === 90 ? 'it fits exactly' : 'the arm is outside the corner'}`] })} />} tag="make an angle" scene="paper" prompt={<>Turn the arm. The more it turns, the bigger the angle. This is an <b>{kind}</b>.</>}>
       <div className="lx-angle-row">
         <AngleSvg deg={deg} size={13} colour={deg === 90 ? '#2f8a42' : deg < 90 ? '#3f81e8' : '#e06f16'} />
         <div className="lx-angle-ctl">
@@ -1276,7 +1282,14 @@ export function FracAddSub({ items }: { items: { a: [number, number]; b: [number
         const n = op === '+' ? na + nb : na - nb
         const [x, y] = simplest(n, D)
         const wrongAdd = `${a[0] + (op === '+' ? b[0] : -b[0])}/${a[1] + b[1]}`
-        return { ask: `${a[0]}/${a[1]} ${op === '+' ? '+' : '−'} ${b[0]}/${b[1]} = ?`, options: opts(fstr(x, y), wrongAdd.startsWith('-') || wrongAdd.startsWith('0') ? `${n}/${D + 1}` : wrongAdd, `${n + 1}/${D}`), answer: fstr(x, y) }
+        const sign = op === '+' ? '+' : '−'
+        const how = [
+          ...(a[1] !== D ? [`${a[0]}/${a[1]} = ${na}/${D} || multiply the numerator and the denominator by ${D / a[1]}`] : []),
+          ...(b[1] !== D ? [`${b[0]}/${b[1]} = ${nb}/${D} || multiply the numerator and the denominator by ${D / b[1]}`] : []),
+          `${na}/${D} ${sign} ${nb}/${D} = ${n}/${D} || same denominators: ${op === '+' ? 'add' : 'subtract'} the numerators only`,
+          ...(fstr(x, y) !== `${n}/${D}` ? [`${n}/${D} = ${fstr(x, y)} || simplest form`] : []),
+        ]
+        return { ask: `${a[0]}/${a[1]} ${sign} ${b[0]}/${b[1]} = ?`, options: opts(fstr(x, y), wrongAdd.startsWith('-') || wrongAdd.startsWith('0') ? `${n}/${D + 1}` : wrongAdd, `${n + 1}/${D}`), answer: fstr(x, y), how }
       })}
       visual={(qi) => {
         const { a, b, op } = items[Math.min(qi, items.length - 1)]
@@ -1595,7 +1608,7 @@ export function AreaBuilder({ cols = 10, rows = 7 }: { cols?: number; rows?: num
     sfx.tap(n.size % 10)
   }
   return (
-    <Act
+    <Act more={<ActMore at={area * 100 + (perimeter ?? 0)} pages={() => taskPages({ task: <>Find the area and the perimeter of the figure.</>, lines: [`Area: count the squares inside || ${area} squares`, `Area = *${area} square units* || each square is 1 square unit`, `Perimeter: walk round the outside and count the edges || ${perimeter ?? "?"} edges`, `Perimeter = *${perimeter ?? "?"} units* || each edge is 1 unit`], answer: `${area} square units, ${perimeter ?? "?"} units`, check: [`Count again from a different corner || the same ${perimeter ?? "?"}`] })} />}
       tag="area and perimeter"
       scene="paper"
       prompt={
@@ -1788,7 +1801,7 @@ export function Stopwatch() {
   }, [run])
   const s = Math.floor(ms / 1000)
   return (
-    <Act
+    <Act more={<ActMore at={s} pages={() => taskPages({ task: <>How long is {s} seconds? How many seconds in a minute?</>, lines: [`60 seconds = 1 minute || the long hand goes once round the seconds dial`, s >= 60 ? `${s} s = ${Math.floor(s / 60)} min ${s % 60} s || ${Math.floor(s / 60)} × 60 = ${Math.floor(s / 60) * 60}, and ${s % 60} left` : `${s} s is less than 1 minute || 60 − ${s} = ${60 - s} more seconds to make a minute`, `10 seconds: count "one thousand, two thousand…" to ten || a steady count for one second each`], answer: `${s} s`, check: [`6 lots of 10 seconds = 60 s = 1 min || 6 × 10 = 60`] })} />}
       tag="seconds"
       scene="field"
       prompt={<>How many times can you clap, hop or write your name in <b>10 seconds</b>? 60 seconds make 1 minute.</>}

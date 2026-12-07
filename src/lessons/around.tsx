@@ -3,6 +3,9 @@ import './around.css'
 import { Act, Btn, Confetti, Feedback, useCheck, type Scene } from './kit'
 import { AskAbout, type AskQ } from './b1b'
 import { sfx } from './sfx'
+import { withFracs } from './math-text'
+import { taskPages } from './teach-scaffold'
+import { ActMore } from './act-more'
 
 /**
  * Mathematics Around Us: the artefacts the maths really lives on.
@@ -526,7 +529,7 @@ export function MapPairHunt({
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={pick.length} pages={() => { const rs = spec.roads; const ps = rs.flatMap((a, i) => rs.slice(i + 1).map((b) => [a, b, roadRelation(a, b)] as const)); return taskPages({ task: <>Find {kinds.filter((k) => goal(k)).map((k) => `${goal(k)} ${k} pairs`).join(' and ')} on the map.</>, lines: [`Parallel: two roads that never meet, always the same distance apart || like the two rails of a track`, `Perpendicular: two roads that meet at a right angle || a square corner`, ...ps.filter(([, , r]) => r !== 'neither').map(([a, b, r]) => `${a.name} and ${b.name}: *${r}* || ${r === 'parallel' ? 'they run the same way and never meet' : 'they cross at a square corner'}`)], check: [`Put a set square on the corner || a right angle fits exactly when the roads are perpendicular`] }) }} />}
       tag="mathematics around us"
       scene="rail"
       prompt={prompt ?? <>Tap <b>two roads</b> on the map. Find the pairs on the list.</>}
@@ -820,13 +823,13 @@ export function Receipt({ shop, addr, lines, total, paid, change, note }: { shop
   return (
     <div className="lx-receipt">
       <h4>{shop}</h4>
-      {addr && <p className="lx-r-addr">{addr}</p>}
+      {addr && <p className="lx-r-addr">{withFracs(addr)}</p>}
       <hr />
       {lines.map((l, i) => (
         <div className="lx-r-line" key={i}>
-          <span>{l.qty ?? ''}</span>
-          <span>{l.item}</span>
-          <span>{l.amount}</span>
+          <span>{withFracs(l.qty ?? '')}</span>
+          <span>{withFracs(l.item)}</span>
+          <span>{withFracs(l.amount)}</span>
           {(l.each || l.note) && <small>{l.each ? `${l.qty} × ${l.each}` : l.note}</small>}
         </div>
       ))}
@@ -849,7 +852,7 @@ export function Receipt({ shop, addr, lines, total, paid, change, note }: { shop
           <span>{change}</span>
         </div>
       )}
-      {note && <p className="lx-r-addr">{note}</p>}
+      {note && <p className="lx-r-addr">{withFracs(note)}</p>}
       <svg className="lx-r-zig" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden>
         <path d="M0 0 L100 0 L100 2 L96 6 L92 2 L88 6 L84 2 L80 6 L76 2 L72 6 L68 2 L64 6 L60 2 L56 6 L52 2 L48 6 L44 2 L40 6 L36 2 L32 6 L28 2 L24 6 L20 2 L16 6 L12 2 L8 6 L4 2 L0 6 Z" fill="#fffdf5" />
       </svg>
@@ -864,8 +867,8 @@ export function ShelfLabel({ item, size, price, unit, offer, was }: { item: stri
   return (
     <div className={`lx-label ${offer ? 'is-offer' : ''}`}>
       <div className="lx-label-top">
-        {offer ?? item}
-        <small>{offer ? item : size}</small>
+        {withFracs(offer ?? item)}
+        <small>{withFracs(offer ? item : size)}</small>
       </div>
       <div className="lx-label-price">
         <i>$</i>
@@ -911,13 +914,13 @@ export function DepartureBoard({
       <div className="lx-depboard-grid" style={{ gridTemplateColumns: `repeat(${cols.length}, auto)` }}>
         {cols.map((c, i) => (
           <span key={`h${i}`} className={`is-head ${i > 0 ? 'is-num' : ''}`}>
-            {c}
+            {withFracs(c)}
           </span>
         ))}
         {rows.flatMap((r, ri) =>
           r.map((cell, ci) => (
             <span key={`${ri}-${ci}`} className={`${ci > 0 ? 'is-num' : ''} ${hiRow(r) ? 'is-hi' : ''}`}>
-              {cell}
+              {withFracs(cell)}
             </span>
           ))
         )}
@@ -955,7 +958,7 @@ export function RecipeCard({ title, serves, items, steps }: { title: string; ser
       <ul>
         {items.map((it, i) => (
           <li key={i}>
-            <em>{it.amount}</em>
+            <em>{withFracs(it.amount)}</em>
             <span>{it.what}</span>
           </li>
         ))}
@@ -1018,7 +1021,7 @@ export function DataBoard({
           <tr>
             {head.map((h, i) => (
               <th key={i} className={numeric(i) ? 'is-num' : ''}>
-                {h}
+                {withFracs(h)}
               </th>
             ))}
           </tr>
@@ -1028,7 +1031,7 @@ export function DataBoard({
             <tr key={ri} className={hiRow === ri ? 'is-hi' : ''}>
               {r.map((c, ci) => (
                 <td key={ci} className={`${numeric(ci) ? 'is-num' : ''} ${hiCell && hiCell[0] === ri && hiCell[1] === ci ? 'is-hi' : ''}`}>
-                  {c}
+                  {withFracs(c)}
                 </td>
               ))}
             </tr>
@@ -1153,7 +1156,7 @@ export function AngleHunt({ art, spots, caption, title, w = 160, h = 100, width 
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={Object.keys(done).length} pages={() => taskPages({ task: <>What kind of angle is each ringed corner?</>, visual: art, lines: [`Compare each angle with a square corner (90°) || hold a set square or a folded paper corner against it`, ...spots.map((s) => { const d = degOf(s); const k = Math.abs(d - 90) < 6 ? 'right angle' : d < 90 ? 'smaller than a right angle' : 'bigger than a right angle'; return `${s.what}: *${k}* || about ${Math.round(d / 5) * 5}°` })], check: [`Square corners fit the set square exactly || the others are narrower or wider`] })} />}
       tag="angles around us"
       scene="park"
       prompt={

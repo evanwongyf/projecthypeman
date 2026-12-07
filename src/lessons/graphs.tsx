@@ -3,6 +3,9 @@ import './ch789.css'
 import { Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, Zone, rand, seeded, shuffle, useCheck, useFlash, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
+import { taskPages } from './teach-scaffold'
+import { ActMore } from './act-more'
+import { actPages } from './teach-scaffold'
 import type { Person } from './twenty'
 
 /**
@@ -95,6 +98,7 @@ export function PictureGraph({ graph, questions, bonus, scene = 'class', intro }
       tag="picture graph"
       scene={scene}
       prompt={done ? <>All done! What else can you tell from the graph?</> : <>{intro ?? 'Read the picture graph.'} <b>{q.ask}</b></>}
+      more={done ? undefined : <ActMore at={qi} pages={() => actPages({ intro: intro ?? 'Read the picture graph.', visual: <GraphView g={g} />, qs: questions.map((x) => ({ ask: x.ask, options: x.options, answer: x.options.indexOf(x.answer) })), i: qi })} />}
       status={
         <div className="lx-quiz-dots">
           {questions.map((_, k) => (
@@ -148,7 +152,7 @@ export function GraphBuild({ kinds: k0, random = false, title = 'Things in the G
   const spots = kinds.flatMap((k, ki) => [...Array(k.n)].map(() => ({ ki, x: 4 + r() * 88, y: 4 + r() * 80 })))
 
   return (
-    <Act
+    <Act more={<ActMore at={seed} pages={() => taskPages({ task: <>Count each kind of thing. Make the picture graph: <b>{title}</b>.</>, lines: [`Count one kind at a time || so nothing is counted twice`, ...kinds.map((k) => `${thing(k.sprite).many}: ${k.n} || so ${k.n} pictures in that column`), `One picture stands for 1 || line the pictures up from the bottom`], answer: kinds.map((k) => `${thing(k.sprite).many} ${k.n}`).join(', '), check: [`${kinds.map((k) => k.n).join(' + ')} = ${kinds.reduce((s, k) => s + k.n, 0)} || the total pictures match the things in the garden`] })} />}
       tag="make a picture graph"
       scene="garden"
       prompt={<>Count each kind of thing. Then make the picture graph: tap <b>+</b> to add a picture.</>}
@@ -244,7 +248,7 @@ export function SweetsPuzzle({ counts, known, names, answer, clues, icon = 'swee
   }
 
   return (
-    <Act tag="thinking aloud" scene="class" prompt={<>Read the clues. Drag each name to a column. <b>How many {many} does {known.name} have?</b></>} status={<Feedback state={chk.v} right={`Yes! ${known.name} has ${answer} ${many}.`} wrong={hint ?? 'Read the clues again, one at a time.'} />}>
+    <Act more={<ActMore at={answer} pages={() => taskPages({ task: <>Read the clues. How many {many} does {known.name} have?</>, lines: [...clues.map((c, i) => `Clue ${i + 1}: ${c} || place that name on the graph`), ...names.map((n) => `${n.name}: column ${n.index + 1}, ${counts[n.index]} ${many} || from the clues`), `${known.name} gets the column left over: *${answer}* ${many} || every other column is taken`], answer: `${answer} ${many}`, check: [`Read ${known.name}'s column on the graph: ${counts[known.index]} || matches`] })} />} tag="thinking aloud" scene="class" prompt={<>Read the clues. Drag each name to a column. <b>How many {many} does {known.name} have?</b></>} status={<Feedback state={chk.v} right={`Yes! ${known.name} has ${answer} ${many}.`} wrong={hint ?? 'Read the clues again, one at a time.'} />}>
       <div className="lx-graph-wrap">
         <div style={{ position: 'relative' }}>
           <GraphView g={g} hideCounts={new Set([known.index])} />

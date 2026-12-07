@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfx } from './sfx'
+import { deepFracs } from './math-text'
 import { CAST, Sprite, type CastId, type SpriteName } from './pixel'
 
 export const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
@@ -428,6 +429,7 @@ export function Act({
   tools,
   scene = 'paper',
   status,
+  more,
 }: {
   tag?: string
   prompt: ReactNode
@@ -435,13 +437,16 @@ export function Act({
   tools?: ReactNode
   scene?: Scene
   status?: ReactNode
+  /** The Find out more button and its walk-through (act-more.tsx), over the top right of the activity. */
+  more?: ReactNode
 }) {
   const ctx = useSlide()
+  const extra = more
   return (
-    <div className={`lx-act lx-scene-${ctx.scene ?? scene}`}>
+    <div className={`lx-act lx-scene-${ctx.scene ?? scene} ${extra ? 'has-more' : ''}`}>
       <div className="lx-prompt">
         {tag && <span className="lx-tag">{tag}</span>}
-        <span className="lx-prompt-text">{prompt}</span>
+        <span className="lx-prompt-text">{deepFracs(prompt)}</span>
       </div>
       <Grow>{children}</Grow>
       {(tools || status) && (
@@ -450,6 +455,7 @@ export function Act({
           <div className="lx-toolbtns">{tools}</div>
         </div>
       )}
+      {extra}
     </div>
   )
 }
@@ -464,7 +470,7 @@ export function Bubble({ who, children, side = 'left', style }: { who?: CastId; 
           {CAST[who].name}
         </span>
       )}
-      {children}
+      {deepFracs(children)}
     </div>
   )
 }

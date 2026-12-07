@@ -4,9 +4,13 @@ import './ch789.css'
 import { Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, TenFrame, Zone, rand, shuffle, useCheck, useFlash, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
+import { taskPages } from './teach-scaffold'
+import { compareWork, moreFewerWork, orderWork } from './act-work'
+import { ActMore } from './act-more'
+import { actPages } from './teach-scaffold'
 
 export const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth']
-export const ordShort = (n: number) => `${n}${n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th'}`
+export const ordShort = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th'}`
 const WORDS20 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 
 // ===========================================================================
@@ -20,7 +24,7 @@ export function OrdinalGallery({ people }: { people: Person[] }) {
   const [n, goTo] = useSteps(people.length + 1, { onMove: (j) => sfx.tap(j) })
 
   return (
-    <Act
+    <Act more={<ActMore at={n} pages={() => taskPages({ task: <>Name each child's position from the front.</>, lines: [`Start at the front || the front one is first`, ...people.map((p, i) => `${p.name}: *${ORD[i]}* (${ordShort(i + 1)}) || ${i === 0 ? 'at the front' : `after ${people[i - 1].name}`}`)], check: [`${people.length} children: first to ${ORD[people.length - 1]} || the last is ${ordShort(people.length)}`] })} />}
       tag="ordinal numbers"
       scene="park"
       prompt={
@@ -97,6 +101,7 @@ export function Positions({ items, front, frontLabel, questions, scene = 'park',
       tag="naming positions"
       scene={scene}
       prompt={done ? <>All done! {leave && !left ? `Now ${leave.name} leaves the queue…` : ''}</> : title}
+      more={done || !q ? undefined : <ActMore at={qi} pages={() => positionPages(q, line, front, title)} />}
       status={
         <div className="lx-quiz-dots">
           {qs.map((_, k) => (
@@ -199,7 +204,7 @@ export function Podium({ people, stand = 'podium' }: { people: [Person, Person, 
   const order = [1, 0, 2] // left to right: 2nd, 1st, 3rd
   const heights = [6, 9, 4]
   return (
-    <Act
+    <Act more={<ActMore at={shown.filter(Boolean).length} pages={() => taskPages({ task: <>Why do the winners stand in the order 2nd, 1st, 3rd?</>, lines: [`${people[0].name} is 1st || the winner stands in the middle, on the highest step`, `${people[1].name} is 2nd || on the left, the next highest step`, `${people[2].name} is 3rd || on the right, the lowest step`, `Left to right: 2nd, 1st, 3rd || the winner is in the middle so everyone can see`], check: [`Highest step = 1st || higher step, better place`] })} />}
       tag="mathematics around us"
       scene="park"
       prompt={
@@ -250,7 +255,7 @@ export function FloorsPuzzle({ residents, floors = 10, decor }: { residents: { n
   }
 
   return (
-    <Act tag="thinking aloud" scene="sky" prompt={<>Which floor do they live on? Drag each name to their floor.</>} status={done ? <Bubble who="jessie">Everyone is home!</Bubble> : null} tools={<Btn tone="warn" onClick={() => setAt({})}>reset</Btn>}>
+    <Act more={<ActMore at={residents.length} pages={() => taskPages({ task: <>Which floor does each person live on?</>, lines: [`Count floors from the bottom: the bottom floor is the 1st || first, second, third…`, ...[...residents].sort((a, b) => a.floor - b.floor).map((r) => `${r.name}: *${ordShort(r.floor)} floor* || "${r.clue}"`)], check: [`${residents.length} people, ${residents.length} different floors || no one shares a floor`] })} />} tag="thinking aloud" scene="sky" prompt={<>Which floor do they live on? Drag each name to their floor.</>} status={done ? <Bubble who="jessie">Everyone is home!</Bubble> : null} tools={<Btn tone="warn" onClick={() => setAt({})}>reset</Btn>}>
       <div className="lx-floors">
         <div className="lx-building">
           {[...Array(floors)].map((_, k) => {
@@ -336,7 +341,7 @@ export function Gallery20({ from = 10 }: { from?: number }) {
   const n = from + at
   const ones = n - 10
   return (
-    <Act
+    <Act more={<ActMore at={n} pages={() => taskPages({ task: <>How many? Show {n} as tens and ones.</>, lines: [`A full ten-frame is 10 || 1 ten`, n === 20 ? `Two full ten-frames: 10 + 10 || 2 tens` : `${ones} more on the second frame || ${ones} ones`, n === 20 ? `*20* = 2 tens 0 ones || twenty` : `10 + ${ones} = *${n}* || ${WORDS20[n]}`], answer: String(n), check: [`Count on from 10: ${[...Array(Math.max(0, n - 10)).keys()].map((i) => 11 + i).join(', ') || '10'} || stops on ${n}`] })} />}
       tag="counting to 20"
       scene="sky"
       prompt={
@@ -383,7 +388,7 @@ export function TensOnesBuild({ targets = [13, 17, 11, 20, 15, 19] }: { targets?
   const show = as === 'numeral' ? String(target) : as === 'word' ? WORDS20[target] : target === 20 ? '2 tens 0 ones' : `1 ten ${target - 10} ones`
 
   return (
-    <Act
+    <Act more={<ActMore at={ti} pages={() => taskPages({ task: <>Show <b>{show}</b> on the ten-frames.</>, lines: [`${target} = ${target === 20 ? '2 tens 0 ones' : `1 ten ${target - 10} ones`} || the tens digit is ${Math.floor(target / 10)}, the ones digit is ${target % 10}`, `Fill the first ten-frame: 10 || one ten`, target === 20 ? `Fill the second ten-frame too: 10 more || 10 + 10 = 20` : `Put ${target - 10} on the second ten-frame || ${target - 10} ones`, `10 + ${target - 10} = *${target}* || tens and ones together`], answer: String(target), check: [`Count on from 10: ${[...Array(target - 10).keys()].map((i) => 11 + i).join(', ')} || ends on ${target}`] })} />}
       tag="tens and ones"
       scene="paper"
       prompt={
@@ -462,7 +467,7 @@ export function Track20() {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={pos} pages={() => taskPages({ task: <>We are on <b>{pos}</b>. What is 1 more? What is 1 less?</>, lines: [`We are on ${pos} || find it on the track`, pos < 20 ? `1 more: one step right → *${pos + 1}* || the next number when counting on` : `Our track stops at 20 || 1 more than 20 is 21`, pos > 1 ? `1 less: one step left → *${pos - 1}* || the number just before` : `1 less than 1 is 0 || before the track starts`], check: [`${pos - 1}, ${pos}, ${pos + 1} || 1 less, the number, 1 more`] })} />}
       tag="number track"
       scene="sky"
       prompt={
@@ -535,6 +540,7 @@ export function GroupTen({ sprite, n, pack, random = false }: { sprite?: SpriteN
   return (
     <Act
       tag="group of 10"
+      more={<ActMore at={q.n} pages={() => taskPages({ task: <>How many {t.many} are there? Make a group of 10 and count on.</>, lines: [`10 || make a group of 10`, `${[...Array(rest).keys()].map((i) => 11 + i).join(', ')} || count on the ${rest} that are left`, `10 + ${rest} = *${q.n}* || 1 ten and ${rest} ones`], answer: String(q.n), check: [`${q.n} = 10 + ${rest} || the tens digit is 1, the ones digit is ${rest}`] })} />}
       scene="kitchen"
       prompt={
         <>
@@ -645,6 +651,7 @@ export function MoreFewer({ a, b, names, random = false }: { a?: { sprite: Sprit
   return (
     <Act
       tag="how many more?"
+      more={<ActMore at={q.a.n * 31 + q.b.n} pages={() => taskPages({ task: <>Count and compare the {q.names[0]} and the {q.names[1]}. <b>How many more?</b></>, ...moreFewerWork(q.a.n, q.b.n, q.names[0], q.names[1]) })} />}
       scene="class"
       prompt={
         <>
@@ -734,6 +741,7 @@ export function CompareNumbers({ a: a0, b: b0, rel: rel0, random = false, max = 
   return (
     <Act
       tag={`${q.rel} than`}
+      more={<ActMore at={q.a * 101 + q.b} pages={() => taskPages({ task: <>Which number is <b>{q.rel}</b>, {q.a} or {q.b}?</>, ...compareWork(q.a, q.b, q.rel) })} />}
       scene="paper"
       prompt={
         <>
@@ -859,6 +867,7 @@ export function OrderNumbers({ numbers: n0, sets, begin = 'smallest', labels, ra
     <Act
       tag="compare and order"
       scene="toyshop"
+      more={<ActMore at={nums.join().length} pages={() => taskPages({ task: <>Find the greatest and the smallest, then put them in order, beginning with the <b>{begin}</b>.</>, ...orderWork(nums, begin, labels) })} />}
       prompt={ask}
       status={
         phase !== 'greatest' ? (
@@ -942,7 +951,7 @@ export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20, prompt, u
   const done = step >= moves.length
 
   return (
-    <Act
+    <Act more={<ActMore at={step} pages={() => { let f = start; return taskPages({ task: prompt ?? <>Kai enters the lift at Floor {start}. It goes up {moves[0]}, then down {Math.abs(moves[1])}. Which floor was he on before the lift went down to the 1st floor?</>, lines: [`Start: ${unit} ${start} || where the ${mover} begins`, ...moves.map((m) => { const was = f; f += m; return `${was} ${m > 0 ? '+' : '−'} ${Math.abs(m)} = ${f} || ${m > 0 ? `up ${m}: add` : `down ${-m}: subtract`}` }), `So the answer is *${unit} ${before}* || just before the last move`], answer: `${unit} ${before}`, check: [`${before}${[...moves].reverse().map((m) => (m > 0 ? ` − ${m}` : ` + ${-m}`)).join('')} = ${start} || work backwards to the start`] }) }} />}
       tag="thinking aloud"
       scene="class"
       prompt={
@@ -1000,3 +1009,16 @@ export function LiftPuzzle({ start = 13, moves = [4, -9], floors = 20, prompt, u
   )
 }
 
+
+/** Find out more for a position question: start at the right end, then count one at a time. */
+function positionPages(q: PosQ, line: Person[], front: 'left' | 'right', title: ReactNode) {
+  const side = q.from === 'front' ? front : q.from
+  const order = side === 'left' ? line : [...line].reverse()
+  const target = q.kind === 'tap' ? order[q.answer - 1] : line[q.answer]
+  const n = order.indexOf(target) + 1
+  const count = order.slice(0, n).map((p, i) => (i === n - 1 ? `*${ordShort(i + 1)} ${p.name}*` : `${ordShort(i + 1)} ${p.name}`)).join(', ')
+  const how = [`Start at the ${side} || ${q.from === 'front' ? `the front of the line is on the ${side}` : `the question says from the ${side}`}`, `${count} || count one at a time, touching each one`]
+  const opts = q.kind === 'tap' ? line.map((p) => p.name) : [...new Set([n - 1, n, n + 1, n + 2].filter((k) => k >= 1 && k <= line.length))].slice(0, 3).map(ordShort)
+  const answer = q.kind === 'tap' ? line.indexOf(target) : opts.indexOf(ordShort(n))
+  return actPages({ intro: title, visual: <div className="lx-line-row">{line.map((p) => <Sprite key={p.name} name={p.sprite} size={3} />)}</div>, qs: [{ ask: q.ask, options: opts, answer, how }], i: 0 })
+}

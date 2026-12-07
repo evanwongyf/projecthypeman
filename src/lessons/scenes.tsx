@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CAST, Sprite, type CastId, type SpriteName } from './pixel'
 import { Character, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
+import { deepFracs, withFracs } from './math-text'
 
 /** Painted scenery behind a slide: sky, ground and a few pixel props. */
 export function Backdrop({ scene, quiet }: { scene: Scene; quiet?: boolean }) {
@@ -174,20 +175,20 @@ export function Teach({ title, cards, scene = 'sky', guide }: { title: string; c
   return (
     <div className="lx-teach">
       <Backdrop scene={scene} quiet />
-      <h2 className="lx-teach-title">{title}</h2>
+      <h2 className="lx-teach-title">{withFracs(title)}</h2>
       <div className="lx-teach-cards">
         {cards.map((c, i) => (
           <div key={i} className={`lx-teach-card ${i < n ? 'is-in' : ''}`} onClick={() => i >= n && show(i)}>
-            <div className="lx-teach-visual">{c.visual}</div>
-            <h3>{c.head}</h3>
-            <p>{c.body}</p>
+            <div className="lx-teach-visual">{deepFracs(c.visual)}</div>
+            <h3>{deepFracs(c.head)}</h3>
+            <p>{deepFracs(c.body)}</p>
           </div>
         ))}
       </div>
       {guide && (
         <div className="lx-teach-guide">
           <Sprite name={CAST[guide.who].sprite} size={5} />
-          <div className="lx-bubble lx-bubble-left">{guide.text}</div>
+          <div className="lx-bubble lx-bubble-left">{withFracs(guide.text)}</div>
         </div>
       )}
     </div>

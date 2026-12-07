@@ -1,0 +1,40 @@
+/* Maths in text: stacked fractions, evenly spaced signs, light brackets (math-text.tsx). */
+.lx-frac {
+  display: inline-grid;
+  grid-template-rows: auto auto;
+  justify-items: center;
+  vertical-align: middle;
+  margin: 0 0.14em;
+  line-height: 1.02;
+  white-space: nowrap;
+  font-family: var(--lx-display);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.lx-frac > b, .lx-frac > i { display: flex; align-items: center; justify-content: center; min-width: 100%; box-sizing: border-box; font-style: normal; font-weight: inherit; }
+.lx-frac > b { padding: 0 0.18em 0.08em; border-bottom: 0.1em solid currentColor; border-radius: 0 0 0.04em 0.04em; }
+.lx-frac > i { padding: 0.1em 0.18em 0; }
+.lx-frac .lx-frac { font-size: 0.78em; }
+.lx-op { display: inline-block; margin: 0 0.22em; font-weight: inherit; }
+.lx-frac .lx-op { margin: 0 0.1em; }
+.lx-op.lx-div { font-size: 1.3em; font-weight: 900; line-height: 0.7; vertical-align: -0.05em; }
+.lx-par { display: inline-block; font-weight: 400; opacity: 0.8; transform: scaleY(1.12); margin: 0 0.03em; }
+
+/* True / false: neutral buttons; a white round badge carries the green tick or the red cross. */
+.tf-badge {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+  background: #fff;
+  border: 0.08em solid var(--ink, #1d2238);
+  border-radius: 50%;
+  box-shadow: 0 0.06em 0 var(--ink, #1d2238);
+}
+.tf-badge svg { width: 62%; height: 62%; fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.tf-badge.is-true svg { stroke: #2f8a42; }
+.tf-badge.is-false svg { stroke: #e8423f; }
+.tf-option { display: inline-flex; align-items: center; gap: 0.4em; }

@@ -2,7 +2,7 @@ import { createContext, Fragment, useContext, useEffect, useState, type ReactNod
 import './teach.css'
 import type { SlideDef } from './decks'
 import { useSlide, useSteps, type Scene } from './kit'
-import { withFracs } from './b1b'
+import { withFracs } from './math-text'
 import { sfx } from './sfx'
 import { Backdrop } from './scenes'
 import { CAST, Sprite, type CastId } from './pixel'

@@ -3,6 +3,9 @@ import './ch789.css'
 import { Sprite, type SpriteName } from './pixel'
 import { Act, BondDiagram, Btn, Feedback, NumberPad, TenFrame, rand, useCheck, useSlide } from './kit'
 import { sfx } from './sfx'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
+import { methodWork } from './act-work'
 
 /**
  * Chapter 7: the four methods, one step at a time, with counters on two
@@ -112,6 +115,7 @@ export function MethodSteps({ a: a0, b: b0, method: m0, text, random = false, ch
   return (
     <Act
       tag={NAME[method].toLowerCase()}
+      more={<ActMore at={a * 31 + b} pages={() => taskPages({ task: text ?? <>{add ? 'Add' : 'Subtract'}: <b>{add ? `${a} + ${b}` : `${a} − ${b}`}</b>. {NAME[method]}!</>, ...methodWork(method, a, b, other) })} />}
       scene="kitchen"
       prompt={
         story ? (
@@ -211,7 +215,7 @@ export function StepCounter({ start, steps, sprite, title, place, vehicle = 'bus
   const now = steps.slice(0, k).reduce((n, s) => n + s.delta, start)
   const end = steps.reduce((n, s) => n + s.delta, start)
   return (
-    <Act
+    <Act more={<ActMore at={k} pages={() => { let n = start; return taskPages({ task: title, lines: [`Start: ${start} || at the ${place}`, ...steps.map((s) => { const was = n; n += s.delta; return `${was} ${s.delta < 0 ? '−' : '+'} ${Math.abs(s.delta)} = ${n} || ${s.label}: ${s.delta < 0 ? 'some get off, so subtract' : 'some get on, so add'}` }), `So there are *${end}* || one stop at a time`], answer: String(end), check: [`${start}${steps.map((s) => (s.delta < 0 ? ` − ${-s.delta}` : ` + ${s.delta}`)).join('')} = ${end} || the whole trip in one line`] }) }} />}
       tag="mathematics around us"
       scene="park"
       prompt={title}

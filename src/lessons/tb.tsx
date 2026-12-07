@@ -4,6 +4,8 @@ import { FRESH, Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, Confetti, Draggable, Feedback, Zone, rand, shuffle, useCheck, useFlash, type Scene } from './kit'
 import { CountTap } from './counting'
 import { sfx } from './sfx'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
 
 type Pal = Record<string, string>
 type SetDef = { sprite: SpriteName; n: number; pal?: Pal; name?: string; size?: number }
@@ -65,6 +67,7 @@ export function CountCompare({ a: a0, b: b0, labels = ['Set A', 'Set B'], rel = 
   return (
     <Act
       tag="count and compare"
+      more={<ActMore at={a.n * 31 + b.n} pages={() => taskPages({ task: <>Count each set, then compare them.</>, lines: [`${labels[0]}: ${a.n} || count it`, `${labels[1]}: ${b.n} || count it`, `${Math.max(a.n, b.n)} is greater than ${Math.min(a.n, b.n)} || it comes later when we count`, `${Math.min(a.n, b.n)} is smaller than ${Math.max(a.n, b.n)} || it comes earlier when we count`], check: [`${Math.min(a.n, b.n)} + ${Math.abs(a.n - b.n)} = ${Math.max(a.n, b.n)} || the greater set has ${Math.abs(a.n - b.n)} more`] })} />}
       scene="paper"
       prompt={
         <>
@@ -226,6 +229,24 @@ export function PictureStories({ groups: g0, mode, scene: s0, title, pictures }:
   return (
     <Act
       tag={mode === 'add' ? 'addition stories' : mode === 'sub' ? 'subtraction stories' : 'family of facts'}
+      more={
+        <ActMore
+          at={pi}
+          pages={() => {
+            const lines =
+              mode === 'add'
+                ? [...groups.map((g) => `${g.n} ${g.name} || count the group`), ...groups.flatMap((g, i) => groups.slice(i + 1).map((h) => `${g.n} + ${h.n} = ${g.n + h.n} || ${g.name} and ${h.name} altogether`))]
+                : groups.flatMap((g) =>
+                    g.part
+                      ? mode === 'sub'
+                        ? [`${g.n} − ${g.part.n} = ${g.n - g.part.n} || ${g.n} ${g.name}; ${g.part.n} ${g.part.name}; ${g.n - g.part.n} ${g.part.rest}`]
+                        : [`${g.part.n} + ${g.n - g.part.n} = ${g.n} || part + part = whole`, `${g.n - g.part.n} + ${g.part.n} = ${g.n} || swap the parts`, `${g.n} − ${g.part.n} = ${g.n - g.part.n} || whole − ${g.part.name}`, `${g.n} − ${g.n - g.part.n} = ${g.part.n} || whole − ${g.part.rest}`]
+                      : [`${g.n} ${g.name} || count the group`],
+                  )
+            return taskPages({ task: <>{title}</>, lines, check: ['Read each equation back as a story || it must match the picture'] })
+          }}
+        />
+      }
       scene={scene}
       prompt={
         <>

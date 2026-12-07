@@ -5,6 +5,10 @@ import { Act, Btn, Confetti, Feedback, rand, shuffle, useCheck, useSlide, useSte
 import { AskAbout, Frac, GroupsView, type AskQ } from './b1b'
 import { ShapeSvg, type ShapeKind } from './shapes'
 import { sfx } from './sfx'
+import { taskPages } from './teach-scaffold'
+import { columnWork } from './act-work'
+import { ActMore } from './act-more'
+import { actPages } from './teach-scaffold'
 import { ModelSvg, fromLegacy, type ExtraBrace, type LegacyPart, type LegacyTotal } from './bar-model'
 
 /**
@@ -315,6 +319,7 @@ export function Column({ a: a0, b: b0, op = '+', story, renaming = 'any', digits
     <Act
       tag={op === '+' ? 'add in columns' : 'subtract in columns'}
       scene="paper"
+      more={<ActMore at={a * 7 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{a} {sign} {b}</b>.</>, ...columnWork(a, b, op) })} />}
       prompt={story ?? <>Work out <b>{a} {sign} {b}</b>.</>}
       status={<Feedback state={chk.v} right={`Yes! ${a} ${sign} ${b} = ${result}.`} wrong="Try “show me how”, one step at a time." />}
       tools={
@@ -513,6 +518,18 @@ export function TimesTable({ n, sprite, pal }: { n: number; sprite: SpriteName; 
   return (
     <Act
       tag={`the table of ${n}`}
+      more={
+        <ActMore
+          at={n}
+          pages={() =>
+            taskPages({
+              task: <>Build the table of <b>{n}</b>.</>,
+              lines: [`1 × ${n} = ${n} || one group of ${n}`, `2 × ${n} = ${n} + ${n} = ${2 * n} || each row is ${n} more than the row before`, `${[...Array(10).keys()].map((i) => (i + 1) * n).join(', ')} || count on in ${n}s`, `5 × ${n} = ${5 * n} || half of 10 × ${n} = ${10 * n}`, `10 × ${n} = ${10 * n} || ${n} tens`],
+              check: [`${[...Array(10).keys()].map((i) => (i + 1) * n).join(', ')} || the step is always ${n}`, `${10 * n} ÷ ${n} = 10 || each answer ÷ ${n} gives the row number`],
+            })
+          }
+        />
+      }
       scene="sky"
       prompt={
         <>
@@ -783,6 +800,7 @@ export function ShadeIt({ n, k, kind = 'circle', what }: { n: number; k: number;
   return (
     <Act
       tag="shade a fraction"
+      more={<ActMore at={n * 31 + k} pages={() => taskPages({ task: <>The {what} is cut into {n} equal parts. Shade {k}/{n} of it.</>, lines: [`${k}/${n} || the denominator ${n}: equal parts in all; the numerator ${k}: parts to shade`, `Shade ${k} part${k === 1 ? '' : 's'} || any ${k} of the ${n}`, `${n - k} part${n - k === 1 ? '' : 's'} not shaded || ${n - k}/${n} is left`], answer: `${k} of ${n} parts`, check: [`${k}/${n} + ${n - k}/${n} = 1 || shaded and unshaded make the whole`] })} />}
       scene="paper"
       prompt={
         <>
@@ -1013,7 +1031,7 @@ export function TallyCount({ seen, kinds, noun = 'item' }: { seen: SpriteName[];
   const counts = kinds.map((k) => seen.filter((s, i) => s === k.sprite && done[i]).length)
   const finished = done.every(Boolean)
   return (
-    <Act
+    <Act more={<ActMore at={seen.length} pages={() => { const all = kinds.map((k) => seen.filter((s) => s === k.sprite).length); const top = all.indexOf(Math.max(...all)); return taskPages({ task: <>Make a tally of each {noun}. Which did we see the most?</>, lines: [`One tap, one stroke || cross every 5th stroke over the first 4`, ...kinds.map((k, i) => `${k.label}: ${all[i]} || ${Math.floor(all[i] / 5) ? `${Math.floor(all[i] / 5)} bundle${Math.floor(all[i] / 5) > 1 ? 's' : ''} of 5 and ${all[i] % 5}` : `${all[i]} single strokes`}`), `The most: *${kinds[top].label}* || ${all[top]} is the biggest count`], answer: kinds[top].label, check: [`${all.join(' + ')} = ${seen.length} || every ${noun} counted once`] }) }} />}
       tag="tally chart"
       scene="park"
       prompt={finished ? <>All counted! Which {noun} did we see the most?</> : <>Tap each {noun} once. Each tap makes a tally mark.</>}
@@ -1080,6 +1098,20 @@ export function PatternNext({ items }: { items: { seq: PItem[]; choices: PItem[]
       tag="patterns"
       scene="paper"
       prompt={done ? <>All done! Make your own pattern.</> : <>What comes next? <b>Look for the group that repeats.</b></>}
+      more={
+        done ? undefined : (
+          <ActMore
+            at={qi}
+            pages={() =>
+              actPages({
+                visual: <div className="lx-pattern">{it.seq.map(draw)}<span className="lx-pattern-q">?</span></div>,
+                qs: [{ ask: 'What comes next? Look for the group that repeats.', options: it.choices.map((c, i) => draw(c, i)), answer: it.answer, how: [`Find the group that repeats || ${it.rule}`, `After the last shape, the group starts again || so the next shape is the one that comes next in the group`] }],
+                i: 0,
+              })
+            }
+          />
+        )
+      }
       status={
         <div className="lx-quiz-dots">
           {items.map((_, k) => (
