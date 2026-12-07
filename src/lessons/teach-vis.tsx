@@ -64,8 +64,10 @@ export function Dots({ n, cols = 5, colour = RED, parts, cross = 0, size = 1, ri
 }
 
 /** Ten frames, filled with n counters (then n2 in a second colour). */
-export function Frames({ n, n2 = 0, cross = 0, colour = RED, colour2 = YELLOW, frames, size = 1 }: { n: number; n2?: number; cross?: number; colour?: string; colour2?: string; frames?: number; size?: number }) {
+export function Frames({ n, n2 = 0, cross = 0, crossAt, colour = RED, colour2 = YELLOW, frames, size = 1 }: { n: number; n2?: number; cross?: number; crossAt?: number; colour?: string; colour2?: string; frames?: number; size?: number }) {
   const total = n + n2
+  // Crossed out: the last `cross` counters, or `cross` counters from crossAt (e.g. taken from the ten).
+  const c0 = crossAt ?? total - cross
   const f = frames ?? Math.max(1, Math.ceil(total / 10))
   const u = 36
   const fw = 5 * u
@@ -81,7 +83,7 @@ export function Frames({ n, n2 = 0, cross = 0, colour = RED, colour2 = YELLOW, f
               <g key={i}>
                 <rect x={x} y={y} width={u} height={u} fill="#fff" stroke={INK} strokeWidth={2.5} />
                 {k < total && <circle cx={x + u / 2} cy={y + u / 2} r={u * 0.34} fill={k < n ? colour : colour2} stroke={INK} strokeWidth={1.6} />}
-                {k < total && k >= total - cross && <Cross x={x + u / 2} y={y + u / 2} r={u * 0.26} />}
+                {k < total && k >= c0 && k < c0 + cross && <Cross x={x + u / 2} y={y + u / 2} r={u * 0.26} />}
               </g>
             )
           })}
@@ -573,10 +575,10 @@ export function LDiv({ by, n, q = '', lines = [], size = 1, hi }: { by: number; 
     <div className="tv-vert tv-ldiv" style={{ fontSize: `${2 * size}em`, gridTemplateColumns: `${byW}em repeat(${W}, 0.68em)` }}>
       {cell('', 'q0')}
       {pad(q).map((ch, j) => cell(ch, `q${j}`, {}, `tv-ans ${hiCls(j)}`))}
-      <span className="tv-c" style={{ justifyContent: 'flex-end', paddingRight: '0.18em', borderRight: '0.08em solid currentColor', borderRadius: '0 0 0.3em 0' }}>
+      <span className="tv-c" style={{ justifyContent: 'flex-end', paddingRight: '0.18em', borderRight: '0.12em solid currentColor', borderRadius: '0 0 0.3em 0' }}>
         {by}
       </span>
-      {pad(n).map((ch, j) => cell(ch, `n${j}`, { borderTop: '0.08em solid currentColor' }, hiCls(j)))}
+      {pad(n).map((ch, j) => cell(ch, `n${j}`, { borderTop: '0.12em solid currentColor' }, hiCls(j)))}
       {lines.map((l, i) => {
         const p = l.padStart(W, ' ').slice(-W)
         if (/^[ -]+$/.test(p) && p.includes('-')) {

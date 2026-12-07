@@ -1,10 +1,11 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import './p2.css'
 import { Sprite, type SpriteName } from './pixel'
 import { Act, Btn, Confetti, Feedback, rand, shuffle, useCheck, useSlide, useSteps, type Scene } from './kit'
-import { AskAbout, Frac, GroupsView, withFracs, type AskQ } from './b1b'
+import { AskAbout, Frac, GroupsView, type AskQ } from './b1b'
 import { ShapeSvg, type ShapeKind } from './shapes'
 import { sfx } from './sfx'
+import { ModelSvg, fromLegacy, type ExtraBrace, type LegacyPart, type LegacyTotal } from './bar-model'
 
 /**
  * Activities for Primary 2 (Textbooks 2A and 2B): numbers to 1000, the
@@ -406,35 +407,14 @@ export function PlaceStep({ a, b, op = '+' }: { a: number; b: number; op?: '+' |
 // Bar models
 // ---------------------------------------------------------------------------
 
-export type BarPart = { v: number | string; label?: string; w?: number; tone?: 0 | 1 | 2 | 3 }
+export type BarPart = LegacyPart & { tone?: 0 | 1 | 2 | 3 }
 export type BarRow = { name?: string; parts: BarPart[] }
 
-/** Bars for a word problem: parts in a row, with an optional brace for the total. */
-export function BarModel({ rows, total, unit = '' }: { rows: BarRow[]; total?: { v: number | string; of?: number }; unit?: string }) {
-  const max = Math.max(...rows.map((r) => r.parts.reduce((s, p) => s + (p.w ?? (typeof p.v === 'number' ? p.v : 0)), 0)))
-  const scale = 26 / (max || 1)
-  const fmt = (v: number | string) => (typeof v !== 'number' ? v : unit === '$' ? `$${v}` : unit ? `${v} ${unit}` : `${v}`)
-  // The name column is as wide as the longest name, so full names fit on one line.
-  const longest = Math.max(0, ...rows.map((r) => (r.name ?? '').length))
-  const nameW = longest ? `${Math.max(5, longest * 0.62 + 1)}em` : '0em'
+/** A bar model drawn as the books draw it: names inside, values on curly braces. */
+export function BarModel({ rows, total, unit = '', braces }: { rows: BarRow[]; total?: LegacyTotal; unit?: string; braces?: ExtraBrace[] }) {
   return (
-    <div className="lx-barmodel" style={{ '--bar-name': nameW } as CSSProperties}>
-      {rows.map((r, i) => (
-        <div key={i} className="lx-bar-row">
-          {r.name && <span className="lx-bar-name">{r.name}</span>}
-          {r.parts.map((p, k) => (
-            <div key={k} className={`lx-bar lx-bar-${p.tone ?? k % 2}`} style={{ width: `${(p.w ?? (typeof p.v === 'number' ? p.v : 0)) * scale}em` }}>
-              <b>{withFracs(fmt(p.v))}</b>
-              {p.label && <small>{p.label}</small>}
-            </div>
-          ))}
-        </div>
-      ))}
-      {total && (
-        <div className="lx-bar-brace" style={{ width: `${(total.of ?? max) * scale}em`, marginLeft: rows[0].name ? 'var(--bar-name)' : 0 }}>
-          <b>{withFracs(fmt(total.v))}</b>
-        </div>
-      )}
+    <div className="lx-barmodel">
+      <ModelSvg spec={fromLegacy(rows, total, unit, braces)} />
     </div>
   )
 }

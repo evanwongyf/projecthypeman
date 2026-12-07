@@ -397,6 +397,27 @@ Every builder takes an optional last argument, either a list of teacher notes or
 The notes and questions do not show on the slide: they appear in the Player's
 notes panel, which the teacher opens with **N**.
 
+Most sections now teach with **comic strips** (`teach-comic.tsx` and the
+`teach-1a.tsx` … `teach-6.tsx` files): Let's learn, Try this with me (worked
+example), Oops! (a common mistake), a reminder card, then tap-to-answer quizzes,
+true or false and matching. Around them:
+
+- **Why it works, Where we see it and Two ways** slides are in `deep-*.tsx`,
+  with their character lines in `remarks-deep.ts`.
+- **Extra worked examples and mistakes**, for sections that had none, are short
+  data in `extra-1.ts` … `extra-6.ts`.
+- **Teacher notes and questions** for each section are in `teach-talk.ts`, by
+  the kind of slide they go with.
+
+`teach-extra.tsx` puts all of these into each section, after the learn slides
+and before the practice.
+
+**Find out more.** Every quiz, true-or-false and matching slide has a *Find out
+more* button. It opens a walkthrough (`teach-scaffold.tsx`) that reads the
+question, works it out step by step, and then explains why each option is right
+or wrong. A false statement also gets a line on how to make it true. The steps
+are data in `scaffold-*.ts`, keyed by `"deck/slide"`.
+
 The pictures are in `teach-vis.tsx`: ten-frames, number bonds, number lines, base-ten blocks,
 place-value charts, column sums with carrying and renaming, long division,
 arrays, fraction bars and circles, grids, rulers, picture graphs and tables.

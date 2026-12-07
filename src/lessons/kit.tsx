@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { sfx } from './sfx'
 import { CAST, Sprite, type CastId, type SpriteName } from './pixel'
 
@@ -317,6 +317,109 @@ export function Btn({
   )
 }
 
+/**
+ * Does everything in the play area sit inside it, with nothing cut off or
+ * squeezed? Elements in `known` were already squeezed at the natural size: they
+ * overflow their box by design, at any size, so they do not count.
+ */
+function fitsIn(box: HTMLElement, known?: Set<Element>, found?: Set<Element>) {
+  const r = box.getBoundingClientRect()
+  const cs = getComputedStyle(box)
+  const top = r.top + parseFloat(cs.paddingTop) * 0.5
+  const bottom = r.bottom - parseFloat(cs.paddingBottom) * 0.5
+  let fits = true
+  const walk = (el: HTMLElement, depth: number) => {
+    for (const c of Array.from(el.children) as HTMLElement[]) {
+      if (c instanceof SVGElement && !(c instanceof SVGSVGElement)) continue
+      const st = getComputedStyle(c)
+      if (st.position === 'absolute' || st.position === 'fixed' || st.display === 'none') continue
+      const b = c.getBoundingClientRect()
+      if (!b.width && !b.height) continue
+      if (b.top < top - 1 || b.bottom > bottom + 1 || b.left < r.left - 1 || b.right > r.right + 1) {
+        if (!found) return void (fits = false)
+      }
+      // Squeezed: its content is wider or taller than the box it was given.
+      if (depth < 4 && c.clientWidth > 0 && !(c instanceof SVGElement) && st.display !== 'inline' && (c.scrollWidth > c.clientWidth + 2 || (st.overflowY !== 'visible' && c.scrollHeight > c.clientHeight + 2))) {
+        if (found) found.add(c)
+        else if (!known?.has(c)) return void (fits = false)
+      }
+      if (depth < 5 && !(c instanceof SVGSVGElement)) walk(c, depth + 1)
+      if (!fits) return
+    }
+  }
+  walk(box, 0)
+  return fits
+}
+
+const GROW_MAX = 1.6
+const GROW_MIN = 0.7
+
+/**
+ * The play area. Activities are drawn in em, so raising the font size scales a
+ * whole activity up (or down) without a transform, and drag coordinates stay
+ * true. It grows each activity until it fills the stage like a teaching slide,
+ * and shrinks one that would spill out.
+ */
+function Grow({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    let raf = 0
+    let last = 0
+    const fit = () => {
+      const w = el.clientWidth
+      const h = el.clientHeight
+      if (!w || !h) return
+      // What overflows its box at the natural size does so at any size.
+      el.style.fontSize = '1em'
+      const known = new Set<Element>()
+      fitsIn(el, undefined, known)
+      const at = (k: number) => {
+        el.style.fontSize = `${k}em`
+        return fitsIn(el, known)
+      }
+      let lo = GROW_MIN
+      let hi = GROW_MAX
+      if (at(hi)) lo = hi
+      else if (!at(lo)) hi = lo
+      else
+        for (let i = 0; i < 7; i++) {
+          const mid = (lo + hi) / 2
+          if (at(mid)) lo = mid
+          else hi = mid
+        }
+      const k = Math.floor(lo * 50) / 50
+      // Small changes are not worth the jump.
+      el.style.fontSize = `${Math.abs(k - last) < 0.04 && last && at(last) ? last : k}em`
+      last = parseFloat(el.style.fontSize)
+      el.dataset.grow = String(last)
+    }
+    const soon = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(fit)
+    }
+    fit()
+    const ro = new ResizeObserver(soon)
+    ro.observe(el.parentElement ?? el)
+    const mo = new MutationObserver(soon)
+    mo.observe(el, { childList: true, subtree: true, characterData: true })
+    // Fonts and pictures that load late change sizes.
+    const t = window.setTimeout(soon, 400)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(t)
+      ro.disconnect()
+      mo.disconnect()
+    }
+  }, [])
+  return (
+    <div className="lx-play" ref={box}>
+      {children}
+    </div>
+  )
+}
+
 /** The shared layout for an activity: a prompt banner, the play area, a toolbar. */
 export function Act({
   tag,
@@ -340,7 +443,7 @@ export function Act({
         {tag && <span className="lx-tag">{tag}</span>}
         <span className="lx-prompt-text">{prompt}</span>
       </div>
-      <div className="lx-play">{children}</div>
+      <Grow>{children}</Grow>
       {(tools || status) && (
         <div className="lx-tools">
           <div className="lx-status">{status}</div>
