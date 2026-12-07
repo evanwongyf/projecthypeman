@@ -4,6 +4,9 @@ import { Act, Btn, Feedback, useCheck, useSlide } from './kit'
 import { Frac } from './b1b'
 import { sp } from './p4'
 import { sfx } from './sfx'
+import { withFracs } from './math-text'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
 import { MODEL_TONES, ModelSvg, type MSpec } from './bar-model'
 
 /**
@@ -108,6 +111,24 @@ export function evaluate(expr: string): number | null {
 
 const show = (ts: Tok[]) => ts.map((t) => (isOp(t) ? ` ${t} ` : !Number.isNaN(Number(t)) ? sp(Number(t)) : t)).join('')
 
+/** The working for an expression, one operation per line, each with the rule that says it goes next. */
+export function opSteps(expr: string): { lines: string[]; value: string } {
+  let ts = tokens(expr)
+  const lines = [`${show(ts)} || the expression`]
+  for (let guard = 0; guard < 40 && ts.length > 1; guard++) {
+    const i = nextOp(ts)
+    if (i < 1) break
+    const inside = ts.slice(0, i).lastIndexOf('(') > ts.slice(0, i).lastIndexOf(')')
+    const md = ts[i] === '×' || ts[i] === '÷'
+    const rule = inside ? 'brackets first' : md ? (ts.some((t) => t === '+' || t === '−') ? '× and ÷ before + and −' : '× and ÷ from left to right') : '+ and − from left to right'
+    const [a, op, b] = [ts[i - 1], ts[i], ts[i + 1]]
+    const next = reduce(ts, i)
+    lines.push(`= ${show(next)} || ${rule}: ${sp(Number(a))} ${op} ${sp(Number(b))} = ${sp(Number(tidy(apply(Number(a), op, Number(b)))))}`)
+    ts = next
+  }
+  return { lines, value: ts.length === 1 ? sp(Number(ts[0])) : '' }
+}
+
 /**
  * Tap the operation that comes first. The two numbers and the sign collapse
  * into their answer, the line is written underneath, and on to the next one —
@@ -152,6 +173,15 @@ export function OpOrder({ items, intro, tag = 'order of operations' }: { items: 
     <Act
       tag={tag}
       scene="paper"
+      more={
+        <ActMore
+          at={qi}
+          pages={() => {
+            const w = opSteps(items[qi])
+            return taskPages({ task: <>Find the value of <b>{show(tokens(items[qi]))}</b>. Work in the right order.</>, lines: w.lines, answer: w.value, check: ['Brackets, then × and ÷, then + and − || the order we used', 'Each line has one operation fewer || so no step was skipped'] })
+          }}
+        />
+      }
       prompt={done ? <>Done! The value is <b>{sp(Number(ts[0]))}</b>.</> : <>{intro ?? 'Tap the operation you do first.'}</>}
       status={<Feedback state={done ? 'right' : slip ? 'wrong' : 'idle'} right={miss ? `Got there! Watch the rules next time.` : 'Every step in the right order!'} wrong={slip ?? ''} />}
       tools={
@@ -215,7 +245,7 @@ export function SignFill({ items }: { items: { nums: number[]; target: number; b
     sfx.tap()
   }
   return (
-    <Act
+    <Act more={<ActMore at={qi} pages={() => { const k = q.nums.length - 1; let found = ''; for (let c = 0; c < 4 ** k && !found; c++) { const ss = [...Array(k).keys()].map((j) => SIGNS[Math.floor(c / 4 ** j) % 4]); const ex = q.nums.map((n, j) => (j ? `${ss[j - 1]}${n}` : `${n}`)).join(''); const v = evaluate(ex); if (v !== null && Math.abs(v - q.target) < 1e-9) found = ex } const w = found ? opSteps(found) : null; return taskPages({ task: <>Put signs between {q.nums.join(', ')} to make {q.target}.</>, lines: [`Try a sign, then work it out || × and ÷ come before + and −`, ...(w ? w.lines : [`Try each sign in turn || keep the one that hits ${q.target}`])], answer: found ? `${found.replace(/([+−×÷])/g, ' $1 ')} = ${q.target}` : undefined, check: found ? [`Left to right, × and ÷ first || ${w?.value}`] : undefined }) }} />}
       tag="which signs?"
       scene="paper"
       prompt={<>Tap each box to change the sign. Make the number sentence true.</>}
@@ -256,6 +286,21 @@ export function SignFill({ items }: { items: { nums: number[]; target: number; b
  * A calculator with some keys covered by stickers (TB 5A p. 8). Make the
  * target number using only the keys that work.
  */
+/** One way to make `target` with only the working keys: a ± b, a × d or a ÷ d. */
+export function brokenWay(target: number, broken: string[]): { a: number; op: string; b: number } | null {
+  const ok = (n: number) => n > 0 && Number.isInteger(n) && ![...String(n)].some((c) => broken.includes(c))
+  const ops = ['+', '−', '×', '÷'].filter((o) => !broken.includes(o))
+  const digits = [...'123456789'].map(Number).filter((d) => ok(d))
+  const round: number[] = []
+  for (let k = 0; 10 ** k <= target * 10; k++) for (const d of digits) round.push(d * 10 ** k)
+  const pairs = [...round, ...round.flatMap((x) => round.filter((y) => y < x && String(y).length < String(x).length).map((y) => x + y))].filter(ok).sort((x, y) => x - y)
+  if (ops.includes('×')) for (const d of digits) if (d > 1 && ok(target / d)) return { a: target / d, op: '×', b: d }
+  const tries = [...round.filter(ok).sort((x, y) => y - x), ...pairs.slice().reverse()]
+  if (ops.includes('+')) for (const b of tries) if (b < target && ok(target - b)) return { a: target - b, op: '+', b }
+  if (ops.includes('−')) for (const b of tries.slice().reverse()) if (ok(target + b)) return { a: target + b, op: '−', b }
+  return null
+}
+
 export function BrokenCalc({ targets, broken }: { targets: number[]; broken: string[] }) {
   const { report } = useSlide()
   const [ti, setTi] = useState(0)
@@ -280,7 +325,7 @@ export function BrokenCalc({ targets, broken }: { targets: number[]; broken: str
     setExpr((e) => (e.length > 24 ? e : e + k))
   }
   return (
-    <Act
+    <Act more={<ActMore at={ti} pages={() => { const w = brokenWay(target, broken); return taskPages({ task: <>Show {sp(target)} without the keys {broken.join(', ')}.</>, lines: [`${sp(target)} needs the broken ${[...new Set(String(target))].filter((c) => broken.includes(c)).join(', ') || 'no'} key${[...new Set(String(target))].filter((c) => broken.includes(c)).length === 1 ? '' : 's'} || so we cannot type it straight in`, `Look for two numbers we CAN type || only the keys without stickers`, ...(w ? [`${sp(w.a)} ${w.op} ${sp(w.b)} || ${w.op === '+' ? `${sp(target)} − ${sp(w.b)} = ${sp(w.a)}, and both work` : w.op === '−' ? `${sp(target)} + ${sp(w.b)} = ${sp(w.a)}, and both work` : `${sp(target)} ÷ ${w.b} = ${sp(w.a)}`}`, `= *${sp(target)}* || type it in and press =`] : [`Try add, take away or multiply || round numbers like 5000 help`])], answer: w ? `${sp(w.a)} ${w.op} ${sp(w.b)}` : undefined, check: w ? [`Check every key: ${[...new Set(`${w.a}${w.b}`)].join(' ')} || none has a sticker`] : undefined }) }} />}
       tag="broken calculator"
       scene="paper"
       prompt={
@@ -385,6 +430,20 @@ export function ShiftChart({ start = '1.25', presets = ['1.25', '0.3', '2.002', 
   return (
     <Act
       tag="× and ÷ by 10, 100, 1000"
+      more={
+        <ActMore
+          at={0}
+          pages={() => {
+            const x = numText(n).replace(/\s/g, '')
+            const v = (k: number) => String(Number((Number(x) * 10 ** k).toPrecision(12))).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+            return taskPages({
+              task: <>Multiply and divide <b>{numText(n)}</b> by 10, 100 and 1000.</>,
+              lines: [`${numText(n)} × 10 = ${v(1)} || every digit moves 1 place to the left`, `${numText(n)} × 100 = ${v(2)} || 2 places to the left`, `${numText(n)} × 1000 = ${v(3)} || 3 places to the left`, `${numText(n)} ÷ 10 = ${v(-1)} || 1 place to the right`, `${numText(n)} ÷ 100 = ${v(-2)} || 2 places to the right`, `${numText(n)} ÷ 1000 = ${v(-3)} || 3 places to the right`],
+              check: ['× makes it bigger, ÷ makes it smaller || the number of zeros = the number of places'],
+            })
+          }}
+        />
+      }
       scene="paper"
       prompt={intro ?? <>Press a button and watch the digits move. Which way? How many places?</>}
       tools={
@@ -595,7 +654,7 @@ export function FracAreaTool() {
     </div>
   )
   return (
-    <Act tag="fraction of a fraction" scene="paper" prompt={<>Change the fractions. Count the dark parts and all the parts.</>}>
+    <Act more={<ActMore at={a[0] * 1000 + a[1] * 100 + b[0] * 10 + b[1]} pages={() => taskPages({ task: <>Find <Frac n={a[0]} d={a[1]} /> of <Frac n={b[0]} d={b[1]} />.</>, lines: [`Shade ${b[0]}/${b[1]}: cut the square into ${b[1]} strips, shade ${b[0]} || "this much"`, `Cut the other way into ${a[1]} || now there are ${a[1]} × ${b[1]} = ${pd} small parts`, `Take ${a[0]} of the ${a[1]} rows of the shaded part || ${a[0]} × ${b[0]} = ${pn} dark part${pn === 1 ? "" : "s"}`, `${a[0]}/${a[1]} × ${b[0]}/${b[1]} = ${pn}/${pd} || dark parts over all the parts`, ...(g > 1 ? [`${pn}/${pd} = *${pn / g}/${pd / g}* || divide top and bottom by ${g}`] : [`*${pn}/${pd}* is already in simplest form || no common factor`])], answer: `${pn / g}/${pd / g}`, check: [`Count the dark parts: ${pn} out of ${pd} || matches the picture`] })} />} tag="fraction of a fraction" scene="paper" prompt={<>Change the fractions. Count the dark parts and all the parts.</>}>
       <div className="p5-fatool">
         {stepper(a, setA, 'take')}
         <span className="p5-of">of</span>
@@ -727,7 +786,7 @@ export function ParkingTool({ t = { first: 2.2, next: 1.2, block: 30 }, start = 
   const [end, setEnd] = useState(start + 95)
   const mins = end - start
   return (
-    <Act tag="parking charges" scene="paper" prompt={<>First hour {money(t.first)}, then {money(t.next)} for every ½ hour or part of it. Move the time you leave.</>}>
+    <Act more={<ActMore at={mins} pages={() => { const c = charge(mins, t); const fm = t.firstMins ?? 60; return taskPages({ task: <>Park from {hm(start)} to {hm(end)}. First {fm === 60 ? 'hour' : `${fm} min`} {money(t.first)}, then {money(t.next)} for every {t.block} min or part of it.</>, lines: [`${hm(start)} to ${hm(end)} = ${mins} min || time parked`, mins <= fm ? `${mins} min is within the first ${fm} min || only the first charge` : `${mins} − ${fm} = ${mins - fm} min after the first ${fm === 60 ? 'hour' : `${fm} min`} || the rest of the time`, ...(mins > fm ? [`${mins - fm} ÷ ${t.block} → ${c.blocks} block${c.blocks === 1 ? '' : 's'} || a part block counts as a whole one`, `${money(t.first)} + ${c.blocks} × ${money(t.next)} = *${money(c.total)}* || first charge + blocks`] : [`Charge = *${money(c.total)}* || the first charge`])], answer: money(c.total), check: [`${c.blocks} block${c.blocks === 1 ? '' : 's'} of ${t.block} min cover ${c.blocks * t.block} min ≥ ${Math.max(0, mins - fm)} min || enough time is paid for`] }) }} />} tag="parking charges" scene="paper" prompt={<>First hour {money(t.first)}, then {money(t.next)} for every ½ hour or part of it. Move the time you leave.</>}>
       <div className="p5-parktool">
         <ParkStrip start={start} end={end} t={t} />
         <div className="p5-parktool-btns">
@@ -780,7 +839,7 @@ export function MultiLine({ rows, n, hi, width = 30 }: { rows: { name?: string; 
           {r.name && <em>{r.name}</em>}
           {r.labels.map((l, i) => (
             <span key={i} className={hi?.includes(i) ? 'is-hi' : ''} style={{ left: `${(i / (n - 1)) * 100}%` }}>
-              {l}
+              {withFracs(l)}
             </span>
           ))}
         </div>
@@ -809,7 +868,7 @@ export function PercentTool({ wholes = [400, 600, 80, 36, 1650], pcts = [9, 15, 
   const part = (w * p) / 100
   const cash = (x: number) => (Number.isInteger(x) ? `$${sp(x)}` : money(x))
   return (
-    <Act tag="percentage of a whole" scene="paper" prompt={<>Pick a price and a percentage. How much is it? What do you pay?</>}>
+    <Act more={<ActMore at={w * 1000 + p} pages={() => taskPages({ task: <>{mode === 'gst' ? <>Add {p}% tax to ${sp(w)}.</> : mode === 'off' ? <>${sp(w)} with {p}% off. What do you pay?</> : <>Find {p}% of ${sp(w)}.</>}</>, lines: [`100% = $${sp(w)} || the whole is 100%`, `1% = $${sp(w)} ÷ 100 = ${cash(w / 100)} || divide the whole into 100 equal parts`, `${p}% = ${p} × ${cash(w / 100)} = *${cash(part)}* || ${p} of those parts`, ...(mode === 'off' ? [`$${sp(w)} − ${cash(part)} = *${cash(w - part)}* || take the discount off the price`] : mode === 'gst' ? [`$${sp(w)} + ${cash(part)} = *${cash(w + part)}* || add the tax to the price`] : [])], answer: mode === 'off' ? cash(w - part) : mode === 'gst' ? cash(w + part) : cash(part), check: mode === 'off' ? [`${100 - p}% of $${sp(w)} = ${cash(w - part)} || we pay ${100 - p}% of the price`] : mode === 'gst' ? [`${100 + p}% of $${sp(w)} = ${cash(w + part)} || we pay ${100 + p}% of the price`] : [`${cash(part)} ÷ $${sp(w)} × 100% = ${p}% || work back to the percentage`] })} />} tag="percentage of a whole" scene="paper" prompt={<>Pick a price and a percentage. How much is it? What do you pay?</>}>
       <div className="p5-ptool">
         <div className="p5-ptool-pick">
           <span>whole</span>

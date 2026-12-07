@@ -3,6 +3,10 @@ import './shapes.css'
 import { CAST, Sprite, type CastId } from './pixel'
 import { Act, Btn, Bubble, Confetti, Draggable, Feedback, NumberPad, Zone, rand, shuffle, useCheck, useFlash, useSlide } from './kit'
 import { sfx } from './sfx'
+import { withFracs } from './math-text'
+import { taskPages } from './teach-scaffold'
+import { ActMore } from './act-more'
+import { claimPages } from './teach-scaffold'
 
 // ---------------------------------------------------------------------------
 // Shapes, drawn in a 100 × 100 box.
@@ -108,7 +112,7 @@ export function ShapeHunt({ pictures }: { pictures: ShapePicture[] }) {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={pi} pages={() => taskPages({ task: <>What shapes can you see in the <b>{pic.name}</b>?</>, lines: [`Look at one part at a time || go from top to bottom so none is missed`, ...kinds.map((k) => `${pic.parts.filter((p) => p.kind === k).length} × ${k} || count every ${k} in the ${pic.name}`), `${pic.parts.length} parts in all || ${kinds.map((k) => `${pic.parts.filter((p) => p.kind === k).length} ${k}`).join(' + ')}`], answer: kinds.join(', '), check: [`Tap each part once || ${pic.parts.length} taps, one for each part`] })} />}
       tag="shape hunt"
       scene="kitchen"
       prompt={
@@ -187,7 +191,7 @@ export function ShapeAnatomy({ kinds = ['triangle', 'square', 'rectangle', 'circ
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={ki} pages={() => taskPages({ task: <>Count the sides and the vertices of the {SHAPE_NAME[kind].one}.</>, lines: kind === 'circle' ? [`Run a finger round the edge || it never turns a corner`, `No straight sides || it is one curved line`, `No vertices || no corners`] : [`A side is a straight edge || run a finger along each`, `Sides: ${[...Array(g.sides.length).keys()].map((i) => i + 1).join(', ')} || *${g.sides.length}* sides`, `A vertex is a corner where two sides meet || touch each one`, `Vertices: ${[...Array(g.vertices.length).keys()].map((i) => i + 1).join(', ')} || *${g.vertices.length}* vertices`], answer: `${g.sides.length} sides, ${g.vertices.length} vertices`, check: [`${facts[kind]} || ${kind === 'circle' ? 'round' : 'same number of sides as vertices'}`] })} />}
       tag="sides and vertices"
       scene="sky"
       prompt={
@@ -292,6 +296,7 @@ export function ShapeSort({ rule, examples = [], items: items0, random = false }
   return (
     <Act
       tag={`group by ${rule}`}
+      more={<ActMore at={items.length} pages={() => taskPages({ task: <>Group the shapes by <b>{rule}</b>.</>, lines: [`Look only at the ${rule} || ignore everything else`, ...items.map((it) => `${it.big ? 'big' : 'small'} ${it.colour} ${it.kind} → ${binOf(rule, it)} || its ${rule} is ${binOf(rule, it)}`)], check: [`Each group: same ${rule} || ${[...new Set(items.map((it) => binOf(rule, it)))].join(', ')}`] })} />}
       scene="paper"
       prompt={
         <>
@@ -372,7 +377,7 @@ export function CircleCut() {
   const said = cut === 1 ? 'One whole circle. Let’s cut it!' : cut === 2 ? '2 half circles make 1 circle.' : '4 quarter circles make 1 circle. 2 quarter circles make 1 half circle.'
 
   return (
-    <Act
+    <Act more={<ActMore at={cut} pages={() => taskPages({ task: <>Cut the pizza. How many half circles? How many quarter circles?</>, lines: [`Cut once through the middle || 2 equal parts`, `Each part is a *half circle* || 2 half circles make 1 circle`, `Cut again the other way || 4 equal parts`, `Each part is a *quarter circle* || 4 quarter circles make 1 circle`, `2 quarter circles make 1 half circle || put two quarters side by side`], answer: cut === 1 ? '1 whole circle' : cut === 2 ? '2 half circles' : '4 quarter circles', check: [`The pieces fit back into 1 circle || nothing is missing`] })} />}
       tag="half and quarter"
       scene="kitchen"
       prompt={
@@ -456,6 +461,7 @@ export function FigureParts({ figures, ask = 'which', prompt }: { figures: Figur
   return (
     <Act
       tag="forming shapes"
+      more={<ActMore at={fi} pages={() => taskPages({ task: <>Which shapes make <b>{fig.name}</b>? How many pieces?</>, lines: [...[...new Set(fig.pieces.map((p) => p.kind))].map((k) => `${fig.pieces.filter((p) => p.kind === k).length} × ${k} || count the ${k}s`), `${fig.pieces.length} pieces || ${fig.pieces.map((p) => p.kind).join(' + ')}`], answer: want.join(', '), check: ['Take the pieces apart || every piece is counted once'] })} />}
       scene="paper"
       prompt={prompt ?? (ask === 'count' ? <>How many pieces make <b>{fig.name}</b>?</> : ask === 'which' ? <>Which shapes are used to make <b>{fig.name}</b>?</> : <>{fig.name}</>)}
       status={ask === 'explore' ? null : <Feedback state={chk.v} right={ask === 'count' ? `Yes! ${fig.pieces.length} pieces.` : `Yes! ${want.map((k) => SHAPE_NAME[k].one).join(' and ')}.`} wrong="Pull it apart and look at each piece." />}
@@ -593,7 +599,7 @@ export function GridCopy({ figures, cols = 6, rows = 5, dots = false }: { figure
   )
 
   return (
-    <Act
+    <Act more={<ActMore at={fi} pages={() => { const p = fig.points; const L = (a: [number, number], b: [number, number]) => { const dx = b[0] - a[0], dy = b[1] - a[1]; return [dx ? `${Math.abs(dx)} ${dx > 0 ? 'right' : 'left'}` : '', dy ? `${Math.abs(dy)} ${dy > 0 ? 'down' : 'up'}` : ''].filter(Boolean).join(', ') }; return taskPages({ task: <>Copy the {fig.name} onto the grid.</>, lines: [`Start at a corner: ${p[0][0]} across, ${p[0][1]} down || count the squares from the top-left of the grid`, ...p.slice(1).map((q, j) => `Vertex ${j + 2}: ${L(p[j], q)} || count the squares from the last vertex`), `Back to the start: ${L(p[p.length - 1], p[0])} || join up to close the ${fig.name}`], answer: `${p.length} vertices`, check: [`${p.length} vertices and ${p.length} sides || the same as the picture`] }) }} />}
       tag="copying figures"
       scene="paper"
       prompt={
@@ -646,9 +652,9 @@ export function ClaimVote({ prompt, visual, claims, why }: { prompt: ReactNode; 
   const [vote, setVote] = useState<CastId | null>(null)
   const chk = useCheck()
   return (
-    <Act tag="thinking aloud" scene="class" prompt={prompt} status={<Feedback state={chk.v} right={why} wrong="Explain your thinking. How can we check?" />} tools={<Btn tone="warn" onClick={() => (setVote(null), chk.reset())}>reset</Btn>}>
+    <Act tag="thinking aloud" scene="class" prompt={prompt} more={<ActMore at={0} pages={() => claimPages({ prompt, visual, claims, why })} />} status={<Feedback state={chk.v} right={why} wrong="Explain your thinking. How can we check?" />} tools={<Btn tone="warn" onClick={() => (setVote(null), chk.reset())}>reset</Btn>}>
       <div className="lx-cons">
-        <div className="lx-claim-visual">{visual}</div>
+        <div className="lx-claim-visual">{withFracs(visual)}</div>
         <div className="lx-claims">
           {claims.map((c) => (
             <button

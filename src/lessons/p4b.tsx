@@ -5,6 +5,11 @@ import { AskAbout, Frac, type AskQ } from './b1b'
 import { KeyPad, opts } from './p3'
 import { INK, NLine, PVChart, PVDiscs, digitAt, fix, gcd, placeOf, placesFor, sp, valueAt, type F } from './p4'
 import { sfx } from './sfx'
+import { SvgMath } from './math-text'
+import { decMulWork } from './act-work'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
+import { columnWork, decDivWork } from './act-work'
 
 /**
  * Activities for Primary 4, part two: angles with a protractor and naming
@@ -220,7 +225,7 @@ export function DrawAngle({ targets }: { targets: { deg: number; letters?: [stri
   const name = t.letters ? `∠${t.letters.join('')}` : 'the angle'
   const move = (d: number) => (setDeg(Math.max(0, Math.min(180, deg + d))), chk.reset())
   return (
-    <Act
+    <Act more={<ActMore at={i} pages={() => taskPages({ task: <>Draw {name} = {t.deg}°.</>, lines: [`Put the centre of the protractor on the vertex || the base line on the 0° line`, `The arm starts on the ${t.fromLeft ? 'left' : 'right'} || so read the ${t.fromLeft ? 'outer' : 'inner'} scale, the one that starts at 0 on that side`, `Count up from 0 to ${t.deg} || ${t.deg < 90 ? 'smaller than a right angle: acute' : t.deg === 90 ? 'a right angle' : 'bigger than a right angle: obtuse'}`, `Mark ${t.deg}° and draw the arm through it || from the vertex`], answer: `${t.deg}°`, check: [`${t.deg < 90 ? 'Narrower' : 'Wider'} than a square corner? ${t.deg < 90 ? 'yes' : t.deg === 90 ? 'exactly one' : 'yes'} || a quick check that we read the right scale`] })} />}
       tag="draw angles"
       scene="paper"
       prompt={
@@ -430,6 +435,22 @@ export function GridComplete({ given, names, answer, cols = 10, rows = 7, what }
   return (
     <Act
       tag="complete the figure"
+      more={
+        <ActMore
+          at={0}
+          pages={() => {
+            const P = names.slice(0, given.length)
+            // The missing corner is the one before it plus the side opposite: try each pair of corners.
+            const tries = given.length >= 3 ? [[0, 1, 2], [2, 1, 0], [1, 0, 2], [0, 2, 1]] : []
+            const hit = tries.find(([x, y, z]) => given[x][0] - given[y][0] + given[z][0] === answer[0] && given[x][1] - given[y][1] + given[z][1] === answer[1])
+            const across = (p: GP, q: GP) => `${Math.abs(q[0] - p[0])} ${q[0] >= p[0] ? 'right' : 'left'}, ${Math.abs(q[1] - p[1])} ${q[1] >= p[1] ? 'down' : 'up'}`
+            const lines = hit
+              ? [`${P[hit[1]]} to ${P[hit[2]]}: ${across(given[hit[1]], given[hit[2]])} || count the units along one side`, `${P[hit[0]]} to ${names[names.length - 1]}: ${across(given[hit[0]], answer)} || the opposite side: same length, same direction`, `${names[names.length - 1]} is ${across(given[hit[0]], answer)} from ${P[hit[0]]} || mark it there`]
+              : [`${names[names.length - 1]} is ${across(given[0], answer)} from ${P[0]} || count the units`]
+            return taskPages({ task: <>Complete <b>{what}</b>. Find the grid point for <b>{names[names.length - 1]}</b>.</>, lines, check: ['Opposite sides are parallel and the same length || check both pairs'] })
+          }}
+        />
+      }
       scene="paper"
       prompt={
         <>
@@ -798,6 +819,7 @@ export function DecColumn({ a: a0, b: b0, op = '+', story }: { a?: string; b?: s
     <Act
       tag={op === '+' ? 'add decimals' : 'subtract decimals'}
       scene="paper"
+      more={<ActMore at={A * 7 + B} pages={() => taskPages({ task: story ?? <>Work out <b>{q.a} {sign} {q.b}</b>.</>, ...columnWork(A, B, op, { dp, fmt: (n) => show(n, dp) }) })} />}
       prompt={story ?? <>Work out <b>{q.a} {sign} {q.b}</b>. Line up the decimal points.</>}
       status={<Feedback state={chk.v} right={`Yes! ${q.a} ${sign} ${q.b} = ${result}.`} wrong="Not yet. Try “show me how”." />}
       tools={
@@ -912,6 +934,7 @@ export function DecMul({ a: a0, b: b0, story }: { a?: string; b?: number; story?
   return (
     <Act
       tag="multiply decimals"
+      more={<ActMore at={q.b * 1000 + q.a.length} pages={() => taskPages({ task: story ?? <>Work out <b>{q.a} × {q.b}</b>.</>, ...decMulWork(q.a, q.b) })} />}
       scene="paper"
       prompt={story ?? <>Work out <b>{q.a} × {q.b}</b>.</>}
       status={<Feedback state={chk.v} right={`Yes! ${q.a} × ${q.b} = ${result}.`} wrong="Not yet. Multiply the smallest place first, and rename as you go." />}
@@ -1040,6 +1063,7 @@ export function DecDiv({ a: a0, b: b0, round, story }: { a?: string; b?: number;
     <Act
       tag="divide decimals"
       scene="paper"
+      more={<ActMore at={b * 1000 + q.a.length} pages={() => taskPages({ task: story ?? <>Work out <b>{q.a} ÷ {b}</b>{round !== undefined ? <>, correct to {round} decimal place{round === 1 ? '' : 's'}</> : null}.</>, ...decDivWork(q.a, b, round) })} />}
       prompt={story ?? <>Work out <b>{q.a} ÷ {b}</b>{round !== undefined ? <>, correct to {round} decimal place{round === 1 ? '' : 's'}</> : null}.</>}
       status={<Feedback state={chk.v} right={round !== undefined ? `Yes! ${q.a} ÷ ${b} = ${qStr}… ≈ ${target} (to ${round} decimal place${round === 1 ? '' : 's'}).` : `Yes! ${q.a} ÷ ${b} = ${target}.`} wrong="Not yet. Try “show me how”." />}
       tools={
@@ -1167,14 +1191,10 @@ export function PieChart({ title, slices, label = 'name', parts, size = 18, hi }
             const second = label === 'value' ? String(s.v) : label === 'fraction' ? `${s.v / g}/${total / g}` : label === 'custom' ? (s.show ?? '') : ''
             return (
               <g key={`t${i}`} textAnchor="middle" fontFamily="var(--lx-clean)" fill={INK}>
-                <text x={x} y={second ? y - 6 : y + 5} fontSize="14" fontWeight="800">
+                <text x={x} y={second ? (second.includes('/') ? y - 12 : y - 6) : y + 5} fontSize="14" fontWeight="800">
                   {s.name}
                 </text>
-                {second && (
-                  <text x={x} y={y + 13} fontSize="14" fontWeight="700">
-                    {second}
-                  </text>
-                )}
+                {second && <SvgMath x={x} y={second.includes('/') ? y + 16 : y + 13} size={14} fontWeight={700} text={second} />}
               </g>
             )
           })}
@@ -1701,7 +1721,7 @@ export function NetFold({ nets, ask }: { nets: string[]; ask?: boolean }) {
   }
   const pick = (k: string) => (setWhich(k), setT(0), setGuess(null))
   return (
-    <Act
+    <Act more={<ActMore at={nets.indexOf(which)} pages={() => { const nf = (f: NetFace): number => 1 + (f.kids ?? []).reduce((s, k) => s + nf(k.face), 0); const n = nf(net.base); return taskPages({ task: <>Will this net fold into a solid? It is {net.name}.</>, lines: [`Count the faces: ${n} || a cube needs 6 faces`, n === 6 ? `6 faces || the right number for a cube` : `${n} faces || ${n < 6 ? 'too few' : 'too many'} for a cube`, net.isNet ? `Fold each flap up along its edge || no two faces land on the same side` : `Fold the flaps up || ${net.name.includes('row') ? 'the ends overlap and one side stays open' : 'two faces land on the same side, so one side stays open'}`, net.isNet ? `It closes up into a *${net.makes}* || every side is covered once` : `It does *not* fold into a closed solid || not a net`], answer: net.isNet ? `yes, a ${net.makes}` : 'no', check: [`Press fold and watch || ${net.isNet ? 'every edge meets another edge' : 'there is a gap or an overlap'}`] }) }} />}
       tag="nets"
       scene="paper"
       prompt={
@@ -1848,7 +1868,7 @@ export function FoldTest({ figs }: { figs: { name: string; cells: SCell[]; cols:
   const clipA = f.axis === 'v' ? `inset(0 ${100 - pc}% 0 0)` : `inset(0 0 ${100 - pc}% 0)`
   const clipB = f.axis === 'v' ? `inset(0 0 0 ${pc}%)` : `inset(${pc}% 0 0 0)`
   return (
-    <Act
+    <Act more={<ActMore at={i} pages={() => taskPages({ task: <>Is the dashed line a line of symmetry of the {f.name}?</>, lines: [`Fold along the dashed ${f.axis === 'v' ? 'up-down' : 'across'} line || one half lands on the other`, `Each square on one side must land on a square the same distance away on the other side || mirror image`, `${f.cells.length} squares shaded || check each one has a partner`, sym ? `Every square has a partner || the halves fit exactly: *yes*` : `Some squares have no partner || the halves do not fit: *no*`], answer: sym ? 'yes' : 'no', check: [`Fold it on screen || ${sym ? 'no colour sticks out' : 'some colour sticks out'}`] })} />}
       tag="fold to test"
       scene="paper"
       prompt={guess === null ? <>Is the dashed line a <b>line of symmetry</b> of the {f.name}? Guess, then fold.</> : <>Fold along the line. Do the two halves fit exactly?</>}
@@ -1918,6 +1938,20 @@ export function SymComplete({ cells, cols, rows, axis, at, name = 'figure' }: { 
   return (
     <Act
       tag="complete the symmetric figure"
+      more={
+        <ActMore
+          at={cells.length}
+          pages={() => {
+            const m = mirror(cells, axis, at)
+            const d = (c: readonly unknown[]) => Math.abs(((axis === 'v' ? c[0] : c[1]) as number) + 0.5 - at)
+            return taskPages({
+              task: <>Complete the {name} so the dashed line is a line of symmetry.</>,
+              lines: [`The line is ${axis === 'v' ? 'up and down' : 'across'} || each square is reflected ${axis === 'v' ? 'left ↔ right' : 'up ↔ down'}`, ...cells.slice(0, 6).map((c, i) => `${d(c)} square${d(c) === 1 ? '' : 's'} from the line → ${d(m[i])} on the other side || same distance, opposite side`), ...(cells.length > 6 ? [`… and the other ${cells.length - 6} squares the same way || ${m.length} squares in all`] : [])],
+              check: ['Fold along the dashed line || both halves must fit exactly'],
+            })
+          }}
+        />
+      }
       scene="paper"
       prompt={
         <>

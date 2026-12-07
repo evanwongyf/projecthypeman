@@ -2,6 +2,8 @@ import { useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import './p5.css'
 import { Act, Btn, useSlide } from './kit'
 import { sfx } from './sfx'
+import { taskPages } from './teach-scaffold'
+import { ActMore } from './act-more'
 
 /**
  * Primary 5 geometry: one figure-drawer (`Fig`) that every triangle, angle,
@@ -283,7 +285,7 @@ export function ApexSlide() {
   const spec = triSpec([C, A, B], { names: ['C', 'A', 'B'], base: [1, 2], related: rect, grid: true, w: 12, h: 9, dims: [{ a: A, b: B, text: `${base} cm`, off: -1 }] })
   spec.dims!.push({ a: C, b: [x, 8], text: `${h} cm`, off: x > 6 ? -1.2 : 1.2, colour: '#c0302c' })
   return (
-    <Act tag="area of a triangle" scene="paper" prompt={<>Slide the top corner. Does the area change?</>} tools={<Btn onClick={() => setRect(!rect)}>{rect ? 'hide' : 'show'} the related rectangle</Btn>}>
+    <Act more={<ActMore at={x * 100 + h} pages={() => taskPages({ task: <>The base is {base} cm and the height is {h} cm. Find the area of the triangle.</>, visual: <Fig spec={spec} />, lines: [`Base = ${base} cm || AB`, `Height = ${h} cm || from C straight down to the base line, at a right angle`, `The triangle is half of the ${base} cm × ${h} cm rectangle || the related rectangle`, `Area = ½ × ${base} × ${h} = *${(base * h) / 2} cm²* || ½ × base × height`], answer: `${(base * h) / 2} cm²`, check: [`Slide C sideways: base and height stay the same || so the area stays ${(base * h) / 2} cm²`] })} />} tag="area of a triangle" scene="paper" prompt={<>Slide the top corner. Does the area change?</>} tools={<Btn onClick={() => setRect(!rect)}>{rect ? 'hide' : 'show'} the related rectangle</Btn>}>
       <div className="p5-apex">
         <Fig spec={spec} size={22} />
         <div className="p5-apex-ctl">
@@ -361,7 +363,7 @@ export function TriLab() {
   const box = figBox(spec)
   const preset = (p: P) => (setC(p), sfx.whoosh())
   return (
-    <Act
+    <Act more={<ActMore at={Math.round(C[0] * 100 + C[1])} pages={() => taskPages({ task: <>What kind of triangle is ABC?</>, visual: <Fig spec={spec} />, lines: [`Angles: ${angs.map((a) => `${Math.round(a)}°`).join(', ')} || read each corner`, `${angs.map((a) => `${Math.round(a)}°`).join(' + ')} = 180° || the angles of a triangle add up to 180°`, `By angles: *${byAngle}* || ${byAngle.includes('right') ? 'one angle is 90°' : byAngle.includes('obtuse') ? 'one angle is more than 90°' : 'every angle is less than 90°'}`, `By sides: *${bySide}* || ${bySide === 'equilateral' ? 'all three sides are equal' : bySide === 'isosceles' ? 'two sides are equal (same tick marks)' : 'no two sides are equal'}`], answer: `${byAngle}, ${bySide}`, check: [`Look at the tick marks || equal ticks mean equal sides`] })} />}
       tag="types of triangles"
       scene="paper"
       prompt={<>Drag corner C. What kind of triangle have you made?</>}
@@ -435,7 +437,7 @@ export function TearCorners({ angles = [50, 60, 70] as [number, number, number] 
   }
   line.segs!.push({ a: O, b: toward(O, a, 4) }, { a: O, b: toward(O, a + c, 4) })
   return (
-    <Act
+    <Act more={<ActMore at={a * 1000 + b} pages={() => taskPages({ task: <>A triangle has angles {a}° and {b}°. Find the third angle.</>, lines: [`Tear off the three corners and put them side by side || they make a straight line`, `So ∠a + ∠b + ∠c = 180° || the angles in a triangle add up to 180°`, `${a}° + ${b}° = ${a + b}° || add the two we know`, `∠c = 180° − ${a + b}° = *${c}°* || what is left of the straight line`], answer: `${c}°`, check: [`${a}° + ${b}° + ${c}° = 180° || the three corners fill the line`] })} />}
       tag="angle sum of a triangle"
       scene="paper"
       prompt={torn ? <>The three corners fit together on a straight line. So a + b + c = <b>180°</b>.</> : <>Cut off the three corners of the triangle. What do they make together?</>}
@@ -522,7 +524,7 @@ export function AngleLab({ mode = 'line' }: { mode?: 'line' | 'cross' | 'point' 
     )
   }
   return (
-    <Act
+    <Act more={<ActMore at={m.length * 1000 + p + q + s} pages={() => { if (m === 'line') { const a = Math.min(p, q - 5); return taskPages({ task: <>Angles on a straight line: {a}°, {q - a}° and {180 - q}°. What do they add up to?</>, visual: <Fig spec={spec} />, lines: [`A straight line is a half turn || half of 360° is 180°`, `${a}° + ${q - a}° = ${q}° || add the first two`, `${q}° + ${180 - q}° = *180°* || add the last one`], answer: '180°', check: [`180° − ${a}° − ${q - a}° = ${180 - q}° || find any one angle from the other two`] }) } if (m === 'cross') { const t = Math.max(15, Math.min(165, p)); return taskPages({ task: <>Two lines cross. One angle is {t}°. Find the other three.</>, visual: <Fig spec={spec} />, lines: [`${t}° + next angle = 180° || they lie on a straight line`, `180° − ${t}° = *${180 - t}°* || the angle next to it`, `Opposite ${t}° is *${t}°* || vertically opposite angles are equal`, `Opposite ${180 - t}° is *${180 - t}°* || vertically opposite angles are equal`], check: [`${t}° + ${180 - t}° + ${t}° + ${180 - t}° = 360° || all the way round`] }) } const a = Math.min(p, q - 10); const b = Math.min(q, s - 10); return taskPages({ task: <>Angles at a point: {a}°, {b - a}°, {s - b}° and {360 - s}°. What do they add up to?</>, visual: <Fig spec={spec} />, lines: [`All the way round a point is a full turn || 360°`, `${a}° + ${b - a}° = ${b}° || add the first two`, `${b}° + ${s - b}° = ${s}° || add the third`, `${s}° + ${360 - s}° = *360°* || add the last one`], answer: '360°', check: [`360° − ${a}° − ${b - a}° − ${s - b}° = ${360 - s}° || find any one angle from the others`] }) }} />}
       tag="angle facts"
       scene="paper"
       prompt={<>Move the sliders. What always stays true?</>}
@@ -644,7 +646,7 @@ export function QuadLab() {
     [`∠A + ∠B = ${angs[0] + angs[1]}°`, angs[0] + angs[1] === 180],
   ] as [string, boolean][]
   return (
-    <Act
+    <Act more={<ActMore at={kind.length * 1000 + ang} pages={() => taskPages({ task: <>Which properties does this <b>{kind}</b> have?</>, lines: [`Its angles: ∠A = ${angs[0]}°, ∠B = ${angs[1]}°, ∠C = ${angs[2]}°, ∠D = ${angs[3]}° || read each corner`, `${angs.join('° + ')}° = ${angs.reduce((x, y) => x + y, 0)}° || the angles of any four-sided figure add up to 360°`, ...facts.map(([f, ok]) => `${ok ? '✓' : '✗'} ${f} || ${ok ? `true for this ${kind}` : `not true here`}`)], answer: facts.filter(([, ok]) => ok).map(([f]) => f).join('; '), check: [`Bend it again || the ticks stay the same for every ${kind}`] })} />}
       tag="four-sided figures"
       scene="paper"
       prompt={<>Choose a figure and bend it. Which properties always stay true?</>}
@@ -859,7 +861,7 @@ export function CuboidBuild({ unitName = 'cm' }: { unitName?: string }) {
     </div>
   )
   return (
-    <Act
+    <Act more={<ActMore at={l * 100 + b * 10 + h} pages={() => taskPages({ task: <>How many 1-{unitName} cubes fill a {l} {unitName} × {b} {unitName} × {h} {unitName} cuboid?</>, lines: [`One layer: ${l} × ${b} = ${per} cubes || length × breadth`, `${h} layers || the height is ${h} ${unitName}`, `${per} × ${h} = *${per * h}* cubes || cubes in a layer × number of layers`, `Volume = ${l} × ${b} × ${h} = ${per * h} ${unitName}³ || length × breadth × height`], answer: `${per * h} ${unitName}³`, check: [`${b} × ${h} × ${l} = ${per * h} || any order gives the same volume`] })} />}
       tag="volume of a cuboid"
       scene="paper"
       prompt={<>How many 1-{unitName} cubes fill the cuboid? Count one layer, then the layers.</>}

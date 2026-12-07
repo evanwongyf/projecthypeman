@@ -2590,3 +2590,7 @@
   align-items: flex-end;
   gap: 0.9em;
 }
+
+/* Find out more on an activity: over the right end of the prompt bar (act-more.tsx). */
+.lx-act-more { position: absolute; top: 1.35em; right: 1.6em; z-index: 3; font-size: 0.9em; }
+.lx-act.has-more .lx-prompt { padding-right: 10.5em; }

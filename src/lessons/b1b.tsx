@@ -4,6 +4,13 @@ import { Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, BondDiagram, Confetti, Draggable, Feedback, NumberPad, Zone, rand, shuffle, useCheck, useSlide, useSteps, type Scene } from './kit'
 import { TensOnesPad } from './hundred'
 import { sfx } from './sfx'
+import { taskPages } from './teach-scaffold'
+import { columnWork, splitWork } from './act-work'
+import { Frac, tfOption, withFracs } from './math-text'
+import { ActMore } from './act-more'
+import { actPages } from './teach-scaffold'
+
+export { Frac, withFracs }
 
 /**
  * Activities for Textbook 1B: column addition and subtraction, bar models,
@@ -15,31 +22,17 @@ import { sfx } from './sfx'
 // Ask: a run of multiple-choice questions with progress dots.
 // ---------------------------------------------------------------------------
 
-/** Fraction-shaped text ("3/4", "1/2 + 1/4") shown as stacked fractions. */
-export function Frac({ n, d }: { n: number | string; d: number | string }) {
-  return (
-    <span className="lx-frac">
-      <b>{n}</b>
-      <i>{d}</i>
-    </span>
-  )
-}
-
-export function withFracs(o: ReactNode): ReactNode {
-  if (typeof o !== 'string' || !/(\d|\b[a-z])\/\d/.test(o)) return o
-  // Numbers over numbers, and from P6 a letter over a number: 3/4, p/3, 6w/5.
-  return o.split(/((?:\d+[a-z]?|\b[a-z])\/\d+)/).map((part, i) => {
-    const m = /^(\d+[a-z]?|[a-z])\/(\d+)$/.exec(part)
-    return m ? <Frac key={i} n={m[1]} d={m[2]} /> : part
-  })
-}
-
 export type AskQ = {
   ask: ReactNode
   options: (string | number)[]
   answer: string | number
   show?: ReactNode
+  /** Working for Find out more, as "working || reason" lines; without it the walk-through works from the question. */
+  how?: string[]
 }
+
+/** Questions as Find out more reads them. */
+const forMore = (qs: AskQ[]) => qs.map((q) => ({ ask: q.ask, options: q.options, answer: q.options.indexOf(q.answer), how: q.how }))
 
 function useAsk(qs: AskQ[], onDone?: () => void) {
   const { report, student } = useSlide()
@@ -76,7 +69,7 @@ function useAsk(qs: AskQ[], onDone?: () => void) {
     <div className="lx-b-options">
       {q.options.map((o) => (
         <button type="button" key={String(o)} className={`lx-option ${pick === o ? (o === q.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={(e) => (e.stopPropagation(), choose(o))}>
-          {withFracs(o)}
+          {o === 'True' || o === 'False' ? tfOption(o) : withFracs(o)}
         </button>
       ))}
     </div>
@@ -103,15 +96,16 @@ export function AskAbout({ tag = 'think', scene = 'class', intro, visual, qs, to
           <>All done! Well done.</>
         ) : (
           <>
-            {intro} <b>{withFracs(a.q.ask)}</b>
+            {typeof intro === 'string' && typeof a.q.ask === 'string' && intro.trim().endsWith(a.q.ask.trim()) ? withFracs(intro.trim().slice(0, -a.q.ask.trim().length)) : withFracs(intro)} <b>{withFracs(a.q.ask)}</b>
           </>
         )
       }
       status={a.dots}
       tools={tools}
+      more={a.done ? undefined : <ActMore at={a.qi} pages={() => actPages({ intro, visual: typeof visual === 'function' ? visual(a.qi, false) : visual, qs: forMore(qs), i: a.qi })} />}
     >
       <div className="lx-b-ask">
-        <div className="lx-b-visual">{typeof visual === 'function' ? visual(a.qi, a.done) : visual}</div>
+        <div className="lx-b-visual">{withFracs(typeof visual === 'function' ? visual(a.qi, a.done) : visual)}</div>
         {a.done ? (
           <Confetti />
         ) : (
@@ -259,6 +253,7 @@ export function ColumnCalc({ a: a0, b: b0, op = '+', story, renaming = 'any', sc
     <Act
       tag={op === '+' ? 'add in columns' : 'subtract in columns'}
       scene={scene}
+      more={<ActMore at={a * 7 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{a} {op === '+' ? '+' : '−'} {b}</b>.</>, ...columnWork(a, b, op) })} />}
       prompt={
         story ?? (
           <>
@@ -435,6 +430,7 @@ export function SplitCalc({ a, b, op = '+', how, story }: { a: number; b: number
   }
   return (
     <Act
+      more={<ActMore at={a * 101 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{a} {sgn} {b}</b>.</>, visual, ...splitWork(a, b, op, how) })} />}
       tag={
         {
           ones: op === '+' ? 'add the ones first' : 'subtract from the ones',
@@ -512,6 +508,19 @@ export function ThreeAdd({
   return (
     <Act
       tag="add three numbers"
+      more={
+        <ActMore
+          at={total}
+          pages={() => {
+            const ns = sets.map((x) => x.n)
+            // Add the two that make a ten (or the easiest pair) first.
+            const pairs: [number, number][] = [[0, 1], [0, 2], [1, 2]]
+            const [i, j] = pairs.find(([x, y]) => (ns[x] + ns[y]) % 10 === 0) ?? [0, 1]
+            const k = [0, 1, 2].find((x) => x !== i && x !== j)!
+            return taskPages({ task: story ?? <>How many <b>{unit}</b> are there in all?</>, lines: [`${ns.join(' + ')} || three groups`, `${ns[i]} + ${ns[j]} = ${ns[i] + ns[j]} || ${(ns[i] + ns[j]) % 10 === 0 ? 'these two make a ten: add them first' : 'add two groups first'}`, `${ns[i] + ns[j]} + ${ns[k]} = *${total}* || then add the third`], answer: `${total} ${unit}`, check: [`${ns[0]} + ${ns[1]} + ${ns[2]} in a different order = ${total} || the total does not change`] })
+          }}
+        />
+      }
       scene="paper"
       prompt={
         story ?? (
@@ -583,7 +592,27 @@ export function WordProblem({ text, bar, op, answer, unit, sentence, labels = ['
   const w = (n: number | '?') => (n === '?' ? answer : n)
   const scale = 22 / Math.max(...(bar.kind === 'whole' ? [w(bar.total)] : [w(bar.big)]))
   return (
-    <Act tag="word problem" scene="paper" prompt={text} status={<Feedback state={chk.v} right={sentence(answer)} wrong={pickOp && pickOp !== op ? 'Look at the model: do we put together or find a part?' : 'Check your working.'} />}>
+    <Act
+      tag="word problem"
+      scene="paper"
+      prompt={text}
+      more={
+        <ActMore
+          at={answer}
+          pages={() => {
+            const known = bar.kind === 'whole' ? [bar.parts[0], bar.parts[1], bar.total].filter((x): x is number => x !== '?') : [bar.big, bar.small, bar.diff].filter((x): x is number => x !== '?')
+            const what = bar.kind === 'whole' ? (bar.total === '?' ? 'the whole' : 'a part') : bar.big === '?' ? 'the bigger amount' : bar.small === '?' ? 'the smaller amount' : 'the difference'
+            const [x, y] = op === '+' ? known : [Math.max(...known), Math.min(...known)]
+            return taskPages({
+              task: text,
+              lines: [`We know ${known.join(' and ')} || read them off the bar model`, `We must find ${what} || the ? on the model`, `${op === '+' ? '+' : '−'} || ${op === '+' ? 'put the parts together' : 'whole − part, or bigger − smaller'}`, `${x} ${op === '+' ? '+' : '−'} ${y} = *${answer}* || ${unit}`],
+              answer: `${answer} ${unit}`.trim(),
+              check: [op === '+' ? `${answer} − ${y} = ${x} || take one part away: the other part` : `${answer} + ${y} = ${x} || add back: the whole`],
+            })
+          }}
+        />
+      }
+      status={<Feedback state={chk.v} right={sentence(answer)} wrong={pickOp && pickOp !== op ? 'Look at the model: do we put together or find a part?' : 'Check your working.'} />}>
       <div className="lx-col-wrap">
         <div className="lx-barmodel">
           {bar.kind === 'whole' ? (
@@ -825,6 +854,7 @@ export function SkipCount({ step, upto, sprite, pal }: { step: number; upto: num
   return (
     <Act
       tag={`count in ${TIMES_WORD[step]}s`}
+      more={<ActMore at={step} pages={() => taskPages({ task: <>Count in {TIMES_WORD[step]}s up to {upto * step}.</>, lines: [`Start at ${step} || one group of ${step}`, `${[...Array(upto).keys()].map((i) => (i + 1) * step).join(', ')} || add ${step} each time`, `${upto} groups of ${step} = *${upto * step}* || ${upto} × ${step}`], answer: String(upto * step), check: [`${upto * step} ÷ ${step} = ${upto} || the number of jumps`] })} />}
       scene="sky"
       prompt={
         <>
@@ -932,7 +962,7 @@ export function GroupBuilder({ sprite: s0 = 'gem' }: { sprite?: SpriteName }) {
   const [sprite, setSprite] = useState<SpriteName>(s0)
   const POOL: SpriteName[] = ['gem', 'dumpling', 'acorn', 'marble', 'starfruit', 'kite', 'owl', 'lemon']
   return (
-    <Act
+    <Act more={<ActMore at={g * 10 + e} pages={() => taskPages({ task: <>{g} groups of {e} {thing(sprite).many}. How many in all?</>, lines: [`${g} groups, ${e} in each group || equal groups`, `Count in ${e}s: ${[...Array(g).keys()].map((i) => e * (i + 1)).join(', ')} || one count for each group`, `${g} × ${e} = *${g * e}* || groups × number in each group`], answer: String(g * e), check: [`${[...Array(g)].map(() => e).join(' + ')} = ${g * e} || add the groups`] })} />}
       tag="make equal groups"
       scene="class"
       prompt={
@@ -994,6 +1024,7 @@ export function ShareOut({ total, groups, sprite, who = 'friend', story }: { tot
   return (
     <Act
       tag="share equally"
+      more={<ActMore at={total * 31 + groups} pages={() => taskPages({ task: story ?? <>Share <b>{total}</b> {thing(sprite).many} equally among <b>{groups}</b> {plural(who)}.</>, lines: [`${total} ÷ ${groups} || share ${total} into ${groups} equal groups`, `Give 1 to each, round and round || ${groups} at a time`, `${[...Array(each).keys()].map((i) => (i + 1) * groups).join(', ')} || after each round: how many given out`, `${total} ÷ ${groups} = *${each}*${total % groups ? ` r ${total % groups}` : ''} || each ${who} gets ${each}`], answer: String(each), check: [`${groups} × ${each}${total % groups ? ` + ${total % groups}` : ''} = ${total} || all of them shared out`] })} />}
       scene="class"
       prompt={
         story ?? (
@@ -1074,6 +1105,7 @@ export function GroupInto({ total, size, sprite, holder = 'group', story }: { to
   return (
     <Act
       tag="group equally"
+      more={<ActMore at={total * 31 + size} pages={() => taskPages({ task: story ?? <>Put <b>{total}</b> {thing(sprite).many} into {plural(holder)} of <b>{size}</b>. How many {plural(holder)}?</>, lines: [`${total} ÷ ${size} || how many groups of ${size}?`, `${[...Array(groups).keys()].map((i) => total - (i + 1) * size).join(', ')} || left after each group of ${size}`, `${total} ÷ ${size} = *${groups}* || ${groups} ${plural(holder)}${total % size ? `, ${total % size} left over` : ''}`], answer: String(groups), check: [`${groups} × ${size}${total % size ? ` + ${total % size}` : ''} = ${total} || every one is in a group`] })} />}
       scene="kitchen"
       prompt={
         story ?? (
@@ -1208,7 +1240,7 @@ export function SetClock({ targets }: { targets?: [number, number][] }) {
   const m = t % 60
   const move = (d: number) => (setT((t + d + 720) % 720), chk.reset(), sfx.tap(d > 0 ? 3 : 1))
   return (
-    <Act
+    <Act more={<ActMore at={goal[0] * 60 + goal[1]} pages={() => taskPages({ task: <>Show <b>{hm(goal[0], goal[1])}</b> on the clock.</>, lines: [`${hm(goal[0], goal[1])}: ${goal[0]} hours and ${goal[1]} minutes || the number before the colon is the hour`, goal[1] === 0 ? `Minute hand (long) to 12 || 0 minutes: o'clock` : `Minute hand (long) to ${goal[1] / 5} || count in fives: ${[...Array(goal[1] / 5).keys()].map((i) => (i + 1) * 5).join(', ')}`, goal[1] === 0 ? `Hour hand (short) on ${goal[0]} || exactly the hour` : `Hour hand (short) just past ${goal[0]} || it moves a little toward ${(goal[0] % 12) + 1} as the minutes go by`], answer: hm(goal[0], goal[1]), check: [`Read it back: the short hand says ${goal[0]}, the long hand says ${goal[1]} minutes || ${hm(goal[0], goal[1])}`] })} />}
       tag="set the clock"
       scene="class"
       prompt={
@@ -1423,7 +1455,7 @@ export function PayExact({ price: p0, purse = [5, 10, 20, 50, 100, 200, 500, 100
     }
   }
   return (
-    <Act
+    <Act more={<ActMore at={price} pages={() => { let r = price; const plan = [...purse].sort((a, b) => b - a).flatMap((c) => { const n = Math.floor(r / c); r -= n * c; return Array<number>(n).fill(c) }); let got = 0; return taskPages({ task: <>The {what} costs <b>{money(price)}</b>. Pay exactly.</>, lines: [`We must pay ${money(price)} || not more, not less`, ...plan.map((c) => { const left = price - got; got += c; return `+ ${money(c)} → ${money(got)} || the biggest coin or note that fits into the ${money(left)} still to pay` }), `${plan.map(money).join(' + ')} = *${money(price)}* || exactly the price`], answer: plan.map(money).join(' + '), check: [`${money(price)} − ${money(got)} = 0 || nothing left to pay and no change`] }) }} />}
       tag="pay exactly"
       scene="market"
       prompt={

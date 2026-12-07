@@ -5,6 +5,7 @@ import { useSteps } from './kit'
 import { sfx } from './sfx'
 import { CAST, Sprite, type CastId } from './pixel'
 import { md, useTeachSpot } from './teach'
+import { TfBadge } from './math-text'
 import { B10, FBar } from './teach-vis'
 import { PixelRoom, backdropFor, type Room } from './teach-scenes'
 import { MoreButton, Walkthrough, findMatchHelp, findQuizHelp, findTFHelp, matchPages, quizPages, tfPages } from './teach-scaffold'
@@ -318,10 +319,12 @@ export function TrueFalse({ id = '', title, items, room }: { id?: string; title:
         </div>
         <div className="cm-tf-btns">
           <button type="button" className={`cm-tf-btn is-t ${state(true)}`} onClick={() => pick(true)}>
-            <i>✓</i>True{answered && right && p === true && <Confetti />}
+            <TfBadge value />
+            True{answered && right && p === true && <Confetti />}
           </button>
           <button type="button" className={`cm-tf-btn is-f ${state(false)}`} onClick={() => pick(false)}>
-            <i>✗</i>False{answered && right && p === false && <Confetti />}
+            <TfBadge value={false} />
+            False{answered && right && p === false && <Confetti />}
           </button>
         </div>
       </div>

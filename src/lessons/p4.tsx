@@ -6,6 +6,10 @@ import { AskAbout, Frac, type AskQ } from './b1b'
 import { BarModel } from './p2'
 import { KeyPad, opts } from './p3'
 import { sfx } from './sfx'
+import { SvgMath, withFracs } from './math-text'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
+import { mulWork } from './act-work'
 
 /**
  * Activities for Primary 4, Textbook 4A: numbers to 100 000 and rounding,
@@ -291,9 +295,7 @@ export function NLine({ from, to, step, dp = 0, trim, labelEvery = 1, points = [
       {points.map((p, i) => (
         <g key={i}>
           <path d={`M${x(p.v)} 45l-7 -12h14z`} fill={p.colour ?? '#e8423f'} stroke={INK} strokeWidth="1.2" />
-          <text x={x(p.v)} y={24} textAnchor="middle" fontSize="15" fontWeight="800" fill={p.colour ?? '#e8423f'}>
-            {p.label ?? (dp ? fix(p.v, dp) : sp(p.v))}
-          </text>
+          <SvgMath x={x(p.v)} y={26} size={15} fontWeight={800} fill={p.colour ?? '#e8423f'} color={p.colour ?? '#e8423f'} text={p.label ?? (dp ? fix(p.v, dp) : sp(p.v))} />
         </g>
       ))}
     </svg>
@@ -401,6 +403,7 @@ export function FactorFinder({ n, things = 'counters' }: { n: number; things?: s
   return (
     <Act
       tag="factors"
+      more={<ActMore at={n} pages={() => taskPages({ task: <>Find <b>all</b> the factors of {n}.</>, lines: [...all.filter((f) => f * f <= n).map((f) => `${f} × ${n / f} = ${n} || rows of ${f}: ${n / f} rows, nothing left over`), ...[...Array(Math.max(0, Math.floor(Math.sqrt(n)) - 1)).keys()].map((i) => i + 2).filter((t) => n % t).slice(0, 3).map((t) => `${n} ÷ ${t} = ${Math.floor(n / t)} r ${n % t} || ${t} is not a factor: something is left over`), `Factors of ${n}: *${all.join(', ')}* || each pair gives two factors`], answer: all.join(', '), check: [`Stop when the pairs meet || after ${Math.floor(Math.sqrt(n))} the pairs repeat`] })} />}
       scene="paper"
       prompt={
         <>
@@ -510,6 +513,7 @@ export function CommonPick({ a, b, kind, count = 12 }: { a: number; b: number; k
   return (
     <Act
       tag={kind === 'factors' ? 'common factors' : 'common multiples'}
+      more={<ActMore at={a * 101 + b} pages={() => taskPages({ task: <>Find the {kind === 'factors' ? 'factors' : 'multiples'} of <b>both</b> {a} and {b}.</>, lines: [`${kind === 'factors' ? 'Factors' : 'Multiples'} of ${a}: ${rowA.join(', ')} || ${kind === 'factors' ? 'pairs that multiply to ' + a : 'the table of ' + a}`, `${kind === 'factors' ? 'Factors' : 'Multiples'} of ${b}: ${rowB.join(', ')} || ${kind === 'factors' ? 'pairs that multiply to ' + b : 'the table of ' + b}`, `In both: *${common.join(', ')}* || the common ${kind}`, kind === 'factors' ? `Highest common factor: ${Math.max(...common)} || the biggest in both lists` : `Lowest common multiple: ${Math.min(...common)} || the smallest in both lists`], answer: common.join(', '), check: [`${common[0]} ${kind === 'factors' ? `divides ${a} and ${b}` : `is in the table of ${a} and of ${b}`} || test one of them`] })} />}
       scene="paper"
       prompt={
         <>
@@ -555,7 +559,7 @@ export function MultExplore() {
   const [b, setB] = useState(5)
   const c = lcm(a, b)
   return (
-    <Act
+    <Act more={<ActMore at={a * 100 + b} pages={() => taskPages({ task: <>Find the first common multiple of {a} and {b}.</>, lines: [`Multiples of ${a}: ${[...Array(Math.min(10, c / a + 1)).keys()].map((i) => a * (i + 1)).join(', ')} || count in ${a}s`, `Multiples of ${b}: ${[...Array(Math.min(10, c / b + 1)).keys()].map((i) => b * (i + 1)).join(', ')} || count in ${b}s`, `First in both lists: *${c}* || the first common multiple`], answer: String(c), check: [`${c} ÷ ${a} = ${c / a}, ${c} ÷ ${b} = ${c / b} || no remainder either way`, `Next: ${c * 2}, ${c * 3} || every multiple of ${c}`] })} />}
       tag="multiples on a hundred chart"
       scene="paper"
       prompt={
@@ -670,6 +674,7 @@ export function LongMul({ a: a0, b: b0, story }: { a?: number; b?: number; story
   return (
     <Act
       tag="multiply by a 2-digit number"
+      more={<ActMore at={a * 101 + b} pages={() => taskPages({ task: story ?? <>Work out <b>{a} × {b}</b>.</>, ...mulWork(a, b) })} />}
       scene="paper"
       prompt={story ?? <>Work out <b>{a} × {b}</b>.</>}
       status={<Feedback state={chk.v} right={`Yes! ${a} × ${b} = ${sp(result)}.`} wrong="Not yet. Try “show me how”: the ones row, then the tens row." />}
@@ -798,7 +803,7 @@ export function DataTable({ head, rows, hi, caption }: { head: string[]; rows: (
         <thead>
           <tr>
             {head.map((h, i) => (
-              <th key={i}>{h}</th>
+              <th key={i}>{withFracs(h)}</th>
             ))}
           </tr>
         </thead>
@@ -807,10 +812,10 @@ export function DataTable({ head, rows, hi, caption }: { head: string[]; rows: (
             <tr key={ri}>
               {r.map((c, ci) =>
                 ci === 0 ? (
-                  <th key={ci}>{c}</th>
+                  <th key={ci}>{withFracs(c)}</th>
                 ) : (
                   <td key={ci} className={`${c === null ? 'is-q' : ''} ${hi?.some(([a, b]) => a === ri && b === ci) ? 'is-hi' : ''}`}>
-                    {c === null ? '?' : c}
+                    {c === null ? "?" : withFracs(c)}
                   </td>
                 ),
               )}
@@ -951,7 +956,7 @@ export function PlotLine({ title, cats, values, step, max, axis, catAxis }: { ti
   }
   const done = pts.every((p) => p !== null)
   return (
-    <Act
+    <Act more={<ActMore at={cats.length} pages={() => taskPages({ task: <>Plot the line graph: <b>{title}</b>.</>, lines: [`Read the scale: each line is ${half} || ${max} at the top, ${step} for each labelled mark`, ...cats.map((c, i) => `${c}: ${values[i]} || go up from ${c} to ${values[i]}${values[i] % step ? `, halfway between ${values[i] - (values[i] % step)} and ${values[i] - (values[i] % step) + step}` : ''}`), `Join the points in order || one straight line from each point to the next`], check: [`Read each point back || ${cats.map((c, i) => `${c} ${values[i]}`).join(', ')}`] })} />}
       tag="draw a line graph"
       scene="paper"
       prompt={
@@ -1071,7 +1076,7 @@ export function FracStrip({ f, colour = '#ff9a2e', width = 16, label }: { f: F; 
   const count = Math.max(1, Math.ceil(n / d))
   return (
     <div className="p4-fstrip">
-      {label && <span className="p4-fstrip-label">{label}</span>}
+      {label && <span className="p4-fstrip-label">{withFracs(label)}</span>}
       {[...Array(count).keys()].map((p) => (
         <div key={p} className="lx-fbar p4-fstrip-bar" style={{ width: `${width}em` }}>
           {[...Array(d).keys()].map((k) => (
@@ -1120,9 +1125,7 @@ export function FracLine({ from = 0, to, d, points = [], tickLabels }: { from?: 
       {points.map((p, i) => (
         <g key={i}>
           <path d={`M${x(p.f[0], p.f[1])} 47l-7 -12h14z`} fill={p.colour ?? '#e8423f'} stroke={INK} strokeWidth="1.2" />
-          <text x={x(p.f[0], p.f[1])} y={26} textAnchor="middle" fontSize="15" fontWeight="800" fill={p.colour ?? '#e8423f'}>
-            {p.label ?? mixed(p.f)}
-          </text>
+          <SvgMath x={x(p.f[0], p.f[1])} y={28} size={15} fontWeight={800} fill={p.colour ?? '#e8423f'} color={p.colour ?? '#e8423f'} text={p.label ?? mixed(p.f)} />
         </g>
       ))}
     </svg>

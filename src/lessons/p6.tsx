@@ -3,7 +3,9 @@ import './p6.css'
 import { Act, Btn, Feedback, useCheck } from './kit'
 import { Frac, withFracs } from './b1b'
 import { sfx } from './sfx'
-import { evaluate } from './p5'
+import { taskPages } from './teach-scaffold'
+import { ActMore } from './act-more'
+import { evaluate, opSteps } from './p5'
 import { Box, Fig, toward, type FigSpec, type P } from './p5g'
 import { sp } from './p4'
 import { MODEL_TONES, MText, ModelSvg, hBrace, type MBrace, type MSpec } from './bar-model'
@@ -167,7 +169,7 @@ export function FracDivTool() {
   const av = a[0] / a[1]
   const ok = av <= 4 && (mode === 'share' || av / (p[0] / p[1]) <= 40)
   return (
-    <Act tag="dividing fractions" scene="paper" prompt={mode === 'fit' ? <>How many pieces of this size fit? Dividing by a fraction is multiplying by its reciprocal (flip it over).</> : <>Share the amount equally. Dividing by a whole number is multiplying by 1 over that number.</>}>
+    <Act more={<ActMore at={a[0] * 1000 + a[1] * 100 + (mode === 'fit' ? p[0] * 10 + p[1] : n[0])} pages={() => { const fr = (f: F) => (f[1] === 1 ? `${f[0]}` : `${f[0]}/${f[1]}`); const by = mode === 'fit' ? p : n; const rec: F = [by[1], by[0]]; const res: F = [a[0] * rec[0], a[1] * rec[1]]; return taskPages({ task: <>{mode === 'fit' ? 'How many' : 'Share'} {withFracs(fr(a))} {mode === 'fit' ? <>÷ {withFracs(fr(p))}?</> : <>equally into {n[0]}: {withFracs(fr(a))} ÷ {n[0]}</>}</>, lines: [`${fr(a)} ÷ ${fr(by)} || ${mode === 'fit' ? `how many ${fr(p)}s fit into ${fr(a)}` : `${fr(a)} shared into ${fr(by)} equal parts`}`, `= ${fr(a)} × ${rec[1] === 1 ? rec[0] : `${rec[0]}/${rec[1]}`} || dividing by ${fr(by)} is multiplying by its reciprocal`, `= ${a[0]} × ${rec[0]} over ${a[1]} × ${rec[1]} = ${res[0]}/${res[1]} || numerator × numerator, denominator × denominator`, `= *${ftext(res)}* || simplest form`], answer: ftext(res), check: [`${ftext(res)} × ${fr(by)} = ${ftext(a)} || multiply back to get the amount`] }) }} />} tag="dividing fractions" scene="paper" prompt={mode === 'fit' ? <>How many pieces of this size fit? Dividing by a fraction is multiplying by its reciprocal (flip it over).</> : <>Share the amount equally. Dividing by a whole number is multiplying by 1 over that number.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           <button className={mode === 'fit' ? 'is-on' : ''} onClick={() => setMode('fit')}>
@@ -290,7 +292,7 @@ export function MixTool() {
   const g = parts.reduce((a, b) => gcd(a, b))
   const total = parts.reduce((a, b) => a + b, 0)
   return (
-    <Act tag="ratio" scene="kitchen" prompt={<>Set the recipe, then make more batches. What changes, and what stays the same?</>}>
+    <Act more={<ActMore at={mi * 100 + k} pages={() => taskPages({ task: <>{mix.name}: {mix.parts.map((p, i) => `${parts[i]} ${mix.scoop}${parts[i] === 1 ? '' : 's'} of ${p.name}`).join(', ')}. Make {k} batch{k === 1 ? '' : 'es'}.</>, lines: [`Ratio ${mix.parts.map((p) => p.name).join(' : ')} = ${parts.join(' : ')} || one batch`, ...(g > 1 ? [`= ${parts.map((x) => x / g).join(' : ')} || simplest form: divide by ${g}`] : []), `× ${k}: ${parts.map((x) => x * k).join(' : ')} || ${k} batch${k === 1 ? '' : 'es'}: multiply every part by ${k}`, `Total: ${parts.map((x) => x * k).join(' + ')} = *${total * k}* ${mix.scoop}s || all the parts together`], answer: `${parts.map((x) => x * k).join(' : ')}`, check: [`${parts.map((x) => x * k).join(' : ')} ÷ ${k} = ${parts.join(' : ')} || the ratio stays the same`] })} />} tag="ratio" scene="kitchen" prompt={<>Set the recipe, then make more batches. What changes, and what stays the same?</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {MIXES.map((m, i) => (
@@ -402,7 +404,7 @@ export function ChangeTool() {
   const a = up ? b + ch : b - ch
   const newPct = up ? 100 + p : 100 - p
   return (
-    <Act tag="percentage change" scene="market" prompt={back ? <>You know the new amount and the percentage change. Work back to the amount at first.</> : <>Change an amount by a percentage. The percentage is always of the amount at first.</>}>
+    <Act more={<ActMore at={b * 1000 + p * 2 + (up ? 1 : 0)} pages={() => back ? taskPages({ task: <>After a {p}% {up ? 'increase' : 'decrease'} the amount is ${sp(a)}. What was it at first?</>, lines: [`At first = 100% || the percentage is of the amount at first`, `${up ? `100% + ${p}%` : `100% − ${p}%`} = ${newPct}% → $${sp(a)} || the new amount`, `1% → $${sp(a)} ÷ ${newPct} = $${sp(Math.round((a / newPct) * 1e4) / 1e4)} || divide by ${newPct}`, `100% → *$${sp(b)}* || multiply by 100`], answer: `$${sp(b)}`, check: [`${p}% of $${sp(b)} = $${sp(ch)}; $${sp(b)} ${up ? '+' : '−'} $${sp(ch)} = $${sp(a)} || forward again`] }) : taskPages({ task: <>{up ? 'Increase' : 'Decrease'} ${sp(b)} by {p}%.</>, lines: [`100% = $${sp(b)} || the amount at first`, `1% = $${sp(b)} ÷ 100 = $${sp(b / 100)} || one hundredth`, `${p}% = ${p} × $${sp(b / 100)} = $${sp(ch)} || the change`, `$${sp(b)} ${up ? '+' : '−'} $${sp(ch)} = *$${sp(a)}* || ${up ? 'add' : 'take away'} the change`], answer: `$${sp(a)}`, check: [`${newPct}% of $${sp(b)} = $${sp(a)} || one step: ${up ? `100% + ${p}%` : `100% − ${p}%`}`] })} />} tag="percentage change" scene="market" prompt={back ? <>You know the new amount and the percentage change. Work back to the amount at first.</> : <>Change an amount by a percentage. The percentage is always of the amount at first.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {starts.map((x) => (
@@ -537,7 +539,7 @@ export function RollTool() {
   const dot: P = [cx - r * Math.sin(th), cy + r * Math.cos(th)]
   const L = 70
   return (
-    <Act tag="circumference" scene="class" prompt={<>Pick something round and roll it one whole turn. How far does it go? Compare that with its diameter.</>}>
+    <Act more={<ActMore at={oi} pages={() => taskPages({ task: <>Roll the {ROLL[oi].name} (diameter {d} cm) one whole turn. How far does it go?</>, lines: [`One turn = the circumference || the whole edge touches the ground once`, `Circumference = π × d || π ≈ 3.14`, `= 3.14 × ${d} = *${sp(Math.round(3.14 * d * 100) / 100)} cm* || multiply by the diameter`], answer: `${sp(Math.round(3.14 * d * 100) / 100)} cm`, check: [`${sp(Math.round(3.14 * d * 100) / 100)} ÷ ${d} ≈ 3.14 || a little over 3 diameters, for every circle`] })} />} tag="circumference" scene="class" prompt={<>Pick something round and roll it one whole turn. How far does it go? Compare that with its diameter.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {ROLL.map((o, i) => (
@@ -641,7 +643,7 @@ export function SectorTool() {
   const ns = [4, 8, 12, 16, 24, 36]
   const [n, setN] = useState(12)
   return (
-    <Act tag="area of a circle" scene="paper" prompt={<>Cut the circle into more and more equal pieces. What shape do the pieces make?</>}>
+    <Act more={<ActMore at={n} pages={() => taskPages({ task: <>Cut a circle into {n} equal pieces and line them up. What shape do they make? Find its area.</>, lines: [`Cut into ${n} equal sectors || each has angle 360° ÷ ${n} = ${360 / n}°`, `Point up, point down, side by side || it looks like a parallelogram, nearly a rectangle`, `Length = half the circumference = π × r || half the curved edges are on top, half below`, `Height = r || the radius stands up`, `Area = π × r × r = *πr²* || length × height`], answer: 'πr²', check: [`More pieces → straighter edges || ${n} pieces is ${n >= 24 ? 'very close to' : 'close to'} a rectangle`] })} />} tag="area of a circle" scene="paper" prompt={<>Cut the circle into more and more equal pieces. What shape do the pieces make?</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {ns.map((x) => (
@@ -710,7 +712,7 @@ export function TankTool() {
   const vol = mins * tank.rate
   const height = (vol * 1000) / (tank.l * tank.b)
   return (
-    <Act tag="volume and capacity" scene="garden" prompt={<>The tap fills the tank at {tank.rate} ℓ a minute. Move the time. How high is the water?</>}>
+    <Act more={<ActMore at={ti * 1000 + m} pages={() => taskPages({ task: <>The {tank.name} is {tank.l} cm × {tank.b} cm × {tank.h} cm. The tap fills {tank.rate} ℓ a minute. How high is the water after {sp(mins)} min?</>, lines: [`Water in: ${sp(mins)} × ${tank.rate} ℓ = ${sp(vol)} ℓ || minutes × litres per minute`, `${sp(vol)} ℓ = ${sp(vol * 1000)} cm³ || 1 ℓ = 1000 cm³`, `Base area: ${tank.l} × ${tank.b} = ${sp(tank.l * tank.b)} cm² || length × breadth`, `Height = ${sp(vol * 1000)} ÷ ${sp(tank.l * tank.b)} = *${sp(Math.round(height * 100) / 100)} cm* || volume ÷ base area`, `Full: ${sp(cap)} ℓ ÷ ${tank.rate} = ${sp(Math.round(full * 100) / 100)} min || capacity ÷ rate`], answer: `${sp(Math.round(height * 100) / 100)} cm`, check: [`${tank.l} × ${tank.b} × ${sp(Math.round(height * 100) / 100)} ≈ ${sp(Math.round(vol * 1000))} cm³ || base × height gives the volume back`] })} />} tag="volume and capacity" scene="garden" prompt={<>The tap fills the tank at {tank.rate} ℓ a minute. Move the time. How high is the water?</>}>
       <div className="p6-tool p6-tank">
         <div className="p6-modes">
           {TANKS.map((t, i) => (
@@ -747,7 +749,7 @@ export function TankTool() {
 export function CubeTool() {
   const [e, setE] = useState(9)
   return (
-    <Act tag="square roots and cube roots" scene="paper" prompt={<>Change the edge of the cube. Then read it backwards: from the area to the edge, from the volume to the edge.</>}>
+    <Act more={<ActMore at={e} pages={() => taskPages({ task: <>A cube has edges of {e} cm. Find the area of a face and the volume. Then go backwards.</>, lines: [`Face area = ${e} × ${e} = ${e * e} cm² || ${e} squared`, `Volume = ${e} × ${e} × ${e} = ${e ** 3} cm³ || ${e} cubed`, `√${e * e} = *${e}* || which number times itself makes ${e * e}?`, `∛${e ** 3} = *${e}* || which number, used 3 times, makes ${e ** 3}?`], answer: `${e * e} cm², ${e ** 3} cm³`, check: [`${e} × ${e} = ${e * e} and ${e * e} × ${e} = ${e ** 3} || multiply back up`] })} />} tag="square roots and cube roots" scene="paper" prompt={<>Change the edge of the cube. Then read it backwards: from the area to the edge, from the volume to the edge.</>}>
       <div className="p6-tool p6-tank">
         <div className="p6-tank-row">
           <Box l={e} b={e} h={e} size={8} shade="front" labels={[`${e} cm`, `${e} cm`, `${e} cm`]} />
@@ -797,7 +799,7 @@ export function LevelTool({ sets = [[3, 7, 6, 4], [8, 7, 6], [2, 9, 4, 6, 9], [5
     }
   }
   return (
-    <Act tag="average" scene="class" prompt={<>Tap a tower to lift its top cube, then tap another tower to drop it. Make all the towers the same height.</>}>
+    <Act more={<ActMore at={si} pages={() => taskPages({ task: <>Towers: {sets[si].join(', ')}. Make them all the same height. What is the average?</>, lines: [`Total: ${sets[si].join(' + ')} = ${sets[si].reduce((a, b) => a + b, 0)} || moving cubes keeps the total the same`, `${sets[si].length} towers || share the total equally`, `Average = ${sets[si].reduce((a, b) => a + b, 0)} ÷ ${sets[si].length} = *${sp(Math.round((sets[si].reduce((a, b) => a + b, 0) / sets[si].length) * 100) / 100)}* || total ÷ number of towers`, ...sets[si].filter((h) => h > sets[si].reduce((a, b) => a + b, 0) / sets[si].length).map((h) => `Tower of ${h}: move ${sp(Math.round((h - sets[si].reduce((a, b) => a + b, 0) / sets[si].length) * 100) / 100)} off || to a shorter tower`)], answer: sp(Math.round((sets[si].reduce((a, b) => a + b, 0) / sets[si].length) * 100) / 100), check: [`${sets[si].length} × ${sp(Math.round((sets[si].reduce((a, b) => a + b, 0) / sets[si].length) * 100) / 100)} = ${sets[si].reduce((a, b) => a + b, 0)} || average × number of towers gives the total back`] })} />} tag="average" scene="class" prompt={<>Tap a tower to lift its top cube, then tap another tower to drop it. Make all the towers the same height.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {sets.map((s, i) => (
@@ -1010,7 +1012,7 @@ export function SolveTool({ eqs }: { eqs: Eqn[] }) {
     chk.check(true)
   }
   return (
-    <Act tag="solving equations" scene="class" prompt={<>{e.story ?? 'Keep the scale level: whatever you do to one side, do to the other.'} Find {L}.</>}>
+    <Act more={<ActMore at={ei} pages={() => { const show2 = (bx: number, n: number) => [bx ? `${bx === 1 ? '' : bx}${L}` : '', n ? `${n}` : ''].filter(Boolean).join(' + ') || '0'; const x = (e.c - e.b) / e.a; return taskPages({ task: <>{e.story ?? ''} Solve {show2(e.a, e.b)} = {e.c}. Find {L}.</>, lines: [`${show2(e.a, e.b)} = ${e.c} || the scale is level`, ...(e.b ? [`${show2(e.a, 0)} = ${e.c} − ${e.b} = ${e.c - e.b} || take ${e.b} from both sides`] : []), ...(e.a !== 1 ? [`${L} = ${e.c - e.b} ÷ ${e.a} = *${sp(x)}* || share both sides into ${e.a}`] : [`${L} = *${sp(x)}* || one ${L} on its own`])], answer: `${L} = ${sp(x)}`, check: [`${e.a === 1 ? '' : `${e.a} × `}${sp(x)}${e.b ? ` + ${e.b}` : ''} = ${e.c} || put ${L} back in`] }) }} />} tag="solving equations" scene="class" prompt={<>{e.story ?? 'Keep the scale level: whatever you do to one side, do to the other.'} Find {L}.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {eqs.map((q, i) => (
@@ -1051,7 +1053,7 @@ export function EvalTool({ letter, exprs, values }: { letter: string; exprs: { s
   const [v, setV] = useState(values[0])
   const sub = (calc: string) => calc.replace(new RegExp(letter, 'g'), String(v))
   return (
-    <Act tag="evaluating expressions" scene="paper" prompt={<>Choose the value of {letter}. Put it in place of the letter, then work it out.</>}>
+    <Act more={<ActMore at={v} pages={() => taskPages({ task: <>{letter} = {v}. Work out each expression.</>, lines: exprs.flatMap((ex) => { const s = sub(ex.calc); const w = opSteps(s); return [`${ex.show} → ${s.replace(/\*/g, ' × ').replace(/-/g, ' − ').replace(/\+/g, ' + ')} || put ${v} in place of ${letter}`, ...w.lines.slice(1)] }), answer: exprs.map((ex) => sp(r2(evaluate(sub(ex.calc)) ?? NaN))).join(', '), check: [`Brackets first, then × and ÷, then + and − || the same order every time`] })} />} tag="evaluating expressions" scene="paper" prompt={<>Choose the value of {letter}. Put it in place of the letter, then work it out.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {values.map((x) => (
@@ -1090,7 +1092,7 @@ export function MagicSquare() {
   const t = (k: number) => (k === 0 ? 'x' : k > 0 ? `x + ${k}` : `x − ${-k}`)
   const sums = [...MAGIC.map((r) => r.reduce((a, b) => a + b + x, 0)), ...[0, 1, 2].map((c) => MAGIC.reduce((a, r) => a + r[c] + x, 0)), MAGIC[0][0] + MAGIC[1][1] + MAGIC[2][2] + 3 * x, MAGIC[0][2] + MAGIC[1][1] + MAGIC[2][0] + 3 * x]
   return (
-    <Act tag="magic square" scene="space" prompt={<>Choose x. Does every row, column and diagonal still add up to the same total?</>}>
+    <Act more={<ActMore at={x} pages={() => taskPages({ task: <>x = {x}. Does every row, column and diagonal add up to the same total?</>, lines: [`Each box is x plus a number || ${MAGIC.map((r) => r.map(t).join(', ')).join(' / ')}`, ...MAGIC.map((r, i) => `Row ${i + 1}: ${r.map(t).join(' + ')} = 3x || the numbers ${r.join(', ').replace(/-/g, '−')} add up to 0`), `Every line has 3 boxes, and the extra numbers cancel || so every line = 3x`, `3x = 3 × ${x} = *${3 * x}* || put x = ${x} in`], answer: String(3 * x), check: [`${MAGIC[0].map((k) => x + k).join(' + ')} = ${MAGIC[0].reduce((a, k) => a + x + k, 0)} || check the top row with numbers`] })} />} tag="magic square" scene="space" prompt={<>Choose x. Does every row, column and diagonal still add up to the same total?</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {[5, 8, 10, 12, 20, 100].map((k) => (

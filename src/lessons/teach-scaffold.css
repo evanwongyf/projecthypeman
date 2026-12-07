@@ -315,3 +315,10 @@
 .sc-pair-link { font-size: 1.5em; font-weight: 900; color: #1aa39a; }
 .sc-pair p { margin: 0; font-size: 1.2em; font-weight: 600; line-height: 1.25; visibility: hidden; }
 .sc-pair.is-in p { visibility: visible; }
+
+/* Activities: a step carried over from an earlier question, and the "who is right?" claims. */
+.sc-line.is-earlier { background: #f3f6ff; border-style: dashed; }
+.sc-before { margin-left: auto; flex: none; padding: 0.1em 0.5em; font-size: 0.8em; font-weight: 800; color: #3d7be0; background: #fff; border: 0.12em solid #3d7be0; border-radius: 999px; white-space: nowrap; }
+.sc-claims { grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); }
+.sc-opt p.sc-claim-said { font-style: italic; font-weight: 700; visibility: visible; }
+.sc-opt-head .tf-badge { margin-left: auto; font-size: 1.6em; }

@@ -1,10 +1,11 @@
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import './teach-scaffold.css'
 import { md } from './teach'
 import { sfx } from './sfx'
 import { CAST, Sprite, type CastId } from './pixel'
 import { SCAFFOLDS } from './scaffold-all'
 import { PICS } from './scaffold-pics'
+import { Frac, TfBadge, tfOption } from './math-text'
 
 /**
  * Find out more: a walk-through behind every quiz, true-or-false and matching
@@ -81,7 +82,7 @@ function stepLines(step: string): WorkLine[] {
     return [{ work: work.trim(), why: (why ?? '').trim() }]
   }
   const s = step.trim().replace(/\.$/, '')
-  const parts = s.split(/(?<=[a-z*)?!])\.\s+(?=[A-Z0-9*$=])|(?<=\d)\.\s+(?=[A-Z])/)
+  const parts = s.split(/(?<=[A-Za-z*)?!°])\.\s+(?=[A-Z0-9*$=∠△])|(?<=\d)\.\s+(?=[A-Z∠△])/)
   const out: WorkLine[] = []
   let why: string[] = []
   let worked = false
@@ -230,11 +231,11 @@ function Say({ who, text, mood }: { who: Who; text: string; mood?: 'yay' | 'oops
 export type ScPage = { tag: string; title: string; steps: number; body: (k: number) => ReactNode; say: (k: number) => { who: Who; text: string; mood?: 'yay' | 'oops' }; ask?: ReactNode; askPic?: boolean }
 
 /** The question kept beside every page after the first, picture and all. */
-function Ask({ text, pic }: { text: string; pic?: ReactNode }) {
+function Ask({ text, shown, pic }: { text: string; shown?: ReactNode; pic?: ReactNode }) {
   return (
     <div className="sc-ask-card">
       <span className="sc-note-tag">The question</span>
-      <p className="sc-ask-q">{md(marked(text))}</p>
+      <p className="sc-ask-q">{shown ?? md(marked(text))}</p>
       {pic && <div className="sc-ask-pic">{pic}</div>}
     </div>
   )
@@ -353,12 +354,12 @@ const Card = ({ children, tone }: { children: ReactNode; tone?: string }) => (
   </div>
 )
 
-function ReadPage({ text, pic, find, clue, k }: { text: string; pic?: ReactNode; find?: string; clue?: string; k: number }) {
+function ReadPage({ text, shown, pic, find, clue, k }: { text: string; shown?: ReactNode; pic?: ReactNode; find?: string; clue?: string; k: number }) {
   const words = keyWordsIn(text)
   return (
     <div className={`sc-read ${pic ? 'has-pic' : ''}`}>
       <Card>
-        <p className="sc-q">{md(marked(text))}</p>
+        <p className="sc-q">{shown ?? md(marked(text))}</p>
         {pic && <div className="sc-pic">{pic}</div>}
       </Card>
       <div className="sc-notes">
@@ -392,7 +393,7 @@ function ReadPage({ text, pic, find, clue, k }: { text: string; pic?: ReactNode;
   )
 }
 
-function WorkPage({ lines, answer, k }: { lines: WorkLine[]; answer?: string; k: number }) {
+function WorkPage({ lines, answer, k }: { lines: (WorkLine & { earlier?: boolean })[]; answer?: string; k: number }) {
   const box = useRef<HTMLDivElement>(null)
   useEffect(() => {
     box.current?.querySelector('.is-now, .sc-answer.is-in')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
@@ -400,9 +401,10 @@ function WorkPage({ lines, answer, k }: { lines: WorkLine[]; answer?: string; k:
   return (
     <div className="sc-work" ref={box}>
       {lines.map((l, i) => (
-        <div key={i} className={`sc-line ${l.work ? '' : 'is-words'} ${i < k ? 'is-past' : i === k ? 'is-now' : 'is-next'}`}>
+        <div key={i} className={`sc-line ${l.work ? '' : 'is-words'} ${l.earlier ? 'is-earlier' : ''} ${i < k ? 'is-past' : i === k ? 'is-now' : 'is-next'}`}>
           <span className="sc-num">{i + 1}</span>
           <Line line={l} />
+          {l.earlier && <span className="sc-before">found before</span>}
         </div>
       ))}
       {answer !== undefined && (
@@ -415,7 +417,7 @@ function WorkPage({ lines, answer, k }: { lines: WorkLine[]; answer?: string; k:
   )
 }
 
-function OptionsPage({ choices, right, why, k }: { choices: string[]; right: number; why: string[]; k: number }) {
+function OptionsPage({ choices, right, why, k }: { choices: ReactNode[]; right: number; why: string[]; k: number }) {
   return (
     <div className="sc-opts" style={{ gridTemplateColumns: choices.length > 3 ? '1fr 1fr' : `repeat(${choices.length}, minmax(0, 1fr))` }}>
       {choices.map((c, i) => {
@@ -424,7 +426,7 @@ function OptionsPage({ choices, right, why, k }: { choices: string[]; right: num
           <div key={i} className={`sc-opt ${i <= k ? 'is-in' : ''} ${ok ? 'is-right' : 'is-wrong'}`}>
             <div className="sc-opt-head">
               <span className="sc-opt-letter">{'ABCD'[i] ?? i + 1}</span>
-              <span className="sc-opt-text">{md(c)}</span>
+              <span className="sc-opt-text">{c === 'True' || c === 'False' ? tfOption(c) : typeof c === 'number' ? String(c) : md(c)}</span>
               {i <= k && <span className="sc-opt-mark">{ok ? '✓' : '✗'}</span>}
             </div>
             <p>{md(why[i] || (ok ? 'This matches our working.' : 'This does not match our working.'))}</p>
@@ -553,6 +555,7 @@ export function tfPages(it: { text: string; answer: boolean; why: string; pic?: 
             return (
               <div key={String(v)} className={`sc-opt ${i <= k ? 'is-in' : ''} ${ok ? 'is-right' : 'is-wrong'}`}>
                 <div className="sc-opt-head">
+                  <TfBadge value={v} />
                   <span className="sc-opt-text">{v ? 'True' : 'False'}</span>
                   {i <= k && <span className="sc-opt-mark">{ok ? '✓' : '✗'}</span>}
                 </div>
@@ -623,3 +626,256 @@ export function matchPages(left: ReactNode[], partners: ReactNode[], hint: strin
 
 /** Text with *marks* and fractions, for use outside the walk-through. */
 export const Md = ({ children }: { children: string }) => <Fragment>{md(children)}</Fragment>
+
+// ---------------------------------------------------------------------------
+// Activities: a walk-through built from the question itself, for every
+// multiple-choice question in the practice part (AskAbout, Quiz, graphs,
+// patterns) and every "who is right?" vote.
+// ---------------------------------------------------------------------------
+
+/** The words in a piece of React text, with fractions written a/b so they can be read and set again. */
+export function nodeText(n: ReactNode): string {
+  if (n == null || typeof n === 'boolean') return ''
+  if (typeof n === 'string' || typeof n === 'number') return String(n)
+  if (Array.isArray(n)) return n.map(nodeText).join('')
+  if (isValidElement(n)) {
+    const p = n.props as { n?: ReactNode; d?: ReactNode; children?: ReactNode }
+    if (n.type === Frac) return `${nodeText(p.n)}/${nodeText(p.d)}`
+    return nodeText(p.children)
+  }
+  return ''
+}
+
+/** A ? that stands for a number, as in "7 − 3 = ?" or "∠AOE = ?", not the question mark that ends a question. */
+const BLANK = /(^|[\s=(+−×÷:])\?(?=$|[\s)=+−×÷.,:])/
+
+/** One question and its answer as working: the blank filled in, or "what we were asked = the answer". */
+export function solvedLines(ask: string, answer: string): WorkLine[] {
+  const a = ask.replace(/\s+/g, ' ').trim()
+  const ans = `*${answer}*`
+  const fallback = [{ work: ans, why: a }]
+  if (!a) return [{ work: ans, why: '' }]
+  if (BLANK.test(a)) {
+    const lines = stepLines(a.replace(BLANK, (_m, before: string) => before + ans))
+    return lines.some((l) => l.work) ? lines : fallback
+  }
+  const sentences = a.split(/(?<=[.!?])\s+(?=[A-Z∠△(0-9])/)
+  const last = sentences.pop() ?? a
+  const why = sentences.join(' ')
+  const m = /^(?:what is|find|work out|calculate|how much is)\s+(.{1,40}?)[.?]*$/i.exec(last)
+  if (m && (isMath(m[1]) || m[1].split(' ').length <= 3)) return [{ work: `${m[1].replace(/^the /i, '')} = ${ans}`, why }]
+  return fallback
+}
+
+const num = (x: string) => {
+  const t = x.replace(/[,$¢\s]/g, '')
+  const f = /^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/.exec(t)
+  if (f) return Number(f[1]) / Number(f[2])
+  const n = /^-?\d+(?:\.\d+)?/.exec(t)
+  return n ? Number(n[0]) : NaN
+}
+const unitOf = (x: string) => x.replace(/^[\s$]*-?[\d.,]+(?:\/\d+)?\s*/, '').trim()
+const fmt = (n: number) => String(Math.round(n * 1000) / 1000)
+
+/** Why a wrong option is wrong, worked out from the numbers where it can be. */
+export function optionWhy(o: string, answer: string, earlier: { ask: string; answer: string }[] = []): string {
+  if (o === answer) return `Yes! This matches our working: *${answer}*.`
+  if ((o === 'True' || o === 'False') && (answer === 'True' || answer === 'False')) return `The statement is *${answer.toLowerCase()}*, so ${o.toLowerCase()} is not right.`
+  const before = earlier.findIndex((e) => e.answer === o)
+  if (before >= 0) return `${o} is what we found in step ${before + 1}. This question asks for something else: *${answer}*.`
+  const fa = /^(\d+)\/(\d+)$/.exec(answer)
+  const fo = /^(\d+)\/(\d+)$/.exec(o)
+  if (fa && fo) {
+    if (fa[1] === fo[2] && fa[2] === fo[1]) return `The numerator and denominator are swapped. It should be *${answer}*.`
+    if (Math.abs(num(o) - num(answer)) < 1e-9) return `${o} has the same value, but it is not in simplest form. Simplest form: *${answer}*.`
+    return `${o} is ${num(o) > num(answer) ? 'more' : 'less'} than *${answer}*. Check that the denominators were made the same, and only the numerators added or taken away.`
+  }
+  const ra = /^(\d+)\s*:\s*(\d+)$/.exec(answer)
+  const ro = /^(\d+)\s*:\s*(\d+)$/.exec(o)
+  if (ra && ro && ra[1] === ro[2] && ra[2] === ro[1]) return `The order is swapped. A ratio keeps the order of the question: *${answer}*.`
+  const x = num(o)
+  const y = num(answer)
+  if (!Number.isNaN(x) && !Number.isNaN(y) && unitOf(o) === unitOf(answer) && y !== 0) {
+    const u = unitOf(answer)
+    const unit = u && !u.startsWith('/') ? (/^[°%¢]/.test(u) ? u : ` ${u}`) : ''
+    for (const k of [10, 100, 1000])
+      if (Math.abs(x - y * k) < 1e-9 || Math.abs(x * k - y) < 1e-9) return `${o} is ${k} times too ${x > y ? 'big' : 'small'}. Check the place value: the answer is *${answer}*.`
+    const d = Math.abs(x - y)
+    if (d > 0) return `${o} is ${fmt(d)}${unit} too ${x > y ? 'much' : 'little'}${d === 1 ? ', just 1 off. Count again carefully' : ''}. Our working gives *${answer}*.`
+  }
+  return `Our working gives *${answer}*, not ${o}.`
+}
+
+/** One multiple-choice question in an activity: what it asks, its options and answer. */
+export type ActQ = { ask: ReactNode; options: ReactNode[]; answer: number; how?: string[] }
+
+/**
+ * The walk-through for question i of an activity: read it, work it out (with the
+ * earlier questions of the run as steps when this one builds on them), then every option.
+ */
+export function actPages({ intro, visual, qs, i }: { intro?: ReactNode; visual?: ReactNode; qs: ActQ[]; i: number }): ScPage[] {
+  const q = qs[i]
+  const introText = nodeText(intro).trim()
+  const askText = nodeText(q.ask).trim()
+  // Some intros end with the question itself ("… Find q."): say it once.
+  const repeats = !!introText && !!askText && introText.endsWith(askText)
+  const text = repeats ? introText : [introText, askText].filter(Boolean).join(' ')
+  const isText = (n: ReactNode) => n == null || typeof n === 'string' || typeof n === 'number'
+  const shown = isText(intro) && isText(q.ask) ? undefined : (
+    <>
+      {intro} {repeats ? null : q.ask}
+    </>
+  )
+  // An option drawn as a picture has no words: call it by its letter.
+  const optText = (o: ReactNode, idx: number) => nodeText(o).trim() || `option ${'ABCDEF'[idx]}`
+  const answerText = (j: number) => optText(qs[j].options[qs[j].answer], qs[j].answer)
+  const ans = answerText(i)
+  const earlier = qs.slice(0, i).map((e, j) => ({ ask: nodeText(e.ask).trim(), answer: answerText(j) }))
+  // An earlier question is a step towards this one when its answer is used here, or this one says "find" or "so".
+  const builds = /^(find|so|now|then|hence|use|what is the value)/i.test(askText) || /\b(so|altogether|in all|total|left)\b/i.test(askText)
+  const used = earlier.filter((e) => builds || (/\d/.test(e.answer) && askText.includes(e.answer)))
+  const lines: (WorkLine & { earlier?: boolean })[] = [
+    ...used.flatMap((e) => solvedLines(e.ask, e.answer).map((l) => ({ ...l, earlier: true }))),
+    ...(q.how?.length ? workLines(q.how) : solveFor(askText, ans, used) ?? solvedLines(askText, ans)),
+  ]
+  const words = keyWordsIn(text)
+  const pic = visual
+  const ask = <Ask text={text} shown={shown} pic={pic} />
+  const why = q.options.map((o, idx) => optionWhy(optText(o, idx), ans, earlier))
+  const clue = used.length ? `Use what we found: ${used.map((e) => solvedLines(e.ask, e.answer)[0]?.work ?? e.answer).join('; ')}` : undefined
+  const readSteps = (words.length ? 1 : 0) + (clue ? 1 : 0) || 1
+  return [
+    {
+      tag: 'Read it',
+      title: 'Read the question carefully',
+      steps: readSteps,
+      body: (k) => <ReadPage text={text} shown={shown} pic={pic} clue={clue} k={words.length ? k : k + 1} />,
+      say: (k) => (k === 0 ? { who: 'kai', text: words.length ? 'Find the numbers and the key words first.' : pic ? 'Read it, then look at the picture.' : 'Read it twice. Spot the numbers.' } : { who: 'jessie', text: 'We worked some of this out already!' }),
+    },
+    {
+      tag: 'Work it out',
+      title: 'Work it out, one step at a time',
+      steps: lines.length + 1,
+      ask,
+      askPic: !!pic,
+      body: (k) => <WorkPage lines={lines} answer={ans} k={k} />,
+      say: (k) => (k >= lines.length ? { who: 'pip', text: `So the answer is ${plain(ans)}.`, mood: 'yay' } : lines[k]?.earlier ? { who: 'bolt', text: 'First, what we found before.' } : { who: 'bolt', text: k === 0 ? 'Let us start.' : 'Next step. Follow the working.' }),
+    },
+    // A long list (everyone in a line, say) is covered by the working; options get their own page when there are a few.
+    ...(q.options.length > 6 ? [] : [{
+      tag: 'Check the options',
+      title: 'Why is each option right or wrong?',
+      steps: q.options.length,
+      ask,
+      askPic: !!pic,
+      body: (k: number) => <OptionsPage choices={q.options} right={q.answer} why={why} k={k} />,
+      say: (k: number) => {
+        const o = plain(optText(q.options[k], k))
+        return k === q.answer ? { who: 'pip' as const, text: `${o} is right!`, mood: 'yay' as const } : { who: 'jessie' as const, text: `Why not ${o}? Let us see.`, mood: 'oops' as const }
+      },
+    }]),
+  ]
+}
+
+/** The walk-through for "who is right?": read it, then each person's claim and why it is right or wrong. */
+export function claimPages({ prompt, visual, claims, why }: { prompt: ReactNode; visual?: ReactNode; claims: { who: CastId; text: string; right: boolean }[]; why: string }): ScPage[] {
+  const text = nodeText(prompt).trim()
+  const ask = <Ask text={text} shown={typeof prompt === 'string' ? undefined : prompt} pic={visual} />
+  const right = claims.filter((c) => c.right).map((c) => CAST[c.who].name)
+  return [
+    {
+      tag: 'Read it',
+      title: 'What is the question?',
+      steps: 1,
+      body: () => <ReadPage text={text} shown={typeof prompt === 'string' ? undefined : prompt} pic={visual} clue="Test each claim against the picture. Do not just pick the one that sounds sure." k={1} />,
+      say: () => ({ who: 'kai', text: 'Read every claim before you decide.' }),
+    },
+    {
+      tag: 'Check each claim',
+      title: 'Who is right, and why?',
+      steps: claims.length,
+      ask,
+      askPic: !!visual,
+      body: (k) => (
+        <div className="sc-opts sc-claims">
+          {claims.map((c, i) => (
+            <div key={c.who} className={`sc-opt ${i <= k ? 'is-in' : ''} ${c.right ? 'is-right' : 'is-wrong'}`}>
+              <div className="sc-opt-head">
+                <Sprite name={CAST[c.who].sprite} size={2.6} />
+                <span className="sc-opt-text">{CAST[c.who].name}</span>
+                {i <= k && <TfBadge value={c.right} />}
+              </div>
+              <p className="sc-claim-said">“{md(c.text)}”</p>
+              <p>{md(c.right ? why : `This does not fit. ${right.length ? `${right.join(' and ')} ${right.length > 1 ? 'are' : 'is'} right: ` : ''}${why}`)}</p>
+            </div>
+          ))}
+        </div>
+      ),
+      say: (k) => (claims[k]?.right ? { who: 'pip', text: `${CAST[claims[k].who].name} is right!`, mood: 'yay' } : { who: 'jessie', text: `Is ${CAST[claims[k]?.who ?? 'pip'].name} right? Let us test it.`, mood: 'oops' }),
+    },
+  ]
+}
+
+/**
+ * The walk-through for a hands-on activity, from the activity's own numbers:
+ * the task (and its picture), the working step by step, and how to check it.
+ */
+export function taskPages({ task, visual, lines, answer, check, find }: { task: ReactNode; visual?: ReactNode; lines: string[]; answer?: string; check?: string[]; find?: string }): ScPage[] {
+  const text = nodeText(task).trim()
+  const shown = typeof task === 'string' ? undefined : task
+  const ask = <Ask text={text} shown={shown} pic={visual} />
+  const work = workLines(lines)
+  const checks = check?.length ? workLines(check) : []
+  const words = keyWordsIn(text)
+  return [
+    {
+      tag: 'Read it',
+      title: 'What does the task ask?',
+      steps: (words.length ? 1 : 0) + (find ? 1 : 0) || 1,
+      body: (k) => <ReadPage text={text} shown={shown} pic={visual} find={find} k={words.length ? k : k + 1} />,
+      say: () => ({ who: 'kai', text: 'Read the task. What must we find?' }),
+    },
+    {
+      tag: 'Work it out',
+      title: 'Work it out, one step at a time',
+      steps: work.length + (answer ? 1 : 0),
+      ask,
+      askPic: !!visual,
+      body: (k) => <WorkPage lines={work} answer={answer} k={k} />,
+      say: (k) => (answer && k >= work.length ? { who: 'pip', text: `So the answer is ${plain(answer)}.`, mood: 'yay' } : { who: 'bolt', text: k === 0 ? 'Let us start.' : 'Next step. Follow the working.' }),
+    },
+    ...(checks.length
+      ? [
+          {
+            tag: 'Check it',
+            title: 'Check the answer',
+            steps: checks.length,
+            ask,
+            askPic: !!visual,
+            body: (k: number) => <WorkPage lines={checks} k={k} />,
+            say: () => ({ who: 'pip' as const, text: 'It checks out!', mood: 'yay' as const }),
+          },
+        ]
+      : []),
+  ]
+}
+
+/**
+ * "Find q." after a step such as "63° + 45° + q + 28° = 180°": take the other
+ * parts away from the total, so the working shows how q is found.
+ */
+function solveFor(ask: string, answer: string, earlier: { ask: string; answer: string }[]): WorkLine[] | undefined {
+  const m = /^(?:find|what is)\s+(?:the value of\s+)?([a-z]|∠[A-Z]{3})\s*[.?]?$/i.exec(ask.trim())
+  if (!m) return undefined
+  const v = m[1]
+  for (const e of [...earlier].reverse()) {
+    const line = solvedLines(e.ask, e.answer).find((l) => l.work.includes(v) && l.work.includes('='))
+    if (!line) continue
+    const [lhs, rhs] = line.work.replace(/\*/g, '').split('=').map((x) => x.trim())
+    const terms = lhs.split('+').map((x) => x.trim())
+    if (!rhs || terms.length < 2 || !terms.includes(v)) continue
+    const rest = terms.filter((t) => t !== v)
+    return [{ work: `${v} = ${rhs} − ${rest.join(' − ')} = *${answer}*`, why: 'take the other parts away from the total' }]
+  }
+  return undefined
+}

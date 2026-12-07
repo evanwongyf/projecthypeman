@@ -2,6 +2,10 @@ import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { CAST, FRESH, Sprite, thing, type CastId, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, Zone, rand, seeded, shuffle, useFlash, useSlide } from './kit'
 import { sfx } from './sfx'
+import { withFracs } from './math-text'
+import { taskPages } from './teach-scaffold'
+import { ActMore } from './act-more'
+import { actPages, claimPages } from './teach-scaffold'
 
 type Verdict = 'idle' | 'right' | 'wrong'
 
@@ -69,7 +73,7 @@ export function SpillCompare({ total = 10 }: { total?: number }) {
   const answer: Rel = red > yellow ? 'a' : red < yellow ? 'b' : 'same'
 
   return (
-    <Act
+    <Act more={<ActMore at={red * 10 + seed} pages={() => taskPages({ task: <>Are there more red, more yellow, or the same number?</>, lines: [`Line them up in two rows || red on top, yellow below`, `Match each red with a yellow || one-to-one`, `${Math.min(red, yellow)} pairs || ${red === yellow ? 'none left over' : `${Math.abs(red - yellow)} ${red > yellow ? 'red' : 'yellow'} left over with no partner`}`, answer === 'same' ? `*The same number* || ${red} red, ${yellow} yellow` : `More *${answer === 'a' ? 'red' : 'yellow'}* || ${red} red, ${yellow} yellow`], answer: answer === 'same' ? 'the same' : `more ${answer === 'a' ? 'red' : 'yellow'}`, check: [`${red} + ${yellow} = ${total} || all the counters`] })} />}
       tag="one-to-one"
       scene="class"
       prompt={
@@ -177,6 +181,19 @@ export function MatchPairs({ a: a0, b: b0 }: { a?: { sprite: SpriteName; n: numb
   return (
     <Act
       tag="match and compare"
+      more={
+        <ActMore
+          at={a.n * 31 + b.n}
+          pages={() =>
+            taskPages({
+              task: <>Give each {ta.one} one {tb.one}. Which group has <b>more</b>?</>,
+              lines: [`${ta.many}: ${a.n}, ${tb.many}: ${b.n} || count each group`, `${Math.min(a.n, b.n)} pairs || give each ${ta.one} one ${tb.one}`, answer === 'same' ? `0 left over || every one has a partner` : `${Math.abs(a.n - b.n)} ${answer === 'a' ? ta.many : tb.many} left over || they have no partner`],
+              answer: answer === 'same' ? 'the same' : `more ${answer === 'a' ? ta.many : tb.many}`,
+              check: [`${Math.max(a.n, b.n)} ${a.n === b.n ? '=' : '>'} ${Math.min(a.n, b.n)} || the counts agree`],
+            })
+          }
+        />
+      }
       scene="pond"
       prompt={
         <>
@@ -264,6 +281,7 @@ export function WhichSet({ fixed }: { fixed?: { a: SetSpec; b: SetSpec; ask: 'mo
   return (
     <Act
       tag={s.ask === 'more' ? 'more' : 'fewer'}
+      more={<ActMore at={s.a.n * 31 + s.b.n} pages={() => taskPages({ task: <>Which set has <b>{s.ask}</b>?</>, lines: [`First set: ${s.a.n} || count it`, `Second set: ${s.b.n} || count it`, `${hi} > ${lo} || ${hi} comes later when we count`, `${s.ask === 'more' ? hi : lo} || the set with ${s.ask}: the ${right === 'a' ? 'first' : 'second'} set`], answer: `the ${right === 'a' ? 'first' : 'second'} set`, check: [`Match them one to one || the set with ${s.ask === 'more' ? 'extras' : 'none left over'} has ${s.ask}`] })} />}
       scene="market"
       prompt={
         <>
@@ -357,7 +375,7 @@ export function CardCompare() {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={d.a * 11 + d.b} pages={() => { const big = Math.max(d.a, d.b); const small = Math.min(d.a, d.b); return taskPages({ task: <>Compare {d.a} and {d.b}. Finish: __ is {d.rel} than __.</>, lines: [`Count: ${[...Array(big + 1).keys()].join(', ')} || ${small} comes first, ${big} comes later`, `${big} comes later, so ${big} is greater || later when we count means more`, d.rel === 'greater' ? `*${big}* is greater than *${small}* || the greater number goes first` : `*${small}* is smaller than *${big}* || the smaller number goes first`], answer: d.rel === 'greater' ? `${big} is greater than ${small}` : `${small} is smaller than ${big}`, check: [`${big} > ${small} and ${small} < ${big} || two ways to say the same thing`] }) }} />}
       tag="greater / smaller"
       scene="class"
       prompt={
@@ -515,7 +533,7 @@ export function Conservation({
         }
 
   return (
-    <Act
+    <Act more={<ActMore at={variant.length} pages={() => claimPages({ prompt: cfg.prompt, claims: cfg.claims, why: cfg.why })} />}
       tag="thinking aloud"
       scene="class"
       prompt={cfg.prompt}
@@ -651,7 +669,7 @@ export function SortBins({ items = AROUND_US }: { items?: SortItem[] }) {
   )
 
   return (
-    <Act
+    <Act more={<ActMore at={items.length} pages={() => taskPages({ task: <>Does the number tell us <b>how many</b>, or is it a <b>name</b>?</>, lines: [`Ask: can I count it? || if the number is how many things there are, it counts`, ...items.map((it) => `${it.label} → ${it.kind === 'count' ? 'how many' : 'a name'} || ${it.kind === 'count' ? `count them: there are ${it.label.split(' ')[0]}` : `the ${it.label.split(' ')[0].toLowerCase()} is called ${it.label.split(' ')[1]}; it is not ${it.label.split(' ')[1]} ${it.label.split(' ')[0].toLowerCase()}s`}`)], check: [`${items.filter((it) => it.kind === 'count').length} count, ${items.filter((it) => it.kind === 'label').length} name || every card sorted once`] })} />}
       tag="numbers around us"
       scene="market"
       prompt={
@@ -743,6 +761,7 @@ export function Quiz({ title = 'Quick check', qs }: { title?: string; qs: QuizQ[
       tag={title}
       scene="space"
       prompt={done ? <>All done!</> : q.prompt}
+      more={done ? undefined : <ActMore at={i} pages={() => actPages({ visual: q.visual, qs: [{ ask: q.prompt, options: q.options, answer: q.options.indexOf(q.answer) }], i: 0 })} />}
       status={
         <div className="lx-quiz-dots">
           {qs.map((_, k) => (
@@ -783,11 +802,11 @@ export function Quiz({ title = 'Quick check', qs }: { title?: string; qs: QuizQ[
         </div>
       ) : (
         <div className="lx-quiz" key={i}>
-          <div className="lx-quiz-visual">{q.visual}</div>
+          <div className="lx-quiz-visual">{withFracs(q.visual)}</div>
           <div className="lx-quiz-options">
             {q.options.map((o) => (
               <button type="button" key={String(o)} className={`lx-option ${pick === o ? (o === q.answer ? 'is-right' : 'is-wrong') : ''}`} onClick={(e) => (e.stopPropagation(), choose(o))}>
-                {o}
+                {withFracs(o)}
               </button>
             ))}
           </div>

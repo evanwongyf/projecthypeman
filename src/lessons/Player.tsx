@@ -8,6 +8,7 @@ import { Backdrop } from './scenes'
 import { chapterOf, lessonPath, type Deck } from './decks'
 import { isMuted, setMuted, sfx } from './sfx'
 import './lessons.css'
+import { withFracs } from './math-text'
 
 const POS_KEY = 'hypeman.lessons.pos.v1'
 const SCORE_KEY = 'hypeman.lessons.scores.v1'
@@ -289,7 +290,7 @@ export function Player({ deck }: { deck: Deck }) {
       {notes && !full && slide && (
         <div className="lx-notes">
           <div className="lx-notes-head">
-            <b>{slide.title}</b>
+            <b>{withFracs(slide.title)}</b>
             {slide.ref && <span className="lx-ref">{slide.ref}</span>}
             <span className="lx-keys">→ next · ← back · F fullscreen · G slides · N notes · R restart slide</span>
           </div>
@@ -298,7 +299,7 @@ export function Player({ deck }: { deck: Deck }) {
               {slide.notes && (
                 <ul>
                   {slide.notes.map((n, i) => (
-                    <li key={i}>{n}</li>
+                    <li key={i}>{withFracs(n)}</li>
                   ))}
                 </ul>
               )}
@@ -307,7 +308,7 @@ export function Player({ deck }: { deck: Deck }) {
                   <span className="lx-ask">Ask</span>
                   <ul>
                     {slide.ask.map((n, i) => (
-                      <li key={i}>“{n}”</li>
+                      <li key={i}>“{withFracs(n)}”</li>
                     ))}
                   </ul>
                 </div>

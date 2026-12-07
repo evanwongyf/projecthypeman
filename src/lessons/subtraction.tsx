@@ -4,6 +4,8 @@ import './subtraction.css'
 import { CAST, Sprite, thing, type CastId, type SpriteName } from './pixel'
 import { Act, BondDiagram, Btn, Bubble, Confetti, Feedback, NumCard, NumberPad, rand, seeded, shuffle, useCheck, useSlide } from './kit'
 import { sfx } from './sfx'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
 
 const TINT: CSSProperties = { filter: 'hue-rotate(115deg) saturate(1.1)' }
 
@@ -42,7 +44,7 @@ export function TossTen() {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={seed} pages={() => taskPages({ task: <>Toss 10 counters. How many red? How many yellow?</>, lines: red === null ? [`Count the red ones || touch each once`, `Yellow = 10 − red || all 10 are red or yellow`, `Record: red + yellow = 10 || a bond of 10`] : [`Red: ${red} || count the red ones`, `10 − ${red} = *${10 - red}* yellow || the rest are yellow`, `${red} + ${10 - red} = 10 || the bond`], answer: red === null ? undefined : `${red} and ${10 - red}`, check: red === null ? undefined : [`Count the yellow ones: ${10 - red} || matches`] })} />}
       tag="toss 10"
       scene="class"
       prompt={
@@ -142,6 +144,7 @@ export function TakeAway({ n: n0, k: k0, sprite: s0, random = false }: { n?: num
   return (
     <Act
       tag="take away"
+      more={<ActMore at={q.n * 31 + q.k} pages={() => taskPages({ task: <>There are <b>{q.n}</b> {t.many}. Take away <b>{q.k}</b>. How many are left?</>, lines: [`Start at ${q.n} || all the ${t.many}`, `${[...Array(q.k).keys()].map((i) => q.n - i - 1).join(', ')} || count back ${q.k}, one for each taken away`, `${q.n} − ${q.k} = *${q.n - q.k}* || the number we stop at`], answer: String(q.n - q.k), check: [`${q.n - q.k} + ${q.k} = ${q.n} || put them back: we have them all again`] })} />}
       scene="market"
       prompt={
         <>
@@ -237,7 +240,7 @@ export function FlyAway({ start = 5 }: { start?: number }) {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={n * 10 + k} pages={() => taskPages({ task: <>There {n === 1 ? 'is' : 'are'} {n} butterfl{n === 1 ? 'y' : 'ies'}. {k} fl{k === 1 ? 'ies' : 'y'} away. How many are left?</>, lines: [`Start at ${n} || all the butterflies`, k <= n ? `Count back ${k}: ${[...Array(k).keys()].map((i) => n - i - 1).join(', ')} || one for each that flies away` : `Only ${n} can fly away || there are not ${k} to go`, `${n} − ${Math.min(k, n)} = *${n - Math.min(k, n)}* || the number left`], answer: String(n - Math.min(k, n)), check: [`${n - Math.min(k, n)} + ${Math.min(k, n)} = ${n} || they fly back: all ${n} again`] })} />}
       tag="1 less"
       scene="pond"
       prompt={
@@ -298,7 +301,7 @@ export function CupCountBack({ total = 10 }: { total?: number }) {
   const done = taken === out
 
   return (
-    <Act
+    <Act more={<ActMore at={hidden} pages={() => taskPages({ task: <>There are {total} counters. {out} are out. How many are under the cup?</>, lines: [`Start at ${total} || all the counters`, `Count back ${out}: ${[...Array(out).keys()].map((j) => total - j - 1).join(', ')} || one for each counter we can see`, `${total} − ${out} = *${hidden}* || the ones left are under the cup`], answer: String(hidden), check: [`${hidden} + ${out} = ${total} || lift the cup: all ${total} again`] })} />}
       tag="count back"
       scene="class"
       prompt={
@@ -422,6 +425,7 @@ export function FactFamily({ a: a0, b: b0, sprite = 'apple' }: { a?: number; b?:
   return (
     <Act
       tag="family of facts"
+      more={<ActMore at={q.a * 31 + q.b} pages={() => taskPages({ task: <>{q.a} and {q.b} make {w}. Write the <b>four facts</b>.</>, lines: [`${q.a} + ${q.b} = ${w} || part + part = whole`, `${q.b} + ${q.a} = ${w} || the parts swapped: same whole`, `${w} − ${q.a} = ${q.b} || whole − one part = the other part`, `${w} − ${q.b} = ${q.a} || take away the other part`], check: [`Every fact uses ${q.a}, ${q.b} and ${w} || one bond, four facts`] })} />}
       scene="sky"
       prompt={
         <>
@@ -530,7 +534,7 @@ export function FactFlash({ ops = 'sub' }: { ops?: 'sub' | 'mixed' }) {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={f.a * 100 + f.b} pages={() => taskPages({ task: <>{f.a} {f.op} {f.b} = ?</>, lines: f.op === '+' ? [`Start at the bigger number: ${Math.max(f.a, f.b)} || fewer to count on`, f.a === 0 || f.b === 0 ? `Adding 0 changes nothing || ${Math.max(f.a, f.b)} stays ${Math.max(f.a, f.b)}` : `Count on ${Math.min(f.a, f.b)}: ${[...Array(Math.min(f.a, f.b)).keys()].map((i) => Math.max(f.a, f.b) + i + 1).join(', ')} || one count for each`, `${f.a} + ${f.b} = *${value}*`] : [`Start at ${f.a} || the whole`, f.b === 0 ? `Take away 0 || nothing goes, so ${f.a} stays` : f.b === f.a ? `Take away all ${f.a} || none left` : `Count back ${f.b}: ${[...Array(f.b).keys()].map((i) => f.a - i - 1).join(', ')} || one for each taken away`, `${f.a} − ${f.b} = *${value}*`], answer: String(value), check: [f.op === '+' ? `${value} − ${f.b} = ${f.a} || subtract to undo the adding` : `${value} + ${f.b} = ${f.a} || add back what was taken`] })} />}
       tag="fact cards"
       scene="space"
       prompt={
@@ -644,7 +648,7 @@ export function MakeTenTray({ items, holder = 'bakery tray', short = 'tray' }: {
   const full = q.n + added === 10
 
   return (
-    <Act
+    <Act more={<ActMore at={q.n} pages={() => taskPages({ task: <>The {holder} holds 10. There {q.n === 1 ? 'is' : 'are'} {q.n} on it. How many more to fill it?</>, lines: [`The ${short} holds 10 || that is the whole`, `${q.n} are on it || the part we have`, `Count on from ${q.n}: ${[...Array(need).keys()].map((i) => q.n + i + 1).join(', ')} || one for each empty space`, `${q.n} + *${need}* = 10 || ${need} more fill the ${short}`], answer: String(need), check: [`10 − ${q.n} = ${need} || the empty spaces`] })} />}
       tag="make 10"
       scene="market"
       prompt={
@@ -734,7 +738,7 @@ export function Mangoes({ item = { sprite: 'mango', one: 'mango', many: 'mangoes
   ]
 
   return (
-    <Act
+    <Act more={<ActMore at={r} pages={() => taskPages({ task: <>Jessie has 1 fewer {item.one} than Kai. Kai has 1 more {item.one} than Pip. Kai has {r}.</>, lines: [`Kai: ${r} || try any number`, `Jessie: ${r} − 1 = ${r - 1} || 1 fewer than Kai`, `Kai has 1 more than Pip, so Pip has 1 fewer than Kai || turn the sentence round`, `Pip: ${r} − 1 = ${r - 1} || 1 fewer than Kai`, `Jessie and Pip: *the same number* || both are 1 fewer than Kai`], answer: `Jessie and Pip both have ${r - 1}`, check: [`Try Kai = ${r + 3}: Jessie ${r + 2}, Pip ${r + 2} || still the same, whatever Kai has`] })} />}
       tag="thinking aloud"
       scene="market"
       prompt={

@@ -380,23 +380,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4em;
-  padding: 0.45em;
-  font-size: 2.6em;
+  gap: 0.45em;
+  padding: 0.4em 0.6em;
+  font-size: 2.5em;
   font-weight: 900;
-  color: #fff;
+  color: var(--ink);
   cursor: pointer;
+  background: #fffdf6;
   border: 0.09em solid var(--ink);
   border-radius: 0.4em;
   box-shadow: 0 0.12em 0 var(--ink);
-  transition: transform 0.1s, opacity 0.3s;
+  transition: transform 0.1s, opacity 0.3s, background 0.2s;
 }
-.cm-tf-btn i { font-style: normal; }
-.cm-tf-btn.is-t { background: #4fc35a; }
-.cm-tf-btn.is-f { background: #e8423f; }
-.cm-tf-btn:hover { transform: translateY(-0.04em); }
-.cm-tf-btn.is-off { opacity: 0.25; }
-.cm-tf-btn.is-wrong { opacity: 0.4; animation: cm-shake 0.35s; }
+.cm-tf-btn:hover { transform: translateY(-0.04em); background: #fff; }
+.cm-tf-btn.is-off { opacity: 0.3; }
+.cm-tf-btn.is-wrong { opacity: 0.45; animation: cm-shake 0.35s; }
 .cm-tf-btn.is-right { box-shadow: 0 0 0 0.12em #ffd23f, 0 0.12em 0 var(--ink); animation: cm-bounce 0.5s 2; }
 
 /* ---------- matching ---------- */
@@ -674,3 +672,4 @@
 .cm-fit .p5-rate-head { font-size: 1em; }
 .cm-fit .p6-balance text { font-size: 17px; }
 .cm-fit :is(.p5-farea, .p5-share) figcaption small { font-size: 1.05em; }
+

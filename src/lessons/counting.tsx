@@ -2,6 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Sprite, thing, type SpriteName } from './pixel'
 import { Act, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, NumberPad, SpriteRow, TenFrame, WORDS, Zone, rand, seeded, shuffle, useFlash, useSlide, useSteps, type Scene } from './kit'
 import { sfx } from './sfx'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
+import { seqWork } from './act-work'
 
 type Verdict = 'idle' | 'right' | 'wrong'
 
@@ -88,6 +91,7 @@ export function CountTap({ groups, scene = 'pond' }: { groups: { sprite: SpriteN
   return (
     <Act
       tag="count all"
+      more={<ActMore at={g} pages={() => taskPages({ task: <>How many {t.many} are there?</>, lines: [`Touch each ${t.one} once || so none is counted twice`, `${[...Array(group.n).keys()].map((i) => i + 1).join(', ')} || one number for each ${t.one}`, `*${group.n}* || the last number said is how many`], answer: `${group.n} ${group.n === 1 ? t.one : t.many}`, check: [`Count again from a different ${t.one} || you still get ${group.n}`] })} />}
       scene={scene}
       prompt={
         student ? (
@@ -194,7 +198,7 @@ export function Gallery({ start = 0 }: { start?: number }) {
 
   const sprite = n === 0 ? 'owl' : GALLERY[n]
   return (
-    <Act
+    <Act more={<ActMore at={n} pages={() => taskPages({ task: <>How many? Count {n === 0 ? 'nothing' : `to ${n}`}.</>, lines: n === 0 ? [`There is nothing to count || none`, `None is *0* || zero`] : [`Touch each one once || say one number for each`, `${[...Array(n).keys()].map((i) => i + 1).join(', ')} || the last number we say is how many`, `There are *${n}* || ${WORDS[n]}`], answer: String(n), check: [n < 10 ? `${n} and 1 more is ${n + 1} || the next one along` : `10 is a full ten-frame || ten`] })} />}
       tag="numbers 0 to 10"
       scene="sky"
       prompt={
@@ -288,7 +292,7 @@ export function TenFrameBuild({ targets = [3, 7, 5, 9, 0, 10, 6] }: { targets?: 
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={ti} pages={() => taskPages({ task: <>Show <b>{target}</b> on the ten-frame.</>, lines: [`We need ${target} counters || the number to show`, target >= 5 ? `Fill the top row: 5 || a full row is 5` : `Fill the top row from the left: ${target} || fewer than 5 fit in one row`, ...(target > 5 ? [`Bottom row: ${target - 5} more || 5 + ${target - 5} = ${target}`] : []), `${target} counters, ${10 - target} empty || ${target} + ${10 - target} = 10`], answer: String(target), check: [`Count the empty boxes: ${10 - target} || 10 − ${10 - target} = ${target}`] })} />}
       tag="ten-frame"
       scene="paper"
       prompt={
@@ -377,7 +381,7 @@ export function MoneyMake({ targets = [4, 7, 2, 10, 6, 9] }: { targets?: number[
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={ti} pages={() => taskPages({ task: <>Pay exactly <b>${target}</b> with $1 notes.</>, lines: [`Each note is $1 || one note, one dollar`, `Count the notes: ${[...Array(target).keys()].map((i) => `$${i + 1}`).join(', ')} || say one number for each note`, `${target} notes of $1 = *$${target}* || stop when we say ${target}`, ...(target === 10 ? [`10 notes of $1 = one $10 note || we can swap them`] : [])], answer: `$${target}`, check: [`${target} × $1 = $${target} || not one note more`] })} />}
       tag="money"
       scene="market"
       prompt={
@@ -551,6 +555,7 @@ export function NumberTrain({ dir: dir0 = 'up', missing = 2, seq, hidden, look =
   return (
     <Act
       tag={dir === 'up' ? 'count on' : 'count back'}
+      more={<ActMore at={train.seq[0]} pages={() => taskPages({ task: <>Find the missing numbers: <b>{train.seq.map((v, i) => (train.hidden.includes(i) ? '?' : v)).join(', ')}</b></>, ...seqWork(train.seq, train.hidden) })} />}
       scene={cat ? 'garden' : 'rail'}
       prompt={
         <>
@@ -651,7 +656,7 @@ export function MatchUp({ count = 4 }: { count?: number }) {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={nums.join('').length + nums[0]} pages={() => taskPages({ task: <>Count the dots. Match each card to its numeral and number word.</>, lines: [`Count the dots on each card || touch each dot once`, ...[...nums].sort((a, b) => a - b).map((n) => `${n} dots → *${n}* → ${WORDS[n]} || the numeral and the word say the same number`)], check: [`${nums.length} cards, ${nums.length * 2} tiles || every card gets one numeral and one word`] })} />}
       tag="match"
       scene="paper"
       prompt={
@@ -749,7 +754,7 @@ export function FlashDots() {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={n * 10 + seed} pages={() => taskPages({ task: <>How many dots? Do not count one by one.</>, lines: n <= 5 ? [`Look at the shape || ${n === 1 ? 'one dot' : n === 2 ? 'a pair' : n === 3 ? 'a triangle' : n === 4 ? 'a square' : 'a square with one in the middle'}`, `That shape is *${n}* || we know it at a glance`] : [`See a group of 5 || like one full row of a ten-frame`, `See the rest: ${n - 5} || a small group we know at a glance`, `5 + ${n - 5} = *${n}* || put the groups together`], answer: String(n), check: [`Count them slowly once || ${n}`] })} />}
       tag="quick look"
       scene="night"
       prompt={
@@ -890,7 +895,7 @@ export function MemoryPairs({ pairs = 6, makeTen = false }: { pairs?: number; ma
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={cards.length} pages={() => taskPages({ task: makeTen ? <>Find a dot card and a numeral card that <b>make 10</b>.</> : <>Find a <b>dot card</b> and its <b>numeral</b>.</>, lines: makeTen ? [`Flip a dot card and count the dots || say the number`, `Think: how many more to make 10? || count on to 10`, ...[...new Set(cards.filter((c) => c.face === 'dots').map((c) => c.n))].sort((a, b) => a - b).map((n) => `${n} dots → find *${10 - n}* || ${n} + ${10 - n} = 10`)] : [`Flip a dot card and count the dots || touch each dot once`, `Remember where each card is || so you can find its partner`, ...[...new Set(cards.map((c) => c.n))].sort((a, b) => a - b).map((n) => `${n} dots ↔ numeral *${n}* || same number`)], check: [`${cards.length / 2} pairs in all || every card has one partner`] })} />}
       tag={makeTen ? 'make 10' : 'memory game'}
       scene="space"
       prompt={
@@ -1009,7 +1014,7 @@ export function NumberTape({ mode = 'hop' }: { mode?: 'hop' | 'compare' }) {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={pos * 20 + picks.length} pages={() => mode === 'hop' ? taskPages({ task: <>We are on <b>{pos}</b>. What is 1 more? What is 1 less?</>, lines: [`We are on ${pos} || find it on the tape`, pos < 10 ? `1 more: hop right → *${pos + 1}* || the next number when we count on` : `1 more than 10 is 11 || our tape stops at 10`, pos > 0 ? `1 less: hop left → *${pos - 1}* || the number just before` : `There is no number before 0 on the tape || 0 is the start`], check: [`${pos - 1}, ${pos}, ${pos + 1} || 1 less, the number, 1 more`] }) : taskPages({ task: picks.length === 2 ? <>Which is greater, {picks[0]} or {picks[1]}?</> : <>Tap two numbers. Which is greater?</>, lines: picks.length === 2 ? [`Find ${picks[0]} and ${picks[1]} on the tape || numbers grow as we go right`, `${Math.max(...picks)} is further right || it comes later when we count`, `${Math.max(...picks)} > ${Math.min(...picks)} || so *${Math.max(...picks)}* is greater`] : [`Pick two numbers || say them aloud`, `Numbers further right are greater || we count on as we go right`, `Numbers further left are smaller || they come first when we count`], answer: picks.length === 2 ? String(Math.max(...picks)) : undefined })} />}
       tag="number tape"
       scene="sky"
       prompt={mode === 'hop' ? <>Hop along the tape. What is <b>1 more</b>? What is <b>1 less</b>?</> : <>Which number is <b>greater</b>? Look where it sits on the tape.</>}

@@ -428,6 +428,31 @@ A question with a picture, graph or chart also gets a *Look at the picture* page
 It goes through what the picture shows, one line at a time, before any working.
 Those lines are in `scaffold-pics.ts`, keyed `"deck/slide#question"`.
 
+Every activity has a *Find out more* button as well, in the top corner of its frame.
+Pass it to `Act` as `more={<ActMore at={key} pages={() => ...} />}` (`act-more.tsx`).
+The walkthrough uses the numbers the activity is showing right now, so each
+activity writes its own steps. There is no general guide. Three builders in
+`teach-scaffold.tsx` make the pages:
+
+- `actPages()` for multiple-choice questions (`AskAbout` and the activities built on
+  it). It works the question out, brings in answers found in earlier parts, and
+  explains each wrong option: a slip in place value, a fraction turned upside down,
+  a fraction not in simplest form, a ratio the wrong way round, and so on.
+- `claimPages()` for "who is right?" votes.
+- `taskPages()` for hands-on activities. The activity gives its own
+  `"working || reason"` lines, an answer and checks.
+
+`act-work.ts` builds the working that several activities share: column sums,
+long multiplication and division, decimals, ordering, sequences and number bonds.
+`opSteps()` in `p5.tsx` does order of operations one step at a time.
+
+**Maths text.** `math-text.tsx` sets maths in text. `withFracs()` stacks every
+fraction, the numerator above the denominator, including bracketed ones such as
+`(2+2)/3`. The teacher notes under each slide get the same treatment. Operators
+and brackets get their own spacing and colour. True and False options are neutral
+buttons, each with a white round badge (`TfBadge`): a green tick for True, a red
+cross for False.
+
 The pictures are in `teach-vis.tsx`: ten-frames, number bonds, number lines, base-ten blocks,
 place-value charts, column sums with carrying and renaming, long division,
 arrays, fraction bars and circles, grids, rulers, picture graphs and tables.

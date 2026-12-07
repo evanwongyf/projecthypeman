@@ -3,6 +3,9 @@ import './addition.css'
 import { FRESH, Sprite, thing, type SpriteName } from './pixel'
 import { Act, BondDiagram, Btn, Bubble, Confetti, DotCard, Draggable, Feedback, NumCard, NumberPad, Zone, rand, shuffle, useCheck, useFlash, useSlide } from './kit'
 import { sfx } from './sfx'
+import { ActMore } from './act-more'
+import { taskPages } from './teach-scaffold'
+import { bondWork, eqStoryWork } from './act-work'
 
 const WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
@@ -75,6 +78,7 @@ export function NumberBond({ wholes = [6, 7, 8, 9, 10], start }: { wholes?: numb
   return (
     <Act
       tag="number bonds"
+      more={<ActMore at={whole} pages={() => taskPages({ task: <>Split <b>{whole}</b> into two parts. Find all the ways.</>, ...bondWork(whole) })} />}
       scene="beach"
       prompt={
         <>
@@ -178,6 +182,7 @@ export function HiddenCubes({ max = 10, sprite = 'cube', name = 'cubes', cover =
   return (
     <Act
       tag={`hidden ${name}`}
+      more={<ActMore at={g.n * 31 + g.show} pages={() => taskPages({ task: <>Bolt has {g.n} {name}. {g.show} can be seen. How many are hiding under the {cover}?</>, lines: [`Whole: ${g.n} || we counted them all first`, `Seen: ${g.show} || one part`, `${g.show} + ? = ${g.n} || what makes ${g.n} with ${g.show}?`, `${g.n} − ${g.show} = *${hid}* || whole − seen part = hidden part`], answer: String(hid), check: [`${g.show} + ${hid} = ${g.n} || the parts make the whole`] })} />}
       scene="class"
       prompt={
         phase === 'count' ? (
@@ -374,6 +379,7 @@ export function PutTogether({ sprite: sprite0 = 'apple', a: a0, b: b0, card, ran
   return (
     <Act
       tag={card ? 'count on' : 'put together'}
+      more={<ActMore at={L * 31 + R} pages={() => taskPages({ task: card ? <>Start at <b>{L}</b> and count on. How many altogether?</> : <>How many {t.many} are there <b>altogether</b>?</>, lines: [`${L} and ${R} || the two groups`, card ? `${L} || start at ${L}, the bigger number in your head` : `${L} || count the first group`, `${[...Array(R).keys()].map((i) => L + i + 1).join(', ')} || count on ${R} more`, `${L} + ${R} = *${total}* || the last number said`], answer: String(total), check: [`${R} + ${L} = ${total} || count from the other group: same total`] })} />}
       scene="market"
       prompt={
         card ? (
@@ -459,7 +465,7 @@ export function OneMore() {
   const [n, setN] = useState(3)
   const [added, setAdded] = useState(false)
   return (
-    <Act
+    <Act more={<ActMore at={n} pages={() => taskPages({ task: <>There are {n} counters. What is 1 more?</>, lines: [`Start at ${n} || the counters we have`, `Add 1 more counter || say the next number`, `${n} + 1 = *${n + 1}* || 1 more than ${n} is the next counting number`], answer: String(n + 1), check: [`${n + 1} − 1 = ${n} || take it away again`] })} />}
       tag="1 more"
       scene="sky"
       prompt={
@@ -545,7 +551,7 @@ export function AddMachine({ k: k0 = 3 }: { k?: number }) {
   }
 
   return (
-    <Act
+    <Act more={<ActMore at={k * 100 + (inside ?? 0)} pages={() => { const x = inside ?? log[log.length - 1]?.[0] ?? 2; return taskPages({ task: <>The machine adds {k}. Put in {x}. What comes out?</>, lines: [`Into the machine: ${x} || the number we start with`, `Count on ${k}: ${[...Array(k).keys()].map((i) => x + i + 1).join(', ')} || one count for each of the ${k}`, `${x} + ${k} = *${x + k}* || out it comes`], answer: String(x + k), check: [`${x + k} − ${k} = ${x} || run it backwards: take ${k} away`] }) }} />}
       tag={`add ${k} machine`}
       scene="space"
       prompt={
@@ -705,6 +711,7 @@ export function EquationBuilder({ a: a0, b: b0, sprite: s0, op = '+', kind: kind
     <Act
       tag={sub ? '− and =' : '+ and ='}
       scene="paper"
+      more={<ActMore at={q.a * 11 + q.b} pages={() => taskPages({ task: story, ...eqStoryWork(q.a, q.b, sub, sub && kind === 'part' ? labels : undefined) })} />}
       prompt={
         <>
           Tell the number story. Then write the <b>{sub ? 'subtraction' : 'addition'} equation</b>.
@@ -859,6 +866,7 @@ export function FactHunt({ mixed = false }: { mixed?: boolean }) {
   return (
     <Act
       tag="fact hunt"
+      more={<ActMore at={d.t} pages={() => taskPages({ task: <>Find every card with the same value as <b>{show(d.target)}</b>.</>, lines: [`${show(d.target)} = ${d.t} || work out the target first`, ...d.cards.map((c) => `${show(c)} = ${val(c)} || ${val(c) === d.t ? 'same value: pick it' : `not ${d.t}`}`)], answer: d.cards.filter((c) => val(c) === d.t).map(show).join(', '), check: [`Every card you picked equals ${d.t} || work each one out again`] })} />}
       scene="night"
       prompt={
         <>
@@ -932,7 +940,7 @@ export function StoryMaker({ kinds = ['together', 'more'] }: { kinds?: StoryKind
   )
 
   return (
-    <Act
+    <Act more={<ActMore at={n1 * 100 + n2} pages={() => taskPages({ task: <>{n1} {nm(n1)}. {away ? `${n2} go away.` : kind === 'more' ? `${n2} more come.` : `Put together with ${n2}.`} How many now?</>, lines: [`Start: ${n1} ${nm(n1)} || the first part of the story`, away ? `${n2} go away || so we take away` : kind === 'more' ? `${n2} more come || so we add` : `${n2} join them || put together means add`, `${n1} ${away ? '−' : '+'} ${n2} = *${total}* || ${away ? 'count back' : 'count on'} ${n2}`], answer: `${total} ${nm(total)}`, check: [away ? `${total} + ${n2} = ${n1} || put back the ones that left` : `${total} − ${n2} = ${n1} || undo: take them away`] })} />}
       tag="story maker"
       scene="pond"
       prompt={<>Make a number story. Tell it aloud, then write the equation.</>}
@@ -1037,7 +1045,7 @@ export function EqualsThink() {
   const [shown, setShown] = useState(false)
 
   return (
-    <Act
+    <Act more={<ActMore at={0} pages={() => taskPages({ task: <>Are all three correct? {claims.map((c) => c.eq).join(';  ')}</>, lines: [`= means both sides have the same value || not "the answer comes next"`, `3 + 5 = 8 || left: 8, right: 8. Same, so correct`, `4 + 4 = 8 || left: 8, right: 8. Same, so correct`, `3 + 5 = 4 + 4 || left: 8, right: 8. Same, so *correct*`], answer: 'all three are correct', check: [`8 = 3 + 5 is also correct || the sides can swap`] })} />}
       tag="thinking aloud"
       scene="class"
       prompt={
@@ -1144,7 +1152,7 @@ export function BeanBags({ take = 7, sprite = 'beanbag', name = 'bean bags', who
   )
 
   return (
-    <Act
+    <Act more={<ActMore at={take} pages={() => taskPages({ task: <>5 blue and 5 green {name}. {who} takes out {take}. How many blue and how many green?</>, lines: [`blue + green = ${take} || ${take} taken out in all`, `There are only 5 of each || so blue and green are each 5 or less`, ...ways.map((w) => { const [x, y] = w.split('-'); return `${x} blue + ${y} green = ${take} || ${+x === 0 ? 'none blue' : +y === 0 ? 'none green' : 'one more blue, one fewer green than the last'}` })], answer: `${ways.length} ways`, check: [`${ways.length} ways || from ${ways[0].replace('-', ' blue and ')} green to ${ways[ways.length - 1].replace('-', ' blue and ')} green`] })} />}
       tag="thinking aloud"
       scene="class"
       prompt={
