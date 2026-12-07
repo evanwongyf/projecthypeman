@@ -1210,7 +1210,7 @@ export type Fig = {
 }
 
 /** A figure made of straight sides meeting at right angles, with its side lengths. */
-export function RectiFig({ fig, size = 20 }: { fig: Fig; size?: number }) {
+export function RectiFig({ fig, size = 20, textScale = 1 }: { fig: Fig; size?: number; textScale?: number }) {
   const xs = [...fig.pts.map((p) => p[0]), ...(fig.ghost ? [fig.ghost[0], fig.ghost[0] + fig.ghost[2]] : [])]
   const ys = [...fig.pts.map((p) => p[1]), ...(fig.ghost ? [fig.ghost[1], fig.ghost[1] + fig.ghost[3]] : [])]
   const minX = Math.min(...xs)
@@ -1228,16 +1228,16 @@ export function RectiFig({ fig, size = 20 }: { fig: Fig; size?: number }) {
     const l = Math.hypot(dx, dy) || 1
     const nx = (dy / l) * (inward ? -1 : 1)
     const ny = (-dx / l) * (inward ? -1 : 1)
-    const mx = (X(a[0]) + X(b[0])) / 2 + nx * 20
-    const my = (Y(a[1]) + Y(b[1])) / 2 + ny * 20
+    const mx = (X(a[0]) + X(b[0])) / 2 + nx * 20 * textScale
+    const my = (Y(a[1]) + Y(b[1])) / 2 + ny * 20 * textScale
     return (
-      <text key={key} x={mx} y={my + 5} textAnchor="middle" fontSize="16" fontWeight="800" fill={text === '?' ? '#c2261f' : INK} fontFamily="var(--lx-clean)">
+      <text key={key} x={mx} y={my + 5} textAnchor="middle" fontSize={16 * textScale} fontWeight="800" fill={text === '?' ? '#c2261f' : INK} fontFamily="var(--lx-clean)">
         {text}
       </text>
     )
   }
   return (
-    <svg className="p4-rfig" viewBox={`-48 -40 ${W * u + 96} ${H * u + 80}`} style={{ width: `${size}em` }}>
+    <svg className="p4-rfig" viewBox={`${-48 * textScale} ${-40 * textScale} ${W * u + 96 * textScale} ${H * u + 80 * textScale}`} style={{ width: `${size}em` }}>
       {fig.ghost && <rect x={X(fig.ghost[0])} y={Y(fig.ghost[1])} width={fig.ghost[2] * u} height={fig.ghost[3] * u} fill="#fff" stroke="#9aa3b5" strokeWidth="2" strokeDasharray="7 5" />}
       <polygon points={path} fill={fig.fill ?? '#ffd9a0'} stroke={INK} strokeWidth="3.2" strokeLinejoin="round" />
       {fig.grid &&
@@ -1248,7 +1248,7 @@ export function RectiFig({ fig, size = 20 }: { fig: Fig; size?: number }) {
         <g key={`h${i}`}>
           <rect x={X(h.r[0])} y={Y(h.r[1])} width={h.r[2] * u} height={h.r[3] * u} fill={h.fill ?? '#fff'} stroke={INK} strokeWidth="2.6" />
           {h.text && (
-            <text x={X(h.r[0] + h.r[2] / 2)} y={Y(h.r[1] + h.r[3] / 2) + 5} textAnchor="middle" fontSize="15" fontWeight="800" fill={INK} fontFamily="var(--lx-clean)">
+            <text x={X(h.r[0] + h.r[2] / 2)} y={Y(h.r[1] + h.r[3] / 2) + 5} textAnchor="middle" fontSize={15 * textScale} fontWeight="800" fill={INK} fontFamily="var(--lx-clean)">
               {h.text}
             </text>
           )}
@@ -1267,7 +1267,7 @@ export function RectiFig({ fig, size = 20 }: { fig: Fig; size?: number }) {
       ))}
       {fig.cuts?.map(([x1, y1, x2, y2], i) => <line key={`c${i}`} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} stroke="#c2261f" strokeWidth="2.6" strokeDasharray="8 6" />)}
       {fig.tags?.map((t, i) => (
-        <text key={`t${i}`} x={X(t.at[0])} y={Y(t.at[1]) + 6} textAnchor="middle" fontSize="19" fontWeight="800" fill="#2a63c9" fontFamily="var(--lx-clean)">
+        <text key={`t${i}`} x={X(t.at[0])} y={Y(t.at[1]) + 6} textAnchor="middle" fontSize={19 * textScale} fontWeight="800" fill="#2a63c9" fontFamily="var(--lx-clean)">
           {t.text}
         </text>
       ))}

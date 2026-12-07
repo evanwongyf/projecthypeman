@@ -47,6 +47,8 @@ export type FigSpec = {
   /** Size of the drawing area in units (y goes down). */
   w: number
   h: number
+  /** Scales the letters and labels (1 = normal), for figures shown small. */
+  text?: number
   /** Draw a square grid of 1 unit. */
   grid?: boolean
   dotgrid?: boolean
@@ -69,7 +71,7 @@ export type FigSpec = {
 /** The viewBox a figure needs. */
 export function figBox(spec: FigSpec) {
   const k = Math.max(spec.w, spec.h) / 16
-  const pad = spec.pad ?? 1.6 * k
+  const pad = spec.pad ?? 1.6 * k * Math.sqrt(spec.text ?? 1)
   return { x: -pad, y: -pad, w: spec.w + 2 * pad, h: spec.h + 2 * pad }
 }
 
@@ -88,7 +90,7 @@ export function figBody(spec: FigSpec) {
   const { w, h } = spec
   const k = Math.max(w, h) / 16
   const sw = 0.12 * k
-  const fs = 0.78 * k
+  const fs = 0.78 * k * (spec.text ?? 1)
   const allPts = (spec.polys ?? []).flatMap((p) => p.pts)
   const centre: P = allPts.length ? [allPts.reduce((s, p) => s + p[0], 0) / allPts.length, allPts.reduce((s, p) => s + p[1], 0) / allPts.length] : [w / 2, h / 2]
   const arcPath = (at: P, a: P, b: P, r: number, big?: boolean) => {

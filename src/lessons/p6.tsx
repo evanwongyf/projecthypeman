@@ -6,6 +6,7 @@ import { sfx } from './sfx'
 import { evaluate } from './p5'
 import { Box, Fig, toward, type FigSpec, type P } from './p5g'
 import { sp } from './p4'
+import { MODEL_TONES, MText, ModelSvg, hBrace, type MBrace, type MSpec } from './bar-model'
 
 /**
  * Activities for Primary 6. Fraction division as "share it out" and "how
@@ -45,21 +46,28 @@ const COLS = ['#ff9a2e', '#3f81e8', '#4fc35a', '#ffd23f', '#ff8cb6', '#a06ee0']
  * many equal parts and colour one (1/2 ÷ 3 = 1/6).
  */
 export function DivBar({ a, piece, share, unit = '', caption = true, width = 26 }: { a: F; piece?: F; share?: number; unit?: string; caption?: boolean; width?: number }) {
+  // As the book draws it: the wholes side by side, the amount shaded with a curly brace above it,
+  // a brace under each whole, and the pieces numbered (or the shares, with the first one red).
   const av = a[0] / a[1]
   const wholes = Math.max(1, Math.ceil(av - 1e-9))
-  const W = 300
+  const W = 560
   const ww = W / wholes
-  const H = 34
+  const H = 58
+  const TOP = 74
   const x = (v: number) => v * ww
-  const els: ReactNode[] = []
-  // The whole bars, with the shaded amount.
-  for (let i = 0; i < wholes; i++) {
-    els.push(<rect key={`w${i}`} x={x(i)} y={0} width={ww} height={H} fill="#fff" />)
-    // The fraction's own parts, thin.
-    for (let k = 1; k < a[1]; k++) els.push(<line key={`d${i}-${k}`} x1={x(i + k / a[1])} x2={x(i + k / a[1])} y1={0} y2={H} stroke="#b8c0d2" strokeWidth={1} strokeDasharray="3 2" />)
+  const fstr = (f: F) => {
+    const [n, d] = simp(f)
+    return d === 1 ? `${n}` : n > d ? `${Math.floor(n / d)} ${n % d}/${d}` : `${n}/${d}`
   }
-  els.push(<rect key="shade" x={0} y={0} width={x(av)} height={H} fill="#ffe3b3" />)
+  const u = unit ? ` ${unit.trim()}` : ''
+  const els: ReactNode[] = []
+  for (let i = 0; i < wholes; i++) {
+    els.push(<rect key={`w${i}`} x={x(i)} y={TOP} width={ww} height={H} fill="#fff" />)
+    for (let k = 1; k < a[1]; k++) els.push(<line key={`d${i}-${k}`} x1={x(i + k / a[1])} x2={x(i + k / a[1])} y1={TOP} y2={TOP + H} stroke="#9aa3b8" strokeWidth={1.5} strokeDasharray="5 4" />)
+  }
+  els.push(<rect key="shade" x={0} y={TOP} width={x(av)} height={H} fill={MODEL_TONES[0]} />)
   let result: F = [0, 1]
+  let leftover: ReactNode = null
   if (piece) {
     const pv = piece[0] / piece[1]
     const n = Math.min(60, Math.ceil(av / pv - 1e-9))
@@ -68,43 +76,33 @@ export function DivBar({ a, piece, share, unit = '', caption = true, width = 26 
       const x0 = j * pv
       const x1 = Math.min(av, (j + 1) * pv)
       const full = x1 - x0 > pv - 1e-9
-      els.push(<rect key={`p${j}`} x={x(x0) + 1.5} y={4} width={Math.max(0, x(x1) - x(x0) - 3)} height={H - 8} rx={4} fill={COLS[j % 2]} fillOpacity={full ? 0.85 : 0.35} />)
-      if (full && x(x1) - x(x0) > 9)
-        els.push(
-          <text key={`t${j}`} x={(x(x0) + x(x1)) / 2} y={H / 2 + 1} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(15, (x(x1) - x(x0)) * 0.7)} fontWeight={800} fill="#fff">
-            {j + 1}
-          </text>
-        )
+      els.push(<rect key={`p${j}`} x={x(x0)} y={TOP} width={Math.max(0, x(x1) - x(x0))} height={H} fill={full ? (j % 2 ? MODEL_TONES[3] : MODEL_TONES[0]) : '#fff'} stroke={INK} strokeWidth={2.5} strokeDasharray={full ? undefined : '7 5'} />)
+      if (full && x(x1) - x(x0) > 14) els.push(<MText key={`t${j}`} x={(x(x0) + x(x1)) / 2} y={TOP + H / 2 + 1} s={`${j + 1}`} size={Math.min(26, (x(x1) - x(x0)) * 0.62)} />)
       if (!full) {
-        // What is left over is only part of a piece: say which fraction of a piece.
+        // Only part of a piece is left: say which fraction of a piece.
         const left = simp([a[0] * piece[1] - j * piece[0] * a[1], piece[0] * a[1]])
-        els.push(
-          <text key={`t${j}`} x={(x(x0) + x(x1)) / 2} y={H + 13} textAnchor="middle" fontSize={11} fontWeight={800} fill="#c0306a">
-            {`${left[0]}/${left[1]} of a piece`}
-          </text>
-        )
+        leftover = <MText x={(x(x0) + x(x1)) / 2} y={TOP + H + 62} s={`${left[0]}/${left[1]} of a piece`} size={22} colour="#c0306a" />
       }
     }
   }
   if (share) {
     result = simp([a[0], a[1] * share])
-    const fine = simp([a[0], a[1] * share])[1]
-    for (let k = 1; k < fine * wholes; k++) els.push(<line key={`f${k}`} x1={x(k / fine)} x2={x(k / fine)} y1={0} y2={H} stroke="#ff9a2e" strokeWidth={0.8} strokeDasharray="2 2" />)
     const part = av / share
-    for (let j = 0; j < share; j++) {
-      els.push(<rect key={`s${j}`} x={x(j * part) + 1} y={3} width={x(part) - 2} height={H - 6} rx={3} fill={j === 0 ? '#e8423f' : '#ffb35c'} fillOpacity={j === 0 ? 0.9 : 0.45} />)
-    }
+    for (let j = 0; j < share; j++) els.push(<rect key={`s${j}`} x={x(j * part)} y={TOP} width={x(part)} height={H} fill={j === 0 ? '#f08a84' : MODEL_TONES[0]} stroke={INK} strokeWidth={2.5} />)
   }
-  for (let i = 0; i <= wholes; i++) els.push(<line key={`b${i}`} x1={x(i)} x2={x(i)} y1={0} y2={H} stroke={INK} strokeWidth={2.4} />)
-  els.push(<rect key="out" x={0} y={0} width={W} height={H} fill="none" stroke={INK} strokeWidth={2.4} />)
+  for (let i = 0; i <= wholes; i++) els.push(<line key={`b${i}`} x1={x(i)} x2={x(i)} y1={TOP} y2={TOP + H} stroke={INK} strokeWidth={3.5} />)
+  els.push(<rect key="out" x={0} y={TOP} width={W} height={H} fill="none" stroke={INK} strokeWidth={3.5} />)
+  // The amount, on a brace above; each whole, on a brace below.
+  els.push(<path key="ba" d={hBrace(2, x(av) - 2, TOP - 6, -1)} fill="none" stroke={INK} strokeWidth={2.4} strokeLinecap="round" />)
+  els.push(<MText key="ta" x={x(av) / 2} y={TOP - 46} s={`${fstr(a)}${u}`} size={28} />)
+  for (let i = 0; i < wholes; i++) {
+    els.push(<path key={`bw${i}`} d={hBrace(x(i) + 3, x(i + 1) - 3, TOP + H + 6, 1)} fill="none" stroke="#6a7390" strokeWidth={2} strokeLinecap="round" />)
+    els.push(<MText key={`tw${i}`} x={x(i + 0.5)} y={TOP + H + 36} s={`1 whole`} size={20} colour="#6a7390" weight={700} />)
+  }
+  if (leftover) els.push(<g key="left">{leftover}</g>)
   return (
-    <figure className="p6-divbar" style={{ width: `min(${width}em, 90vw)` }}>
-      <svg viewBox={`-4 -18 ${W + 8} ${H + 24 + (piece && (a[0] * piece[1]) % (a[1] * piece[0]) !== 0 ? 16 : 0)}`} aria-hidden>
-        {[...Array(wholes)].map((_, i) => (
-          <text key={i} x={x(i + 0.5)} y={-7} textAnchor="middle" fontSize={11} fontWeight={700} fill="#6a7390">
-            {wholes > 1 ? `whole ${i + 1}` : '1 whole'}
-          </text>
-        ))}
+    <figure className="p6-divbar" style={{ width: `min(${Math.max(width, 22)}em, 90vw)` }}>
+      <svg viewBox={`-6 0 ${W + 12} ${TOP + H + (leftover ? 84 : 56)}`} aria-hidden>
         {els}
       </svg>
       {caption && (
@@ -200,70 +198,20 @@ export type UnitRow = { name: string; units: number; tone?: number; label?: stri
  * The book's unit model: each row is so many equal boxes. A brace on the
  * right shows the total; `diff` marks the extra units of one row over another.
  */
-export function UnitBars({ rows, unit, total, diff, size = 26, partial }: { rows: UnitRow[]; unit?: string; total?: string; diff?: { a: number; b: number; text: string }; size?: number; partial?: { row: number; units: number; text: string } }) {
-  const u = 30
-  const bh = 26
-  const gap = 14
-  const nameW = Math.max(40, Math.max(...rows.map((r) => r.name.length)) * 8.2 + 10)
-  const maxU = Math.max(...rows.map((r) => r.units))
-  const labW = Math.max(30, Math.max(...rows.map((r) => (r.label ?? '').length)) * 8.5 + 12)
-  const top = diff ? 24 : 6
-  const y = (i: number) => top + i * (bh + gap)
-  const Wd = nameW + maxU * u + labW + (total ? 70 : 6)
-  const Ht = y(rows.length) - gap + (partial ? 26 : 6)
+export function UnitBars({ rows, unit, total, diff, partial }: { rows: UnitRow[]; unit?: string; total?: string; diff?: { a: number; b: number; text: string }; size?: number; partial?: { row: number; units: number; text: string } }) {
+  // The book's unit model: equal boxes per row, values on curly braces, a total on the right.
+  const braces: MBrace[] = []
+  rows.forEach((r, i) => r.label && braces.push({ row: i, from: 0, to: r.units - 1, text: r.label, side: i === 0 ? 'above' : 'below' }))
+  if (diff) braces.push({ row: diff.a, from: rows[diff.b].units, to: rows[diff.a].units - 1, text: diff.text, side: diff.a === 0 && !rows[0].label ? 'above' : 'below' })
+  if (partial) braces.push({ row: partial.row, from: 0, to: partial.units - 1, text: partial.text, side: partial.row === 0 && !rows[0].label ? 'above' : 'below' })
+  const spec: MSpec = {
+    rows: rows.map((r, i) => ({ name: r.name, parts: [...Array(r.units)].map(() => ({ w: 1, fill: MODEL_TONES[(r.tone ?? i) % MODEL_TONES.length], text: r.unitText ?? unit })) })),
+    braces,
+    right: total ? { text: total } : undefined,
+  }
   return (
-    <figure className="p6-units" style={{ width: `min(${(size * Wd) / 420}em, 92vw)` }}>
-      <svg viewBox={`0 0 ${Wd} ${Ht}`} aria-hidden>
-        {rows.map((r, i) => (
-          <g key={i}>
-            <text x={nameW - 8} y={y(i) + bh / 2} textAnchor="end" dominantBaseline="central" fontSize={14} fontWeight={700} fill={INK}>
-              {r.name}
-            </text>
-            {[...Array(r.units)].map((_, k) => {
-              const extra = diff && i === diff.a && k >= rows[diff.b].units
-              return (
-                <g key={k}>
-                  <rect x={nameW + k * u} y={y(i)} width={u} height={bh} fill={extra ? '#ff8cb6' : COLS[(r.tone ?? i) % COLS.length]} fillOpacity={r.hi ? 1 : 0.8} stroke={INK} strokeWidth={1.8} />
-                  {(r.unitText ?? unit) && (
-                    <text x={nameW + k * u + u / 2} y={y(i) + bh / 2 + 1} textAnchor="middle" dominantBaseline="central" fontSize={Math.min(12, 70 / Math.max(1, (r.unitText ?? unit ?? '').length))} fontWeight={800} fill="#fff" className="p6-units-u">
-                      {r.unitText ?? unit}
-                    </text>
-                  )}
-                </g>
-              )
-            })}
-            {r.label && (
-              <text x={nameW + r.units * u + 8} y={y(i) + bh / 2} dominantBaseline="central" fontSize={14} fontWeight={800} fill="#1f4f8f">
-                {r.label}
-              </text>
-            )}
-          </g>
-        ))}
-        {diff && (
-          <g>
-            <path d={`M ${nameW + rows[diff.b].units * u + 2} ${y(diff.a) - 4} v -6 H ${nameW + rows[diff.a].units * u - 2} v 6`} fill="none" stroke="#c0306a" strokeWidth={2} />
-            <text x={nameW + ((rows[diff.b].units + rows[diff.a].units) / 2) * u} y={y(diff.a) - 15} textAnchor="middle" fontSize={13} fontWeight={800} fill="#c0306a">
-              {diff.text}
-            </text>
-          </g>
-        )}
-        {partial && (
-          <g>
-            <path d={`M ${nameW + 2} ${y(partial.row) + bh + 4} v 6 H ${nameW + partial.units * u - 2} v -6`} fill="none" stroke="#2f8a42" strokeWidth={2} />
-            <text x={nameW + (partial.units / 2) * u} y={y(partial.row) + bh + 20} textAnchor="middle" fontSize={13} fontWeight={800} fill="#2f8a42">
-              {partial.text}
-            </text>
-          </g>
-        )}
-        {total && (
-          <g>
-            <path d={`M ${nameW + maxU * u + labW - 4} ${y(0)} q 10 0 10 10 V ${(y(0) + y(rows.length - 1) + bh) / 2 - 6} l 6 6 l -6 6 V ${y(rows.length - 1) + bh - 10} q 0 10 -10 10`} fill="none" stroke={INK} strokeWidth={2} />
-            <text x={nameW + maxU * u + labW + 16} y={(y(0) + y(rows.length - 1) + bh) / 2} dominantBaseline="central" fontSize={15} fontWeight={800} fill="#1f4f8f">
-              {total}
-            </text>
-          </g>
-        )}
-      </svg>
+    <figure className="p6-units">
+      <ModelSvg spec={spec} />
     </figure>
   )
 }
@@ -400,47 +348,41 @@ export function MixTool() {
 // ===========================================================================
 
 /** Before and after as two bars: the change is the pink piece (added) or the dashed piece (taken away). */
-export function ChangeBars({ before, after, names = ['before', 'after'], labels = {}, width = 26 }: { before: number; after: number; names?: [string, string]; labels?: { before?: string; after?: string; change?: string; pct?: string }; width?: number }) {
-  const max = Math.max(before, after)
-  const W = 300
-  const x = (v: number) => (v / max) * W
-  const bh = 30
-  const nameW = Math.max(...names.map((n) => n.length)) * 8 + 14
+export function ChangeBars({ before, after, names = ['before', 'after'], labels = {} }: { before: number; after: number; names?: [string, string]; labels?: { before?: string; after?: string; change?: string; pct?: string }; width?: number }) {
+  // Before and after, as the book draws them: the increase is a dashed-off piece of the after bar,
+  // a decrease a dashed empty box; values on curly braces, the percentage inside the change.
   const up = after >= before
   const ch = Math.abs(after - before)
+  const pct = labels.pct ?? `${Math.round((ch / before) * 1000) / 10}%`
+  const change = labels.change ?? `${up ? '+' : '−'}${sp(ch)}`
+  const B = MODEL_TONES[0]
+  const A = MODEL_TONES[2]
+  const spec: MSpec = {
+    rows: [
+      { name: names[0], parts: [{ w: before, fill: B }] },
+      {
+        name: names[1],
+        parts: ch === 0 ? [{ w: after, fill: A }] : up ? [{ w: before, fill: A }, { w: ch, fill: A, dashed: true, text: `${up ? '+' : '−'}${pct}` }] : [{ w: after, fill: A }, { w: ch, fill: null, text: `−${pct}` }],
+      },
+    ],
+    braces: [
+      { row: 0, from: 0, to: 0, text: `${labels.before ?? sp(before)} (100%)`, side: 'above' },
+      ...(ch === 0
+        ? [{ row: 1, from: 0, to: 0, text: labels.after ?? sp(after), side: 'below' as const }]
+        : up
+          ? [
+              { row: 1, from: 0, to: 1, text: labels.after ?? sp(after), side: 'below' as const },
+              { row: 1, from: 1, to: 1, text: change, side: 'above' as const },
+            ]
+          : [
+              { row: 1, from: 0, to: 0, text: labels.after ?? sp(after), side: 'below' as const },
+              { row: 1, from: 1, to: 1, text: change, side: 'below' as const },
+            ]),
+    ],
+  }
   return (
-    <figure className="p6-change" style={{ width: `min(${width}em, 92vw)` }}>
-      <svg viewBox={`${-nameW} -26 ${W + nameW + 60} ${2 * bh + 70}`} aria-hidden>
-        <text x={-8} y={bh / 2} textAnchor="end" dominantBaseline="central" fontSize={14} fontWeight={700} fill={INK}>
-          {names[0]}
-        </text>
-        <rect x={0} y={0} width={x(before)} height={bh} fill="#9fd0ff" stroke={INK} strokeWidth={2} />
-        <text x={x(before) / 2} y={bh / 2 + 1} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill={INK}>
-          {labels.before ?? sp(before)}
-        </text>
-        <text x={x(before)} y={-10} textAnchor="middle" fontSize={12} fontWeight={800} fill="#1f4f8f">
-          100%
-        </text>
-        <line x1={x(before)} x2={x(before)} y1={-4} y2={2 * bh + 26} stroke="#1f4f8f" strokeWidth={1.2} strokeDasharray="4 3" />
-        <text x={-8} y={bh + 20 + bh / 2} textAnchor="end" dominantBaseline="central" fontSize={14} fontWeight={700} fill={INK}>
-          {names[1]}
-        </text>
-        <rect x={0} y={bh + 20} width={x(Math.min(before, after))} height={bh} fill="#cfe8b6" stroke={INK} strokeWidth={2} />
-        <text x={x(Math.min(before, after)) / 2} y={bh + 20 + bh / 2 + 1} textAnchor="middle" dominantBaseline="central" fontSize={14} fontWeight={800} fill={INK}>
-          {labels.after ?? sp(after)}
-        </text>
-        {ch > 0 && (
-          <>
-            <rect x={x(Math.min(before, after))} y={bh + 20} width={x(ch)} height={bh} fill={up ? '#ff8cb6' : 'none'} stroke={up ? INK : '#c0306a'} strokeWidth={2} strokeDasharray={up ? undefined : '5 4'} />
-            <text x={x(Math.min(before, after)) + x(ch) / 2} y={bh + 20 + bh / 2 + 1} textAnchor="middle" dominantBaseline="central" fontSize={13} fontWeight={800} fill="#c0306a">
-              {labels.change ?? `${up ? '+' : '−'}${sp(ch)}`}
-            </text>
-            <text x={x(Math.min(before, after)) + x(ch) / 2} y={2 * bh + 38} textAnchor="middle" fontSize={13} fontWeight={800} fill="#c0306a">
-              {labels.pct ?? `${up ? 'increase' : 'decrease'} ${Math.round((ch / before) * 1000) / 10}%`}
-            </text>
-          </>
-        )}
-      </svg>
+    <figure className="p6-change">
+      <ModelSvg spec={spec} />
     </figure>
   )
 }

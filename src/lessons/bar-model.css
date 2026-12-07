@@ -1,0 +1,4 @@
+/* Bar models: one clear font, whatever the page around them uses. */
+.bm-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.bm-svg text { font-family: 'Segoe UI Variable Display', 'Segoe UI', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif !important; font-variant-numeric: tabular-nums; }
+.lx-barmodel:has(.bm-svg) { display: block; padding: 0.8em 1em; }

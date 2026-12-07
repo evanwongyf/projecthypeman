@@ -1,14 +1,18 @@
 import type { SlideDef } from './decks'
-import { Col, Eq, Row, chk, ex, rem, wk, wo } from './teach'
-import { Table, Word } from './teach-vis'
-import { Chain, PercentBar, PercentGrid, RateArrows } from './p5'
-import { PieChart } from './p4b'
+import { Eq } from './teach'
+import { Table } from './teach-vis'
+import { PercentGrid, RateArrows } from './p5'
 import { Fig, angleSpec, quadPts, quadSpec, trapPts, tri, type FigSpec, type P } from './p5g'
+import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { BarBox, FracSteps, NumSteps, Pie } from './teach-comic-pics'
 
-/** Teaching slides for Textbook 5B. */
+/**
+ * Teaching slides for Textbook 5B as comic strips: decimals × and ÷ by
+ * 10, 100 and 1000, rate, percentage, angles, triangles and four-sided figures.
+ */
 
-const fig = (spec: FigSpec, size = 14) => <Fig spec={spec} size={size * 2.2} />
-const qfig = (pts: [P, P, P, P], o: Parameters<typeof quadSpec>[1], size = 12) => fig(quadSpec(pts, o), size)
+const fig = (k: string, spec: FigSpec, size = 14) => <Fig key={k} spec={{ ...spec, text: 1.6 }} size={size * 2.2} />
+const qfig = (k: string, pts: [P, P, P, P], o: Parameters<typeof quadSpec>[1], size = 12) => fig(k, quadSpec(pts, o), size)
 const arc = (from: number, to: number, text: string, big?: boolean) => ({ from, to, text, big })
 const onLine = (rays: number[], arcs: ReturnType<typeof arc>[], names: string[], o = 'O') => angleSpec({ rays, arcs, names, o, h: 7, at: [6, 5.8] })
 
@@ -32,353 +36,438 @@ const T_OBT = tri(120, 25, { names: ['B', 'C', 'A'], L: 7, at: [{ text: '120°' 
 const T_XYZ = tri(35, 50, { names: ['X', 'Y', 'Z'], at: [{ text: '35°' }, { text: '50°' }, { text: '?' }] })
 const T_ABC = tri(56, 56, { names: ['C', 'B', 'A'], at: [{ text: '?' }, { text: '?' }, { text: '68°' }], ticks: [[0, 2], [1, 2]] })
 const T_KLM = tri(90, 40, { names: ['L', 'M', 'K'], at: [{ right: true }, { text: '40°' }, { text: '?' }] })
+const T_RIGHT_ISO = tri(45, 45, { at: [{ text: '45°' }, { text: '45°' }, { right: true }], ticks: [[0, 2], [1, 2]] })
 const T_DRAW = tri(50, 45, { names: ['B', 'C', 'A'], at: [{ text: '50°' }, { text: '45°' }], extra: (_, [b, c]) => ({ dims: [{ a: b, b: c, text: '5 cm', off: -0.8 }] }) })
 const T_DRAW_B = tri(50, 45, { names: ['B', 'C', ''], at: [{ text: '50°' }], extra: (_, [b, c]) => ({ dims: [{ a: b, b: c, text: '5 cm', off: -0.8 }] }) })
 
 const PARA = quadPts('parallelogram', 65)
 const RHOM = quadPts('rhombus', 60)
 const TRAP = trapPts(65, 50)
+const EFGH = ['E', 'F', 'G', 'H']
+const PQRS = ['P', 'Q', 'R', 'S']
+const SCHOOL = [{ name: 'bus', v: 50 }, { name: 'car', v: 25 }, { name: 'walk', v: 15 }, { name: 'cycle', v: 10 }]
+/** A bar of 100%, cut into parts. */
+const pct = (k: string, whole: string, parts: [number, string][]) => <BarBox key={k} rows={[{ parts: parts.map(([v, label], i) => ({ v, label, tone: (i % 4) as 0 | 1 | 2 | 3 })) }]} total={{ v: whole }} />
 
 export const TEACH_5B: Record<string, SlideDef[]> = {
   // ---------------------------------------------------------------- Ch 7: decimals
   'tb5b-c7-mul10': [
-    ex('dm-how', 'Multiplying decimals by 10, 100 and 1000', [
-      ['× 10: every digit moves *1 place to the left*. 0.25 × 10 = *2.5*: 2 tenths become 2 ones, 5 hundredths become 5 tenths.', <Table key="a" head={DEC.slice(1, 4)} rows={[['0', '2', '5'], ['2', '5', '']]} hi={1} />],
-      ['× 100: digits move *2 places* left. 0.25 × 100 = *25*.', <Chain key="b" start="0.25" steps={[['× 10', '2.5'], ['× 10', '25']]} />],
-      ['× 1000: *3 places* left. 0.25 × 1000 = *250*: fill the empty ones place with a *zero*.', <Chain key="c" start="0.25" steps={[['× 10', '2.5'], ['× 10', '25'], ['× 10', '250']]} />],
-      ['Count the zeros: 10 has one, 100 has two, 1000 has three. That is how many places the digits move.', <Eq key="d" size={0.8}>3.064 × 1000 = 3064</Eq>],
+    learn('dm-how', 'Multiplying decimals by 10, 100 and 1000', [
+      ['kai', '× 10: every digit moves *1 place left*.', <Table key="a" head={DEC.slice(1, 4)} rows={[['0', '2', '5'], ['2', '5', '']]} hi={1} />, null, { top: true }],
+      ['jessie', '× 100: two places. × 1000: three.', <NumSteps key="b" steps={['0.25', '× 10', '2.5', '× 10', '25', '× 10', '250']} />, null, { top: true, left: true, wide: true }],
+      ['pip', 'Count the zeros in 10, 100, 1000.', <Eq key="c" size={0.8}>3.064 × 1000 = 3064</Eq>, null, { top: true }],
+    ], { intro: 'The number gets 10, 100 or 1000 *times bigger*.' }),
+    oops('dm-wo', 'Do not just add a zero', [
+      ['bolt', '0.25 × 10 = 0.250', <Scrawl key="a" note="same as 0.25">0.250</Scrawl>, 'wrong'],
+      ['pip', 'The digits move: *2.5*.', <NumSteps key="b" steps={['0.25', '× 10', '2.5']} />, 'right', { left: true }],
+    ], { intro: '× 10 must make the number *10 times bigger*.' }),
+    quiz('dm-chk', [
+      ['0.7 × 10 = ?', ['7', '0.70', '70'], 0, 'One place left.'],
+      ['1.36 × 100 = ?', ['136', '13.6', '1360'], 0, 'Two places left.'],
+      ['0.045 × 1000 = ?', ['45', '4.5', '450'], 0, 'Three places left.'],
     ]),
-    wk('dm-wk', 'Multiply by 100', 'Find 4.08 × 100.', [
-      ['100 has 2 zeros → move 2 places left', ''],
-      ['4.08 → 40.8 → 408', 'The 4 ones become 4 hundreds; the 8 hundredths become 8 ones.'],
-    ], '4.08 × 100 = 408'),
-    wo('dm-wo', 'Do not just add a zero', ['0.25 × 10 = 0.250', <Eq key="w">0.250?</Eq>], ['0.25 × 10 = 2.5', <Eq key="r">2.5</Eq>], '0.250 is the same as 0.25. Multiplying by 10 must make the number 10 times bigger, so the digits move.'),
-    chk('dm-chk', [['0.7 × 10 = ?', '7'], ['1.36 × 100 = ?', '136'], ['0.045 × 1000 = ?', '45'], ['? × 100 = 52.9', '0.529']]),
   ],
   'tb5b-c7-multens': [
-    ex('dt-how', 'Multiplying by tens, hundreds and thousands', [
-      ['0.3 × 40: 40 is 4 × 10. *Multiply by 4, then by 10*.', <Chain key="a" start="0.3" steps={[['× 4', '1.2'], ['× 10', '12']]} />],
-      ['2.15 × 300: × 3, then × 100.', <Chain key="b" start="2.15" steps={[['× 3', '6.45'], ['× 100', '645']]} />],
-      ['0.006 × 7000: × 7, then × 1000.', <Chain key="c" start="0.006" steps={[['× 7', '0.042'], ['× 1000', '42']]} />],
-      ['The order does not matter: × 10 first, then × 4, gives the same answer. Choose the easier way.', <Eq key="d" size={0.8}>0.3 × 10 × 4 = 3 × 4 = 12</Eq>],
+    learn('dt-how', 'Multiplying by tens, hundreds and thousands', [
+      ['kai', '0.3 × 40: × 4, then × 10.', <NumSteps key="a" steps={['0.3', '× 4', '1.2', '× 10', '12']} />, null, { top: true, wide: true }],
+      ['jessie', '2.15 × 300: × 3, then × 100.', <NumSteps key="b" steps={['2.15', '× 3', '6.45', '× 100', '645']} />, null, { top: true, left: true, wide: true }],
+      ['pip', 'Either order works. Pick the easier one!', <Eq key="c" size={0.8}>0.3 × 10 × 4 = 12</Eq>],
+    ], { intro: 'Split it: 40 = 4 × 10.' }),
+    example('dt-wk', 'A word problem', 'A bottle holds 1.25 ℓ of water. How much water is in 60 bottles?', [
+      ['kai', '60 = 6 × 10. First 1.25 × 6.', <Eq key="a">1.25 × 6 = 7.5</Eq>, null, { top: true }],
+      ['pip', 'Then × 10: *75 ℓ*.', <NumSteps key="b" steps={['1.25', '× 6', '7.5', '× 10', '75']} />, null, { left: true, wide: true }],
+    ], { payoff: <span>There are <b>75 ℓ</b> of water.</span> }),
+    quiz('dt-chk', [
+      ['0.8 × 30 = ?', ['24', '2.4', '240'], 0, '0.8 × 3 = 2.4.'],
+      ['1.2 × 500 = ?', ['600', '60', '6000'], 0, '1.2 × 5 = 6.'],
+      ['0.09 × 4000 = ?', ['360', '36', '3600'], 0, '0.09 × 4 = 0.36.'],
     ]),
-    wk('dt-wk', 'A word problem', 'A bottle holds 1.25 ℓ of water. How much water is there in 60 bottles?', [
-      ['60 = 6 × 10', ''],
-      ['1.25 × 6 = 7.5', '1 ℓ × 6 = 6 ℓ; 0.25 ℓ × 6 = 1.5 ℓ.'],
-      ['7.5 × 10 = 75', ''],
-    ], 'There are 75 ℓ of water.'),
-    chk('dt-chk', [['0.8 × 30 = ?', '24'], ['1.2 × 500 = ?', '600'], ['0.09 × 4000 = ?', '360']]),
   ],
   'tb5b-c7-div10': [
-    ex('dd-how', 'Dividing decimals by 10, 100 and 1000', [
-      ['÷ 10: every digit moves *1 place to the right*. 35.6 ÷ 10 = *3.56*.', <Table key="a" head={DEC.slice(0, 4)} rows={[['3', '5', '6', ''], ['', '3', '5', '6']]} hi={1} />],
-      ['÷ 100: *2 places* right. 35.6 ÷ 100 = *0.356*. Write *0* in the ones place.', <Chain key="b" start="35.6" steps={[['÷ 10', '3.56'], ['÷ 10', '0.356']]} />],
-      ['÷ 1000: *3 places* right. 35.6 ÷ 1000 = *0.0356*: the empty tenths place needs a *zero* too.', <Chain key="c" start="35.6" steps={[['÷ 10', '3.56'], ['÷ 10', '0.356'], ['÷ 10', '0.0356']]} />],
+    learn('dd-how', 'Dividing decimals by 10, 100 and 1000', [
+      ['kai', '÷ 10: every digit moves *1 place right*.', <Table key="a" head={DEC.slice(0, 4)} rows={[['3', '5', '6', ''], ['', '3', '5', '6']]} hi={1} />, null, { top: true, wide: true }],
+      ['jessie', '÷ 100: two places. Write *0* in the ones.', <NumSteps key="b" steps={['35.6', '÷ 10', '3.56', '÷ 10', '0.356']} />, null, { top: true, left: true, wide: true }],
+      ['pip', '÷ 1000: the tenths need a zero too.', <Eq key="c">35.6 ÷ 1000 = 0.0356</Eq>],
+    ], { intro: 'The number gets 10, 100 or 1000 *times smaller*.' }),
+    oops('dd-wo', 'Keep every place', [
+      ['bolt', '4.2 ÷ 100 = 0.42', <Scrawl key="a" note="moved only 1 place">0.42</Scrawl>, 'wrong'],
+      ['pip', 'Two places: *0.042*.', <NumSteps key="b" steps={['4.2', '÷ 10', '0.42', '÷ 10', '0.042']} />, 'right', { left: true, wide: true }],
+    ], { intro: 'A zero holds the *empty* tenths place.' }),
+    quiz('dd-chk', [
+      ['6.7 ÷ 10 = ?', ['0.67', '67', '0.067'], 0, 'One place right.'],
+      ['52 ÷ 100 = ?', ['0.52', '5.2', '0.052'], 0, 'Two places right.'],
+      ['9.4 ÷ 1000 = ?', ['0.0094', '0.094', '0.94'], 0, 'Three places right.'],
     ]),
-    wo('dd-wo', 'Keep every place', ['4.2 ÷ 100 = 0.42', <Eq key="w">0.42?</Eq>], ['4.2 ÷ 100 = 0.042', <Eq key="r">0.042</Eq>], '÷ 100 moves the digits 2 places. 4 ones → 4 hundredths, so a zero holds the tenths place.'),
-    chk('dd-chk', [['6.7 ÷ 10 = ?', '0.67'], ['52 ÷ 100 = ?', '0.52'], ['9.4 ÷ 1000 = ?', '0.0094'], ['? ÷ 100 = 0.08', '8']]),
   ],
   'tb5b-c7-divtens': [
-    ex('dv-how', 'Dividing by tens, hundreds and thousands', [
-      ['2.4 ÷ 30: 30 is 3 × 10. *Divide by 3, then by 10*.', <Chain key="a" start="2.4" steps={[['÷ 3', '0.8'], ['÷ 10', '0.08']]} />],
-      ['56 ÷ 700: ÷ 7, then ÷ 100.', <Chain key="b" start="56" steps={[['÷ 7', '8'], ['÷ 100', '0.08']]} />],
-      ['4.5 ÷ 9000: ÷ 9, then ÷ 1000.', <Chain key="c" start="4.5" steps={[['÷ 9', '0.5'], ['÷ 1000', '0.0005']]} />],
-      ['Check by multiplying back: 0.08 × 30 = 0.08 × 3 × 10 = 0.24 × 10 = 2.4 ✓.', <Eq key="d" size={0.8}>0.08 × 30 = 2.4 ✓</Eq>],
+    learn('dv-how', 'Dividing by tens, hundreds and thousands', [
+      ['kai', '2.4 ÷ 30: ÷ 3, then ÷ 10.', <NumSteps key="a" steps={['2.4', '÷ 3', '0.8', '÷ 10', '0.08']} />, null, { top: true, wide: true }],
+      ['jessie', '56 ÷ 700: ÷ 7, then ÷ 100.', <NumSteps key="b" steps={['56', '÷ 7', '8', '÷ 100', '0.08']} />, null, { top: true, left: true, wide: true }],
+      ['pip', 'Multiply back to check ✓', <Eq key="c" size={0.8}>0.08 × 30 = 2.4</Eq>],
+    ], { intro: 'Split the divisor: 30 = 3 × 10.' }),
+    example('dv-wk', 'Sharing a length', 'A 9.6 m rope is cut into 40 equal pieces. How long is each piece?', [
+      ['kai', '÷ 4 first: 9.6 ÷ 4 = 2.4.', <Eq key="a">9.6 ÷ 4 = 2.4</Eq>, null, { top: true }],
+      ['pip', 'Then ÷ 10: *0.24 m*.', <NumSteps key="b" steps={['9.6', '÷ 4', '2.4', '÷ 10', '0.24']} />, null, { left: true, wide: true }],
+    ], { payoff: <span>Each piece is <b>0.24 m</b> long.</span> }),
+    quiz('dv-chk', [
+      ['3.6 ÷ 40 = ?', ['0.09', '0.9', '9'], 0, '3.6 ÷ 4 = 0.9.'],
+      ['48 ÷ 600 = ?', ['0.08', '0.8', '8'], 0, '48 ÷ 6 = 8.'],
+      ['2.1 ÷ 300 = ?', ['0.007', '0.07', '0.7'], 0, '2.1 ÷ 3 = 0.7.'],
     ]),
-    wk('dv-wk', 'Sharing a length', 'A rope 9.6 m long is cut into 40 equal pieces. How long is each piece, in metres?', [
-      ['9.6 ÷ 4 = 2.4', 'Divide by 4 first.'],
-      ['2.4 ÷ 10 = 0.24', 'Then by 10.'],
-    ], 'Each piece is 0.24 m long.'),
-    chk('dv-chk', [['3.6 ÷ 40 = ?', '0.09'], ['48 ÷ 600 = ?', '0.08'], ['2.1 ÷ 300 = ?', '0.007']]),
   ],
   'tb5b-c7-convert': [
-    ex('cv-how', 'Converting measurements', [
-      ['Know the links between units.', <Col key="a">{UNITS.map((u) => <Eq key={u} size={0.7}>{u}</Eq>)}</Col>],
-      ['*Bigger unit → smaller unit: multiply*. There will be more of the small units. 2.5 km = 2.5 × 1000 m = *2500 m*.', <Eq key="b">2.5 km = 2500 m</Eq>],
-      ['*Smaller unit → bigger unit: divide*. There will be fewer of the big units. 65 m = 65 ÷ 1000 km = *0.065 km*.', <Eq key="c">65 m = 0.065 km</Eq>],
-      ['Compound units: 1.35 m = 1 m and 0.35 m = *1 m 35 cm*.', <Eq key="d">1.35 m = 1 m 35 cm</Eq>],
-      ['Back again: 2 m 3 cm = 2 m + 3/100 m = *2.03 m*. 3 cm is 3 hundredths of a metre.', <Eq key="e">2 m 3 cm = 2.03 m</Eq>],
+    learn('cv-how', 'Converting measurements', [
+      ['kai', 'Know the links between units.', <Stack key="a" gap={0.2}>{UNITS.map((u) => <Eq key={u} size={0.6}>{u}</Eq>)}</Stack>, null, { top: true }],
+      ['jessie', 'Big unit → small unit: *multiply*.', <Eq key="b">2.5 km = 2500 m</Eq>, null, { top: true, left: true }],
+      ['pip', 'Small unit → big unit: *divide*.', <Eq key="c">65 m = 0.065 km</Eq>, null, { top: true }],
+    ], { intro: 'Smaller units: *more* of them. Bigger units: *fewer*.', payoff: <span>1.35 m = 1 m 35 cm</span> }),
+    example('cv-wk', 'Kilograms and grams', 'Write 7 kg 472 g in kilograms, and 2.05 kg in kilograms and grams.', [
+      ['kai', '472 g ÷ 1000 = 0.472 kg.', <Eq key="a">7 kg 472 g = 7.472 kg</Eq>, null, { top: true }],
+      ['pip', '0.05 kg × 1000 = 50 g.', <Eq key="b">2.05 kg = 2 kg 50 g</Eq>, null, { left: true }],
+    ], { payoff: <span><b>7.472 kg</b> and <b>2 kg 50 g</b></span> }),
+    oops('cv-wo', 'Hundredths of a metre', [
+      ['bolt', '2 m 3 cm = 2.3 m', <Scrawl key="a" note="that is 2 m 30 cm">2.3 m</Scrawl>, 'wrong'],
+      ['pip', '3 cm = 3/100 m: *2.03 m*.', <Eq key="b">2 m 3 cm = 2.03 m</Eq>, 'right', { left: true }],
+    ], { intro: '3 cm goes in the *hundredths* place.' }),
+    quiz('cv-chk', [
+      ['0.54 m = ?', ['54 cm', '5.4 cm', '540 cm'], 0, '× 100.'],
+      ['12.06 km = ?', ['12 060 m', '12 600 m', '1206 m'], 0, '× 1000.'],
+      ['901 g = ?', ['0.901 kg', '9.01 kg', '90.1 kg'], 0, '÷ 1000.'],
     ]),
-    wk('cv-wk', 'Kilograms and grams', 'Write 7 kg 472 g in kilograms, and 2.05 kg in kilograms and grams.', [
-      ['472 g = 472 ÷ 1000 kg = 0.472 kg', 'Grams → kilograms: divide by 1000.'],
-      ['7 kg 472 g = 7.472 kg', ''],
-      ['0.05 kg = 0.05 × 1000 g = 50 g', 'Kilograms → grams: multiply by 1000.'],
-      ['2.05 kg = 2 kg 50 g', ''],
-    ], '7.472 kg and 2 kg 50 g'),
-    wo('cv-wo', 'Hundredths of a metre', ['2 m 3 cm = 2.3 m', <Eq key="w">2.3 m?</Eq>], ['2 m 3 cm = 2.03 m', <Eq key="r">2.03 m</Eq>], '2.3 m is 2 m 30 cm. 3 cm is 3 hundredths of a metre, so it goes in the hundredths place.'),
-    rem('cv-rem', 'Converting', [['big → small', 'multiply by 10, 100 or 1000'], ['small → big', 'divide by 10, 100 or 1000'], ['km, kg, ℓ', '1000 of the smaller unit'], ['m', '100 cm']]),
-    chk('cv-chk', [['0.54 m = ? cm', '54 cm'], ['12.06 km = ? m', '12 060 m'], ['901 g = ? kg', '0.901 kg'], ['9 km 6 m = ? km', '9.006 km']]),
   ],
   'tb5b-c7-word': [
-    wk('dw-wk1', 'Find one, then many', '1000 sheets of paper have a mass of 4.5 kg. Find the mass of 30 sheets, in grams.', [
-      ['1 sheet: 4.5 ÷ 1000 = 0.0045 kg', 'Divide by 1000 to find one sheet.'],
-      ['0.0045 kg = 4.5 g', '× 1000 to change kilograms to grams.'],
-      ['30 sheets: 4.5 × 30 = 4.5 × 3 × 10 = 135', ''],
-    ], 'The mass of 30 sheets is 135 g.'),
-    wk('dw-wk2', 'Change the units first', 'Arjun runs 2.4 km a day. How many metres does he run in 20 days?', [
-      ['2.4 × 20 = 2.4 × 2 × 10 = 48', 'He runs 48 km.'],
-      ['48 km = 48 × 1000 m = 48 000 m', ''],
-    ], 'He runs 48 000 m.'),
-    rem('dw-rem', 'Decimals', [['× 10, 100, 1000', 'digits move 1, 2, 3 places left'], ['÷ 10, 100, 1000', 'digits move 1, 2, 3 places right'], ['× or ÷ by 40', 'by 4, then by 10'], ['units', 'check the unit the question asks for']]),
-    chk('dw-chk', [['A pack of 100 stickers costs $85. How much does one sticker cost?', '$0.85'], ['A tap drips 0.03 ℓ a minute. How many ml in 60 minutes?', '1800 ml']]),
+    example('dw-wk1', 'Find one, then many', '1000 sheets of paper have a mass of 4.5 kg. Find the mass of 30 sheets, in grams.', [
+      ['kai', '1 sheet: 4.5 ÷ 1000 = 0.0045 kg = *4.5 g*.', <Eq key="a" size={0.8}>0.0045 kg = 4.5 g</Eq>, null, { top: true }],
+      ['pip', '30 sheets: 4.5 × 30 = *135 g*.', <NumSteps key="b" steps={['4.5', '× 3', '13.5', '× 10', '135']} />, null, { left: true, wide: true }],
+    ], { payoff: <span>30 sheets have a mass of <b>135 g</b>.</span> }),
+    example('dw-wk2', 'Change the units last', 'Arjun runs 2.4 km a day. How many metres does he run in 20 days?', [
+      ['kai', '2.4 × 20 = 48 km.', <Eq key="a">2.4 × 20 = 48</Eq>, null, { top: true }],
+      ['pip', '48 km × 1000 = *48 000 m*.', <Eq key="b">48 km = 48 000 m</Eq>, null, { left: true }],
+    ], { payoff: <span>He runs <b>48 000 m</b>.</span> }),
+    cheat('dw-rem', 'Decimals', [
+      [<Eq key="a" size={0.7}>0.25 × 100 = 25</Eq>, '×: digits move *left*'],
+      [<Eq key="b" size={0.7}>35.6 ÷ 100 = 0.356</Eq>, '÷: digits move *right*'],
+      [<Eq key="c" size={0.7}>× 40 = × 4 × 10</Eq>, 'Split tens'],
+      [<Eq key="d" size={0.7}>2.5 km = 2500 m</Eq>, 'Big → small: multiply'],
+    ], 'Check the unit asked for!'),
+    quiz('dw-chk', [
+      ['100 stickers cost $85. One sticker costs?', ['$0.85', '$8.50', '$0.085'], 0, '$85 ÷ 100.'],
+      ['A tap drips 0.03 ℓ a minute. ml in 60 minutes?', ['1800 ml', '180 ml', '18 ml'], 0, '1.8 ℓ × 1000.'],
+    ]),
   ],
 
   // ---------------------------------------------------------------- Ch 8: rate
   'tb5b-c8-rate': [
-    ex('rt-what', 'What is a rate?', [
-      ['A *rate* is an amount *for each one unit*. A photocopier prints *50 copies per minute*.', <RateArrows key="a" heads={['time', 'copies']} rows={[['1 min', '50']]} ops={[]} />],
-      ['*Use the rate*: in 5 minutes it prints 5 × 50 = *250 copies*.', <RateArrows key="b" heads={['time', 'copies']} rows={[['1 min', '50'], ['5 min', '250']]} ops={['× 5']} ask={1} />],
-      ['*Find the rate*: 300 pages in 5 minutes. Divide by 5: *60 pages per minute*.', <RateArrows key="c" heads={['time', 'pages']} rows={[['5 min', '300'], ['1 min', '60']]} ops={['÷ 5']} ask={1} />],
-      ['Do the *same thing to both sides*. Whatever happens to the time happens to the amount.', <Word key="d">× on one side → × on the other</Word>],
+    learn('rt-what', 'What is a rate?', [
+      ['kai', '*50 copies per minute*: that is a rate.', <RateArrows key="a" heads={['time', 'copies']} rows={[['1 min', '50']]} ops={[]} />, null, { top: true }],
+      ['jessie', '*Use* it: 5 min → 5 × 50 = *250*.', <RateArrows key="b" heads={['time', 'copies']} rows={[['1 min', '50'], ['5 min', '250']]} ops={['× 5']} ask={1} />, null, { top: true, left: true }],
+      ['pip', '*Find* it: 300 in 5 min → *60 per min*.', <RateArrows key="c" heads={['time', 'pages']} rows={[['5 min', '300'], ['1 min', '60']]} ops={['÷ 5']} ask={1} />, null, { top: true }],
+    ], { intro: 'A *rate* is an amount for *each one unit*.', payoff: <span>Do the same thing to both sides.</span> }),
+    example('rt-wk', 'Find 1, then multiply', 'A wheel turns 42 times in 3 minutes. How many times in 7 minutes?', [
+      ['kai', '1 min first: 42 ÷ 3 = 14.', <RateArrows key="a" heads={['time', 'turns']} rows={[['3 min', '42'], ['1 min', '14']]} ops={['÷ 3']} ask={1} />, null, { top: true }],
+      ['pip', '7 min: 14 × 7 = *98*.', <RateArrows key="b" heads={['time', 'turns']} rows={[['3 min', '42'], ['1 min', '14'], ['7 min', '98']]} ops={['÷ 3', '× 7']} ask={2} />, null, { left: true }],
+    ], { payoff: <span>It turns <b>98</b> times.</span> }),
+    oops('rt-wo', 'Which way to divide', [
+      ['bolt', '$75 for 5 hours: 5 ÷ 75', <Scrawl key="a" note="hours ÷ dollars?">5 ÷ 75</Scrawl>, 'wrong'],
+      ['pip', 'Amount ÷ hours: *$15 per hour*.', <RateArrows key="b" heads={['time', 'pay']} rows={[['5 h', '$75'], ['1 h', '$15']]} ops={['÷ 5']} ask={1} />, 'right', { left: true }],
+    ], { intro: 'The rate is the amount for *1 hour*.' }),
+    quiz('rt-chk', [
+      ['A tap fills 12 ℓ in 6 min. The rate?', ['2 ℓ per min', '72 ℓ per min', '6 ℓ per min'], 0, '12 ÷ 6.'],
+      ['$11 per hour. Pay for 8 hours?', ['$88', '$19', '$80'], 0, '11 × 8.'],
+      ['Types 80 words per min. Time for 400 words?', ['5 min', '320 min', '50 min'], 0, '400 ÷ 80.'],
     ]),
-    wk('rt-wk', 'Find 1, then multiply', 'A wheel turns 42 times in 3 minutes. How many times does it turn in 7 minutes?', [
-      [<RateArrows key="a" heads={['time', 'turns']} rows={[['3 min', '42'], ['1 min', '14'], ['7 min', '98']]} ops={['÷ 3', '× 7']} ask={2} />, 'Go to 1 minute first.'],
-      ['1 min: 42 ÷ 3 = 14 turns', 'This is the rate.'],
-      ['7 min: 14 × 7 = 98 turns', ''],
-    ], 'It turns 98 times in 7 minutes.'),
-    wk('rt-time', 'How long will it take?', 'Nora types 80 words per minute. How long does she take to type 400 words?', [
-      ['400 ÷ 80 = 5', 'How many lots of 80 words are in 400 words?'],
-    ], 'She takes 5 minutes.', <RateArrows heads={['words', 'time']} rows={[['80', '1 min'], ['400', '5 min']]} ops={['× 5']} ask={1} />),
-    wo('rt-wo', 'Which way to divide', ['$75 for 5 hours: 5 ÷ 75', <Eq key="w">5 ÷ 75?</Eq>], ['$75 ÷ 5 = $15 per hour', <Eq key="r">$15 per hour</Eq>], 'The rate is the amount for 1 hour. Divide the amount by the number of hours.'),
-    chk('rt-chk', [['A tap fills 12 ℓ in 6 minutes. What is the rate?', '2 ℓ per minute'], ['Zhiwei earns $11 per hour. How much in 8 hours?', '$88'], ['A printer prints 24 pages in 4 minutes. How many pages in 10 minutes?', '60 pages']]),
   ],
   'tb5b-c8-word': [
-    ex('rw-steps', 'Charges in steps', [
-      ['Some charges are *not* one rate. Parking: *$1.20 for the first hour*, then *$0.60 for each half hour or part of it*.', <Table key="a" head={['time', 'charge']} rows={[['first hour', '$1.20'], ['each extra ½ h', '$0.60']]} />],
-      ['Park 2 h 20 min: the first hour costs $1.20. 1 h 20 min is left.', <Eq key="b" size={0.85}>2 h 20 min − 1 h = 1 h 20 min</Eq>],
-      ['1 h 20 min is 2 half hours and *part* of another: count *3* half hours. 3 × $0.60 = $1.80.', <Eq key="c" size={0.85}>3 × $0.60 = $1.80</Eq>],
-      ['Total: $1.20 + $1.80 = *$3.00*.', <Eq key="d">$1.20 + $1.80 = $3.00</Eq>],
+    learn('rw-steps', 'Charges in steps', [
+      ['kai', '$1.20 first hour, $0.60 each extra ½ h.', <Table key="a" head={['time', 'charge']} rows={[['first hour', '$1.20'], ['each extra ½ h', '$0.60']]} />, null, { top: true }],
+      ['jessie', '2 h 20 min: 1 h 20 min after the first hour.', <Eq key="b" size={0.8}>2 h 20 min − 1 h = 1 h 20 min</Eq>, null, { left: true }],
+      ['pip', 'A part counts as a whole step: 3 × $0.60.', <Eq key="c" size={0.8}>$1.20 + $1.80 = $3.00</Eq>, null, { top: true }],
+    ], { intro: 'Charge the *first part*, then count the rest in *steps*.' }),
+    example('rw-rent', 'A first charge, then a rate', 'A kayak costs $15 for the first hour and $8 for each extra hour. Omar rents it for 4 hours. How much does he pay?', [
+      ['kai', 'Extra hours: 4 − 1 = 3.', <Eq key="a">3 × $8 = $24</Eq>, null, { top: true }],
+      ['pip', 'Add the first hour: *$39*.', <Eq key="b">$15 + $24 = $39</Eq>, null, { left: true }],
+    ], { payoff: <span>He pays <b>$39</b>.</span> }),
+    example('rw-post', 'Read the table', 'A letter weighs 80 g. Find the postage.', [
+      ['kai', '80 g is more than 50 g, not more than 100 g.', <Table key="a" head={['mass up to', 'charge']} rows={[['50 g', '$2.65'], ['100 g', '$2.85'], ['250 g', '$3.15']]} hi={1} />, null, { top: true }],
+      ['pip', 'Row “up to 100 g”: *$2.85*.', <Eq key="b">$2.85</Eq>, null, { left: true }],
+    ], { payoff: <span>The postage is <b>$2.85</b>.</span> }),
+    quiz('rw-chk', [
+      ['Parking as before. 1 h 30 min costs?', ['$1.80', '$1.20', '$2.40'], 0, '$1.20 + 1 half hour.'],
+      ['$40 first hour, $25 each extra hour. 3 hours?', ['$90', '$75', '$120'], 0, '$40 + 2 × $25.'],
     ]),
-    wk('rw-post', 'Read the table', 'Postage: up to 50 g $2.65; up to 100 g $2.85; up to 250 g $3.15. A letter weighs 80 g. Find the postage.', [
-      ['80 g is more than 50 g but not more than 100 g', 'Find the first row it fits under.'],
-      ['Charge for "up to 100 g": $2.85', ''],
-    ], 'The postage is $2.85.', <Table head={['mass up to', 'charge']} rows={[['50 g', '$2.65'], ['100 g', '$2.85'], ['250 g', '$3.15']]} hi={1} />),
-    wk('rw-rent', 'A first charge, then a rate', 'A kayak costs $15 for the first hour and $8 for each extra hour. Omar rents it for 4 hours. How much does he pay?', [
-      ['Extra hours: 4 − 1 = 3', 'The first hour has its own price.'],
-      ['3 × $8 = $24', ''],
-      ['$15 + $24 = $39', ''],
-    ], 'He pays $39.'),
-    rem('rw-rem', 'Rate', [['rate', 'amount for 1 unit'], ['find it', 'divide by the number of units'], ['use it', 'multiply'], ['steps', 'first part, then the rest; a part counts as a whole step']]),
-    chk('rw-chk', [['Parking as above. How much for 1 h 30 min?', '$1.80'], ['A plumber charges $40 for the first hour and $25 for each extra hour. 3 hours?', '$90']]),
   ],
 
   // ---------------------------------------------------------------- Ch 9: percentage
   'tb5b-c9-percent': [
-    ex('pc-what', 'Per cent: out of 100', [
-      ['A square has 100 equal parts. *35 of the 100* are shaded.', <PercentGrid key="a" shaded={35} />],
-      ['35 out of 100 is written *35%*, read "thirty-five *per cent*". % means *out of 100*.', <PercentGrid key="b" shaded={35} />],
-      ['So 35% = 35/100 = *0.35*. All three name the same amount.', <Eq key="c">35% = 35/100 = 0.35</Eq>],
-      ['The whole is *100%*. The part not shaded is 100% − 35% = *65%*.', <PercentBar key="d" whole="100%" segs={[{ pct: 35, label: '35%' }, { pct: 65, label: '65%' }]} />],
+    learn('pc-what', 'Per cent: out of 100', [
+      ['kai', '*35 of the 100* squares are shaded.', <PercentGrid key="a" shaded={35} />, null, { top: true }],
+      ['jessie', 'We write *35%*: “thirty-five per cent”.', <Eq key="b">35% = 35/100 = 0.35</Eq>, null, { left: true }],
+      ['pip', 'The whole is *100%*. The rest is 65%.', pct('c', '100%', [[35, '35%'], [65, '65%']]), null, { top: true, wide: true }],
+    ], { intro: '*%* means *out of 100*.' }),
+    oops('pc-wo', 'Per cent is out of 100', [
+      ['bolt', '7 out of 100 = 70%', <Scrawl key="a" note="70 out of 100">70%</Scrawl>, 'wrong'],
+      ['pip', '7 hundredths = *7%*.', <PercentGrid key="b" shaded={7} />, 'right', { left: true }],
+    ], { intro: 'The number of hundredths *is* the percentage.' }),
+    quiz('pc-chk', [
+      ['48 of 100 squares shaded. Percentage?', ['48%', '52%', '4.8%'], 0, 'Out of 100.'],
+      ['48% shaded. Percentage not shaded?', ['52%', '48%', '62%'], 0, '100% − 48%.'],
+      ['9% as a fraction?', ['9/100', '9/10', '1/9'], 0, 'Out of 100.'],
     ]),
-    wo('pc-wo', 'Per cent is out of 100', ['7 out of 100 = 70%', <Eq key="w">70%?</Eq>], ['7 out of 100 = 7%', <Eq key="r">7%</Eq>], 'The number of hundredths is the percentage. 70% would be 70 out of 100.'),
-    chk('pc-chk', [['48 of 100 squares are shaded. What percentage is that?', '48%'], ['What percentage is not shaded?', '52%'], ['Write 9% as a fraction.', '9/100']]),
   ],
   'tb5b-c9-convert': [
-    ex('pv-how', 'Fractions, decimals and percentages', [
-      ['*Fraction → %*: make the denominator *100*. 3/4 = 75/100 = *75%*.', <Eq key="a">3/4 = 75/100 = 75%</Eq>],
-      ['2/5: × 20 on top and below: 40/100 = *40%*. 7/20: × 5: 35/100 = *35%*.', <Eq key="b">2/5 = 40/100 = 40%</Eq>],
-      ['Or *multiply by 100%*: 3/4 × 100% = 300/4 % = *75%*.', <Eq key="c">3/4 × 100% = 75%</Eq>],
-      ['*Decimal → %*: count hundredths. 0.6 = 60/100 = *60%*; 0.07 = *7%*; 0.125 = *12.5%*.', <Eq key="d">0.6 = 60%</Eq>],
-      ['*% → fraction*: put it over 100 and simplify: 45% = 45/100 = *9/20*. *% → decimal*: 8% = *0.08*.', <Eq key="e">45% = 45/100 = 9/20</Eq>],
-    ]),
-    wk('pv-wk', 'Compare by converting', 'Which is greater: 3/5, 0.58 or 62%?', [
-      ['3/5 = 60/100 = 60%', ''],
-      ['0.58 = 58%', ''],
-      ['62% is the greatest', 'Once all three are percentages, compare the numbers.'],
-    ], '62% is the greatest.'),
-    wo('pv-wo', 'Tenths are tens of per cent', ['0.7 = 7%', <Eq key="w">7%?</Eq>], ['0.7 = 0.70 = 70%', <Eq key="r">70%</Eq>], '0.7 is 7 tenths = 70 hundredths. Write it with two decimal places first.'),
-    chk('pv-chk', [['Write 9/25 as a percentage.', '36%'], ['Write 0.04 as a percentage.', '4%'], ['Write 65% as a fraction in its simplest form.', '13/20'], ['Write 30% as a decimal.', '0.3']]),
+    learn('pv-how', 'Fractions, decimals and percentages', [
+      ['kai', 'Fraction → %: make the denominator *100*.', <FracSteps key="a" steps={['3/4', '×25', '75/100']} />, null, { top: true }],
+      ['jessie', 'Decimal → %: count hundredths.', <Eq key="b">0.6 = 0.60 = 60%</Eq>, null, { left: true }],
+      ['pip', '% → fraction: over 100, then simplify.', <FracSteps key="c" steps={['45/100', '÷5', '9/20']} />, null, { top: true }],
+    ], { intro: 'Three ways to name the same amount.', payoff: <span>3/4 = 0.75 = 75%</span> }),
+    example('pv-wk', 'Compare by converting', 'Which is greatest: 3/5, 0.58 or 62%?', [
+      ['kai', 'Make all three percentages.', <Stack key="a" gap={0.3}><FracSteps steps={['3/5', '×20', '60/100']} /><Eq size={0.8}>0.58 = 58%</Eq></Stack>, null, { top: true }],
+      ['pip', '60%, 58%, 62%: *62%* wins.', <Eq key="b">62% &gt; 60% &gt; 58%</Eq>, null, { left: true }],
+    ], { payoff: <span><b>62%</b> is the greatest.</span> }),
+    oops('pv-wo', 'Tenths are tens of per cent', [
+      ['bolt', '0.7 = 7%', <Scrawl key="a" note="7 tenths, not 7 hundredths">7%</Scrawl>, 'wrong'],
+      ['pip', '0.7 = 0.70 = *70%*.', <PercentGrid key="b" shaded={70} />, 'right', { left: true }],
+    ], { intro: 'Write *two* decimal places first.' }),
+    match('pv-match', 'Same amount', [
+      ['9/25', '36%'],
+      ['0.04', '4%'],
+      ['13/20', '65%'],
+      ['0.3', '30%'],
+    ], [2, 0, 3, 1], 'Match each to its percentage.', 'Make it out of 100.'),
   ],
   'tb5b-c9-part': [
-    ex('pp-how', 'Percentage of a whole', [
-      ['*What percentage is the part?* 18 of 50 pupils walk to school: 18/50 = 36/100 = *36%*.', <PercentBar key="a" whole="50 pupils" segs={[{ pct: 36, label: '36%', value: '18' }, { pct: 64, label: '64%', value: '32' }]} />],
-      ['The rest: 100% − 36% = *64%* do not walk.', <Eq key="b">100% − 36% = 64%</Eq>],
-      ['*How much is a percentage of it?* 30% of $80 = 30/100 × 80 = *$24*.', <PercentBar key="c" whole="$80" segs={[{ pct: 30, label: '30%', value: '$24' }, { pct: 70, label: '70%', value: '$56' }]} />],
-      ['A quick way: 10% of $80 is $8 (÷ 10). 30% is 3 × $8 = $24.', <Chain key="d" start="$80" steps={[['÷ 10', '$8'], ['× 3', '$24']]} />],
+    learn('pp-how', 'Percentage of a whole', [
+      ['kai', '18 of 50 pupils walk: 18/50 = 36/100 = *36%*.', pct('a', '50 pupils', [[36, '18 (36%)'], [64, '32 (64%)']]), null, { top: true, wide: true }],
+      ['jessie', '30% of $80: 30/100 × 80 = *$24*.', pct('b', '$80', [[30, '$24 (30%)'], [70, '$56 (70%)']]), null, { top: true, left: true, wide: true }],
+      ['pip', 'Quick way: 10% is ÷ 10. Then × 3.', <NumSteps key="c" steps={['$80', '÷ 10', '$8', '× 3', '$24']} />, null, { top: true, wide: true }],
+    ], { intro: 'Part as % = *part/whole × 100%*.' }),
+    example('pp-wk', 'The part not asked', '40 pupils. 25% wear glasses. How many do not?', [
+      ['kai', '100% − 25% = 75% do not.', pct('a', '40 pupils', [[25, '25%'], [75, '75%']]), null, { top: true, wide: true }],
+      ['pip', '75% of 40 = *30*.', <Eq key="b">75/100 × 40 = 30</Eq>, null, { left: true }],
+    ], { payoff: <span><b>30</b> pupils do not wear glasses.</span> }),
+    quiz('pp-chk', [
+      ['12 out of 20 is …', ['60%', '12%', '40%'], 0, '12/20 = 60/100.'],
+      ['15% of 200 = ?', ['30', '15', '300'], 0, '15 × 2.'],
+      ['42 out of 50 = ?', ['84%', '42%', '92%'], 0, '× 2.'],
     ]),
-    wk('pp-wk', 'The part not asked', 'There are 40 pupils in a class. 25% of them wear glasses. How many pupils do not wear glasses?', [
-      ['100% − 25% = 75% do not wear glasses', 'Find the percentage you need first.'],
-      ['75% of 40 = 75/100 × 40 = 30', ''],
-    ], '30 pupils do not wear glasses.', <PercentBar whole="40 pupils" segs={[{ pct: 25, label: '25%', value: '10' }, { pct: 75, label: '75%', value: '30' }]} />),
-    chk('pp-chk', [['12 out of 20 is what percentage?', '60%'], ['Find 15% of 200.', '30'], ['Maya scored 42 out of 50. What percentage did she score?', '84%']]),
   ],
   'tb5b-c9-pie': [
-    ex('pi-how', 'Pie charts in percentages', [
-      ['A pie chart shows *parts of a whole*. The whole circle is *100%*.', <PieChart key="a" size={8} label="custom" slices={[{ name: 'bus', v: 50, colour: '#3f81e8', show: '50%' }, { name: 'car', v: 25, colour: '#ff9a2e', show: '25%' }, { name: 'walk', v: 15, colour: '#4fc35a', show: '15%' }, { name: 'cycle', v: 10, colour: '#ffd23f', show: '10%' }]} />],
-      ['Half the circle is *50%*; a quarter is *25%*. The percentages add up to 100%.', <Eq key="b" size={0.85}>50% + 25% + 15% + 10% = 100%</Eq>],
-      ['200 pupils were asked how they come to school. Bus: 50% of 200 = *100 pupils*. Walk: 15% of 200 = *30 pupils*.', <Eq key="c" size={0.85}>15/100 × 200 = 30</Eq>],
-      ['A missing slice: 100% − (the others).', <Eq key="d" size={0.85}>100% − 50% − 25% − 15% = 10%</Eq>],
+    learn('pi-how', 'Pie charts in percentages', [
+      ['kai', 'The whole circle is *100%*.', <Pie key="a" slices={SCHOOL} show="pct" />, null, { top: true }],
+      ['jessie', 'The slices add to 100%.', <Eq key="b" size={0.7}>50% + 25% + 15% + 10% = 100%</Eq>, null, { left: true }],
+      ['pip', '200 pupils. Walk: 15% of 200 = *30*.', <Eq key="c">15/100 × 200 = 30</Eq>, null, { top: true }],
+    ], { intro: 'Half is *50%*. A quarter is *25%*.' }),
+    truefalse('pi-tf', '200 pupils: true or false?', [
+      ['50 pupils come by car.', true, '25% of 200 = 50.', <Pie key="a" slices={SCHOOL} show="pct" />],
+      ['70 more come by bus than walk.', true, '100 − 30 = 70.'],
+      ['Slices of 40% and 35% leave 35%.', false, '100% − 75% = 25%.'],
     ]),
-    chk('pi-chk', [['From the chart, how many pupils come by car?', '50'], ['How many more come by bus than walk?', '70'], ['A pie chart has slices of 40% and 35%. One more slice is left. How big is it?', '25%']]),
   ],
   'tb5b-c9-gst': [
-    ex('gs-how', 'GST, discount and interest', [
-      ['*GST* is a tax *added on* to a price. In Singapore it is *9%*. A meal costs $80: GST = 9% of $80 = *$7.20*.', <Eq key="a">9/100 × $80 = $7.20</Eq>],
-      ['Pay: $80 + $7.20 = *$87.20*.', <Eq key="b">$80 + $7.20 = $87.20</Eq>],
-      ['A *discount* is *taken off*. 15% off a $60 bag: 15% of $60 = $9. Pay $60 − $9 = *$51*.', <PercentBar key="c" whole="$60" segs={[{ pct: 85, label: '85%', value: '$51 paid' }, { pct: 15, label: '15%', value: '$9' }]} />],
-      ['*Interest* is *added* to savings. 2% a year on $500: 2% of $500 = $10. After a year: *$510*.', <Eq key="d">$500 + $10 = $510</Eq>],
+    learn('gs-how', 'GST, discount and interest', [
+      ['kai', '*GST* is 9%, *added on*. $80 meal: +$7.20.', <Eq key="a">$80 + $7.20 = $87.20</Eq>, null, { top: true }],
+      ['jessie', 'A *discount* is *taken off*. 15% off $60.', pct('b', '$60', [[85, '$51 paid (85%)'], [15, '$9']]), null, { top: true, left: true, wide: true }],
+      ['pip', '*Interest* is added to savings: 2% of $500.', <Eq key="c">$500 + $10 = $510</Eq>, null, { top: true }],
+    ], { intro: 'Find the % of the amount, then *add* or *take off*.' }),
+    example('gs-wk', 'Discount, then GST', 'A $120 jacket has 20% off. Then 9% GST is added to the sale price. How much is paid?', [
+      ['kai', '20% of $120 = $24. Sale price: $96.', <Eq key="a">$120 − $24 = $96</Eq>, null, { top: true }],
+      ['bolt', 'GST on *$96*: 9/100 × 96 = $8.64.', <Eq key="b">9/100 × $96 = $8.64</Eq>, null, { top: true, left: true }],
+      ['pip', 'Pay $96 + $8.64 = *$104.64*.', <Eq key="c">$96 + $8.64 = $104.64</Eq>],
+    ], { payoff: <span><b>$104.64</b> is paid.</span> }),
+    oops('gs-wo', 'A discount is subtracted', [
+      ['bolt', '15% off $60: I pay $9.', <Scrawl key="a" note="that is the saving">$9</Scrawl>, 'wrong'],
+      ['pip', 'Pay what is left: $60 − $9 = *$51*.', <Eq key="b">$60 − $9 = $51</Eq>, 'right', { left: true }],
+    ], { intro: 'You pay *85%* of the price.' }),
+    cheat('gs-rem', 'Percentage', [
+      [<Eq key="a" size={0.7}>35% = 35/100</Eq>, '% means out of 100'],
+      [<Eq key="b" size={0.7}>30/100 × $80</Eq>, '% of an amount'],
+      [<Eq key="c" size={0.7}>+ 9%</Eq>, 'GST and interest: *added*'],
+      [<Eq key="d" size={0.7}>− 15%</Eq>, 'Discount: *taken off*'],
+    ], 'Whole = 100%!'),
+    quiz('gs-chk', [
+      ['9% GST on a $50 dinner?', ['$4.50', '$45', '$0.45'], 0, '9/100 × 50.'],
+      ['A $200 bike, 10% off. Sale price?', ['$180', '$20', '$190'], 0, '$200 − $20.'],
+      ['$1000 at 3% a year. After a year?', ['$1030', '$1300', '$1003'], 0, '+ $30.'],
     ]),
-    wk('gs-wk', 'Discount, then GST', 'A jacket costs $120. It has a 20% discount. Then 9% GST is added to the sale price. How much is paid?', [
-      ['Discount: 20% of $120 = $24', ''],
-      ['Sale price: $120 − $24 = $96', ''],
-      ['GST: 9% of $96 = 9/100 × 96 = $8.64', 'GST is on the price after the discount.'],
-      ['Pay: $96 + $8.64 = $104.64', ''],
-    ], '$104.64 is paid.'),
-    wo('gs-wo', 'A discount is subtracted', ['15% off $60: pay $9', <Eq key="w">$9?</Eq>], ['15% off $60: pay $60 − $9 = $51', <Eq key="r">$51</Eq>], '$9 is the amount saved. You pay what is left: 85% of the price.'),
-    rem('gs-rem', 'Percentage', [['%', 'out of 100'], ['part as %', 'part/whole × 100%'], ['% of an amount', '%/100 × amount'], ['GST 9%', 'added on'], ['discount', 'taken off'], ['interest', 'added to savings']]),
-    chk('gs-chk', [['A $50 dinner. What is the 9% GST?', '$4.50'], ['A $200 bike has 10% off. What is the sale price?', '$180'], ['$1000 is saved at 3% interest a year. How much after a year?', '$1030']]),
   ],
 
   // ---------------------------------------------------------------- Ch 10: angles
   'tb5b-c10-line': [
-    ex('al-how', 'Angles on a straight line', [
-      ['A straight line makes a *half turn*: *180°*. AOB is a straight line.', fig(LINE_2, 11)],
-      ['The angles on a straight line *add up to 180°*. 50° + ? = 180°, so ? = 180° − 50° = *130°*.', fig(LINE_2, 11)],
-      ['It works for three angles too: 40° + x + 70° = 180°, so x = 180° − 40° − 70° = *70°*.', fig(LINE_3, 11)],
+    learn('al-how', 'Angles on a straight line', [
+      ['kai', 'A straight line is a *half turn*: 180°.', fig('a', LINE_2, 10), null, { top: true }],
+      ['jessie', '? = 180° − 50° = *130°*.', <Eq key="b">180° − 50° = 130°</Eq>, null, { left: true }],
+      ['pip', 'Three angles: x = 180° − 40° − 70° = *70°*.', fig('c', LINE_3, 10), null, { top: true }],
+    ], { intro: 'Angles on a straight line *add up to 180°*.' }),
+    oops('al-wo', 'A line is 180°, not 360°', [
+      ['bolt', '? = 360° − 50° = 310°', fig('a', LINE_2, 8), 'wrong'],
+      ['pip', 'Half turn: 180° − 50° = *130°*.', fig('b', LINE_2, 8), 'right', { left: true }],
+    ], { intro: '360° is a *whole* turn, round a point.' }),
+    quiz('al-chk', [
+      ['Two angles on a line. One is 65°. The other?', ['115°', '295°', '25°'], 0, '180° − 65°.'],
+      ['30°, 90° and ? on a straight line.', ['60°', '240°', '120°'], 0, '180° − 120°.'],
     ]),
-    wk('al-wk', 'Find x', 'AOB is a straight line. ∠BOD = 40° and ∠COA = 70°. Find ∠x.', [
-      ['∠x + 40° + 70° = 180°', 'Angles on a straight line.'],
-      ['∠x = 180° − 40° − 70° = 70°', ''],
-    ], '∠x = 70°', fig(LINE_3, 10)),
-    wo('al-wo', 'A line is 180°, not 360°', ['? = 360° − 50° = 310°', fig(LINE_2, 8)], ['? = 180° − 50° = 130°', fig(LINE_2, 8)], 'A straight line is a half turn. 360° is a whole turn, for angles all the way round a point.'),
-    chk('al-chk', [['Two angles on a straight line. One is 65°. The other?', '115°'], ['Three angles on a straight line: 30°, 90° and ?', '60°']]),
   ],
   'tb5b-c10-vert': [
-    ex('av-how', 'Vertically opposite angles', [
-      ['Two straight lines *cross* at O. They make 4 angles.', fig(CROSS, 11)],
-      ['Angles *across* from each other are *vertically opposite*. They are *equal*: c = 58°, the same as ∠BOC.', fig(CROSS, 11)],
-      ['Why? AOB is a straight line: 58° + b = 180°, so b = 122°. COD is a straight line: b + c = 180°, so c = 58°.', fig(CROSS, 11)],
-      ['So the four angles are 58°, 122°, 58°, 122°. Together they make 360°.', <Eq key="d" size={0.85}>58° + 122° + 58° + 122° = 360°</Eq>],
+    learn('av-how', 'Vertically opposite angles', [
+      ['kai', 'Two lines cross at O: *4 angles*.', fig('a', CROSS, 10), null, { top: true }],
+      ['jessie', 'Angles *across* from each other are *equal*.', <Eq key="b">c = 58°</Eq>, null, { left: true }],
+      ['pip', 'Why? 58° + b = 180° and b + c = 180°.', <Eq key="c" size={0.8}>b = 122°, c = 58°</Eq>, null, { top: true }],
+    ], { intro: '*Vertically opposite angles* are equal.', payoff: <span>58° + 122° + 58° + 122° = 360°</span> }),
+    quiz('av-chk', [
+      ['One angle is 48°. The vertically opposite angle?', ['48°', '132°', '312°'], 0, 'They are equal.'],
+      ['The angle next to the 48°?', ['132°', '48°', '42°'], 0, 'On a straight line.'],
     ]),
-    chk('av-chk', [['Two lines cross. One angle is 48°. The vertically opposite angle?', '48°'], ['Same lines. The angle next to the 48°?', '132°']]),
   ],
   'tb5b-c10-point': [
-    ex('ap-how', 'Angles at a point', [
-      ['A whole turn round a point is *360°*. The angles *at a point add up to 360°*.', fig(POINT_4, 11)],
-      ['Check: 60° + 70° + 130° + 100° = *360°*.', fig(POINT_4, 11)],
-      ['Find h: 90° + 110° + h = 360°, so h = 360° − 90° − 110° = *160°*. The square mark means 90°.', fig(POINT_H, 11)],
-      ['The big *reflex* angle counts too: 25° + x + 313° = 360°, so x = *22°*.', fig(POINT_X, 11)],
+    learn('ap-how', 'Angles at a point', [
+      ['kai', 'A whole turn is *360°*.', fig('a', POINT_4, 10), null, { top: true }],
+      ['jessie', '□ means 90°. So h = *160°*.', fig('b', POINT_H, 10), null, { top: true, left: true }],
+      ['pip', 'The big *reflex* angle counts too. x = *22°*.', fig('c', POINT_X, 10)],
+    ], { intro: 'Angles at a point *add up to 360°*.', payoff: <span>60° + 70° + 130° + 100° = 360°</span> }),
+    quiz('ap-chk', [
+      ['150°, 120° and ? at a point.', ['90°', '270°', '30°'], 0, '360° − 270°.'],
+      ['Four equal angles at a point. Each?', ['90°', '45°', '120°'], 0, '360° ÷ 4.'],
     ]),
-    chk('ap-chk', [['Angles at a point: 150°, 120° and ?', '90°'], ['Four equal angles at a point. Each is?', '90°']]),
   ],
   'tb5b-c10-unknown': [
-    wk('au-wk', 'Use two rules', 'AB, CD and EF are straight lines that meet at O. Find ∠q.', [
-      ['∠EOA = ∠FOB = 28°', 'Vertically opposite angles are equal.'],
-      ['63° + 45° + ∠q + 28° = 180°', 'Angles on the straight line AB.'],
-      ['∠q = 180° − 63° − 45° − 28° = 44°', ''],
-    ], '∠q = 44°', fig(UNK_Q, 11)),
-    wk('au-wk2', 'A right angle on a line', 'AOB is a straight line and ∠BOC = 90°. ∠COD = 60°. Find ∠r.', [
-      ['∠COA = 90°', 'The other part of the straight line.'],
-      ['∠r = 90° − 60° = 30°', ''],
-    ], '∠r = 30°', fig(UNK_R, 10)),
-    rem('au-rem', 'Angle facts', [['on a straight line', 'add up to 180°'], ['vertically opposite', 'equal'], ['at a point', 'add up to 360°'], ['say why', 'name the fact for each step']]),
-    chk('au-chk', [['Two lines cross. One angle is 75°. Find the other three.', '105°, 75°, 105°']]),
+    example('au-wk', 'Use two rules', 'AB, CD and EF are straight lines meeting at O. Find ∠q.', [
+      ['kai', '∠EOA = ∠FOB = 28°: vertically opposite.', fig('a', UNK_Q, 10), null, { top: true }],
+      ['bolt', 'On line AB: 63° + 45° + q + 28° = 180°.', <Eq key="b" size={0.8}>63° + 45° + q + 28° = 180°</Eq>, null, { left: true }],
+      ['pip', 'q = 180° − 136° = *44°*.', <Eq key="c">q = 44°</Eq>, null, { top: true }],
+    ], { payoff: <span>∠q = <b>44°</b></span> }),
+    example('au-wk2', 'A right angle on a line', 'AOB is a straight line, ∠BOC = 90° and ∠COD = 60°. Find ∠r.', [
+      ['kai', 'The other half of the line: ∠COA = 90°.', fig('a', UNK_R, 10), null, { top: true }],
+      ['pip', 'r = 90° − 60° = *30°*.', <Eq key="b">90° − 60° = 30°</Eq>, null, { left: true }],
+    ], { payoff: <span>∠r = <b>30°</b></span> }),
+    cheat('au-rem', 'Angle facts', [
+      [fig('a', LINE_2, 5), 'Straight line: *180°*'],
+      [fig('b', CROSS, 5), 'Vertically opposite: *equal*'],
+      [fig('c', POINT_4, 5), 'At a point: *360°*'],
+    ], 'Name the fact for each step!'),
   ],
 
   // ---------------------------------------------------------------- Ch 11: triangles
   'tb5b-c11-types': [
-    ex('tt-sides', 'Triangles by their sides', [
-      ['*Equilateral*: all *3 sides equal*. All 3 angles are equal: *60°* each.', fig(T_EQUI, 9)],
-      ['*Isosceles*: *2 sides equal*. The 2 angles opposite them, the *base angles*, are equal.', fig(T_ISO, 9)],
-      ['The little ticks on the sides show which sides are equal.', fig(T_ISO, 9)],
+    learn('tt-sides', 'Triangles by their sides', [
+      ['kai', '*Equilateral*: 3 equal sides, all angles 60°.', fig('a', T_EQUI, 8), null, { top: true }],
+      ['jessie', '*Isosceles*: 2 equal sides, 2 equal *base angles*.', fig('b', T_ISO, 8), null, { top: true, left: true }],
+    ], { intro: 'The little *ticks* show which sides are equal.' }),
+    learn('tt-angles', 'Triangles by their angles', [
+      ['kai', '*Acute-angled*: all angles under 90°.', fig('a', T_ACUTE, 8), null, { top: true }],
+      ['jessie', '*Right-angled*: one angle is 90°.', fig('b', T_RIGHT, 8), null, { top: true, left: true }],
+      ['pip', '*Obtuse-angled*: one angle over 90°.', fig('c', T_OBT, 8)],
+    ], { intro: 'One triangle can have *two names*.', payoff: <span>right-angled isosceles: 90°, 45°, 45°</span> }),
+    quiz('tt-chk', [
+      ['Angles 80°, 47° and 53°. Type?', ['acute-angled', 'obtuse-angled', 'right-angled'], 0, 'All under 90°.'],
+      ['Sides 5 cm, 5 cm, 7 cm. Type?', ['isosceles', 'equilateral', 'right-angled'], 0, '2 equal sides.'],
+      ['Which is right-angled isosceles?', ['90°, 45°, 45°', '90°, 60°, 30°', '60°, 60°, 60°'], 0, '2 equal angles and a right angle.', fig('q', T_RIGHT_ISO, 8)],
     ]),
-    ex('tt-angles', 'Triangles by their angles', [
-      ['*Acute-angled*: all three angles are less than 90°.', fig(T_ACUTE, 9)],
-      ['*Right-angled*: one angle is *90°*.', fig(T_RIGHT, 9)],
-      ['*Obtuse-angled*: one angle is *more than 90°*.', fig(T_OBT, 9)],
-      ['One triangle can have two names: a right-angled isosceles triangle has angles 90°, 45°, 45°.', fig(tri(45, 45, { at: [{ text: '45°' }, { text: '45°' }, { right: true }], ticks: [[0, 2], [1, 2]] }), 8)],
-    ]),
-    chk('tt-chk', [['A triangle has angles 80°, 47° and 53°. What type is it?', 'acute-angled'], ['A triangle has sides 5 cm, 5 cm and 7 cm. What type?', 'isosceles'], ['Can a triangle have two right angles?', 'no: 90° + 90° is already 180°']]),
   ],
   'tb5b-c11-sum': [
-    ex('ts-how', 'The angle sum of a triangle', [
-      ['Tear off the three corners of any triangle and put them together: they make a *straight line*.', fig(T_ACUTE, 9)],
-      ['So the *three angles of a triangle add up to 180°*. 65° + 55° + 60° = 180°.', <Eq key="b">65° + 55° + 60° = 180°</Eq>],
-      ['Find ∠Z: 35° + 50° + ∠Z = 180°, so ∠Z = 180° − 35° − 50° = *95°*.', fig(T_XYZ, 9)],
-      ['In a right-angled triangle, the other two angles add up to *90°*. ∠K = 90° − 40° = *50°*.', fig(T_KLM, 9)],
+    learn('ts-how', 'The angle sum of a triangle', [
+      ['kai', 'Tear off the corners: they make a *straight line*.', fig('a', T_ACUTE, 9), null, { top: true }],
+      ['jessie', '∠Z = 180° − 35° − 50° = *95°*.', fig('b', T_XYZ, 9), null, { top: true, left: true }],
+      ['pip', 'Right-angled? The others add to *90°*.', fig('c', T_KLM, 9)],
+    ], { intro: 'The angles of a triangle *add up to 180°*.', payoff: <span>65° + 55° + 60° = 180°</span> }),
+    quiz('ts-chk', [
+      ['Two angles are 105° and 48°. The third?', ['27°', '207°', '37°'], 0, '180° − 153°.'],
+      ['Right-angled, with a 55° angle. The third?', ['35°', '125°', '45°'], 0, '90° − 55°.'],
     ]),
-    chk('ts-chk', [['Two angles of a triangle are 105° and 48°. The third?', '27°'], ['A right-angled triangle has a 55° angle. The third angle?', '35°']]),
   ],
   'tb5b-c11-unknown': [
-    wk('tu-iso', 'An isosceles triangle', 'ABC is an isosceles triangle with AB = AC and ∠A = 68°. Find ∠B.', [
-      ['∠B + ∠C = 180° − 68° = 112°', 'Angle sum of a triangle.'],
-      ['∠B = ∠C', 'Base angles of an isosceles triangle are equal.'],
-      ['∠B = 112° ÷ 2 = 56°', ''],
-    ], '∠B = 56°', fig(T_ABC, 9)),
-    wk('tu-top', 'The top angle', 'An isosceles triangle has base angles of 75°. Find the top angle.', [
-      ['75° + 75° = 150°', ''],
-      ['180° − 150° = 30°', ''],
-    ], 'The top angle is 30°.'),
-    wo('tu-wo', 'Halve what is left', ['Top angle 30°: each base angle = 180° − 30° = 150°', <Eq key="w">150°?</Eq>], ['(180° − 30°) ÷ 2 = 75°', <Eq key="r">75°</Eq>], '150° is for the two base angles together. They are equal, so halve it.'),
-    rem('tu-rem', 'Triangles', [['equilateral', '3 equal sides, all angles 60°'], ['isosceles', '2 equal sides, base angles equal'], ['angle sum', '180°'], ['right-angled', 'the other two add up to 90°']]),
-    chk('tu-chk', [['An isosceles triangle has a top angle of 40°. Each base angle?', '70°'], ['An isosceles triangle has a base angle of 35°. The top angle?', '110°']]),
+    example('tu-iso', 'An isosceles triangle', 'ABC is isosceles with AB = AC and ∠A = 68°. Find ∠B.', [
+      ['kai', '∠B + ∠C = 180° − 68° = 112°.', fig('a', T_ABC, 8), null, { top: true }],
+      ['pip', 'Base angles are equal: 112° ÷ 2 = *56°*.', <Eq key="b">112° ÷ 2 = 56°</Eq>, null, { left: true }],
+    ], { payoff: <span>∠B = <b>56°</b></span> }),
+    oops('tu-wo', 'Halve what is left', [
+      ['bolt', 'Top angle 30°. Base angle = 180° − 30° = 150°!', <Scrawl key="a" note="that is both base angles">150°</Scrawl>, 'wrong'],
+      ['pip', 'Halve it: 150° ÷ 2 = *75°*.', <Eq key="b">(180° − 30°) ÷ 2 = 75°</Eq>, 'right', { left: true }],
+    ], { intro: 'The two base angles *share* what is left.' }),
+    cheat('tu-rem', 'Triangles', [
+      [fig('a', T_EQUI, 6), '*Equilateral*: all 60°'],
+      [fig('b', T_ISO, 6), '*Isosceles*: base angles equal'],
+      [<Eq key="c" size={0.7}>a + b + c = 180°</Eq>, 'Angle sum'],
+    ], 'Right-angled: the other two make 90°!'),
+    quiz('tu-chk', [
+      ['Isosceles, top angle 40°. Each base angle?', ['70°', '140°', '40°'], 0, '140° ÷ 2.'],
+      ['Isosceles, base angle 35°. Top angle?', ['110°', '145°', '70°'], 0, '180° − 70°.'],
+    ]),
   ],
   'tb5b-c11-draw': [
-    ex('td-how', 'Drawing a triangle', [
-      ['Draw a triangle ABC with BC = 5 cm, ∠B = 50° and ∠C = 45°. First, *draw BC 5 cm* long with a ruler.', fig(T_DRAW_B, 10)],
-      ['Put the protractor at B. *Mark 50°* and draw a long line from B.', fig(T_DRAW_B, 10)],
-      ['Put the protractor at C. *Mark 45°* and draw a line from C. Where the lines *meet* is A.', fig(T_DRAW, 10)],
-      ['*Check*: measure ∠A. It should be 180° − 50° − 45° = *85°*.', <Eq key="d">∠A = 85°</Eq>],
-      ['For a right angle, use a *set square*. For a side and an angle, measure along the line with a ruler.', <Word key="e">ruler · protractor · set square</Word>],
+    example('td-how', 'Drawing a triangle', 'Draw triangle ABC with BC = 5 cm, ∠B = 50° and ∠C = 45°.', [
+      ['kai', 'Draw BC 5 cm. Mark 50° at B.', fig('a', T_DRAW_B, 9), null, { top: true }],
+      ['bolt', 'Mark 45° at C. The lines meet at A.', fig('b', T_DRAW, 9), null, { top: true, left: true }],
+      ['pip', 'Check: ∠A = 180° − 50° − 45° = *85°*.', <Eq key="c">∠A = 85°</Eq>],
+    ], { payoff: <span>ruler · protractor · set square</span> }),
+    quiz('td-chk', [
+      ['∠P = 70°, ∠Q = 60°. ∠R should be?', ['50°', '130°', '60°'], 0, '180° − 130°.'],
+      ['Which tool draws a right angle quickly?', ['set square', 'protractor', 'compass'], 0, 'It has a 90° corner.'],
     ]),
-    chk('td-chk', [['A triangle has ∠P = 70° and ∠Q = 60°. What should ∠R measure?', '50°'], ['Which tool draws a right angle quickly?', 'a set square']]),
   ],
 
   // ---------------------------------------------------------------- Ch 12: four-sided figures
   'tb5b-c12-para': [
-    ex('pg-how', 'A parallelogram', [
-      ['A *parallelogram* has *2 pairs of parallel sides*: AB // DC and AD // BC. The arrows show which sides are parallel.', qfig(PARA, { kind: 'parallelogram', angles: false }, 10)],
-      ['Its *opposite sides are equal*: AB = DC and AD = BC.', qfig(PARA, { kind: 'parallelogram', angles: false }, 10)],
-      ['Its *opposite angles are equal*: ∠A = ∠C and ∠B = ∠D.', qfig(PARA, { kind: 'parallelogram', marks: false }, 10)],
-      ['Angles *between a pair of parallel sides add up to 180°*: ∠A + ∠D = 115° + 65° = 180°.', qfig(PARA, { kind: 'parallelogram', marks: false }, 10)],
-      ['Rectangles and squares are special parallelograms.', <Word key="e">square ⊂ rectangle ⊂ parallelogram</Word>],
+    learn('pg-how', 'A parallelogram', [
+      ['kai', '*2 pairs of parallel sides*. Arrows show them.', qfig('a', PARA, { kind: 'parallelogram', angles: false }, 9), null, { top: true }],
+      ['jessie', 'Opposite sides and angles are *equal*.', qfig('b', PARA, { kind: 'parallelogram', marks: false }, 9), null, { top: true, left: true }],
+      ['pip', 'Between parallel sides: 115° + 65° = *180°*.', <Eq key="c">∠A + ∠D = 180°</Eq>],
+    ], { intro: 'Rectangles and squares are *special parallelograms*.' }),
+    quiz('pg-chk', [
+      ['A parallelogram has a 70° angle. The others?', ['110°, 70°, 110°', '70°, 70°, 70°', '20°, 70°, 20°'], 0, 'Next angles add to 180°.'],
+      ['PQRS is a parallelogram, PQ = 8 cm. SR = ?', ['8 cm', '4 cm', '16 cm'], 0, 'Opposite sides are equal.'],
     ]),
-    chk('pg-chk', [['A parallelogram has an angle of 70°. Find the other three.', '110°, 70°, 110°'], ['PQRS is a parallelogram with PQ = 8 cm. How long is SR?', '8 cm']]),
   ],
   'tb5b-c12-rhombus': [
-    ex('rh-how', 'A rhombus', [
-      ['A *rhombus* is a parallelogram with *4 equal sides*.', qfig(RHOM, { kind: 'rhombus', angles: false, names: ['E', 'F', 'G', 'H'] }, 9)],
-      ['So it has everything a parallelogram has: opposite sides parallel, *opposite angles equal*, and angles between parallel sides add up to 180°.', qfig(RHOM, { kind: 'rhombus', marks: false, names: ['E', 'F', 'G', 'H'] }, 9)],
-      ['A *diagonal* cuts it into two *isosceles triangles*, because EF = FG.', qfig(RHOM, { kind: 'rhombus', marks: false, angles: false, names: ['E', 'F', 'G', 'H'], diag: [[0, 2]] }, 9)],
-      ['A square is a rhombus with right angles.', <Word key="d">square ⊂ rhombus</Word>],
+    learn('rh-how', 'A rhombus', [
+      ['kai', 'A parallelogram with *4 equal sides*.', qfig('a', RHOM, { kind: 'rhombus', angles: false, names: EFGH }, 8), null, { top: true }],
+      ['jessie', 'Opposite angles are equal too.', qfig('b', RHOM, { kind: 'rhombus', marks: false, names: EFGH }, 8), null, { top: true, left: true }],
+      ['pip', 'A diagonal makes 2 *isosceles* triangles.', qfig('c', RHOM, { kind: 'rhombus', marks: false, angles: false, names: EFGH, diag: [[0, 2]] }, 8)],
+    ], { intro: 'A square is a rhombus with right angles.' }),
+    quiz('rh-chk', [
+      ['A rhombus with 6 cm sides. Perimeter?', ['24 cm', '12 cm', '36 cm'], 0, '4 equal sides.'],
+      ['A rhombus has a 50° angle. The others?', ['130°, 50°, 130°', '50°, 50°, 50°', '40°, 50°, 40°'], 0, 'Like a parallelogram.'],
     ]),
-    chk('rh-chk', [['A rhombus has a side of 6 cm. What is its perimeter?', '24 cm'], ['A rhombus has an angle of 50°. Find the other three.', '130°, 50°, 130°']]),
   ],
   'tb5b-c12-trap': [
-    ex('tz-how', 'A trapezium', [
-      ['A *trapezium* has *exactly one pair of parallel sides*: PQ // SR.', qfig(TRAP, { kind: 'trapezium', angles: false, names: ['P', 'Q', 'R', 'S'] }, 10)],
-      ['The angles *between the parallel sides* add up to 180°: ∠P + ∠S = 115° + 65° = 180°; ∠Q + ∠R = 130° + 50° = 180°.', qfig(TRAP, { kind: 'trapezium', marks: false, names: ['P', 'Q', 'R', 'S'] }, 10)],
-      ['But ∠P + ∠Q is *not* 180°: PS and QR are not parallel.', qfig(TRAP, { kind: 'trapezium', marks: false, names: ['P', 'Q', 'R', 'S'] }, 10)],
-      ['Trapeziums come in many shapes: some have 2 right angles, some have 2 equal slanting sides.', <Row key="d">{qfig(trapPts(90, 55), { kind: 'trapezium', angles: false }, 6)}{qfig(trapPts(60, 60), { kind: 'trapezium', angles: false }, 6)}</Row>],
+    learn('tz-how', 'A trapezium', [
+      ['kai', '*Exactly one* pair of parallel sides: PQ // SR.', qfig('a', TRAP, { kind: 'trapezium', angles: false, names: PQRS }, 9), null, { top: true }],
+      ['jessie', 'Between them: ∠P + ∠S = *180°*.', qfig('b', TRAP, { kind: 'trapezium', marks: false, names: PQRS }, 9), null, { top: true, left: true }],
+      ['pip', 'Many shapes are trapeziums!', qfig('c', trapPts(90, 55), { kind: 'trapezium', angles: false }, 9)],
+    ], { intro: '∠P + ∠Q is *not* 180°: PS and QR are not parallel.' }),
+    quiz('tz-chk', [
+      ['PQ // SR and ∠S = 72°. ∠P = ?', ['108°', '72°', '288°'], 0, 'Between parallel sides.'],
+      ['Pairs of parallel sides in a trapezium?', ['one', 'two', 'none'], 0, 'Exactly one.'],
     ]),
-    chk('tz-chk', [['In trapezium PQRS with PQ // SR, ∠S = 72°. Find ∠P.', '108°'], ['How many pairs of parallel sides does a trapezium have?', 'one']]),
   ],
   'tb5b-c12-unknown': [
-    wk('qu-para', 'In a parallelogram', 'ABCD is a parallelogram. ∠D = 65°. Find ∠A, ∠B and ∠C.', [
-      ['∠A = 180° − 65° = 115°', 'AB // DC: angles between parallel sides.'],
-      ['∠B = ∠D = 65°', 'Opposite angles are equal.'],
-      ['∠C = ∠A = 115°', ''],
-    ], '∠A = 115°, ∠B = 65°, ∠C = 115°', qfig(PARA, { kind: 'parallelogram', marks: false, angles: ['?', '?', '?', '65°'] }, 9)),
-    wk('qu-rhom', 'In a rhombus, with a diagonal', 'EFGH is a rhombus. ∠EFG = 120°. Find ∠FEG.', [
-      ['EF = FG', 'All sides of a rhombus are equal, so triangle EFG is isosceles.'],
-      ['∠FEG + ∠FGE = 180° − 120° = 60°', 'Angle sum of a triangle.'],
-      ['∠FEG = 60° ÷ 2 = 30°', ''],
-    ], '∠FEG = 30°'),
-    wk('qu-trap', 'In a trapezium', 'PQRS is a trapezium with PQ // SR. ∠S = 65° and ∠R = 50°. Find ∠P and ∠Q.', [
-      ['∠P = 180° − 65° = 115°', 'Between the parallel sides PQ and SR.'],
-      ['∠Q = 180° − 50° = 130°', ''],
-    ], '∠P = 115°, ∠Q = 130°', qfig(TRAP, { kind: 'trapezium', marks: false, angles: ['?', '?', '50°', '65°'], names: ['P', 'Q', 'R', 'S'] }, 9)),
-    rem('qu-rem', 'Four-sided figures', [['parallelogram', '2 pairs of parallel sides; opposite sides and angles equal'], ['rhombus', 'a parallelogram with 4 equal sides'], ['trapezium', 'exactly 1 pair of parallel sides'], ['between parallel sides', 'angles add up to 180°']]),
-    chk('qu-chk', [['A parallelogram has an angle of 98°. The angle next to it?', '82°'], ['A rhombus has ∠F = 140°. Find ∠FEG, where EG is a diagonal.', '20°']]),
+    example('qu-para', 'In a parallelogram', 'ABCD is a parallelogram. ∠D = 65°. Find ∠A, ∠B and ∠C.', [
+      ['kai', '∠A = 180° − 65° = 115°.', qfig('a', PARA, { kind: 'parallelogram', marks: false, angles: ['?', '?', '?', '65°'] }, 8), null, { top: true }],
+      ['pip', 'Opposite angles: ∠B = *65°*, ∠C = *115°*.', <Eq key="b" size={0.8}>∠B = ∠D, ∠C = ∠A</Eq>, null, { left: true }],
+    ], { payoff: <span>∠A = 115°, ∠B = 65°, ∠C = 115°</span> }),
+    example('qu-rhom', 'In a rhombus, with a diagonal', 'EFGH is a rhombus. ∠EFG = 120°. Find ∠FEG.', [
+      ['kai', 'EF = FG, so triangle EFG is *isosceles*.', qfig('a', RHOM, { kind: 'rhombus', marks: false, angles: false, names: EFGH, diag: [[0, 2]] }, 8), null, { top: true }],
+      ['pip', '(180° − 120°) ÷ 2 = *30°*.', <Eq key="b">60° ÷ 2 = 30°</Eq>, null, { left: true }],
+    ], { payoff: <span>∠FEG = <b>30°</b></span> }),
+    cheat('qu-rem', 'Four-sided figures', [
+      [qfig('a', PARA, { kind: 'parallelogram', angles: false }, 5), '*Parallelogram*: 2 pairs parallel'],
+      [qfig('b', RHOM, { kind: 'rhombus', angles: false }, 5), '*Rhombus*: 4 equal sides'],
+      [qfig('c', TRAP, { kind: 'trapezium', angles: false }, 5), '*Trapezium*: 1 pair parallel'],
+    ], 'Between parallel sides: 180°!'),
+    quiz('qu-chk', [
+      ['A parallelogram angle is 98°. The next angle?', ['82°', '98°', '262°'], 0, '180° − 98°.'],
+      ['Trapezium PQ // SR, ∠R = 50°. ∠Q = ?', ['130°', '50°', '40°'], 0, '180° − 50°.'],
+    ]),
   ],
   'tb5b-c12-draw': [
-    ex('qd-how', 'Drawing a parallelogram', [
-      ['Draw parallelogram ABCD with DC = 6 cm, AD = 4 cm and ∠D = 65°. First *draw DC 6 cm* long.', qfig(PARA, { kind: 'parallelogram', marks: false, angles: false }, 9)],
-      ['At D, use a protractor to *mark 65°*. Draw DA *4 cm* long.', qfig(PARA, { kind: 'parallelogram', marks: false, angles: ['', '', '', '65°'] }, 9)],
-      ['From A, draw a line *parallel to DC*, 6 cm long, using a set square sliding along a ruler. This gives B.', qfig(PARA, { kind: 'parallelogram', angles: false }, 9)],
-      ['Join B to C. *Check*: BC should be 4 cm and ∠B should be 65°.', <Col key="d"><Eq size={0.8}>BC = 4 cm</Eq><Eq size={0.8}>∠B = 65°</Eq></Col>],
-      ['On a *square grid*, count squares: a side that goes 3 right and 2 up has a parallel partner that also goes 3 right and 2 up.', <Word key="e">same steps → parallel</Word>],
+    example('qd-how', 'Drawing a parallelogram', 'Draw ABCD with DC = 6 cm, AD = 4 cm and ∠D = 65°.', [
+      ['kai', 'Draw DC 6 cm. Mark 65° at D. DA = 4 cm.', qfig('a', PARA, { kind: 'parallelogram', marks: false, angles: ['', '', '', '65°'] }, 8), null, { top: true }],
+      ['bolt', 'From A, draw a line *parallel* to DC: 6 cm.', qfig('b', PARA, { kind: 'parallelogram', angles: false }, 8), null, { top: true, left: true }],
+      ['pip', 'Join B to C. Check: BC = 4 cm ✓', <Eq key="c" size={0.8}>BC = 4 cm, ∠B = 65°</Eq>],
+    ], { payoff: <span>Slide a set square along a ruler for parallel lines.</span> }),
+    truefalse('qd-tf', 'Is it true?', [
+      ['Every square is a rhombus.', true, '4 equal sides, 2 pairs parallel.'],
+      ['Every trapezium is a parallelogram.', false, 'A trapezium has only one pair of parallel sides.'],
+      ['A rhombus of side 5 cm has all sides 5 cm.', true, 'All 4 sides are equal.'],
     ]),
-    chk('qd-chk', [['To draw a rhombus of side 5 cm, how long are all its sides?', '5 cm'], ['Which tools help you draw parallel lines?', 'a set square and a ruler']]),
   ],
 }

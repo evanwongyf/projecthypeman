@@ -785,7 +785,7 @@ function withTeaching(decks: Deck[]): Deck[] {
       title: 'Now let’s practise',
       render: () => <Title kicker="You have learnt the idea" title="Now let’s practise" sub={d.title} scene={d.cover.scene} cast={[{ who: 'pip', x: 26 }, { who: 'bolt', x: 70, flip: true }]} />,
     }
-    const framed = teach.map((t) => ({ ...t, render: () => <TeachFrame deck={d.id} scene={d.cover.scene}>{t.render()}</TeachFrame> }))
+    const framed = teach.map((t, i) => ({ ...t, render: () => <TeachFrame deck={d.id} scene={d.cover.scene} index={i}>{t.render()}</TeachFrame> }))
     return { ...d, minutes: d.minutes + Math.round(teach.length * 2.5), slides: [d.slides[0], ...framed, practise, ...d.slides.slice(1)] }
   })
 }

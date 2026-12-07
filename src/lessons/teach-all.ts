@@ -1,15 +1,21 @@
 import type { SlideDef } from './decks'
 import { TEACH_1A } from './teach-1a'
+import { TEACH_1A2 } from './teach-1a2'
 import { TEACH_1B } from './teach-1b'
 import { TEACH_2A } from './teach-2a'
+import { TEACH_2A2 } from './teach-2a2'
 import { TEACH_2B } from './teach-2b'
+import { TEACH_2B2 } from './teach-2b2'
 import { TEACH_3A } from './teach-3a'
+import { TEACH_3A2 } from './teach-3a2'
 import { TEACH_3B } from './teach-3b'
+import { TEACH_3B2 } from './teach-3b2'
 import { TEACH_4A } from './teach-4a'
 import { TEACH_4B } from './teach-4b'
 import { TEACH_5A } from './teach-5a'
 import { TEACH_5B } from './teach-5b'
 import { TEACH_6 } from './teach-6'
+import { withExtras } from './teach-extra'
 
 /** Teaching slides by section deck id; decks.tsx puts them before each section's activities. */
-export const TEACH: Record<string, SlideDef[]> = { ...TEACH_1A, ...TEACH_1B, ...TEACH_2A, ...TEACH_2B, ...TEACH_3A, ...TEACH_3B, ...TEACH_4A, ...TEACH_4B, ...TEACH_5A, ...TEACH_5B, ...TEACH_6 }
+export const TEACH: Record<string, SlideDef[]> = withExtras({ ...TEACH_1A, ...TEACH_1A2, ...TEACH_1B, ...TEACH_2A, ...TEACH_2A2, ...TEACH_2B, ...TEACH_2B2, ...TEACH_3A, ...TEACH_3A2, ...TEACH_3B, ...TEACH_3B2, ...TEACH_4A, ...TEACH_4B, ...TEACH_5A, ...TEACH_5B, ...TEACH_6 })

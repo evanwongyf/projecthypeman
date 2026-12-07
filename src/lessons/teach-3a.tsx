@@ -1,328 +1,382 @@
 import type { SlideDef } from './decks'
-import { Cap, Col, Eq, Row, chk, ex, rem, wk, wo } from './teach'
-import { B10, Groups, LDiv, NLine, PV, Table, Vert, Word } from './teach-vis'
-import { BarModel } from './p2'
-import { BarGraph } from './p3'
+import { Cap, Col, Eq, Row } from './teach'
+import { B10, Vert, Word } from './teach-vis'
 import { CashRow } from './b1b'
-import { tableTeach } from './teach-tables'
+import { BigNum, Blocks, Expand, PlaceChart, PlaceWords, ReadOut, Scrawl, Sign, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { BarBox, NumLine } from './teach-comic-pics'
 
-/** Teaching slides for Textbook 3A. */
+/**
+ * Teaching slides for Textbook 3A, chapters 1 to 3, as comic strips. Chapters 4
+ * to 7 are in teach-3a2.tsx.
+ */
 
-const TH = ['Thousands', 'Hundreds', 'Tens', 'Ones']
-const T6 = tableTeach(6)
-const T7 = tableTeach(7)
-const T8 = tableTeach(8)
-const T9 = tableTeach(9)
-const BLUE = '#3d7be0'
-const ORANGE = '#ff9a2e'
+/** Two numbers on place-value charts, one above the other, for comparing. */
+const Two = ({ a, b, hi, glow }: { a: string; b: string; hi?: number; glow?: number[] }) => (
+  <Col gap={0.5}>
+    <PlaceChart digits={a.split('').map(Number)} abbr hi={hi} glow={glow} size={0.8} />
+    <PlaceChart digits={b.split('').map(Number)} abbr hi={hi} glow={glow} size={0.8} />
+  </Col>
+)
 
 export const TEACH_3A: Record<string, SlideDef[]> = {
   // ---------------------------------------------------------------- Ch 1: numbers to 10 000
   'tb3a-c1-count': [
-    ex('c-th', 'Counting in thousands', [
-      ['*10 hundreds make 1 thousand*. A thousand is a big cube made of 10 flats.', <Row key="a"><B10 h={10} size={0.5} /><Cap>=</Cap><B10 th={1} size={0.7} /></Row>],
-      ['Count in thousands: 1000, 2000, 3000 … 9000, *10 000*. Ten thousands make *ten thousand*.', <B10 key="b" th={5} size={0.6} />],
-      ['To count a big set, start with the *biggest* blocks: 3 thousands, 2 hundreds, 4 tens, 5 ones.', <B10 key="c" th={3} h={2} t={4} o={5} size={0.55} />],
-      ['Count on: 1000, 2000, *3000*, 3100, *3200*, 3210, 3220, 3230, *3240*, 3241 … *3245*.', <Eq key="d" size={0.8}>3000 → 3200 → 3240 → 3245</Eq>],
-      ['Counting on past a thousand: 2997, 2998, 2999, *3000*. 9 hundreds, 9 tens and 9 ones + 1 makes the next thousand.', <NLine key="e" from={2995} to={3003} jumps={[{ from: 2998, to: 2999 }, { from: 2999, to: 3000, colour: '#e8423f' }]} />],
+    learn('c-th', 'Counting in thousands', [
+      ['kai', 'How many hundreds make one thousand?', <Row key="a" gap={0.8}><B10 h={10} size={0.5} /><Cap>=</Cap><B10 th={1} size={0.8} /></Row>, null, { top: true }],
+      ['pip', 'Count in thousands, all the way to *10 000*.', <NumLine key="b" from={0} to={10000} step={1000} jumps={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => ({ from: k * 1000, to: (k + 1) * 1000, colour: k === 9 ? '#e8423f' : undefined }))} />, null, { top: true, left: true }],
+    ], { intro: '*10 hundreds* make 1 thousand. *10 thousands* make 10 000.', payoff: <span>10 thousands = 10 000</span>, notes: ['Show a flat, then stack ten flats into a cube.'] }),
+    example('c-on', 'Counting on', 'What number do these blocks show?', [
+      ['bolt', 'Start with the biggest blocks: the thousands.', <Blocks key="a" th={3} h={2} t={4} o={5} size={0.9} />, null, { top: true, wide: true }],
+      ['jessie', 'Count on: thousands, hundreds, tens, then ones.', <Eq key="b" size={0.8}>3000 → 3200 → 3240 → 3245</Eq>, null, { top: true, left: true }],
+      ['pip', 'Put each count in its place. It is *3245*!', <PlaceChart key="c" digits={[3, 2, 4, 5]} counts />],
+    ], { intro: 'Count from the *greatest* place to the smallest.', payoff: <span>3 thousands, 2 hundreds, 4 tens, 5 ones = <b>3245</b></span> }),
+    learn('c-past', 'Counting past a thousand', [
+      ['kai', 'Count on by ones. What comes after 2999?', <NumLine key="a" from={2995} to={3003} jumps={[{ from: 2997, to: 2998 }, { from: 2998, to: 2999 }]} marks={[{ v: 2999, text: '?', colour: '#e8423f' }]} />, null, { top: true }],
+      ['pip', 'One more makes a new thousand: *3000*!', <NumLine key="b" from={2995} to={3003} jumps={[{ from: 2999, to: 3000, text: '+1', colour: '#e8423f' }]} marks={[{ v: 3000, text: '3000', colour: '#2f8a42' }]} />, null, { left: true }],
+    ], { intro: '9 hundreds, 9 tens and 9 ones, plus 1, make the *next thousand*.', payoff: <span>2997, 2998, 2999, <b>3000</b>, 3001</span> }),
+    oops('c-wo', 'Every place needs a digit', [
+      ['kai', '4 thousands and 6 tens. So it is 460!', <Scrawl key="a" note="only 3 digits">460</Scrawl>, 'wrong'],
+      ['jessie', 'Look! The hundreds and ones places are empty.', <PlaceChart key="b" digits={[4, '', 6, '']} notes={[undefined, 'empty', undefined, 'empty']} />, null, { top: true, left: true }],
+      ['pip', 'Write a 0 in each empty place: *4060*.', <PlaceChart key="c" digits={[4, 0, 6, 0]} glow={[1, 3]} notes={[undefined, 'placeholder', undefined, 'placeholder']} />, 'right'],
+    ], { intro: 'An empty place still needs a digit: *0*.' }),
+    truefalse('c-tf', 'Is it true?', [
+      ['After 4999 comes 5000.', true, '4999 + 1 makes the next thousand.'],
+      ['10 hundreds make 10 000.', false, '10 hundreds make 1000. 10 thousands make 10 000.'],
+      ['Counting in hundreds: 7800, 7900, 8000.', true, '79 hundreds and 1 more hundred make 80 hundreds.'],
+      ['6 thousands, 3 tens and 2 ones is 632.', false, 'It is 6032. The 0 holds the hundreds place.', <PlaceChart key="d" digits={[6, 0, 3, 2]} glow={[1]} size={0.7} />],
     ]),
-    wo('c-wo', 'Every place needs a digit', ['4 thousands and 6 tens = 460', <Eq key="w">460?</Eq>], ['4 thousands, 0 hundreds, 6 tens, 0 ones = 4060', <PV key="r" heads={TH} digits={[4, 0, 6, 0]} size={0.7} />], 'With no hundreds and no ones, we still write 0 in those places. 460 is only four hundred and sixty.'),
-    rem('c-rem', 'Counting to 10 000', [['10 hundreds', '= 1 thousand'], ['10 thousands', '= 10 000'], ['biggest first', 'count thousands, then hundreds, tens, ones']]),
-    chk('c-chk', [['What comes after 4999?', '5000'], ['Count in hundreds: 7800, 7900, ?', '8000'], ['How many thousands make 10 000?', '10'], ['What number is 6 thousands, 3 tens and 2 ones?', '6032']]),
+    quiz('c-chk', [
+      ['What comes after *4999*?', ['4000', '49 910', '5000', '4900'], 2, '4999 + 1. Which place becomes a new thousand?'],
+      ['Count in hundreds: 7800, 7900, ?', ['7910', '8000', '7000', '10 000'], 1, 'One more hundred after 7900.'],
+      ['How many thousands make *10 000*?', ['10', '100', '1000', '4'], 0, 'Count in thousands to 10 000.'],
+      ['What number do the blocks show?', ['632', '6302', '6032', '6320'], 2, 'No hundreds. Write a placeholder.', <Blocks key="d" th={6} t={3} o={2} size={0.8} />],
+    ]),
   ],
+  // Pilot: comic-strip teaching slides (teach-comic.tsx). Pictures explain, one short line per panel.
   'tb3a-c1-thto': [
-    ex('p-pv', 'Thousands, hundreds, tens and ones', [
-      ['A 4-digit number has *four places*: thousands, hundreds, tens and ones.', <PV key="a" heads={TH} digits={[4, 3, 6, 2]} size={0.8} />],
-      ['Each digit’s *value* depends on its place: in 4362, the 4 is worth *4000*, the 3 is worth *300*, the 6 is worth *60*, the 2 is worth *2*.', <PV key="b" heads={TH} digits={[4, 3, 6, 2]} values={['4000', '300', '60', '2']} size={0.8} />],
-      ['So 4362 = 4000 + 300 + 60 + 2. This is the *expanded form*.', <Eq key="c" size={0.85}>4362 = 4000 + 300 + 60 + 2</Eq>],
-      ['In words: *four thousand, three hundred and sixty-two*. Say the thousands, then the hundreds, then "and" the rest.', <Word key="d">four thousand, three hundred and sixty-two</Word>],
-      ['*Zero* holds a place: 5030 is five thousand and thirty: 5 thousands, *0 hundreds*, 3 tens, *0 ones*.', <PV key="e" heads={TH} digits={[5, 0, 3, 0]} size={0.8} hi={1} />],
+    learn('p-places', 'Thousands, hundreds, tens and ones', [
+      ['kai', 'Our class collected *4362* gems!', <Sign key="a" text="4362" />, null, { top: true }],
+      ['pip', 'Let’s show 4362 with base-ten blocks.', <Blocks key="b" th={4} h={3} t={6} o={2} />, null, { top: true, left: true }],
+      ['bolt', '4 thousands, 3 hundreds, 6 tens and 2 ones make *4362*.', <PlaceChart key="c" digits={[4, 3, 6, 2]} counts />],
+    ], { intro: 'A 4-digit number has four places. We show them on a *place-value chart*.', payoff: <PlaceWords />, notes: ['Panel 1: the story. Panel 2: the number as blocks. Panel 3: count each kind of block into its place.', 'Ask: which block is the biggest? Which place is on the left?'] }),
+    learn('p-worth', 'The value of a digit', [
+      ['kai', 'Is this 4 worth only 4?', <BigNum key="a" n="4362" point={0} label="thousands place" />, null, { top: true }],
+      ['pip', 'It is in the thousands place. Its value is *4000*!', <PlaceChart key="b" digits={[4, 3, 6, 2]} values hi={0} />, null, { left: true }],
+      ['bolt', 'Add the values of the digits. This is *expanded form*.', <Expand key="c" n="4362" size={0.95} />, null, { top: true }],
+    ], { intro: 'The *value* of a digit depends on its *place* in the number.', payoff: <span>expanded form: 4362 = 4000 + 300 + 60 + 2</span>, notes: ['Point at each digit and ask: which place is it in? What is its value?'] }),
+    learn('p-read', 'Reading numbers in words', [
+      ['jessie', 'Start from the left, with the thousands place.', <BigNum key="a" n="4362" point={0} size={1.3} />, null, { top: true }],
+      ['pip', 'Then the hundreds. Say “and” before the tens and ones.', <ReadOut key="b" size={1.05} chunks={[{ digits: '4', words: 'four thousand,', place: 0 }, { digits: '3', words: 'three hundred', place: 1 }, { digits: '62', words: 'and sixty-two', place: 2 }]} />, null, { top: true, left: true }],
+    ], { intro: 'Read from the greatest place to the smallest.', payoff: <span>4362 → four thousand, three hundred and sixty-two</span>, notes: ['Have the class read 4362 aloud together, then 2715 and 8406.'] }),
+    oops('p-zero', 'Zero as a placeholder', [
+      ['kai', '5 thousands and 3 tens. So the number is 53!', <Blocks key="a" th={5} t={3} />, 'wrong'],
+      ['jessie', 'Look! The hundreds and ones places are empty.', <PlaceChart key="b" digits={[5, '', 3, '']} notes={[undefined, 'empty', undefined, 'empty']} />, null, { top: true, left: true }],
+      ['pip', 'Write 0 in each empty place. The number is *5030*.', <PlaceChart key="c" digits={[5, 0, 3, 0]} glow={[1, 3]} notes={[undefined, 'placeholder', undefined, 'placeholder']} />, 'right'],
+    ], { intro: 'When a place is empty, we write *0* to hold the place. The 0 is a *placeholder*.', notes: ['Without the zeros, 5 thousands and 3 tens would read as 53.'] }),
+    example('p-wk', 'Writing numbers from words', 'Write *seven thousand and fifty* in numerals.', [
+      ['bolt', 'Seven thousand: write 7 in the thousands place.', <PlaceChart key="a" digits={[7, '', '', '']} hi={0} />, null, { top: true }],
+      ['kai', 'There are no hundreds. Write 0 as a placeholder.', <PlaceChart key="b" digits={[7, 0, '', '']} glow={[1]} notes={[undefined, 'placeholder']} />, null, { top: true, left: true }],
+      ['pip', 'Fifty is 5 tens and 0 ones.', <PlaceChart key="c" digits={[7, 0, 5, 0]} glow={[3]} />, null, { top: true }],
+    ], { intro: 'Fill the place-value chart from the greatest place.', payoff: <span>seven thousand and fifty = <b style={{ color: '#2f8a42' }}>7050</b></span> }),
+    oops('p-wo', 'One digit in each place', [
+      ['bolt', 'Seven thousand is 7000. Fifty is 50. So, 700050?', <Scrawl key="a" note="6 digits!">700050</Scrawl>, 'wrong'],
+      ['pip', 'A 4-digit number has only four places.', <PlaceChart key="b" digits={[7, 0, 5, 0]} values />, 'right', { left: true }],
+    ], { intro: 'Each place holds only *one digit*.', notes: ['7 thousands is the digit 7 in the thousands place, not "7000" written in front.'] }),
+    cheat('p-rem', 'Place value', [
+      [<PlaceChart key="a" digits={[4, 3, 6, 2]} abbr size={1} />, '4 places: Th, H, T, O'],
+      [<BigNum key="b" n="4362" point={1} size={1} />, 'The value of this 3 is *300*'],
+      [<Expand key="c" n="4362" size={0.8} />, 'Expanded form'],
+      [<PlaceChart key="d" digits={[5, 0, 3, 0]} glow={[1, 3]} abbr size={1} />, '0 is a placeholder'],
+    ], 'Keep these in mind for practice!'),
+    truefalse('p-tf', 'Is it true?', [
+      ['In 5283, the value of the digit 2 is 200.', true, 'The 2 is in the hundreds place.', <BigNum key="a" n="5283" point={1} size={0.7} />],
+      ['Six thousand and nine is written as 609.', false, 'It is 6009. Zeros hold the hundreds and tens.'],
+      ['The number 3040 has 4 tens.', true, 'The 4 is in the tens place.'],
+      ['8000 + 70 + 1 = 8701', false, 'There are no hundreds, so it is 8071.'],
     ]),
-    wk('p-wk', 'Words to numbers', 'Write *seven thousand and fifty* in numerals.', [
-      [<PV key="a" heads={TH} digits={['7', '', '', '']} size={0.8} />, 'Seven thousand: 7 in the thousands place.'],
-      ['No hundreds: 0 in the hundreds place.', ''],
-      [<PV key="c" heads={TH} digits={[7, 0, 5, 0]} size={0.8} />, 'Fifty is 5 tens and 0 ones.'],
-    ], '7050'),
-    wo('p-wo', 'Do not write the thousand as 1000', ['seven thousand and fifty = 700050', <Eq key="w">700050?</Eq>], ['seven thousand and fifty = 7050', <Eq key="r">7050</Eq>], 'Each digit takes one place. 7 thousands is the digit 7 in the thousands place, not "7000" written in front.'),
-    rem('p-rem', 'Place value', [['four places', 'thousands, hundreds, tens, ones'], ['value', 'in 4362 the 3 is worth 300'], ['expanded form', '4000 + 300 + 60 + 2'], ['zero', 'holds an empty place: 5030']]),
-    chk('p-chk', [['What is the value of 8 in 2814?', '800'], ['Write 6000 + 400 + 9 as a number.', '6409', 'No tens: 0 in the tens place.'], ['Write 3507 in words.', 'three thousand, five hundred and seven'], ['Which digit is in the thousands place in 9126?', '9']]),
+    match('p-match', 'Numbers and words', [
+      ['4062', 'four thousand and sixty-two'],
+      ['4602', 'four thousand, six hundred and two'],
+      ['4620', 'four thousand, six hundred and twenty'],
+      ['4002', 'four thousand and two'],
+    ], [2, 0, 3, 1], 'Look out for the zeros. Which places are empty?'),
+    quiz('p-chk', [
+      ['What is the value of the digit *8*?', ['8', '80', '800', '8000'], 2, 'Which place is the 8 in?', <BigNum key="a" n="2814" point={1} size={0.7} />],
+      ['6000 + 400 + 9 = ?', ['649', '6409', '6490', '64009'], 1, 'There are no tens. Write a placeholder.'],
+      ['Which is *three thousand, five hundred and seven*?', ['357', '3570', '3507', '300507'], 2, 'Only four places. The 7 is in the ones place.'],
+      ['What number do the blocks show?', ['241', '2041', '2401', '2410'], 1, 'Count each kind. Any empty places?', <Blocks key="d" th={2} t={4} o={1} size={0.8} />],
+    ]),
   ],
   'tb3a-c1-compare': [
-    ex('cp-how', 'Comparing 4-digit numbers', [
-      ['First, count the digits: a 4-digit number is always greater than a 3-digit number. *1001 > 999*.', <Eq key="a">1001 &gt; 999</Eq>],
-      ['Same number of digits? Compare from the *left*: thousands first. 4352 and 4325 both have 4 thousands, 3 hundreds.', <Table key="b" head={['', 'Th', 'H', 'T', 'O']} rows={[['4352', 4, 3, 5, 2], ['4325', 4, 3, 2, 5]]} />],
-      ['Then the tens: 5 tens > 2 tens. So *4352 > 4325*. We can stop: the ones do not matter.', <Eq key="c">4352 &gt; 4325</Eq>],
-      ['On a number line, the number further *right* is greater.', <NLine key="d" from={4300} to={4360} step={10} marks={[{ v: 4325, text: '4325', colour: BLUE }, { v: 4352, text: '4352', colour: '#e8423f' }]} />],
-      ['To *order* a list, compare them all place by place: 3091, 3109, 3190, 3901.', <Eq key="e" size={0.85}>3091 &lt; 3109 &lt; 3190 &lt; 3901</Eq>],
+    learn('cp-how', 'Comparing 4-digit numbers', [
+      ['kai', 'Which is greater: 4352 or 4325?', <Two key="a" a="4352" b="4325" />, null, { top: true }],
+      ['jessie', 'Compare from the left. Thousands and hundreds are the same.', <Two key="b" a="4352" b="4325" glow={[0, 1]} />, null, { top: true, left: true }],
+      ['pip', '5 tens is more than 2 tens. *4352 > 4325*.', <Two key="c" a="4352" b="4325" hi={2} />],
+    ], { intro: 'Start at the *greatest place*. Stop at the first place that is different.', payoff: <span>4352 &gt; 4325</span>, notes: ['The ones do not matter once the tens are different.'] }),
+    learn('cp-order', 'Ordering numbers', [
+      ['bolt', 'On a number line, greater numbers are further right.', <NumLine key="a" from={4300} to={4360} step={10} marks={[{ v: 4325, text: '4325', colour: '#3d7be0' }, { v: 4352, text: '4352', colour: '#e8423f' }]} />, null, { top: true }],
+      ['kai', 'Order 3190, 3901, 3091, 3109. Smallest first!', <Eq key="b" size={0.8}>3091 &lt; 3109 &lt; 3190 &lt; 3901</Eq>, null, { top: true, left: true }],
+    ], { intro: 'To *order* numbers, compare them place by place.', payoff: <span>smallest → greatest: 3091, 3109, 3190, 3901</span> }),
+    oops('cp-wo', 'Compare from the left', [
+      ['bolt', '9 ones beat 0 ones, so 2899 > 3010!', <Scrawl key="a" note="started at the ones">2899 &gt; 3010</Scrawl>, 'wrong'],
+      ['pip', 'The thousands decide first. 3 > 2, so *3010 > 2899*.', <Two key="b" a="3010" b="2899" hi={0} />, 'right', { left: true }],
+    ], { intro: 'The digit on the *left* has the greatest value.' }),
+    truefalse('cp-tf', 'Is it true?', [
+      ['5001 > 4999', true, '5 thousands is more than 4 thousands.'],
+      ['6705 > 6750', false, 'Same thousands and hundreds. 0 tens < 5 tens.', <Two key="b" a="6705" b="6750" hi={2} />],
+      ['Any 4-digit number is greater than any 3-digit number.', true, 'Even 1000 is greater than 999.'],
+      ['8999 > 9001', false, '8 thousands < 9 thousands. 8999 < 9001.'],
     ]),
-    wo('cp-wo', 'Compare from the left, not the right', ['2899 > 3010 because 9 > 0', <Eq key="w">2899 &gt; 3010?</Eq>], ['3010 > 2899: 3 thousands > 2 thousands', <Eq key="r">3010 &gt; 2899</Eq>], 'The left digit is worth the most. Compare the thousands first.'),
-    chk('cp-chk', [['Which is greater: 6705 or 6750?', '6750', 'Same thousands and hundreds; 5 tens > 0 tens.'], ['Fill in > or <: 8999 ? 9001', '<'], ['Order from the greatest: 5420, 5042, 5402', '5420, 5402, 5042']]),
+    quiz('cp-chk', [
+      ['Which is *greater*?', ['6705', '6750'], 1, 'Same thousands and hundreds. Look at the tens.'],
+      ['8999 ? 9001', ['>', '<', '='], 1, 'Compare the thousands first.'],
+      ['Which is the *greatest*?', ['5420', '5042', '5402', '5024'], 0, 'All have 5 thousands. Compare the hundreds.'],
+      ['Which number is the *smallest*?', ['3109', '3091', '3190', '3901'], 1, 'Same thousands. Which has the fewest hundreds?'],
+    ]),
   ],
   'tb3a-c1-patterns': [
-    ex('pt-how', 'Number patterns', [
-      ['Adding *1, 10, 100 or 1000* changes one digit. 3456 + 1000 = *4456*: only the thousands digit changes.', <Table key="a" head={['', 'Th', 'H', 'T', 'O']} rows={[['3456', 3, 4, 5, 6], ['+ 1000', 4, 4, 5, 6], ['+ 100', 3, 5, 5, 6], ['+ 10', 3, 4, 6, 6]]} />],
-      ['When a digit passes 9, we *rename*: 3950 + 100 = *4050*. 9 hundreds + 1 hundred = 10 hundreds = 1 thousand.', <Eq key="b">3950 + 100 = 4050</Eq>],
-      ['To find a rule, look at the change between two numbers: 2405, 2505, 2605 … each is *100 more*.', <NLine key="c" from={2400} to={2700} step={100} jumps={[{ from: 2405, to: 2505, text: '+100' }, { from: 2505, to: 2605, text: '+100' }]} />],
-      ['Check the rule on *every* pair before using it.', <Word key="d">Find the change → check it → continue</Word>],
+    learn('pt-one', 'Adding 1000, 100, 10 or 1', [
+      ['kai', 'Add 1000 to 3456. Which digit changes?', <PlaceChart key="a" digits={[3, 4, 5, 6]} abbr />, null, { top: true }],
+      ['pip', 'Only the thousands digit! *4456*.', <PlaceChart key="b" digits={[4, 4, 5, 6]} abbr hi={0} />, null, { left: true }],
+      ['bolt', 'Add 100 instead. Now only the hundreds digit changes.', <PlaceChart key="c" digits={[3, 5, 5, 6]} abbr hi={1} />, null, { top: true }],
+    ], { intro: 'Adding 1, 10, 100 or 1000 changes *one place*.', payoff: <span>3456 + 1000 = 4456 · 3456 + 100 = 3556</span> }),
+    example('pt-wk', 'Finding the rule', 'Find the missing number: 8320, 7320, ?, 5320, 4320', [
+      ['jessie', 'Find the change from one number to the next.', <Eq key="a" size={0.8}>8320 − 7320 = 1000</Eq>, null, { top: true }],
+      ['kai', 'Check another pair: 5320 − 4320 is also 1000.', <NumLine key="b" from={4000} to={9000} step={1000} jumps={[{ from: 8320, to: 7320, text: '−1000' }, { from: 5320, to: 4320, text: '−1000' }]} />, null, { top: true, left: true }],
+      ['pip', 'The rule is subtract 1000. The missing number is *6320*.', <Eq key="c" size={0.8}>7320 − 1000 = 6320</Eq>],
+    ], { intro: 'Find the change, *check it on every pair*, then use it.', payoff: <span>8320, 7320, <b>6320</b>, 5320, 4320</span> }),
+    oops('pt-wo', 'Rename when a place passes 9', [
+      ['kai', '4990 + 10: 99 tens and 1 more ten is 49100!', <Scrawl key="a" note="5 digits!">49100</Scrawl>, 'wrong'],
+      ['pip', '10 tens make 1 hundred. 10 hundreds make 1 thousand: *5000*.', <Vert key="b" rows={['4990', '10']} op="+" carry="11  " ans="5000" />, 'right', { left: true }],
+    ], { intro: 'A place holds only 0 to 9. *10 in a place* moves 1 to the next place.' }),
+    match('pt-match', 'More and less', [
+      ['100 more than 6943', '7043'],
+      ['1000 less than 5208', '4208'],
+      ['10 more than 3995', '4005'],
+      ['1 less than 6000', '5999'],
+    ], [2, 0, 3, 1], 'Which place changes? Does it pass 9?', 'Find the place that changes first.'),
+    quiz('pt-chk', [
+      ['What is *100 more* than 6943?', ['6953', '7943', '7043', '6043'], 2, '9 hundreds + 1 hundred = 10 hundreds.'],
+      ['What is *1000 less* than 5208?', ['4208', '5108', '5198', '4108'], 0, 'Only the thousands digit changes.'],
+      ['What comes next? 1250, 1260, 1270, ?', ['1271', '1370', '1280', '2270'], 2, 'Find the change: 10 more each time.'],
     ]),
-    wk('pt-wk', 'Missing numbers', '8320, 7320, ?, 5320, 4320', [
-      ['8320 − 7320 = 1000', 'The numbers get smaller.'],
-      ['The rule: subtract 1000.', 'Check: 5320 − 4320 = 1000. ✓'],
-      ['7320 − 1000 = 6320', ''],
-    ], 'The missing number is 6320.'),
-    wo('pt-wo', 'Rename when a place passes 9', ['4990 + 10 = 49100', <Eq key="w">49100?</Eq>], ['4990 + 10 = 5000', <Eq key="r">5000</Eq>], '9 tens + 1 ten = 10 tens = 1 hundred. Then 9 hundreds + 1 hundred = 1 thousand.'),
-    chk('pt-chk', [['100 more than 6943?', '7043'], ['1000 less than 5208?', '4208'], ['What comes next: 1250, 1260, 1270, ?', '1280']]),
   ],
 
   // ---------------------------------------------------------------- Ch 2: addition and subtraction
   'tb3a-c2-sumdiff': [
-    ex('sd-what', 'Sum and difference', [
-      ['The *sum* is the total when we add. The sum of 2450 and 1300 is 2450 + 1300 = *3750*.', <BarModel key="a" rows={[{ parts: [{ v: 2450, label: '2450' }, { v: 1300, label: '1300', tone: 1 }] }]} total={{ v: 'sum ?' }} />],
-      ['The *difference* is how much more one number is than another. Subtract the smaller from the greater.', <BarModel key="b" rows={[{ name: 'A', parts: [{ v: 1300, label: '1300' }, { v: 1150, label: 'difference', tone: 3 }] }, { name: 'B', parts: [{ v: 1300, label: '1300', tone: 1 }] }]} />],
-      ['The difference between 2450 and 1300 is 2450 − 1300 = *1150*.', <Eq key="c">2450 − 1300 = 1150</Eq>],
-      ['Addition and subtraction are a *family*: if 2450 + 1300 = 3750, then 3750 − 1300 = 2450.', <Col key="d"><Eq size={0.8}>2450 + 1300 = 3750</Eq><Eq size={0.8}>3750 − 1300 = 2450</Eq></Col>],
+    learn('sd-sum', 'The sum', [
+      ['kai', 'Put 2450 and 1300 together. What is the total?', <BarBox key="a" rows={[{ parts: [{ v: 2450, label: '2450' }, { v: 1300, label: '1300', tone: 1 }] }]} total={{ v: '?' }} />, null, { top: true , wide: true }],
+      ['pip', 'The total is the *sum*. 2450 + 1300 = *3750*.', <Eq key="b">2450 + 1300 = 3750</Eq>, null, { left: true }],
+    ], { intro: 'The *sum* is the total when we add.', payoff: <span>sum of 2450 and 1300 = 3750</span> }),
+    learn('sd-diff', 'The difference', [
+      ['bolt', 'How much more is 2450 than 1300?', <BarBox key="a" rows={[{ name: 'A', parts: [{ v: 1300, label: '1300' }, { v: 1150, label: '?', tone: 3 }] }, { name: 'B', parts: [{ v: 1300, label: '1300', tone: 1 }] }]} />, null, { top: true , wide: true }],
+      ['jessie', 'That gap is the *difference*. Subtract: *1150*.', <Eq key="b">2450 − 1300 = 1150</Eq>, null, { left: true }],
+    ], { intro: 'The *difference* is how much more one number is than another.', payoff: <span>difference = greater − smaller</span> }),
+    learn('sd-family', 'A family of facts', [
+      ['pip', 'One bar model, two number sentences.', <BarBox key="a" rows={[{ parts: [{ v: 2450, label: '2450' }, { v: 1300, label: '1300', tone: 1 }] }]} total={{ v: '3750' }} />, null, { top: true , wide: true }],
+      ['kai', 'Add the parts, or take a part from the whole.', <Col key="b"><Eq size={0.75}>2450 + 1300 = 3750</Eq><Eq size={0.75}>3750 − 1300 = 2450</Eq></Col>, null, { left: true }],
+    ], { intro: 'Addition and subtraction undo each other.' }),
+    truefalse('sd-tf', 'Is it true?', [
+      ['The sum of 300 and 200 is 100.', false, 'Sum means add: 300 + 200 = 500.'],
+      ['The difference between 900 and 400 is 500.', true, '900 − 400 = 500.'],
+      ['If 2450 + 1300 = 3750, then 3750 − 1300 = 2450.', true, 'Take a part away from the whole.'],
+      ['To find a difference, we add.', false, 'Difference means subtract: greater − smaller.'],
     ]),
-    chk('sd-chk', [['Find the sum of 3200 and 1450.', '4650'], ['Find the difference between 5000 and 3800.', '1200'], ['The sum of two numbers is 900. One is 350. What is the other?', '550']]),
+    quiz('sd-chk', [
+      ['Find the *sum* of 3200 and 1450.', ['1750', '4650', '4560', '3345'], 1, 'Sum means add.'],
+      ['Find the *difference* between 5000 and 3800.', ['8800', '2200', '1200', '1800'], 2, 'Difference: greater − smaller.'],
+      ['The sum of two numbers is 900. One is 350. The other is?', ['550', '1250', '650', '450'], 0, 'Whole − part = the other part.'],
+    ]),
   ],
   'tb3a-c2-add': [
-    ex('ad-col', 'Adding 4-digit numbers', [
-      ['Line up the places: *ones under ones, tens under tens*… Add the *ones first*.', <Vert key="a" rows={['2456', '3678']} op="+" size={0.9} />],
-      ['Ones: 6 + 8 = *14*. Write 4, rename 10 ones as *1 ten*.', <Vert key="b" rows={['2456', '3678']} op="+" carry="  1 " ans="   4" size={0.9} hi={0} />],
-      ['Tens: 5 + 7 + 1 = *13*. Write 3, rename 10 tens as *1 hundred*.', <Vert key="c" rows={['2456', '3678']} op="+" carry=" 11 " ans="  34" size={0.9} hi={1} />],
-      ['Hundreds: 4 + 6 + 1 = *11*. Write 1, rename as *1 thousand*.', <Vert key="d" rows={['2456', '3678']} op="+" carry="111 " ans=" 134" size={0.9} hi={2} />],
-      ['Thousands: 2 + 3 + 1 = *6*. So 2456 + 3678 = *6134*.', <Vert key="e" rows={['2456', '3678']} op="+" carry="111 " ans="6134" size={0.9} hi={3} />],
-      ['*Estimate* to check: 2500 + 3700 = 6200. 6134 is close. ✓', <Eq key="f">2500 + 3700 = 6200</Eq>],
+    example('ad-col', 'Adding in columns', '2456 + 3678 = ?', [
+      ['bolt', 'Ones: 6 + 8 = 14. Write 4, carry 1 ten.', <Vert key="a" rows={['2456', '3678']} op="+" carry="  1 " ans="   4" hi={0} />, null, { top: true }],
+      ['pip', 'Tens: 5 + 7 + 1 = 13. Carry 1 hundred.', <Vert key="b" rows={['2456', '3678']} op="+" carry=" 11 " ans="  34" hi={1} />, null, { top: true, left: true }],
+      ['kai', 'Hundreds: 4 + 6 + 1 = 11. Carry 1 thousand.', <Vert key="c" rows={['2456', '3678']} op="+" carry="111 " ans=" 134" hi={2} />, null, { top: true }],
+      ['jessie', 'Thousands: 2 + 3 + 1 = 6. The sum is *6134*!', <Vert key="d" rows={['2456', '3678']} op="+" carry="111 " ans="6134" hi={3} />, null, { left: true }],
+    ], { intro: 'Line up the places. Add the *ones first*. 10 in a place → *rename* as 1 in the next place.', payoff: <span>2456 + 3678 = 6134</span> }),
+    learn('ad-est', 'Estimate to check', [
+      ['kai', 'Round each number to the nearest hundred.', <Eq key="a" size={0.8}>2456 → 2500 · 3678 → 3700</Eq>, null, { top: true }],
+      ['pip', '2500 + 3700 = 6200. Close to 6134, so it makes sense!', <Eq key="b">2500 + 3700 = 6200</Eq>, null, { left: true }],
+    ], { intro: 'An *estimate* tells us if the answer is about right.' }),
+    oops('ad-wo', 'Add the carried digit', [
+      ['bolt', 'I got 5024. Easy!', <Vert key="a" rows={['2456', '3678']} op="+" ans="5024" />, 'wrong'],
+      ['jessie', 'Add the carried 1 in each place: *6134*.', <Vert key="b" rows={['2456', '3678']} op="+" carry="111 " ans="6134" />, 'right', { left: true }],
+    ], { intro: 'When a place makes 10 or more, *carry* the 1 to the next place.' }),
+    match('ad-match', 'Match the sums', [
+      ['1263 + 4521', '5784'],
+      ['4568 + 1432', '6000'],
+      ['2907 + 3695', '6602'],
+      ['3405 + 2789', '6194'],
+    ], [1, 3, 0, 2], 'Work out each sum, then find its answer.', 'Add the ones first, and carry.'),
+    quiz('ad-chk', [
+      ['1263 + 4521 = ?', ['5784', '5774', '6784', '5742'], 0, 'No renaming needed. Add place by place.'],
+      ['4568 + 1432 = ?', ['5990', '5900', '6000', '5000'], 2, 'Every place makes 10. Carry each time!'],
+      ['2907 + 3695 = ?', ['5602', '6602', '6502', '6692'], 1, 'Ones: 7 + 5 = 12. Carry 1.'],
     ]),
-    wk('ad-wk', 'Add with renaming', '3405 + 2789 = ?', [
-      [<Vert key="a" rows={['3405', '2789']} op="+" carry="  1 " ans="   4" size={0.9} />, 'Ones: 5 + 9 = 14. Write 4, carry 1.'],
-      [<Vert key="b" rows={['3405', '2789']} op="+" carry="  1 " ans="  94" size={0.9} />, 'Tens: 0 + 8 + 1 = 9.'],
-      [<Vert key="c" rows={['3405', '2789']} op="+" carry="1 1 " ans=" 194" size={0.9} />, 'Hundreds: 4 + 7 = 11. Write 1, carry 1.'],
-      [<Vert key="d" rows={['3405', '2789']} op="+" carry="1 1 " ans="6194" size={0.9} />, 'Thousands: 3 + 2 + 1 = 6.'],
-    ], '3405 + 2789 = 6194'),
-    wo('ad-wo', 'Add the renamed digit', [<Vert key="w" rows={['2456', '3678']} op="+" ans="5024" size={0.8} />, 'Forgot to carry: 5024'], [<Vert key="r" rows={['2456', '3678']} op="+" carry="111 " ans="6134" size={0.8} />, 'Carried each 10: 6134'], 'When a place makes 10 or more, the 10 moves to the next place. Add it there.'),
-    rem('ad-rem', 'Adding in columns', [['line up', 'ones under ones'], ['right to left', 'ones, tens, hundreds, thousands'], ['rename', '10 in a place → 1 in the next'], ['estimate', 'round, add, compare']]),
-    chk('ad-chk', [['1263 + 4521 = ?', '5784'], ['4568 + 1432 = ?', '6000', 'Every place makes 10!'], ['2907 + 3695 = ?', '6602']]),
   ],
   'tb3a-c2-sub': [
-    ex('sb-col', 'Subtracting 4-digit numbers', [
-      ['5342 − 1768. Ones: 2 − 8? Not enough. *Rename 1 ten* as 10 ones: 3 tens 12 ones. 12 − 8 = *4*.', <Vert key="a" rows={['5342', '1768']} op="−" over={[' ', ' ', '3', '12']} strike="  xx" ans="   4" size={0.9} />],
-      ['Tens: 3 − 6? Not enough. *Rename 1 hundred* as 10 tens: 2 hundreds 13 tens. 13 − 6 = *7*.', <Vert key="b" rows={['5342', '1768']} op="−" over={[' ', '2', '13', '12']} strike=" xxx" ans="  74" size={0.9} />],
-      ['Hundreds: 2 − 7? Not enough. *Rename 1 thousand* as 10 hundreds: 4 thousands 12 hundreds. 12 − 7 = *5*.', <Vert key="c" rows={['5342', '1768']} op="−" over={['4', '12', '13', '12']} strike="xxxx" ans=" 574" size={0.9} />],
-      ['Thousands: 4 − 1 = *3*. 5342 − 1768 = *3574*.', <Vert key="d" rows={['5342', '1768']} op="−" over={['4', '12', '13', '12']} strike="xxxx" ans="3574" size={0.9} />],
-      ['*Check* by adding: 3574 + 1768 = 5342. ✓', <Eq key="e">3574 + 1768 = 5342 ✓</Eq>],
+    example('sb-col', 'Subtracting in columns', '5342 − 1768 = ?', [
+      ['kai', 'Ones: 2 − 8? Not enough. Rename 1 ten.', <Vert key="a" rows={['5342', '1768']} op="−" over={[' ', ' ', '3', '12']} strike="  xx" ans="   4" />, null, { top: true }],
+      ['pip', 'Tens: 3 − 6? Rename 1 hundred. 13 − 6 = 7.', <Vert key="b" rows={['5342', '1768']} op="−" over={[' ', '2', '13', '12']} strike=" xxx" ans="  74" />, null, { top: true, left: true }],
+      ['bolt', 'Rename once more, then subtract: *3574*.', <Vert key="c" rows={['5342', '1768']} op="−" over={['4', '12', '13', '12']} strike="xxxx" ans="3574" />],
+    ], { intro: 'Not enough in a place? *Rename* 1 from the next place.', payoff: <span>5342 − 1768 = 3574 · check: 3574 + 1768 = 5342 ✓</span> }),
+    example('sb-zero', 'Subtracting across zeros', '6000 − 2345 = ?', [
+      ['jessie', 'No hundreds, tens or ones to rename from!', <Vert key="a" rows={['6000', '2345']} op="−" />, null, { top: true }],
+      ['pip', 'Rename across the zeros: 5 thousands, 9 hundreds, 9 tens, 10 ones.', <Vert key="b" rows={['6000', '2345']} op="−" over={['5', '9', '9', '10']} strike="xxxx" />, null, { top: true, left: true }],
+      ['bolt', 'Now subtract each place: *3655*.', <Vert key="c" rows={['6000', '2345']} op="−" over={['5', '9', '9', '10']} strike="xxxx" ans="3655" />],
+    ], { intro: 'Rename *one place at a time* across the zeros.', payoff: <span>6000 − 2345 = 3655</span> }),
+    oops('sb-wo', 'Top minus bottom', [
+      ['kai', '8 − 2 = 6 in the ones. So 3236!', <Vert key="a" rows={['4352', '1528']} op="−" ans="3236" />, 'wrong'],
+      ['pip', 'Always top minus bottom. Rename first: *2824*.', <Vert key="b" rows={['4352', '1528']} op="−" over={['3', '13', '4', '12']} strike="xxxx" ans="2824" />, 'right', { left: true }],
+    ], { intro: 'Never swap the digits. If the top is smaller, *rename*.' }),
+    truefalse('sb-tf', 'Is it true?', [
+      ['7205 − 3482 = 3723', true, 'Check: 3723 + 3482 = 7205.'],
+      ['In 52 − 18, we can do 8 − 2 in the ones.', false, 'Top minus bottom. Rename: 12 − 8 = 4.'],
+      ['To check 4613 − 2950 = 1663, add 1663 + 2950.', true, 'Answer + bottom number = top number.'],
+      ['8000 − 1 = 7999', true, 'Rename across all three zeros.'],
     ]),
-    ex('sb-zero', 'Subtracting across zeros', [
-      ['6000 − 2345. There are no hundreds, tens or ones to rename from yet.', <Vert key="a" rows={['6000', '2345']} op="−" size={0.9} />],
-      ['Rename 1 thousand as 10 hundreds: *5 thousands 10 hundreds*.', <Vert key="b" rows={['6000', '2345']} op="−" over={['5', '10', ' ', ' ']} strike="xx  " size={0.9} />],
-      ['Rename 1 hundred as 10 tens, then 1 ten as 10 ones: *5 thousands, 9 hundreds, 9 tens, 10 ones*.', <Vert key="c" rows={['6000', '2345']} op="−" over={['5', '9', '9', '10']} strike="xxxx" size={0.9} />],
-      ['Now subtract: 10 − 5 = 5, 9 − 4 = 5, 9 − 3 = 6, 5 − 2 = 3. Answer *3655*.', <Vert key="d" rows={['6000', '2345']} op="−" over={['5', '9', '9', '10']} strike="xxxx" ans="3655" size={0.9} />],
-      ['A shortcut to remember: 6000 is *599 tens and 10 ones*: 6000 = 5990 + 10.', <Eq key="e">6000 = 5990 + 10</Eq>],
+    quiz('sb-chk', [
+      ['7205 − 3482 = ?', ['4283', '3723', '3823', '4723'], 1, 'Rename in the tens and hundreds.'],
+      ['8000 − 1256 = ?', ['7256', '6754', '6744', '7744'], 2, 'Rename across the zeros: 7, 9, 9, 10.'],
+      ['Which checks 4613 − 2950 = 1663?', ['1663 + 2950', '4613 + 1663', '2950 − 1663', '4613 − 1663'], 0, 'Answer + bottom number = top number.'],
     ]),
-    wo('sb-wo', 'Do not take the smaller digit from the bigger', [<Vert key="w" rows={['4352', '1528']} op="−" ans="3236" size={0.8} />, '8 − 2 = 6 in the ones: 3236'], [<Vert key="r" rows={['4352', '1528']} op="−" over={['3', '13', '4', '12']} strike="xxxx" ans="2824" size={0.8} />, 'Rename, then 12 − 8: 2824'], 'Always take the bottom digit from the top digit. If the top is smaller, rename first.'),
-    rem('sb-rem', 'Subtracting in columns', [['top − bottom', 'in every column'], ['not enough?', 'rename 1 from the next place'], ['zeros', 'rename across them, one place at a time'], ['check', 'answer + bottom number = top number']]),
-    chk('sb-chk', [['7205 − 3482 = ?', '3723'], ['8000 − 1256 = ?', '6744'], ['4613 − 2950 = ?', '1663', 'Check: 1663 + 2950 = 4613.']]),
   ],
   'tb3a-c2-mental': [
-    ex('mn-how', 'Mental strategies', [
-      ['*Add tens, then ones*: 46 + 38 → 46 + 30 = 76 → 76 + 8 = *84*.', <NLine key="a" from={40} to={90} step={5} jumps={[{ from: 46, to: 76, text: '+30' }, { from: 76, to: 84, text: '+8' }]} />],
-      ['*Round and adjust*: 46 + 39 → 46 + 40 = 86, but we added 1 too many → 86 − 1 = *85*.', <Eq key="b">46 + 39 = 46 + 40 − 1 = 85</Eq>],
-      ['*Subtract tens, then ones*: 83 − 27 → 83 − 20 = 63 → 63 − 7 = *56*.', <NLine key="c" from={50} to={90} step={5} jumps={[{ from: 83, to: 63, text: '−20' }, { from: 63, to: 56, text: '−7' }]} />],
-      ['*Round and adjust* to subtract: 72 − 29 → 72 − 30 = 42. We took 1 too many, so *add 1 back*: *43*.', <Eq key="d">72 − 29 = 72 − 30 + 1 = 43</Eq>],
-      ['*Make 100*: 100 − 37 → count up: 37 → 40 is 3, 40 → 100 is 60. So *63*.', <NLine key="e" from={30} to={100} step={10} jumps={[{ from: 37, to: 40, text: '3' }, { from: 40, to: 100, text: '60' }]} />],
+    learn('mn-add', 'Adding in your head', [
+      ['kai', '46 + 38. Add the tens first.', <NumLine key="a" from={40} to={90} step={5} jumps={[{ from: 46, to: 76, text: '+30' }]} />, null, { top: true }],
+      ['pip', 'Then add the ones: 76 + 8 = *84*.', <NumLine key="b" from={40} to={90} step={5} jumps={[{ from: 46, to: 76, text: '+30' }, { from: 76, to: 84, text: '+8', colour: '#e8423f' }]} />, null, { left: true }],
+      ['bolt', '46 + 39? Add 40, then take 1 back.', <Eq key="c">46 + 40 − 1 = 85</Eq>, null, { top: true }],
+    ], { intro: 'Split a number into *tens and ones*, or *round and adjust*.', payoff: <span>46 + 38 = 84 · 46 + 39 = 85</span> }),
+    learn('mn-sub', 'Subtracting in your head', [
+      ['jessie', '83 − 27. Take away 20, then 7.', <NumLine key="a" from={50} to={90} step={5} jumps={[{ from: 83, to: 63, text: '−20' }, { from: 63, to: 56, text: '−7' }]} />, null, { top: true }],
+      ['kai', '72 − 29? Take 30, then give 1 back.', <Eq key="b">72 − 30 + 1 = 43</Eq>, null, { top: true, left: true }],
+      ['pip', '100 − 37? Count up from 37 to 100.', <NumLine key="c" from={30} to={100} step={10} jumps={[{ from: 37, to: 40, text: '3' }, { from: 40, to: 100, text: '60' }]} />, null, { top: true }],
+    ], { intro: 'Take away *tens, then ones*. Or count up.', payoff: <span>83 − 27 = 56 · 72 − 29 = 43 · 100 − 37 = 63</span> }),
+    oops('mn-wo', 'Adjust the right way', [
+      ['bolt', '72 − 29 = 72 − 30 − 1 = 41.', <Scrawl key="a">41</Scrawl>, 'wrong'],
+      ['jessie', 'Taking 30 took 1 too many. Give it back: *43*.', <Eq key="b">72 − 30 + 1 = 43</Eq>, 'right', { left: true }],
+    ], { intro: 'After rounding, think: did I take away *too much* or *too little*?' }),
+    match('mn-match', 'Mental sums', [
+      ['65 + 29', '94'],
+      ['91 − 48', '43'],
+      ['57 + 26', '83'],
+      ['100 − 64', '36'],
+    ], [3, 2, 0, 1], 'Use tens and ones, or round and adjust.', 'Round and adjust, then try again.'),
+    quiz('mn-chk', [
+      ['65 + 29 = ?', ['84', '94', '95', '93'], 1, '65 + 30, then take 1 back.'],
+      ['91 − 48 = ?', ['43', '53', '47', '39'], 0, '91 − 50, then give 2 back.'],
+      ['100 − 64 = ?', ['46', '44', '36', '34'], 2, 'Count up: 64 → 70 → 100.'],
     ]),
-    wo('mn-wo', 'Adjust the right way', ['72 − 29 = 72 − 30 − 1 = 41', <Eq key="w">41?</Eq>], ['72 − 29 = 72 − 30 + 1 = 43', <Eq key="r">43</Eq>], 'Taking away 30 takes away 1 more than 29. Give that 1 back.'),
-    chk('mn-chk', [['57 + 26 = ?', '83'], ['65 + 29 = ?', '94', '65 + 30 − 1.'], ['91 − 48 = ?', '43', '91 − 50 + 2.'], ['100 − 64 = ?', '36']]),
   ],
 
   // ---------------------------------------------------------------- Ch 3: money
   'tb3a-c3-makeup': [
-    ex('mk-how', 'Making up an amount', [
-      ['How much more to make *$1*? Count on from the cents: 65¢ → 70¢ is 5¢, 70¢ → $1 is 30¢. So *35¢*.', <NLine key="a" from={60} to={100} step={10} jumps={[{ from: 65, to: 70, text: '5¢' }, { from: 70, to: 100, text: '30¢' }]} />],
-      ['Pairs that make $1: 65¢ + 35¢, 20¢ + 80¢, 45¢ + 55¢. The tens make 90¢ and the ones make 10¢.', <Table key="b" head={['have', 'need']} rows={[['65¢', '35¢'], ['20¢', '80¢'], ['45¢', '55¢']]} />],
-      ['To make *$10*: $6.40 → $7 is 60¢, $7 → $10 is $3. So *$3.60*.', <Eq key="c">$6.40 + $3.60 = $10</Eq>],
-      ['To make *$100*: $43.75 → $44 is 25¢, $44 → $50 is $6, $50 → $100 is $50. So *$56.25*.', <Eq key="d">$43.75 + $56.25 = $100</Eq>],
+    learn('mk-1', 'Making $1', [
+      ['kai', 'I have 65¢. How much more to make $1?', <CashRow key="a" cs={[50, 10, 5]} />, null, { top: true }],
+      ['pip', 'Count on: 65¢ to 70¢, then 70¢ to $1.', <NumLine key="b" from={60} to={100} step={10} jumps={[{ from: 65, to: 70, text: '5¢' }, { from: 70, to: 100, text: '30¢' }]} />, null, { top: true, left: true }],
+      ['bolt', '5¢ and 30¢ make *35¢*.', <Eq key="c">65¢ + 35¢ = $1</Eq>],
+    ], { intro: 'Count on from what you have to the next 10¢, then to *$1*.', payoff: <span>65¢ + 35¢ = 100¢ = $1</span> }),
+    learn('mk-10', 'Making $10 and $100', [
+      ['jessie', '$6.40 to $10? Jump to $7 first.', <Eq key="a" size={0.8}>$6.40 → $7 → $10</Eq>, null, { top: true }],
+      ['kai', '60¢ and $3 make *$3.60*.', <Eq key="b">$6.40 + $3.60 = $10</Eq>, null, { left: true }],
+      ['pip', '$43.75 to $100? Jump to $44, then $50, then $100.', <Eq key="c" size={0.7}>25¢ + $6 + $50 = $56.25</Eq>, null, { top: true }],
+    ], { intro: 'Make *friendly jumps*: to the next dollar, the next $10, then the target.' }),
+    oops('mk-wo', 'The cents must make 100', [
+      ['bolt', '45¢ needs 65¢ to make $1.', <Scrawl key="a" note="45 + 65 = 110">65¢</Scrawl>, 'wrong'],
+      ['pip', 'The tens make 90¢, the ones make 10¢: *55¢*.', <Eq key="b">45¢ + 55¢ = $1</Eq>, 'right', { left: true }],
+    ], { intro: 'Check: the two amounts must add to *100¢*.' }),
+    match('mk-match', 'Pairs that make $1', [
+      ['65¢', '35¢'],
+      ['20¢', '80¢'],
+      ['45¢', '55¢'],
+      ['72¢', '28¢'],
+    ], [2, 3, 0, 1], 'Match each amount to the amount that makes $1.', 'Add them. Do they make 100¢?'),
+    quiz('mk-chk', [
+      ['How much more makes $1? *28¢*', ['82¢', '72¢', '78¢', '62¢'], 1, '28¢ → 30¢ → $1.'],
+      ['How much more makes $10? *$2.15*', ['$8.85', '$7.95', '$7.85', '$8.15'], 2, '$2.15 → $3 is 85¢. $3 → $10 is $7.'],
+      ['How much more makes $100? *$61.50*', ['$38.50', '$39.50', '$48.50', '$38.00'], 0, '$61.50 → $62 → $70 → $100.'],
     ]),
-    chk('mk-chk', [['How much more to make $1? 28¢', '72¢'], ['How much more to make $10? $2.15', '$7.85', '$2.15 → $3 is 85¢, $3 → $10 is $7.'], ['How much more to make $100? $61.50', '$38.50']]),
   ],
   'tb3a-c3-add': [
-    ex('ma-how', 'Adding money', [
-      ['*Way 1*: add dollars, then cents. $3.45 + $2.80 → $5 and 125¢. 125¢ = $1.25, so *$6.25*.', <Eq key="a">$3.45 + $2.80 = $6.25</Eq>],
-      ['*Way 2*: line up the *dots* and add in columns, like whole numbers.', <Vert key="b" rows={['3.45', '2.80']} op="+" size={0.9} />],
-      ['Cents: 5 + 0 = 5. 4 + 8 = 12 tens of cents: write 2, carry 1 to the dollars.', <Vert key="c" rows={['3.45', '2.80']} op="+" carry="1   " ans=" .25" size={0.9} />],
-      ['Dollars: 3 + 2 + 1 = 6. Bring the dot straight down: *$6.25*.', <Vert key="d" rows={['3.45', '2.80']} op="+" carry="1   " ans="6.25" size={0.9} />],
+    learn('ma-way1', 'Dollars, then cents', [
+      ['kai', '$3.45 + $2.80. Add the dollars first.', <Eq key="a">$3 + $2 = $5</Eq>, null, { top: true }],
+      ['pip', 'Then add the cents: 45¢ + 80¢ = 125¢.', <Eq key="b">45¢ + 80¢ = 125¢</Eq>, null, { top: true, left: true }],
+      ['bolt', '125¢ is $1.25. Altogether, *$6.25*!', <Eq key="c">$5 + $1.25 = $6.25</Eq>],
+    ], { intro: '*Way 1*: add the dollars, add the cents, then put them together.' }),
+    example('ma-col', 'Adding in columns', '$27.65 + $14.50 = ?', [
+      ['jessie', 'Line up the dots, like lining up places.', <Vert key="a" rows={['27.65', '14.50']} op="+" />, null, { top: true }],
+      ['kai', 'Cents: 6 + 5 = 11 tens of cents. Carry 1.', <Vert key="b" rows={['27.65', '14.50']} op="+" carry=" 1   " ans="  .15" />, null, { top: true, left: true }],
+      ['pip', 'Dollars, with the carried 1: *$42.15*.', <Vert key="c" rows={['27.65', '14.50']} op="+" carry="11   " ans="42.15" />],
+    ], { intro: '*Way 2*: line up the dots and add like whole numbers.', payoff: <span>$27.65 + $14.50 = $42.15</span> }),
+    oops('ma-wo', 'Line up the dots', [
+      ['bolt', '$5.40 + $12 = $5.52. I lined up the right edge!', <Vert key="a" rows={['5.40', '12']} op="+" ans="5.52" />, 'wrong'],
+      ['jessie', 'Write $12 as $12.00. Dots in a line: *$17.40*.', <Vert key="b" rows={[' 5.40', '12.00']} op="+" ans="17.40" />, 'right', { left: true }],
+    ], { intro: 'Dollars under dollars, cents under cents.' }),
+    truefalse('ma-tf', 'Is it true?', [
+      ['$4.35 + $2.40 = $6.75', true, '$4 + $2 = $6 and 35¢ + 40¢ = 75¢.'],
+      ['$12 is the same as $12.00.', true, 'Twelve dollars and no cents.'],
+      ['$8.75 + $3.60 = $11.35', false, '75¢ + 60¢ = $1.35, so it is $12.35.'],
+      ['100¢ = $10', false, '100¢ = $1.'],
     ]),
-    wk('ma-wk', 'Add in columns', '$27.65 + $14.50 = ?', [
-      [<Vert key="a" rows={['27.65', '14.50']} op="+" size={0.85} />, 'Line up the dots.'],
-      [<Vert key="b" rows={['27.65', '14.50']} op="+" carry=" 1   " ans="  .15" size={0.85} />, 'Cents: 5 + 0 = 5; 6 + 5 = 11: write 1, carry 1.'],
-      [<Vert key="c" rows={['27.65', '14.50']} op="+" carry="11   " ans="42.15" size={0.85} />, 'Dollars: 7 + 4 + 1 = 12: write 2, carry 1. 2 + 1 + 1 = 4.'],
-    ], '$27.65 + $14.50 = $42.15'),
-    wo('ma-wo', 'Line up the dots', ['$5.40 + $12 = $5.52', <Vert key="w" rows={['5.40', '12']} op="+" ans="5.52" size={0.8} />], ['$5.40 + $12.00 = $17.40', <Vert key="r" rows={[' 5.40', '12.00']} op="+" ans="17.40" size={0.8} />], '$12 is 12 dollars, so it goes in the dollars columns. Write it as $12.00.'),
-    chk('ma-chk', [['$4.35 + $2.40 = ?', '$6.75'], ['$8.75 + $3.60 = ?', '$12.35'], ['$19.90 + $0.25 = ?', '$20.15']]),
+    quiz('ma-chk', [
+      ['$4.35 + $2.40 = ?', ['$6.75', '$6.57', '$7.75', '$6.70'], 0, 'Dollars: 4 + 2. Cents: 35 + 40.'],
+      ['$8.75 + $3.60 = ?', ['$11.35', '$12.35', '$11.15', '$12.45'], 1, '75¢ + 60¢ = 135¢ = $1.35.'],
+      ['$19.90 + $0.25 = ?', ['$19.15', '$20.05', '$20.15', '$21.15'], 2, '90¢ + 25¢ = $1.15.'],
+    ]),
   ],
   'tb3a-c3-sub': [
-    ex('ms-how', 'Subtracting money', [
-      ['Line up the dots. $8.20 − $2.75. Cents column: 0 − 5? Not enough. *Rename 10¢ as ten 1¢*: 1 and 10. 10 − 5 = *5*.', <Vert key="a" rows={['8.20', '2.75']} op="−" over={[' ', ' ', '1', '10']} strike="  xx" ans="   5" size={0.9} />],
-      ['Ten-cents column: 1 − 7? Not enough. *Rename $1 as ten 10¢*: 7 dollars and 11 ten-cents. 11 − 7 = *4*.', <Vert key="b" rows={['8.20', '2.75']} op="−" over={['7', ' ', '11', '10']} strike="x xx" ans=" .45" size={0.9} />],
-      ['Dollars: 7 − 2 = 5. *$5.45*.', <Vert key="c" rows={['8.20', '2.75']} op="−" over={['7', ' ', '11', '10']} strike="x xx" ans="5.45" size={0.9} />],
-      ['From a whole number of dollars: $10 − $3.65. Write $10 as *$10.00*, then rename across the zeros.', <Vert key="d" rows={['10.00', '3.65']} op="−" over={['0', '9', ' ', '9', '10']} strike="xx xx" ans=" 6.35" size={0.85} />],
-      ['Or *count up*: $3.65 → $4 is 35¢, $4 → $10 is $6. *$6.35*.', <Eq key="e">$3.65 → $4 → $10 = $6.35</Eq>],
+    example('ms-col', 'Subtracting in columns', '$8.20 − $2.75 = ?', [
+      ['kai', 'Not enough cents. Rename 10¢ as ten 1¢.', <Vert key="a" rows={['8.20', '2.75']} op="−" over={[' ', ' ', '1', '10']} strike="  xx" ans="   5" />, null, { top: true }],
+      ['pip', 'Rename $1 as ten 10¢. 11 − 7 = 4.', <Vert key="b" rows={['8.20', '2.75']} op="−" over={['7', ' ', '11', '10']} strike="x xx" ans=" .45" />, null, { top: true, left: true }],
+      ['bolt', 'Dollars: 7 − 2 = 5. The answer is *$5.45*.', <Vert key="c" rows={['8.20', '2.75']} op="−" over={['7', ' ', '11', '10']} strike="x xx" ans="5.45" />],
+    ], { intro: 'Line up the dots. *Rename* when a column is not enough.', payoff: <span>$8.20 − $2.75 = $5.45</span> }),
+    learn('ms-up', 'Counting up', [
+      ['jessie', '$10 − $3.65? Count up from $3.65.', <Eq key="a" size={0.8}>$3.65 → $4 → $10</Eq>, null, { top: true }],
+      ['kai', '35¢ and $6 make *$6.35*.', <Eq key="b">35¢ + $6 = $6.35</Eq>, null, { left: true }],
+    ], { intro: 'Taking from a whole dollar amount? *Count up* instead.', payoff: <span>$10 − $3.65 = $6.35</span> }),
+    oops('ms-wo', 'Write the cents of a whole dollar', [
+      ['bolt', '$5 − $1.25 = $4.25.', <Scrawl key="a">$4.25</Scrawl>, 'wrong'],
+      ['pip', 'Write $5 as $5.00. Then $5.00 − $1.25 = *$3.75*.', <Vert key="b" rows={['5.00', '1.25']} op="−" over={['4', ' ', '9', '10']} strike="x xx" ans="3.75" />, 'right', { left: true }],
+    ], { intro: 'The 25¢ comes out of one of the dollars.' }),
+    match('ms-match', 'Match the differences', [
+      ['$7.80 − $2.50', '$5.30'],
+      ['$6.15 − $3.40', '$2.75'],
+      ['$20 − $8.45', '$11.55'],
+      ['$10 − $3.65', '$6.35'],
+    ], [3, 1, 0, 2], 'Subtract, or count up.', 'Try counting up from the smaller amount.'),
+    quiz('ms-chk', [
+      ['$7.80 − $2.50 = ?', ['$5.30', '$5.80', '$4.30', '$5.03'], 0, 'Dollars: 7 − 2. Cents: 80 − 50.'],
+      ['$6.15 − $3.40 = ?', ['$3.75', '$2.75', '$3.25', '$2.25'], 1, '15¢ − 40¢? Rename $1 as 100¢.'],
+      ['$20 − $8.45 = ?', ['$12.55', '$11.65', '$11.55', '$12.45'], 2, 'Count up: $8.45 → $9 → $20.'],
     ]),
-    wo('ms-wo', 'Write the cents of a whole dollar', ['$5 − $1.25 = $4.25', <Eq key="w">$4.25?</Eq>], ['$5.00 − $1.25 = $3.75', <Eq key="r">$3.75</Eq>], '$5 is $5.00. The 25¢ must come out of one of the dollars, so the dollars go down by 2, not 1.'),
-    chk('ms-chk', [['$7.80 − $2.50 = ?', '$5.30'], ['$6.15 − $3.40 = ?', '$2.75'], ['$20 − $8.45 = ?', '$11.55']]),
   ],
   'tb3a-c3-word': [
-    wk('mw-wk', 'Total cost and change', 'Mira buys a bag for $24.90 and a cap for $8.65. She pays with a $50 note. How much change does she get?', [
-      [<BarModel key="a" unit="$" rows={[{ parts: [{ v: 24.9, label: '$24.90' }, { v: 8.65, label: '$8.65', tone: 1 }, { v: 16.45, label: 'change ?', tone: 3 }] }]} total={{ v: '$50' }} />, ''],
-      ['$24.90 + $8.65 = $33.55', 'Step 1: the total cost.'],
-      ['$50.00 − $33.55 = $16.45', 'Step 2: the change.'],
-      ['Check: $33.55 + $16.45 = $50.00 ✓', ''],
-    ], 'She gets $16.45 change.'),
-    ex('mw-kinds', 'Kinds of money problems', [
-      ['*Total cost*: add the prices.', <CashRow key="a" cs={[1000, 500, 100, 50]} size={0.8} />],
-      ['*Change*: what you paid − the total cost.', <Eq key="b">change = paid − cost</Eq>],
-      ['*How much more*: the greater amount − the smaller amount. Joel has $15.50, Ivy has $9.85: Joel has $15.50 − $9.85 = *$5.65* more.', <BarModel key="c" unit="$" rows={[{ name: 'Joel', parts: [{ v: 9.85, label: '$9.85' }, { v: 5.65, label: '?', tone: 3 }] }, { name: 'Ivy', parts: [{ v: 9.85, label: '$9.85', tone: 1 }] }]} />],
-      ['*Enough money?* Compare what you have with the cost.', <Eq key="d">$20 &gt; $18.40 ✓</Eq>],
+    example('mw-wk', 'Total cost and change', 'Mira buys a bag for $24.90 and a cap for $8.65. She pays $50. How much change does she get?', [
+      ['kai', 'Draw it: the bag, the cap, then the change.', <BarBox key="a" unit="$" rows={[{ parts: [{ v: 24.9, label: '$24.90' }, { v: 8.65, label: '$8.65', tone: 1 }, { v: 16.45, label: '?', tone: 3 }] }]} total={{ v: '$50' }} />, null, { top: true , wide: true }],
+      ['pip', 'Step 1: the total cost.', <Eq key="b" size={0.8}>$24.90 + $8.65 = $33.55</Eq>, null, { top: true, left: true }],
+      ['bolt', 'Step 2: the change is *$16.45*.', <Eq key="c" size={0.8}>$50.00 − $33.55 = $16.45</Eq>],
+    ], { intro: '*Change* = money paid − total cost.', payoff: <span>She gets $16.45 change. Check: $33.55 + $16.45 = $50 ✓</span> }),
+    learn('mw-kinds', 'Which operation?', [
+      ['jessie', 'Total cost? Add the prices.', <Word key="a">+ total cost</Word>, null, { top: true }],
+      ['kai', 'Change? Money paid minus the cost.', <Word key="b" colour="#e8423f">− change</Word>, null, { top: true, left: true }],
+      ['pip', 'How much more? The greater minus the smaller.', <BarBox key="c" unit="$" rows={[{ name: 'Joel', parts: [{ v: 9.85, label: '$9.85' }, { v: 5.65, label: '?', tone: 3 }] }, { name: 'Ivy', parts: [{ v: 9.85, label: '$9.85', tone: 1 }] }]} />, null, { top: true , wide: true }],
+    ], { intro: 'Picture the story, then choose: *add or subtract*?' }),
+    cheat('mw-rem', 'Money', [
+      [<Vert key="a" rows={[' 5.40', '12.00']} op="+" ans="17.40" />, 'Line up the *dots*'],
+      [<Eq key="b">100¢ = $1</Eq>, 'Rename like tens and ones'],
+      [<Eq key="c" size={0.8}>$3.65 → $4 → $10</Eq>, 'Count up for change'],
+      [<Eq key="d" size={0.8}>change = paid − cost</Eq>, 'Check by adding back'],
+    ], 'Money sums are just place value!'),
+    truefalse('mw-tf', 'Is it true?', [
+      ['A book costs $12.45 and a pen $3.80. Together they cost $16.25.', true, '$12.45 + $3.80 = $16.25.'],
+      ['Change = cost − money paid.', false, 'Change = money paid − cost.'],
+      ['Elena has $25. A $31.50 game needs $6.50 more.', true, '$31.50 − $25 = $6.50.'],
     ]),
-    rem('mw-rem', 'Money', [['line up the dots', 'and write $12 as $12.00'], ['100¢ = $1', 'rename like tens and ones'], ['count up', 'for change and making up'], ['check', 'add back the change']]),
-    chk('mw-chk', [['A book costs $12.45 and a pen costs $3.80. What is the total?', '$16.25'], ['Haziq pays $20 for a $13.65 meal. What is his change?', '$6.35'], ['Elena has $25. A game costs $31.50. How much more does she need?', '$6.50']]),
-  ],
-
-  // ---------------------------------------------------------------- Ch 4: tables of 6, 7, 8, 9
-  'tb3a-c4-t6': T6.table,
-  'tb3a-c4-md6': [...T6.more, ...T6.md],
-  'tb3a-c4-t7': T7.table,
-  'tb3a-c4-md7': [...T7.more, ...T7.md],
-  'tb3a-c4-t8': T8.table,
-  'tb3a-c4-md8': [...T8.more, ...T8.md],
-  'tb3a-c4-t9': T9.table,
-  'tb3a-c4-md9': [...T9.more, ...T9.md],
-  'tb3a-c4-word': [
-    ex('u-units', 'Drawing units', [
-      ['A *unit* is one equal box in a bar model. Each unit stands for the *same* number.', <BarModel key="a" rows={[{ parts: [1, 1, 1, 1].map(() => ({ v: 1, label: '6' })) }]} total={{ v: '?' }} />],
-      ['4 bags of 6 oranges: *4 units* of 6. 4 × 6 = *24*.', <Eq key="b">4 × 6 = 24</Eq>],
-      ['*Times as many*: Isaac has 6 times as many stickers as Sofia. Sofia has 1 unit; Isaac has *6 units*.', <BarModel key="c" rows={[{ name: 'Sofia', parts: [{ v: 1, label: '4' }] }, { name: 'Isaac', parts: [1, 1, 1, 1, 1, 1].map(() => ({ v: 1, label: '4', tone: 1 as const })) }]} />],
-      ['Sofia has 4. Isaac has 6 × 4 = *24*. Together they have 7 units: 7 × 4 = *28*.', <Col key="d"><Eq size={0.85}>Isaac: 6 × 4 = 24</Eq><Eq size={0.85}>Together: 7 × 4 = 28</Eq></Col>],
-      ['If we know the *total*, divide to find 1 unit: 7 units = 56 → 1 unit = 56 ÷ 7 = *8*.', <Eq key="e">56 ÷ 7 = 8</Eq>],
+    quiz('mw-chk', [
+      ['Haziq pays $20 for a $13.65 meal. His change is?', ['$7.35', '$6.35', '$6.45', '$33.65'], 1, 'Count up: $13.65 → $14 → $20.'],
+      ['A book costs $12.45 and a pen $3.80. Total?', ['$15.25', '$16.25', '$16.45', '$8.65'], 1, 'Add the prices. 45¢ + 80¢ = $1.25.'],
+      ['Elena has $25. A game costs $31.50. How much more does she need?', ['$6.50', '$56.50', '$7.50', '$6.00'], 0, 'Greater − smaller.'],
     ]),
-    wk('u-wk', 'Times as many', 'Felix has 3 times as many marbles as Haziq. Haziq has 9 marbles. (a) How many marbles does Felix have? (b) How many marbles do they have altogether?', [
-      [<BarModel key="a" rows={[{ name: 'Haziq', parts: [{ v: 1, label: '9' }] }, { name: 'Felix', parts: [1, 1, 1].map(() => ({ v: 1, label: '9', tone: 1 as const })) }]} total={{ v: '?' }} />, 'Haziq: 1 unit. Felix: 3 units.'],
-      ['(a) 3 × 9 = 27', '3 units of 9.'],
-      ['(b) 4 units: 4 × 9 = 36', 'Or 9 + 27 = 36.'],
-    ], '(a) 27 marbles  (b) 36 marbles'),
-    wo('u-wo', '“Times as many” means multiply', ['3 times as many as 9: 9 + 3 = 12', <Eq key="w">12?</Eq>], ['3 times as many as 9: 3 × 9 = 27', <Eq key="r">27</Eq>], '“3 more than” adds 3. “3 times as many” makes 3 equal units.'),
-    chk('u-chk', [['A box holds 8 pens. How many pens in 7 boxes?', '56'], ['Nurul has 5 stamps. Omar has 4 times as many. How many does Omar have?', '20'], ['63 cards are shared equally among 9 children. How many each?', '7']]),
-  ],
-
-  // ---------------------------------------------------------------- Ch 5: multiplication and division
-  'tb3a-c5-mult': [
-    ex('ml-tens', 'Multiplying tens and hundreds', [
-      ['3 × 4 ones = 12 ones. 3 × 4 *tens* = 12 tens = *120*. 3 × 4 *hundreds* = 12 hundreds = *1200*.', <Col key="a"><Eq size={0.8}>3 × 4 = 12</Eq><Eq size={0.8}>3 × 40 = 120</Eq><Eq size={0.8}>3 × 400 = 1200</Eq></Col>],
-      ['Use the table fact, then say the place: 6 × 70 → 6 × 7 = 42 → 42 tens = *420*.', <Eq key="b">6 × 70 = 420</Eq>],
-    ]),
-    ex('ml-col', 'Multiplying in columns', [
-      ['46 × 3. Multiply the *ones*: 6 × 3 = *18*. Write 8, carry *1 ten*.', <Vert key="a" rows={['46', '3']} op="×" carry=" 1 " ans="  8" size={0.9} />],
-      ['Multiply the *tens*: 4 × 3 = 12, *add the 1* carried: 13 tens. 46 × 3 = *138*.', <Vert key="b" rows={['46', '3']} op="×" carry=" 1 " ans="138" size={0.9} />],
-      ['It is the same as 40 × 3 + 6 × 3 = 120 + 18 = 138.', <Eq key="c">120 + 18 = 138</Eq>],
-      ['3-digit: 247 × 4. Ones 7 × 4 = 28 (carry 2). Tens 4 × 4 + 2 = 18 (carry 1). Hundreds 2 × 4 + 1 = 9. *988*.', <Vert key="d" rows={['247', '4']} op="×" carry="12 " ans="988" size={0.9} />],
-    ]),
-    wk('ml-wk', 'Multiply a 3-digit number', '365 × 6 = ?', [
-      [<Vert key="a" rows={['365', '6']} op="×" carry="  3 " ans="   0" size={0.9} />, 'Ones: 5 × 6 = 30. Write 0, carry 3.'],
-      [<Vert key="b" rows={['365', '6']} op="×" carry=" 33 " ans="  90" size={0.9} />, 'Tens: 6 × 6 = 36, + 3 = 39. Write 9, carry 3.'],
-      [<Vert key="c" rows={['365', '6']} op="×" carry=" 33 " ans="2190" size={0.9} />, 'Hundreds: 3 × 6 = 18, + 3 = 21.'],
-      ['Estimate: 400 × 6 = 2400. 2190 is reasonable.', ''],
-    ], '365 × 6 = 2190'),
-    wo('ml-wo', 'Add the carried number after multiplying', [<Vert key="w" rows={['46', '3']} op="×" ans="128" size={0.8} />, 'Forgot the carried 1: 128'], [<Vert key="r" rows={['46', '3']} op="×" carry=" 1 " ans="138" size={0.8} />, '4 × 3 = 12, + 1 = 13: 138'], 'Multiply first, then add the carried number. Do not multiply the carried number.'),
-    rem('ml-rem', 'Multiplying', [['ones first', 'then tens, then hundreds'], ['carry', 'write the ones, carry the tens'], ['multiply, then add', 'the carried number is added'], ['estimate', 'round to check']]),
-    chk('ml-chk', [['52 × 4 = ?', '208'], ['129 × 5 = ?', '645'], ['306 × 7 = ?', '2142', '0 × 7 + 4 carried = 4.']]),
-  ],
-  'tb3a-c5-div': [
-    ex('dv-how', 'Dividing tens and ones', [
-      ['69 ÷ 3. Share the *tens* first: 6 tens ÷ 3 = *2 tens*. Then the ones: 9 ÷ 3 = *3*. So *23*.', <B10 key="a" t={6} o={9} size={0.6} />],
-      ['72 ÷ 3. Tens: 7 tens ÷ 3 = 2 tens, with *1 ten left*.', <LDiv key="b" by={3} n="72" q="2 " lines={['6 ', '- ', '1 ']} />],
-      ['*Rename* the ten left as 10 ones: 10 + 2 = *12 ones*. 12 ÷ 3 = *4*.', <LDiv key="c" by={3} n="72" q="24" lines={['6 ', '- ', '12', '12', '--', ' 0']} />],
-      ['So 72 ÷ 3 = *24*. Check: 24 × 3 = 72. ✓', <Eq key="d">24 × 3 = 72 ✓</Eq>],
-    ]),
-    ex('dv-3', 'Dividing a 3-digit number', [
-      ['852 ÷ 4. Hundreds: 8 ÷ 4 = *2*. Write 2 above the 8.', <LDiv key="a" by={4} n="852" q="2  " lines={['8  ', '-  ', '0  ']} />],
-      ['Tens: 5 ÷ 4 = *1*, with 1 ten left.', <LDiv key="b" by={4} n="852" q="21 " lines={['8  ', '-  ', ' 5 ', ' 4 ', ' - ', ' 1 ']} />],
-      ['Rename 1 ten as 10 ones: 12 ones ÷ 4 = *3*.', <LDiv key="c" by={4} n="852" q="213" lines={['8  ', '-  ', ' 5 ', ' 4 ', ' - ', ' 12', ' 12', ' --', '  0']} />],
-      ['Hundreds left over are renamed too: 536 ÷ 4 → 5 hundreds ÷ 4 = 1, *1 hundred left* = 10 tens. 13 tens ÷ 4 = 3, 1 ten left. 16 ones ÷ 4 = 4. *134*.', <LDiv key="d" by={4} n="536" q="134" lines={['4  ', '-  ', '13 ', '12 ', '-- ', ' 16', ' 16', ' --', '  0']} />],
-      ['If the first digit is *smaller* than the divisor, write nothing above it and use two digits: 245 ÷ 7 → 24 tens ÷ 7 = 3, 3 tens left. 35 ÷ 7 = 5. *35*.', <LDiv key="e" by={7} n="245" q=" 35" lines={['21 ', '-- ', ' 35', ' 35', ' --', '  0']} />],
-    ]),
-    wo('dv-wo', 'Write the zero in the answer', [<LDiv key="w" by={6} n="618" q=" 13" />, '618 ÷ 6 = 13'], [<LDiv key="r" by={6} n="618" q="103" />, '618 ÷ 6 = 103'], '1 ten cannot be shared by 6, so the tens digit is 0. Without it, the answer is 10 times too small. Check: 13 × 6 = 78, not 618.'),
-    rem('dv-rem', 'Dividing', [['start left', 'hundreds, then tens, then ones'], ['what is left', 'rename it into the next place'], ['zero', 'write 0 when a place cannot be shared'], ['check', 'quotient × divisor = dividend']]),
-    chk('dv-chk', [['84 ÷ 4 = ?', '21'], ['96 ÷ 4 = ?', '24'], ['738 ÷ 6 = ?', '123', 'Check: 123 × 6 = 738.']]),
-  ],
-  'tb3a-c5-rem': [
-    ex('r-what', 'Remainders', [
-      ['Share 14 cookies among 4 children: each gets *3*, and *2 are left*.', <Groups key="a" g={4} each={3} extra={2} sprite="biscuit" />],
-      ['We write *14 ÷ 4 = 3 R 2*. 3 is the *quotient*. 2 is the *remainder*.', <Eq key="b">14 ÷ 4 = 3 R 2</Eq>],
-      ['The remainder must be *smaller than the divisor*. If 4 or more were left, each child could get one more.', <Word key="c">remainder &lt; divisor</Word>],
-      ['Long division: 437 ÷ 5. 4 ÷ 5 is not possible, so 43 tens ÷ 5 = 8, with 3 tens left. 37 ones ÷ 5 = 7, with *2 left*.', <LDiv key="d" by={5} n="437" q=" 87" lines={['40 ', '-- ', ' 37', ' 35', ' --', '  2']} />],
-      ['Check: *quotient × divisor + remainder = dividend*: 87 × 5 + 2 = 435 + 2 = 437. ✓', <Eq key="e" size={0.85}>87 × 5 + 2 = 437 ✓</Eq>],
-    ]),
-    wk('r-wk', 'What does the remainder mean?', '30 children go on a trip. Each car takes 4 children. How many cars are needed?', [
-      ['30 ÷ 4 = 7 R 2', '7 full cars, 2 children left.'],
-      ['The 2 children still need a car.', 'So we need 1 more car.'],
-      ['7 + 1 = 8', ''],
-    ], '8 cars are needed.'),
-    wo('r-wo', 'The remainder must be smaller than the divisor', ['17 ÷ 3 = 4 R 5', <Groups key="w" g={3} each={4} extra={5} size={0.6} />], ['17 ÷ 3 = 5 R 2', <Groups key="r" g={3} each={5} extra={2} size={0.6} />], '5 left over is enough for each group to get one more. Keep sharing until fewer than 3 are left.'),
-    chk('r-chk', [['29 ÷ 4 = ?', '7 R 1'], ['100 ÷ 7 = ?', '14 R 2', '14 × 7 = 98.'], ['52 children make teams of 6. How many full teams? How many are left?', '8 teams, 4 left']]),
-  ],
-
-  // ---------------------------------------------------------------- Ch 6: word problems
-  'tb3a-c6-addsub': [
-    ex('ws-plan', 'Solving word problems', [
-      ['*Read* the problem. What do we know? What must we find?', <Word key="a">Read · Draw · Plan · Solve · Check</Word>],
-      ['*Draw* a bar model. A shop sold 1245 books on Saturday and 368 fewer on Sunday. How many books in all?', <BarModel key="b" rows={[{ name: 'Sat', parts: [{ v: 1245, label: '1245' }] }, { name: 'Sun', parts: [{ v: 877, label: '?', tone: 1 }, { v: 368, label: '368', tone: 2 }] }]} />],
-      ['*Plan* the steps: first find Sunday, then the total.', <Col key="c"><Eq size={0.8}>Sun: 1245 − 368 = 877</Eq><Eq size={0.8}>Total: 1245 + 877 = 2122</Eq></Col>],
-      ['*Check*: does the answer make sense? 2122 is less than 2 × 1245 = 2490, as it should be.', <Eq key="d">2122 &lt; 2490 ✓</Eq>],
-    ]),
-    wk('ws-back', 'Working backwards', 'Theo had some stickers. He gave away 125 stickers and then bought 240 more. Now he has 610 stickers. How many stickers did he have at first?', [
-      ['start → − 125 → + 240 → 610', 'Write what happened, in order.'],
-      ['610 − 240 = 370', 'Undo the last step: he bought 240, so take it away.'],
-      ['370 + 125 = 495', 'Undo the first step: he gave away 125, so add it back.'],
-      ['Check: 495 − 125 = 370; 370 + 240 = 610 ✓', ''],
-    ], 'He had 495 stickers at first.'),
-    wo('ws-wo', 'Undo with the opposite operation', ['gave away 125: 370 − 125 = 245', <Eq key="w">245?</Eq>], ['gave away 125: undo by adding: 370 + 125 = 495', <Eq key="r">495</Eq>], 'Working backwards, each step is undone: giving away is undone by adding, buying is undone by subtracting.'),
-    chk('ws-chk', [['A library had 2350 books. It lent out 870 and got back 415. How many books are there now?', '1895', '2350 − 870 = 1480; 1480 + 415 = 1895.'], ['After spending $45 and getting $30, Yuna has $100. How much did she have at first?', '$115', '100 − 30 = 70; 70 + 45 = 115.']]),
-  ],
-  'tb3a-c6-four': [
-    ex('wf-ops', 'Choosing the operation', [
-      ['*Add*: putting together, total, altogether, more than.', <Word key="a">+ total · altogether</Word>],
-      ['*Subtract*: left, difference, how many more, fewer than.', <Word key="b" colour="#e8423f">− left · difference</Word>],
-      ['*Multiply*: equal groups, each, times as many.', <Word key="c" colour={BLUE}>× equal groups · times as many</Word>],
-      ['*Divide*: share equally, how many groups, 1 unit.', <Word key="d" colour={ORANGE}>÷ share · how many groups</Word>],
-      ['Words help, but always *picture* what happens. Draw it.', <Groups key="e" g={4} each={8} sprite="pencil" size={0.6} />],
-    ]),
-    wk('wf-wk', 'Units', 'Ivy’s ribbon is 3 times as long as Omar’s ribbon. Their ribbons are 96 cm long altogether. How long is Ivy’s ribbon?', [
-      [<BarModel key="a" unit="cm" rows={[{ name: 'Omar', parts: [{ v: 1, label: '1 unit' }] }, { name: 'Ivy', parts: [1, 1, 1].map(() => ({ v: 1, label: '1 unit', tone: 1 as const })) }]} total={{ v: '96 cm' }} />, 'Omar: 1 unit. Ivy: 3 units.'],
-      ['1 + 3 = 4 units', 'Altogether: 4 units.'],
-      ['4 units = 96 cm, so 1 unit = 96 ÷ 4 = 24 cm', ''],
-      ['Ivy: 3 × 24 = 72 cm', 'Check: 72 + 24 = 96 ✓'],
-    ], 'Ivy’s ribbon is 72 cm long.'),
-    wo('wf-wo', 'Count all the units', ['3 units = 96, 1 unit = 32', <Eq key="w">96 ÷ 3?</Eq>], ['3 + 1 = 4 units = 96, 1 unit = 24', <Eq key="r">96 ÷ 4 = 24</Eq>], 'The total covers Omar’s unit too. Count every unit in the model.'),
-    rem('wf-rem', 'Word problems', [['read and draw', 'a bar model shows the story'], ['units', 'equal boxes; find 1 unit first'], ['backwards', 'undo each step in reverse'], ['check', 'put the answer back in the story']]),
-    chk('wf-chk', [['Kavya buys 4 boxes of 8 pencils. She shares them equally among 2 friends. How many pencils does each friend get?', '16', '4 × 8 = 32; 32 ÷ 2 = 16.'], ['A bag of rice weighs 5 kg. A shop has 9 bags and sells 4. How many kilograms are left?', '25 kg', '9 − 4 = 5 bags; 5 × 5 = 25.']]),
-  ],
-
-  // ---------------------------------------------------------------- Ch 7: bar graphs
-  'tb3a-c7-bars': [
-    ex('bg-read', 'Reading bar graphs', [
-      ['A *bar graph* uses bars to show how many. The *taller* the bar, the more.', <BarGraph key="a" title="Books read this month" cats={['Nora', 'Owen', 'Aisha', 'Yuna']} series={[{ name: 'books', colour: BLUE, values: [12, 8, 15, 10] }]} step={5} axis="Number of books" catAxis="Pupil" />],
-      ['Look at the *scale* first. Here each line on the axis is *5 more*: 0, 5, 10, 15.', <BarGraph key="b" title="Books read this month" cats={['Nora', 'Owen', 'Aisha', 'Yuna']} series={[{ name: 'books', colour: BLUE, values: [12, 8, 15, 10] }]} step={5} axis="Number of books" catAxis="Pupil" focus={{ cat: 2 }} />],
-      ['A bar that stops *between* lines needs careful reading: Nora’s bar is between 10 and 15, at *12*.', <BarGraph key="c" title="Books read this month" cats={['Nora', 'Owen', 'Aisha', 'Yuna']} series={[{ name: 'books', colour: BLUE, values: [12, 8, 15, 10] }]} step={5} axis="Number of books" catAxis="Pupil" focus={{ cat: 0 }} />],
-      ['Bars can lie *down* too. Read them along the bottom axis.', <BarGraph key="d" title="Books read this month" cats={['Nora', 'Owen', 'Aisha', 'Yuna']} series={[{ name: 'books', colour: BLUE, values: [12, 8, 15, 10] }]} step={5} axis="Number of books" catAxis="Pupil" horizontal />],
-      ['A *double bar graph* compares two sets side by side. The *key* says which colour is which.', <BarGraph key="e" title="Fruit sold" cats={['Mon', 'Tue', 'Wed']} series={[{ name: 'apples', colour: '#e8423f', values: [30, 45, 25] }, { name: 'pears', colour: '#45b864', values: [20, 35, 40] }]} step={10} axis="Number sold" catAxis="Day" />],
-    ]),
-    wk('bg-wk', 'Answering questions from a bar graph', 'Use the graph. (a) Who read the most books? (b) How many more books did Aisha read than Owen? (c) How many books did they read altogether?', [
-      [<BarGraph key="a" title="Books read this month" cats={['Nora', 'Owen', 'Aisha', 'Yuna']} series={[{ name: 'books', colour: BLUE, values: [12, 8, 15, 10] }]} step={5} axis="Number of books" catAxis="Pupil" />, 'Read each bar: 12, 8, 15, 10.'],
-      ['(a) The tallest bar: Aisha', ''],
-      ['(b) 15 − 8 = 7', '“How many more” → subtract.'],
-      ['(c) 12 + 8 + 15 + 10 = 45', '“Altogether” → add.'],
-    ], '(a) Aisha  (b) 7  (c) 45'),
-    wo('bg-wo', 'Read the scale', ['Each line is 1: Aisha read 3 books', <Eq key="w">3?</Eq>], ['Each line is 5: Aisha read 15 books', <Eq key="r">15</Eq>], 'Count by the scale, not by the lines.'),
-    rem('bg-rem', 'Bar graphs', [['title', 'what the graph is about'], ['scale', 'how much each line stands for'], ['key', 'which colour is which'], ['questions', 'most, fewest, how many more, altogether']]),
-    chk('bg-chk', [['On a scale of 10, a bar stops halfway between 30 and 40. What does it show?', '35'], ['On the fruit graph, on which day were more pears than apples sold?', 'Wednesday', '40 pears, 25 apples.'], ['How many fruit were sold on Tuesday?', '80', '45 + 35.']]),
   ],
 }

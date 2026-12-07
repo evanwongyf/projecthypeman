@@ -1,0 +1,21 @@
+import type { Scaffolds } from './teach-scaffold'
+import { SC_1A } from './scaffold-1a'
+import { SC_1A2 } from './scaffold-1a2'
+import { SC_1B } from './scaffold-1b'
+import { SC_2A } from './scaffold-2a'
+import { SC_2A2 } from './scaffold-2a2'
+import { SC_2B } from './scaffold-2b'
+import { SC_2B2 } from './scaffold-2b2'
+import { SC_3A } from './scaffold-3a'
+import { SC_3A2 } from './scaffold-3a2'
+import { SC_3B } from './scaffold-3b'
+import { SC_3B2 } from './scaffold-3b2'
+import { SC_4A } from './scaffold-4a'
+import { SC_4B } from './scaffold-4b'
+import { SC_5A } from './scaffold-5a'
+import { SC_5B } from './scaffold-5b'
+import { SC_6 } from './scaffold-6'
+import { SC_TABLES } from './scaffold-tables'
+
+/** Find-out-more walk-throughs for the teaching quizzes, by "deck/slide" (or by slide id, for slides that sit in many decks). */
+export const SCAFFOLDS: Scaffolds = { ...SC_TABLES, ...SC_1A, ...SC_1A2, ...SC_1B, ...SC_2A, ...SC_2A2, ...SC_2B, ...SC_2B2, ...SC_3A, ...SC_3A2, ...SC_3B, ...SC_3B2, ...SC_4A, ...SC_4B, ...SC_5A, ...SC_5B, ...SC_6 }

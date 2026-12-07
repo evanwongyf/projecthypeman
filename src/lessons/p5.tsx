@@ -4,6 +4,7 @@ import { Act, Btn, Feedback, useCheck, useSlide } from './kit'
 import { Frac } from './b1b'
 import { sp } from './p4'
 import { sfx } from './sfx'
+import { MODEL_TONES, ModelSvg, type MSpec } from './bar-model'
 
 /**
  * Activities for Primary 5, Textbook 5A and 5B (number side): numbers to
@@ -748,29 +749,19 @@ export function ParkingTool({ t = { first: 2.2, next: 1.2, block: 30 }, start = 
 // ===========================================================================
 
 /** A bar from 0% to 100% with its parts, the book's percentage model. */
-export function PercentBar({ whole, segs, width = 26 }: { whole?: ReactNode; segs: { pct: number; label?: ReactNode; colour?: string; value?: ReactNode }[]; width?: number }) {
-  const cuts = segs.slice(0, -1).map((_, i) => segs.slice(0, i + 1).reduce((t, s) => t + s.pct, 0))
-  const COL = ['#ff9a2e', '#3f81e8', '#4fc35a', '#ffd23f', '#ff8cb6']
+export function PercentBar({ whole, segs }: { whole?: ReactNode; segs: { pct: number; label?: ReactNode; colour?: string; value?: ReactNode }[]; width?: number }) {
+  // As the book draws it: the parts with their names (and amounts) inside, each percentage on a brace above, the whole below.
+  const str = (n: ReactNode) => (n === undefined || n === null || n === false ? '' : String(n))
+  const spec: MSpec = {
+    rows: [{ parts: segs.map((s, i) => ({ w: s.pct, fill: MODEL_TONES[i % MODEL_TONES.length], text: [str(s.label), str(s.value)].filter(Boolean).join(' ') || undefined })) }],
+    braces: [
+      ...segs.map((s, i) => ({ row: 0, from: i, to: i, text: `${s.pct}%`, side: 'above' as const })),
+      ...(whole ? [{ row: 0, from: 0, to: segs.length - 1, text: `100% = ${str(whole)}`, side: 'below' as const }] : []),
+    ],
+  }
   return (
-    <figure className="p5-pbar" style={{ width: `min(${width}em, 88vw)` }}>
-      {whole && <div className="p5-pbar-whole">{whole}</div>}
-      <div className="p5-pbar-bar">
-        {segs.map((s, i) => (
-          <div key={i} className="p5-pbar-seg" style={{ width: `${s.pct}%`, background: s.colour ?? COL[i % COL.length] }}>
-            <span>{s.label}</span>
-            {s.value && <b>{s.value}</b>}
-          </div>
-        ))}
-      </div>
-      <div className="p5-pbar-ticks">
-        <span style={{ left: '0%' }}>0%</span>
-        {cuts.map((at, i) => (
-          <span key={i} style={{ left: `${at}%` }}>
-            {at}%
-          </span>
-        ))}
-        <span style={{ left: '100%' }}>100%</span>
-      </div>
+    <figure className="p5-pbar">
+      <ModelSvg spec={spec} />
     </figure>
   )
 }

@@ -1,361 +1,447 @@
 import type { SlideDef } from './decks'
-import { Cap, Col, Eq, Row, chk, ex, rem, wk, wo } from './teach'
-import { Arr, B10, Bond, Dots, Groups, NLine, PV, Ruler, Table, Things, Vert, Word } from './teach-vis'
-import { BarModel } from './p2'
+import { Cap, Eq, Row } from './teach'
+import { Dots, Groups, Vert } from './teach-vis'
 import { ClockFace, CashRow } from './b1b'
 import { Sprite } from './pixel'
+import { Blocks, Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { BarBox, CmRuler, NumLine } from './teach-comic-pics'
 
-/** Teaching slides for Textbook 1B. */
+/**
+ * Teaching slides for Textbook 1B as comic strips: adding and subtracting
+ * within 100, length, multiplying, dividing, time and money.
+ */
+
+const R = '#e8423f'
+const G = '#2f8a42'
+
+/** A straight line, a curve, or a half circle with both. */
+const Line = ({ kind }: { kind: 'straight' | 'curve' | 'both' }) => (
+  <svg viewBox="0 0 200 110" style={{ width: '12em' }}>
+    {kind === 'straight' && <line x1={10} y1={55} x2={190} y2={55} stroke="#1d2238" strokeWidth={7} strokeLinecap="round" />}
+    {kind === 'curve' && <path d="M10,90 Q100,-30 190,90" fill="none" stroke={R} strokeWidth={7} strokeLinecap="round" />}
+    {kind === 'both' && (
+      <g strokeWidth={7} strokeLinecap="round" fill="#cfe6ff">
+        <path d="M14,100 A86,86 0 0 1 186,100" stroke={R} />
+        <line x1={14} y1={100} x2={186} y2={100} stroke="#1d2238" />
+      </g>
+    )}
+  </svg>
+)
+
+/** A clock; the minute numbers round the outside need room, so it is padded to keep them inside the panel. */
+const Clock = ({ h, m, fives }: { h: number; m: number; fives?: boolean }) => (
+  <div style={{ padding: '1.4em' }}>
+    <ClockFace h={h} m={m} size={11} fives={fives} />
+  </div>
+)
 
 export const TEACH_1B: Record<string, SlideDef[]> = {
-  // ---------------------------------------------------------------- Ch 10
+  // ---------------------------------------------------------------- Ch 10: adding and subtracting within 100
   'tb1b-c10-add': [
-    ex('add-pv', 'Adding tens and ones', [
-      ['32 + 25: show each number as *tens and ones*.', <Col key="a"><B10 t={3} o={2} size={0.8} /><B10 t={2} o={5} size={0.8} colour="#e8423f" /></Col>],
-      ['Add the *ones* first: 2 ones + 5 ones = *7 ones*.', <PV key="b" heads={['Tens', 'Ones']} digits={['3 + 2', '2 + 5']} hi={1} />],
-      ['Then add the *tens*: 3 tens + 2 tens = *5 tens*.', <PV key="c" heads={['Tens', 'Ones']} digits={['3 + 2', '2 + 5']} hi={0} />],
-      ['5 tens and 7 ones make *57*. So 32 + 25 = 57.', <PV key="d" heads={['Tens', 'Ones']} digits={[5, 7]} />],
-      ['We write this in *columns*: ones under ones, tens under tens.', <Vert key="e" rows={['32', '25']} op="+" ans="57" />],
-    ]),
-    wk('add-wk', 'Add in columns', '43 + 6 = ?', [
-      [<Vert key="a" rows={['43', ' 6']} op="+" />, 'Write 6 under the ones. It has no tens.'],
-      [<Vert key="b" rows={['43', ' 6']} op="+" ans=" 9" />, 'Ones: 3 + 6 = 9.'],
-      [<Vert key="c" rows={['43', ' 6']} op="+" ans="49" />, 'Tens: 4 + 0 = 4.'],
-    ], '43 + 6 = 49'),
-    wo('add-wo', 'Line up the ones', [<Vert key="w" rows={['43', '6 ']} op="+" ans="103" />, <Cap key="wc">6 put under the 4</Cap>], [<Vert key="r" rows={['43', ' 6']} op="+" ans="49" />, <Cap key="rc">6 under the 3: ones under ones</Cap>], '6 is 6 ones, so it goes in the ones column. Tens go under tens, ones under ones.'),
-    rem('add-rem', 'Adding in columns', [['ones first', 'Add the ones, then the tens.'], ['line up', 'Ones under ones, tens under tens.'], ['check', 'Estimate: 32 + 25 is about 30 + 30 = 60.']]),
-    chk('add-chk', [
-      ['24 + 13 = ?', '37', 'Ones: 4 + 3 = 7. Tens: 2 + 1 = 3.'],
-      ['50 + 30 = ?', '80', '5 tens + 3 tens = 8 tens.'],
-      ['61 + 7 = ?', '68'],
+    learn('ad-pv', 'Adding tens and ones', [
+      ['kai', '43 + 6. Show both with blocks.', <Blocks key="a" t={4} o={3 + 6} places={2} />, null, { top: true }],
+      ['jessie', 'Add the *ones* first: 3 + 6 = 9.', <Vert key="b" rows={['43', '6']} op="+" ans=" 9" hi={0} />, null, { top: true, left: true }],
+      ['pip', 'Then the tens: 4 tens. *49*!', <Vert key="c" rows={['43', '6']} op="+" ans="49" hi={1} />],
+    ], { intro: 'Line up the *ones* under the ones. Add the *ones first*, then the tens.', payoff: <span>43 + 6 = 49</span> }),
+    example('ad-wk', 'Add in columns', '32 + 25 = ?', [
+      ['kai', 'Ones under ones, tens under tens.', <Vert key="a" rows={['32', '25']} op="+" ans="" />, null, { top: true }],
+      ['bolt', 'Ones: 2 + 5 = 7.', <Vert key="b" rows={['32', '25']} op="+" ans=" 7" hi={0} />, null, { top: true, left: true }],
+      ['pip', 'Tens: 3 + 2 = 5. The answer is *57*.', <Vert key="c" rows={['32', '25']} op="+" ans="57" hi={1} />],
+    ], { payoff: <span>32 + 25 = 57</span> }),
+    oops('ad-wo', 'Line up the ones', [
+      ['bolt', '43 + 6 = 103?', <Scrawl key="a" note="6 put under the tens">43 + 60</Scrawl>, 'wrong'],
+      ['pip', '6 is 6 *ones*. Put it under the 3.', <Vert key="b" rows={['43', '6']} op="+" ans="49" hi={0} />, 'right', { left: true }],
+    ], { intro: 'A 1-digit number goes in the *ones* column.' }),
+    quiz('ad-chk', [
+      ['54 + 3 = ?', ['84', '57', '58'], 1, 'Add the ones: 4 + 3.'],
+      ['21 + 36 = ?', ['57', '47', '56'], 0, 'Ones: 1 + 6. Tens: 2 + 3.'],
+      ['70 + 20 = ?', ['72', '90', '9'], 1, '7 tens + 2 tens.'],
     ]),
   ],
   'tb1b-c10-addr': [
-    ex('addr-what', 'When the ones make a ten', [
-      ['27 + 15. Add the ones: 7 + 5 = *12 ones*.', <Col key="a"><B10 t={2} o={7} size={0.8} /><B10 t={1} o={5} size={0.8} colour="#e8423f" /></Col>],
-      ['12 ones is too many for the ones place. *10 ones make 1 ten*.', <B10 key="b" t={0} o={12} />],
-      ['*Rename* 12 ones as 1 ten and 2 ones. Write 2 in the ones, carry the 1 ten to the tens.', <Vert key="c" rows={['27', '15']} op="+" carry="1 " ans=" 2" />],
-      ['Add the tens: 2 + 1 + the carried 1 = *4 tens*.', <Vert key="d" rows={['27', '15']} op="+" carry="1 " ans="42" />],
-      ['So 27 + 15 = 42. Renaming is also called *regrouping*.', <Eq key="e">27 + 15 = 42</Eq>],
+    learn('ar-what', 'When the ones make a ten', [
+      ['kai', '38 + 46. Ones: 8 + 6 = 14!', <Blocks key="a" t={7} o={14} places={2} />, null, { top: true }],
+      ['jessie', '14 ones = 1 ten 4 ones. Write 4, *carry 1*.', <Vert key="b" rows={['38', '46']} op="+" carry="1 " ans=" 4" hi={0} />, null, { top: true, left: true }],
+      ['pip', 'Tens: 3 + 4 + 1 = 8. *84*!', <Vert key="c" rows={['38', '46']} op="+" carry="1 " ans="84" hi={1} />],
+    ], { intro: '10 ones make *1 ten*. Carry the ten to the tens column.', payoff: <span>38 + 46 = 84</span> }),
+    example('ar-wk', 'Add with renaming', '57 + 29 = ?', [
+      ['bolt', 'Ones: 7 + 9 = 16. Write 6, carry 1.', <Vert key="a" rows={['57', '29']} op="+" carry="1 " ans=" 6" hi={0} />, null, { top: true }],
+      ['kai', 'Tens: 5 + 2 + 1 = 8.', <Vert key="b" rows={['57', '29']} op="+" carry="1 " ans="86" hi={1} />, null, { top: true, left: true }],
+    ], { payoff: <span>57 + 29 = 86</span> }),
+    oops('ar-wo', 'Do not forget the carried ten', [
+      ['bolt', '38 + 46 = 74', <Scrawl key="a" note="forgot the 1 ten">74</Scrawl>, 'wrong'],
+      ['pip', 'Add the carried ten: 3 + 4 + 1 = *8*.', <Vert key="b" rows={['38', '46']} op="+" carry="1 " ans="84" hi={1} />, 'right', { left: true }],
+    ], { intro: 'Write the carried ten *above* the tens, and add it.' }),
+    truefalse('ar-tf', 'Is it true?', [
+      ['26 + 18 = 44', true, '6 + 8 = 14. Carry 1: 2 + 1 + 1 = 4.'],
+      ['45 + 35 = 70', false, 'Carry the ten: 4 + 3 + 1 = 8. So 80.'],
+      ['12 ones = 1 ten and 2 ones.', true, '10 ones make 1 ten.'],
     ]),
-    wk('addr-wk', 'Add with renaming', '38 + 46 = ?', [
-      [<Vert key="a" rows={['38', '46']} op="+" carry="1 " ans=" 4" />, 'Ones: 8 + 6 = 14. Write 4, carry 1 ten.'],
-      [<Vert key="b" rows={['38', '46']} op="+" carry="1 " ans="84" />, 'Tens: 3 + 4 + 1 = 8.'],
-      ['Check by estimating: 40 + 50 = 90, so 84 is about right.', 'An estimate catches big mistakes.'],
-    ], '38 + 46 = 84'),
-    wo('addr-wo', 'Do not forget the carried ten', [<Vert key="w" rows={['38', '46']} op="+" ans="74" />, <Cap key="c1">forgot the 1 ten</Cap>], [<Vert key="r" rows={['38', '46']} op="+" carry="1 " ans="84" />, <Cap key="c2">add the carried 1 to the tens</Cap>], 'The 14 ones became 1 ten and 4 ones. That 1 ten must be added in with the other tens.'),
-    rem('addr-rem', 'Adding with renaming', [['10 ones = 1 ten', 'When the ones add to 10 or more, rename.'], ['carry', 'Write the ones digit; carry the ten to the tens column.'], ['add the carry', 'Tens: add both tens digits and the carried 1.']]),
-    chk('addr-chk', [
-      ['19 + 25 = ?', '44', '9 + 5 = 14: write 4, carry 1. 1 + 2 + 1 = 4.'],
-      ['56 + 37 = ?', '93'],
-      ['48 + 8 = ?', '56'],
+    quiz('ar-chk', [
+      ['48 + 25 = ?', ['63', '73', '613'], 1, '8 + 5 = 13. Carry 1.'],
+      ['36 + 36 = ?', ['72', '62', '612'], 0, '6 + 6 = 12. Carry 1.'],
+      ['19 + 41 = ?', ['50', '60', '510'], 1, '9 + 1 = 10. Carry 1.'],
     ]),
   ],
   'tb1b-c10-three': [
-    ex('three-how', 'Adding three numbers', [
-      ['6 + 4 + 7: we can add *in any order*.', <Row key="a"><Dots n={6} cols={6} /><Dots n={4} cols={4} colour="#3d7be0" /><Dots n={7} cols={7} colour="#2f8a42" /></Row>],
-      ['Look for a pair that *makes 10*: 6 + 4 = 10.', <Bond key="b" whole={10} a={6} b={4} />],
-      ['Then 10 + 7 = *17*.', <Eq key="c">10 + 7 = 17</Eq>],
-      ['Or add two first, then the third: 12 + 5 + 3 → 12 + 5 = 17, then 17 + 3 = 20.', <NLine key="d" from={10} to={20} jumps={[{ from: 12, to: 17, text: '+5' }, { from: 17, to: 20, text: '+3' }]} />],
-    ]),
-    wk('three-wk', 'Three numbers', 'Aisha has 8 red beads, 5 blue beads and 2 green beads. How many beads does she have?', [
-      ['8 + 5 + 2', 'Put all three together.'],
-      ['8 + 2 = 10', 'Make 10 first.'],
-      ['10 + 5 = 15', ''],
-    ], 'She has 15 beads.'),
-    rem('three-rem', 'Three numbers', [['any order', 'We can add the numbers in any order.'], ['look for 10', 'Find two numbers that make 10 first.']]),
-    chk('three-chk', [
-      ['3 + 7 + 6 = ?', '16', '3 + 7 = 10, 10 + 6 = 16.'],
-      ['5 + 9 + 5 = ?', '19', '5 + 5 = 10, 10 + 9 = 19.'],
-      ['20 + 4 + 30 = ?', '54'],
+    learn('th-how', 'Adding three numbers', [
+      ['kai', '8 + 5 + 2. Look for a *10*!', <Row key="a" gap={0.5}><Eq>8</Eq><Cap>+</Cap><Eq>5</Eq><Cap>+</Cap><Eq>2</Eq></Row>, null, { top: true }],
+      ['pip', '8 + 2 = 10. Then 10 + 5 = *15*.', <Stack key="b" gap={0.3}><Eq>8 + 2 = 10</Eq><Eq>10 + 5 = 15</Eq></Stack>, null, { left: true }],
+    ], { intro: 'Add *any two* first. Making a 10 is quickest.', payoff: <span>8 + 5 + 2 = 15</span> }),
+    example('th-wk', 'Three numbers', 'Aisha has 7 red beads, 6 blue beads and 3 green beads. How many beads altogether?', [
+      ['kai', '7 + 6 + 3. Which two make 10?', <Dots key="a" parts={[[7, R], [6, '#3d7be0'], [3, G]]} cols={8} />, null, { top: true }],
+      ['bolt', '7 + 3 = 10.', <Eq key="b">7 + 3 = 10</Eq>, null, { left: true }],
+      ['pip', '10 + 6 = *16* beads.', <Eq key="c">10 + 6 = 16</Eq>],
+    ], { payoff: <span>Aisha has <b>16</b> beads.</span> }),
+    quiz('th-chk', [
+      ['4 + 9 + 6 = ?', ['19', '29', '18'], 0, '4 + 6 = 10 first.'],
+      ['5 + 7 + 5 = ?', ['17', '12', '15'], 0, '5 + 5 = 10 first.'],
+      ['2 + 3 + 8 = ?', ['11', '13', '12'], 1, '2 + 8 = 10 first.'],
     ]),
   ],
   'tb1b-c10-sub': [
-    ex('sub-pv', 'Subtracting tens and ones', [
-      ['58 − 23: start with 58.', <B10 key="a" t={5} o={8} />],
-      ['Subtract the *ones*: 8 − 3 = *5 ones*.', <B10 key="b" t={5} o={8} cross={{ o: 3 }} />],
-      ['Subtract the *tens*: 5 − 2 = *3 tens*.', <B10 key="c" t={5} o={8} cross={{ t: 2, o: 3 }} />],
-      ['3 tens and 5 ones: *35*. So 58 − 23 = 35.', <Vert key="d" rows={['58', '23']} op="−" ans="35" />],
-      ['Check by adding: 35 + 23 = 58. ✓', <Eq key="e">35 + 23 = 58 ✓</Eq>],
-    ]),
-    wk('sub-wk', 'Subtract in columns', '76 − 4 = ?', [
-      [<Vert key="a" rows={['76', ' 4']} op="−" ans=" 2" />, 'Ones: 6 − 4 = 2.'],
-      [<Vert key="b" rows={['76', ' 4']} op="−" ans="72" />, 'Tens: 7 − 0 = 7.'],
-    ], '76 − 4 = 72'),
-    rem('sub-rem', 'Subtracting in columns', [['ones first', 'Subtract the ones, then the tens.'], ['top minus bottom', 'Always take the bottom number from the top.'], ['check', 'Add the answer to the number you took away.']]),
-    chk('sub-chk', [
-      ['47 − 15 = ?', '32'],
-      ['90 − 60 = ?', '30'],
-      ['39 − 7 = ?', '32'],
+    learn('sb-pv', 'Subtracting tens and ones', [
+      ['kai', '76 − 4. Line up the ones.', <Blocks key="a" t={7} o={6} places={2} />, null, { top: true }],
+      ['jessie', 'Ones first: 6 − 4 = 2.', <Vert key="b" rows={['76', '4']} op="−" ans=" 2" hi={0} />, null, { top: true, left: true }],
+      ['pip', 'Tens: 7 − 0 = 7. *72*!', <Vert key="c" rows={['76', '4']} op="−" ans="72" hi={1} />],
+    ], { intro: 'Subtract the *ones first*, then the tens.', payoff: <span>76 − 4 = 72</span> }),
+    example('sb-wk', 'Subtract in columns', '58 − 23 = ?', [
+      ['bolt', 'Ones: 8 − 3 = 5.', <Vert key="a" rows={['58', '23']} op="−" ans=" 5" hi={0} />, null, { top: true }],
+      ['kai', 'Tens: 5 − 2 = 3. *35*.', <Vert key="b" rows={['58', '23']} op="−" ans="35" hi={1} />, null, { top: true, left: true }],
+      ['pip', 'Check by adding: 35 + 23 = 58 ✓', <Eq key="c">35 + 23 = 58</Eq>],
+    ], { payoff: <span>58 − 23 = 35</span> }),
+    quiz('sb-chk', [
+      ['68 − 5 = ?', ['63', '18', '13'], 0, 'Ones: 8 − 5.'],
+      ['97 − 42 = ?', ['55', '45', '65'], 0, 'Ones: 7 − 2. Tens: 9 − 4.'],
+      ['80 − 30 = ?', ['50', '5', '77'], 0, '8 tens − 3 tens.'],
     ]),
   ],
   'tb1b-c10-subr': [
-    ex('subr-what', 'When there are not enough ones', [
-      ['42 − 17. Ones: 2 − 7? There are *not enough ones*.', <B10 key="a" t={4} o={2} />],
-      ['*Rename* 1 ten as 10 ones. 42 becomes *3 tens and 12 ones*.', <B10 key="b" t={3} o={12} />],
-      ['Now subtract the ones: 12 − 7 = *5*.', <Vert key="c" rows={['42', '17']} op="−" over={['3', '12']} strike="xx" ans=" 5" />],
-      ['Subtract the tens: 3 − 1 = *2*. So 42 − 17 = 25.', <Vert key="d" rows={['42', '17']} op="−" over={['3', '12']} strike="xx" ans="25" />],
-      ['Check: 25 + 17 = 42. ✓', <Eq key="e">25 + 17 = 42 ✓</Eq>],
+    learn('sr-what', 'Not enough ones', [
+      ['kai', '52 − 17. 2 ones − 7 ones? Not enough!', <Blocks key="a" t={5} o={2} places={2} />, null, { top: true }],
+      ['jessie', 'Change *1 ten* into 10 ones. Now 4 tens, 12 ones.', <Vert key="b" rows={['52', '17']} op="−" over={['4', '12']} strike="xx" ans="" />, null, { top: true, left: true }],
+      ['pip', '12 − 7 = 5. 4 − 1 = 3. *35*!', <Vert key="c" rows={['52', '17']} op="−" over={['4', '12']} strike="xx" ans="35" />],
+    ], { intro: 'Not enough ones? *Rename* 1 ten as 10 ones.', payoff: <span>52 − 17 = 35</span> }),
+    example('sr-wk', 'Subtract with renaming', '60 − 34 = ?', [
+      ['bolt', '0 ones − 4? Rename 1 ten: 5 tens, 10 ones.', <Vert key="a" rows={['60', '34']} op="−" over={['5', '10']} strike="xx" ans="" />, null, { top: true }],
+      ['kai', '10 − 4 = 6. 5 − 3 = 2.', <Vert key="b" rows={['60', '34']} op="−" over={['5', '10']} strike="xx" ans="26" />, null, { top: true, left: true }],
+      ['pip', 'Check: 26 + 34 = 60 ✓', <Eq key="c">26 + 34 = 60</Eq>],
+    ], { payoff: <span>60 − 34 = 26</span> }),
+    oops('sr-wo', 'Do not swap the digits', [
+      ['bolt', '52 − 17: 7 − 2 = 5. So 45!', <Scrawl key="a" note="took 2 from 7">45</Scrawl>, 'wrong'],
+      ['pip', 'Rename first: 12 − 7 = 5. *35*.', <Vert key="b" rows={['52', '17']} op="−" over={['4', '12']} strike="xx" ans="35" />, 'right', { left: true }],
+    ], { intro: 'Always take the *bottom* digit from the *top* digit.' }),
+    truefalse('sr-tf', 'Is it true?', [
+      ['43 − 18 = 25', true, 'Rename: 13 − 8 = 5, 3 − 1 = 2.'],
+      ['70 − 25 = 55', false, 'Rename: 10 − 5 = 5, 6 − 2 = 4. So 45.'],
+      ['1 ten = 10 ones.', true, 'That is why we can rename.'],
     ]),
-    wk('subr-wk', 'Subtract with renaming', '60 − 34 = ?', [
-      [<Vert key="a" rows={['60', '34']} op="−" />, 'Ones: 0 − 4? Not enough ones.'],
-      [<Vert key="b" rows={['60', '34']} op="−" over={['5', '10']} strike="xx" />, 'Rename: 6 tens 0 ones = 5 tens 10 ones.'],
-      [<Vert key="c" rows={['60', '34']} op="−" over={['5', '10']} strike="xx" ans="26" />, 'Ones: 10 − 4 = 6. Tens: 5 − 3 = 2.'],
-    ], '60 − 34 = 26'),
-    wo('subr-wo', 'Do not take the small digit from the big one', [<Vert key="w" rows={['42', '17']} op="−" ans="35" />, <Cap key="c1">7 − 2 = 5 (wrong!)</Cap>], [<Vert key="r" rows={['42', '17']} op="−" over={['3', '12']} strike="xx" ans="25" />, <Cap key="c2">12 − 7 = 5, then 3 − 1 = 2</Cap>], 'We must take the bottom number from the top number. If the top ones digit is smaller, rename a ten first.'),
-    rem('subr-rem', 'Subtracting with renaming', [['not enough ones?', 'Rename 1 ten as 10 ones.'], ['cross out', 'Cross out the tens digit, write one less; write the new ones above.'], ['check', 'Answer + number taken away = the first number.']]),
-    chk('subr-chk', [
-      ['53 − 28 = ?', '25', 'Rename: 4 tens 13 ones. 13 − 8 = 5, 4 − 2 = 2.'],
-      ['70 − 45 = ?', '25'],
-      ['81 − 9 = ?', '72'],
+    quiz('sr-chk', [
+      ['41 − 16 = ?', ['35', '25', '33'], 1, 'Rename: 11 − 6.'],
+      ['80 − 47 = ?', ['33', '43', '47'], 0, 'Rename: 10 − 7.'],
+      ['62 − 38 = ?', ['36', '24', '34'], 1, 'Rename: 12 − 8.'],
     ]),
   ],
   'tb1b-c10-word': [
-    ex('w-read', 'Solving word problems', [
-      ['*Read* the problem. What do we know? What must we find?', <Word key="a">Read</Word>],
-      ['*Decide*: put together or more → add. Take away, left, how many more → subtract.', <Table key="b" head={['add', 'subtract']} rows={[['altogether, in all, more come', 'left, gave away, how many more, fewer']]} />],
-      ['*Draw* a bar model to see it. The whole is the long bar; the parts are pieces of it.', <BarModel key="c" rows={[{ parts: [{ v: 35, label: 'boys' }, { v: 28, label: 'girls', tone: 1 }] }]} total={{ v: '?' }} />],
-      ['*Write* a number sentence, *work it out*, and *write the answer* in a sentence.', <Eq key="d">35 + 28 = 63</Eq>],
-      ['*Check*: does the answer make sense?', <Word key="e" colour="#3d7be0">Check</Word>],
-    ]),
-    wk('w-wk1', 'Find the total', 'There are 35 boys and 28 girls in the hall. How many children are there?', [
-      ['Boys and girls together: add.', '', <BarModel key="a" rows={[{ parts: [{ v: 35, label: 'boys' }, { v: 28, label: 'girls', tone: 1 }] }]} total={{ v: '?' }} />],
-      [<Vert key="b" rows={['35', '28']} op="+" carry="1 " ans="63" />, '5 + 8 = 13: write 3, carry 1. 3 + 2 + 1 = 6.'],
-    ], 'There are 63 children.'),
-    wk('w-wk2', 'How many more?', 'Owen read 52 pages. Hana read 37 pages. How many more pages did Owen read?', [
-      ['Compare: subtract.', 'The difference is the extra part of the longer bar.', <BarModel key="a" rows={[{ name: 'Owen', parts: [{ v: 37, label: '37' }, { v: 15, label: '?', tone: 1 }] }, { name: 'Hana', parts: [{ v: 37, label: '37' }] }]} />],
-      [<Vert key="b" rows={['52', '37']} op="−" over={['4', '12']} strike="xx" ans="15" />, 'Rename a ten: 12 − 7 = 5, 4 − 3 = 1.'],
-    ], 'Owen read 15 more pages.'),
-    rem('w-rem', 'Word problems', [['read', 'What do we know? What do we find?'], ['draw', 'A bar model shows the whole and the parts.'], ['write and check', 'Number sentence, working, answer sentence, check.']]),
-    chk('w-chk', [
-      ['A shop had 64 buns. It sold 30. How many are left?', '34 buns', '64 − 30 = 34.'],
-      ['Zhiwei has 18 stickers. Nurul has 9 more than Zhiwei. How many does Nurul have?', '27 stickers', '"More than" here means add: 18 + 9 = 27.'],
+    learn('wp-read', 'Solving word problems', [
+      ['kai', 'Read the story. What do we know?', <BarBox key="a" rows={[{ name: 'boys', parts: [{ v: 35, label: '35' }] }, { name: 'girls', parts: [{ v: 28, label: '28', tone: 1 }] }]} />, null, { top: true, wide: true }],
+      ['pip', '*Altogether*? Add. *How many more*? Subtract.', <Row key="b" gap={0.6}><Eq>+</Eq><Eq>−</Eq></Row>, null, { left: true }],
+    ], { intro: 'Read, *draw*, decide: add or subtract, then *check*.' }),
+    example('wp-wk1', 'Find the total', 'There are 35 boys and 28 girls in the hall. How many children are there?', [
+      ['kai', '*How many children*: put the two together.', <BarBox key="a" rows={[{ parts: [{ v: 35, label: '35' }, { v: 28, label: '28', tone: 1 }] }]} total={{ v: '?' }} />, null, { top: true, wide: true }],
+      ['pip', '35 + 28 = *63*.', <Vert key="b" rows={['35', '28']} op="+" carry="1 " ans="63" />, null, { left: true }],
+    ], { payoff: <span>There are <b>63</b> children.</span> }),
+    example('wp-wk2', 'How many more?', 'Owen read 52 pages. Hana read 37 pages. How many more pages did Owen read?', [
+      ['kai', 'Compare the bars. Find the gap.', <BarBox key="a" rows={[{ name: 'Owen', parts: [{ v: 37, label: '37' }, { v: 15, label: '?', tone: 3 }] }, { name: 'Hana', parts: [{ v: 37, label: '37', tone: 1 }] }]} />, null, { top: true, wide: true }],
+      ['pip', '52 − 37 = *15*.', <Vert key="b" rows={['52', '37']} op="−" over={['4', '12']} strike="xx" ans="15" />, null, { left: true }],
+    ], { payoff: <span>Owen read <b>15</b> more pages.</span> }),
+    quiz('wp-chk', [
+      ['A shop has 46 red balloons and 29 blue ones. How many balloons altogether?', ['75', '65', '17'], 0, 'Altogether: add.'],
+      ['Mia has 64 stickers. She gives away 25. How many are left?', ['39', '49', '89'], 0, 'Left: subtract.'],
+      ['Ali has 50 marbles. Ben has 32. How many more does Ali have?', ['82', '18', '28'], 1, 'How many more: subtract.'],
     ]),
   ],
 
-  // ---------------------------------------------------------------- Ch 11
+  // ---------------------------------------------------------------- Ch 11: length
   'tb1b-c11-measure': [
-    ex('len-units', 'Measuring length', [
-      ['*Length* tells how long something is.', <Sprite key="a" name="pencil" size={6} />],
-      ['We can measure with *units*: paper clips, cubes, hand spans. Each unit must be the *same size*.', <Row key="b"><Sprite name="pencil" size={5} /><Cap>about 6 cubes long</Cap></Row>],
-      ['Start the units *at the end* of the object, with *no gaps* and *no overlaps*.', <Things key="c" n={6} sprite="block" cols={6} />],
-      ['People use different hand spans, so we use a standard unit: the *centimetre (cm)*.', <Word key="d">centimetre: cm</Word>],
-      ['A ruler measures in cm. Put the end of the object at *0*, then read the number at the other end.', <Ruler key="e" len={12} obj={7} label="pencil" />],
-    ]),
-    wk('len-wk', 'Read a ruler', 'How long is the ribbon?', [
-      ['One end of the ribbon is at 0.', 'Always line up with 0, not with the edge of the ruler.', <Ruler key="a" len={12} obj={9} label="ribbon" colour="#ff8cb6" />],
-      ['The other end is at 9.', ''],
-    ], 'The ribbon is 9 cm long.'),
-    wo('len-wo', 'Start at 0', [<Ruler key="w" len={12} obj={6} start={2} label="key" />, <Cap key="c1">reads 8: wrong</Cap>], [<Ruler key="r" len={12} obj={6} start={2} label="key" />, <Cap key="c2">8 − 2 = 6 cm</Cap>], 'If the object does not start at 0, take the start number away from the end number, or move the object to 0.'),
-    rem('len-rem', 'Measuring length', [['cm', 'Centimetre is a unit of length.'], ['start at 0', 'Line the end of the object up with 0.'], ['read the end', 'The number at the other end is the length.']]),
-    chk('len-chk', [
-      ['How long is the strip?', '5 cm', undefined, <Ruler key="a" len={10} obj={5} />],
-      ['What do we write for centimetre?', 'cm'],
-      ['A strip starts at 3 and ends at 10. How long is it?', '7 cm', '10 − 3 = 7.'],
+    learn('ln-units', 'Measuring length', [
+      ['kai', 'How long is the pencil? Use cubes!', <Row key="a" gap={0.2}><Sprite name="pencil" size={5} /></Row>, null, { top: true }],
+      ['jessie', 'No gaps, no overlaps: about *6 cubes* long.', <Stack key="b" gap={0.2}><Sprite name="pencil" size={5} /><Row gap={0}>{[0, 1, 2, 3, 4, 5].map((i) => <Sprite key={i} name="block" size={1.6} />)}</Row></Stack>, null, { top: true, left: true }],
+      ['pip', 'Everyone uses the same unit: the *centimetre (cm)*.', <CmRuler key="c" len={8} obj={6} label="pencil" />],
+    ], { intro: '*Length* is how long something is. We measure it in *centimetres (cm)*.' }),
+    example('ln-wk', 'Read a ruler', 'How long is the ribbon?', [
+      ['kai', 'Line one end up with *0*.', <CmRuler key="a" len={10} obj={9} label="ribbon" colour="#ff8cb6" />, null, { top: true, wide: true }],
+      ['pip', 'The other end is at 9. It is *9 cm* long.', <Eq key="b">9 cm</Eq>, null, { left: true }],
+    ], { payoff: <span>The ribbon is <b>9 cm</b> long.</span> }),
+    oops('ln-wo', 'Start at 0', [
+      ['bolt', 'The key ends at 8, so it is 8 cm!', <CmRuler key="a" len={10} obj={6} start={2} label="key" />, 'wrong', { wide: true }],
+      ['pip', 'It starts at 2. 8 − 2 = *6 cm*.', <Eq key="b">8 − 2 = 6 cm</Eq>, 'right', { left: true }],
+    ], { intro: 'Not at 0? Take the *start* from the *end*.' }),
+    quiz('ln-chk', [
+      ['How long is the strip?', ['5 cm', '6 cm', '4 cm'], 0, 'One end is at 0.', <CmRuler key="a" len={8} obj={5} />],
+      ['A strip starts at 3 and ends at 10. How long is it?', ['10 cm', '13 cm', '7 cm'], 2, '10 − 3.'],
+      ['What do we write for centimetre?', ['c', 'cm', 'm'], 1, 'Two letters.'],
     ]),
   ],
   'tb1b-c11-compare': [
-    ex('lc-how', 'Comparing lengths', [
-      ['Words: *long, longer, longest*; *short, shorter, shortest*; for height: *tall, taller, tallest*.', <Row key="a"><Word>longer</Word><Word colour="#3d7be0">shorter</Word><Word colour="#e8423f">tallest</Word></Row>],
-      ['Line the objects up at *the same starting line* to compare.', <Col key="b" gap={0.3}><Ruler len={12} obj={10} label="rope A" /><Ruler len={12} obj={7} label="rope B" colour="#9fd0ff" /></Col>],
-      ['Or measure each one: 10 cm is longer than 7 cm, by 10 − 7 = *3 cm*.', <Eq key="c">10 − 7 = 3 cm</Eq>],
-      ['To order three things, find the longest, then the next, then the shortest.', <Table key="d" head={['ribbon', 'length']} rows={[['red', '12 cm'], ['blue', '8 cm'], ['green', '15 cm']]} />],
+    learn('lc-how', 'Comparing lengths', [
+      ['kai', 'Which rope is *longer*? Start at the same line.', <Stack key="a" gap={0.3}><CmRuler len={10} obj={9} label="A" /><CmRuler len={10} obj={6} label="B" colour="#9fd0ff" /></Stack>, null, { top: true, wide: true }],
+      ['pip', 'A is longer, by 9 − 6 = *3 cm*.', <Eq key="b">9 − 6 = 3 cm</Eq>, null, { left: true }],
+    ], { intro: 'Line things up at *one end*, or measure each one.', payoff: <span>long · longer · longest &nbsp; short · shorter · shortest</span> }),
+    truefalse('lc-tf', 'Is it true?', [
+      ['14 cm is longer than 9 cm.', true, '14 is greater than 9.'],
+      ['12 cm is shorter than 8 cm.', false, '12 cm is longer than 8 cm.'],
+      ['The tallest is the one that is the most tall.', true, 'tall, taller, tallest.'],
     ]),
-    rem('lc-rem', 'Comparing length', [['same start', 'Line things up at one end to compare.'], ['how much longer', 'Subtract the lengths.']]),
-    chk('lc-chk', [
-      ['Which is longer, 14 cm or 9 cm? By how much?', '14 cm, by 5 cm'],
-      ['Order from the shortest: 11 cm, 6 cm, 13 cm', '6 cm, 11 cm, 13 cm'],
+    quiz('lc-chk', [
+      ['Which is the *shortest*?', ['11 cm', '6 cm', '13 cm'], 1, 'Find the smallest number.'],
+      ['How much longer is 14 cm than 9 cm?', ['5 cm', '23 cm', '6 cm'], 0, '14 − 9.'],
     ]),
   ],
   'tb1b-c11-curves': [
-    ex('curve-what', 'Straight lines and curves', [
-      ['A *straight line* does not bend. We draw it with a ruler.', <svg key="a" viewBox="0 0 200 40" style={{ width: '14em' }}><line x1={10} y1={20} x2={190} y2={20} stroke="#1d2238" strokeWidth={5} strokeLinecap="round" /></svg>],
-      ['A *curve* bends.', <svg key="b" viewBox="0 0 200 80" style={{ width: '14em' }}><path d="M10,60 Q100,-20 190,60" fill="none" stroke="#e8423f" strokeWidth={5} strokeLinecap="round" /></svg>],
-      ['Some shapes have both: a half circle has 1 straight line and 1 curve.', <svg key="c" viewBox="0 0 200 110" style={{ width: '12em' }}><path d="M10,100 A90,90 0 0 1 190,100 Z" fill="#9fd0ff" stroke="#1d2238" strokeWidth={4} /></svg>],
+    learn('cv-what', 'Straight lines and curves', [
+      ['kai', 'A *straight line* does not bend.', <Line key="a" kind="straight" />, null, { top: true }],
+      ['jessie', 'A *curve* bends.', <Line key="b" kind="curve" />, null, { top: true, left: true }],
+      ['pip', 'A half circle has *both*!', <Line key="c" kind="both" />],
+    ], { intro: 'Lines can be *straight* or *curved*.' }),
+    quiz('cv-chk', [
+      ['Is this straight or curved?', ['straight', 'curved'], 1, 'Does it bend?', <Line key="a" kind="curve" />],
+      ['Which tool helps us draw a straight line?', ['a ruler', 'a cup', 'a coin'], 0, 'It has a straight edge.'],
+      ['How many straight lines does a half circle have?', ['0', '1', '2'], 1, 'Look at the flat side.', <Line key="c" kind="both" />],
     ]),
-    rem('curve-rem', 'Lines and curves', [['straight line', 'does not bend'], ['curve', 'bends']]),
-    chk('curve-chk', [['How many curves does a circle have?', '1 curve, and no straight lines'], ['Which tool helps us draw a straight line?', 'a ruler']]),
   ],
 
-  // ---------------------------------------------------------------- Ch 12
+  // ---------------------------------------------------------------- Ch 12: multiplication
   'tb1b-c12-ready': [
-    ex('ready-skip', 'Counting in twos, fives and tens', [
-      ['Count pairs of socks in *twos*: 2, 4, 6, 8, 10.', <Groups key="a" g={5} each={2} sprite="sock" />],
-      ['Count fingers in *fives*: 5, 10, 15, 20.', <NLine key="b" from={0} to={20} jumps={[{ from: 0, to: 5 }, { from: 5, to: 10 }, { from: 10, to: 15 }, { from: 15, to: 20 }]} />],
-      ['Count in *tens*: 10, 20, 30, 40, 50.', <B10 key="c" t={5} />],
-      ['Skip counting is faster than counting one by one when things are in *equal groups*.', <Groups key="d" g={4} each={5} />],
+    learn('rd-skip', 'Counting in twos, fives and tens', [
+      ['kai', 'Count socks in *twos*: 2, 4, 6, 8, 10.', <Groups key="a" g={5} each={2} sprite="sock" size={0.8} />, null, { top: true, wide: true }],
+      ['jessie', 'Count in *fives*: 5, 10, 15, 20.', <NumLine key="b" from={0} to={20} every={5} jumps={[0, 1, 2, 3].map((k) => ({ from: 5 * k, to: 5 * k + 5, text: '+5' }))} />, null, { top: true, left: true }],
+      ['pip', 'Count in *tens*: 10, 20, 30, 40.', <Blocks key="c" t={4} places={2} />],
+    ], { intro: '*Skip counting* is faster than counting one by one.' }),
+    quiz('rd-chk', [
+      ['Count in twos: 2, 4, 6, ?', ['7', '8', '10'], 1, 'Add 2.'],
+      ['Count in fives: 15, 20, 25, ?', ['26', '30', '35'], 1, 'Add 5.'],
+      ['Count in tens: 40, 50, 60, ?', ['61', '70', '80'], 1, 'Add 10.'],
     ]),
-    rem('ready-rem', 'Skip counting', [['twos', '2, 4, 6, 8, 10 …'], ['fives', '5, 10, 15, 20 …'], ['tens', '10, 20, 30, 40 …']]),
-    chk('ready-chk', [['Count in twos: 2, 4, 6, ?, ?', '8, 10'], ['Count in fives: 15, 20, 25, ?', '30'], ['Count in tens: 40, 50, 60, ?', '70']]),
   ],
   'tb1b-c12-groups': [
-    ex('eg-what', 'Equal groups', [
-      ['These are *equal groups*: every group has the *same number*.', <Groups key="a" g={3} each={4} />],
-      ['These are *not* equal groups.', <Row key="b"><Dots n={4} cols={4} /><Dots n={2} cols={4} /><Dots n={5} cols={5} /></Row>],
-      ['3 groups of 4: we can add 4 + 4 + 4 = *12*.', <Groups key="c" g={3} each={4} label />],
-      ['Adding the same number again and again is the start of *multiplying*.', <Eq key="d">4 + 4 + 4 = 12</Eq>],
+    learn('eg-what', 'Equal groups', [
+      ['kai', 'Every plate has the *same number*.', <Groups key="a" g={3} each={4} sprite="cupcake" size={0.8} />, null, { top: true, wide: true }],
+      ['jessie', 'These are *not* equal groups.', <Row key="b" gap={0.6}><Dots n={4} cols={2} /><Dots n={1} cols={2} /><Dots n={3} cols={2} /></Row>, null, { top: true, left: true }],
+      ['pip', '3 groups of 4: 4 + 4 + 4 = *12*.', <Groups key="c" g={3} each={4} label size={0.8} />],
+    ], { intro: '*Equal groups* have the same number in each group.', payoff: <span>3 groups of 4 = 12</span> }),
+    example('eg-wk', 'How many altogether?', 'There are 5 plates with 3 cupcakes on each. How many cupcakes are there?', [
+      ['kai', '5 equal groups of 3.', <Groups key="a" g={5} each={3} sprite="cupcake" size={0.7} />, null, { top: true, wide: true }],
+      ['pip', 'Count in threes: 3, 6, 9, 12, *15*.', <NumLine key="b" from={0} to={15} every={3} jumps={[0, 1, 2, 3, 4].map((k) => ({ from: 3 * k, to: 3 * k + 3, text: '+3' }))} />, null, { left: true }],
+    ], { payoff: <span>5 groups of 3 = <b>15</b> cupcakes</span> }),
+    quiz('eg-chk', [
+      ['How many altogether?', ['8', '6', '9'], 0, '4 groups of 2.', <Groups key="a" g={4} each={2} size={0.7} />],
+      ['Are these equal groups?', ['yes', 'no'], 1, 'Count each group.', <Row key="b" gap={0.6}><Dots n={3} cols={3} /><Dots n={3} cols={3} /><Dots n={2} cols={3} /></Row>],
+      ['2 groups of 5 = ?', ['7', '10', '25'], 1, 'Count in fives.'],
     ]),
-    wk('eg-wk', 'How many altogether?', 'There are 5 plates with 3 cupcakes on each plate. How many cupcakes are there?', [
-      ['5 equal groups of 3.', '', <Groups key="a" g={5} each={3} sprite="cupcake" />],
-      ['3 + 3 + 3 + 3 + 3', 'Add 3 five times.'],
-      ['= 15', 'Or count in threes: 3, 6, 9, 12, 15.'],
-    ], 'There are 15 cupcakes.'),
-    rem('eg-rem', 'Equal groups', [['equal groups', 'Every group has the same number.'], ['add again', '3 groups of 4: 4 + 4 + 4.']]),
-    chk('eg-chk', [['4 groups of 2. How many?', '8', '2 + 2 + 2 + 2 = 8.', <Groups key="a" g={4} each={2} />], ['Are 3, 3 and 4 equal groups?', 'No. The groups must all have the same number.']]),
   ],
   'tb1b-c12-stories': [
-    ex('mul-what', 'Multiplying', [
-      ['3 groups of 5 can be written as *3 × 5*. We say "3 times 5".', <Groups key="a" g={3} each={5} />],
-      ['*×* means *groups of*. 3 × 5 = 5 + 5 + 5 = 15.', <Eq key="b">3 × 5 = 15</Eq>],
-      ['The first number is *how many groups*. The second is *how many in each group*.', <Table key="c" head={['groups', 'in each', 'altogether']} rows={[[3, 5, 15]]} />],
-      ['An *array* shows the same thing in rows: 3 rows of 5.', <Arr key="d" r={3} c={5} />],
-      ['Turn the array: 5 rows of 3. *5 × 3 = 15* too.', <Arr key="e" r={5} c={3} />],
+    learn('ml-what', 'Multiplying', [
+      ['kai', '3 cars, 4 wheels each.', <Groups key="a" g={3} each={4} size={0.8} />, null, { top: true }],
+      ['jessie', '3 groups of 4. We write *3 × 4*.', <Eq key="b">3 × 4</Eq>, null, { left: true }],
+      ['pip', 'Add 4 three times: *3 × 4 = 12*.', <Eq key="c">3 × 4 = 12</Eq>],
+    ], { intro: '*×* means *groups of*. We say *times*.', payoff: <span>3 times 4 equals 12</span> }),
+    example('ml-wk', 'A multiplication story', 'Each car has 4 wheels. How many wheels do 3 cars have?', [
+      ['kai', 'Equal groups of 4. Multiply!', <Row key="a" gap={0.4}><Sprite name="car" size={3} /><Sprite name="car" size={3} /><Sprite name="car" size={3} /></Row>, null, { top: true }],
+      ['pip', '3 × 4 = *12* wheels.', <Groups key="b" g={3} each={4} label size={0.7} />, null, { left: true }],
+    ], { payoff: <span>3 cars have <b>12</b> wheels.</span> }),
+    oops('ml-wo', '× is not +', [
+      ['bolt', '3 × 4 = 7', <Scrawl key="a" note="added 3 and 4">3 × 4 = 7</Scrawl>, 'wrong'],
+      ['pip', '3 groups of 4 = *12*.', <Groups key="b" g={3} each={4} size={0.7} />, 'right', { left: true }],
+    ], { intro: '3 × 4 means *4 added 3 times*.' }),
+    match('ml-match', 'Groups and number sentences', [
+      [<Groups key="a" g={2} each={5} size={0.4} />, '2 × 5 = 10'],
+      [<Groups key="b" g={5} each={2} size={0.4} />, '5 × 2 = 10'],
+      [<Groups key="c" g={3} each={3} size={0.4} />, '3 × 3 = 9'],
+      [<Groups key="d" g={4} each={1} size={0.4} />, '4 × 1 = 4'],
+    ], [2, 0, 3, 1], 'How many groups? How many in each?', 'First count the groups, then how many in each.'),
+    quiz('ml-chk', [
+      ['2 groups of 6 = ?', ['8', '12', '26'], 1, '6 + 6.'],
+      ['Which means 5 + 5 + 5?', ['5 × 3', '3 × 5', '5 + 3'], 1, '3 groups of 5.'],
+      ['4 × 2 = ?', ['6', '8', '42'], 1, '4 groups of 2.'],
     ]),
-    wk('mul-wk', 'A multiplication story', 'Each car has 4 wheels. How many wheels do 3 cars have?', [
-      ['3 groups of 4', '', <Groups key="a" g={3} each={4} />],
-      ['3 × 4 = 4 + 4 + 4', ''],
-      ['= 12', 'Count in fours: 4, 8, 12.'],
-    ], '3 cars have 12 wheels.'),
-    wo('mul-wo', '× is not +', ['3 × 4 = 7', <Eq key="w">3 + 4 = 7</Eq>], ['3 × 4 = 12', <Groups key="r" g={3} each={4} />], '3 × 4 means 3 groups of 4, not 3 and 4 put together.'),
-    rem('mul-rem', 'Multiplication', [['×', 'means groups of: 3 × 5 is 3 groups of 5.'], ['order', 'Number of groups × number in each group.'], ['array', 'Rows of equal size; 3 × 5 = 5 × 3.']]),
-    chk('mul-chk', [['Write 4 groups of 2 as a multiplication.', '4 × 2 = 8'], ['2 × 5 = ?', '10', '5 + 5 = 10.'], ['How many dots?', '4 × 3 = 12', '4 rows of 3.', <Arr key="c" r={4} c={3} />]]),
   ],
   'tb1b-c12-word': [
-    wk('mw-wk', 'Multiplication word problem', 'Yuna buys 5 packets of stickers. There are 10 stickers in each packet. How many stickers does she buy?', [
-      ['5 groups of 10', 'Each packet is a group.', <Groups key="a" g={5} each={10} />],
-      ['5 × 10 = 50', 'Count in tens: 10, 20, 30, 40, 50.'],
-    ], 'She buys 50 stickers.'),
-    rem('mw-rem', 'Multiplication problems', [['find the groups', 'What is one group? How many groups?'], ['write', 'groups × in each = altogether']]),
-    chk('mw-chk', [['There are 6 boxes. Each has 2 pens. How many pens?', '12', '6 × 2 = 12.'], ['A spider has 8 legs. How many legs do 2 spiders have?', '16', '2 × 8 = 8 + 8 = 16.']]),
+    example('mw-wk', 'Multiplication word problem', 'Yuna buys 5 packets of stickers. Each packet has 10 stickers. How many stickers does she buy?', [
+      ['kai', '5 equal groups of 10.', <Blocks key="a" t={5} places={2} />, null, { top: true }],
+      ['bolt', 'Count in tens: 10, 20, 30, 40, 50.', <NumLine key="b" from={0} to={50} step={10} jumps={[0, 1, 2, 3, 4].map((k) => ({ from: 10 * k, to: 10 * k + 10, text: '+10' }))} />, null, { left: true }],
+      ['pip', '5 × 10 = *50* stickers.', <Eq key="c">5 × 10 = 50</Eq>],
+    ], { payoff: <span>Yuna buys <b>50</b> stickers.</span> }),
+    quiz('mw-chk', [
+      ['A spider has 8 legs. How many legs do 2 spiders have?', ['10', '16', '6'], 1, '2 groups of 8.'],
+      ['There are 4 boxes of 5 crayons. How many crayons?', ['9', '20', '45'], 1, 'Count in fives 4 times.'],
+    ]),
   ],
 
-  // ---------------------------------------------------------------- Ch 13
+  // ---------------------------------------------------------------- Ch 13: division
   'tb1b-c13-share': [
-    ex('share-what', 'Sharing equally', [
-      ['12 strawberries are shared *equally* between 3 children. How many does each get?', <Dots key="a" n={12} cols={6} />],
-      ['Give one to each child in turn, until none are left.', <Groups key="b" g={3} each={2} />],
-      ['Keep going: each child gets *4*.', <Groups key="c" g={3} each={4} label />],
-      ['Sharing equally is *dividing*. We write *12 ÷ 3 = 4*. We say "12 divided by 3 equals 4".', <Eq key="d">12 ÷ 3 = 4</Eq>],
-      ['Check: 3 groups of 4 is 12. ✓', <Eq key="e">3 × 4 = 12 ✓</Eq>],
+    learn('sh-what', 'Sharing equally', [
+      ['kai', 'Share 12 sweets *equally* with 3 friends.', <Dots key="a" n={12} cols={6} />, null, { top: true }],
+      ['jessie', 'Give one each, round and round.', <Groups key="b" g={3} each={4} size={0.8} />, null, { top: true, left: true }],
+      ['pip', 'Each friend gets *4*. *12 ÷ 3 = 4*.', <Eq key="c">12 ÷ 3 = 4</Eq>],
+    ], { intro: '*Sharing equally*: everyone gets the *same number*.', payoff: <span>12 shared by 3 = 4 each</span> }),
+    quiz('sh-chk', [
+      ['10 cookies shared equally by 2. How many each?', ['5', '8', '12'], 0, 'Give one each until none are left.'],
+      ['Is this shared equally?', ['yes', 'no'], 1, 'Count each group.', <Row key="b" gap={0.6}><Dots n={3} cols={3} /><Dots n={4} cols={4} /></Row>],
     ]),
-    rem('share-rem', 'Sharing equally', [['÷', 'means divide: share equally or make equal groups.'], ['check with ×', '12 ÷ 3 = 4 because 3 × 4 = 12.']]),
-    chk('share-chk', [['10 sweets are shared equally by 2 children. How many each?', '5', '10 ÷ 2 = 5.'], ['15 ÷ 5 = ?', '3', undefined, <Groups key="b" g={5} each={3} />]]),
   ],
   'tb1b-c13-group': [
-    ex('grp-what', 'Putting into equal groups', [
-      ['12 eggs are put into groups of 4. *How many groups*?', <Things key="a" n={12} sprite="egg" cols={6} />],
-      ['Make groups of 4 until none are left.', <Groups key="b" g={3} each={4} sprite="egg" />],
-      ['There are *3 groups*. 12 ÷ 4 = 3.', <Eq key="c">12 ÷ 4 = 3</Eq>],
-      ['So ÷ answers two questions: *how many in each group* (sharing) and *how many groups* (grouping).', <Table key="d" head={['sharing', 'grouping']} rows={[['12 into 3 groups: 4 in each', '12 in 4s: 3 groups']]} />],
+    learn('gp-what', 'Putting into equal groups', [
+      ['kai', '12 eggs. Put *3* in each box.', <Dots key="a" n={12} cols={6} />, null, { top: true }],
+      ['jessie', 'Make groups of 3 until none are left.', <Groups key="b" g={4} each={3} sprite="egg" size={0.7} />, null, { top: true, left: true }],
+      ['pip', 'We need *4* boxes. 12 ÷ 3 = 4.', <Eq key="c">12 ÷ 3 = 4</Eq>],
+    ], { intro: 'Know how many *in each group*? Find how many *groups*.' }),
+    cheat('gp-rem', 'Two kinds of dividing', [
+      [<Groups key="a" g={3} each={4} size={0.6} />, '*Sharing*: how many in each group?'],
+      [<Groups key="b" g={4} each={3} size={0.6} />, '*Grouping*: how many groups?'],
+      [<Eq key="c" size={0.9}>12 ÷ 3 = 4</Eq>, '÷ means *divide*'],
+    ], 'Both kinds use ÷!'),
+    quiz('gp-chk', [
+      ['15 apples, 5 in each bag. How many bags?', ['3', '5', '10'], 0, 'Count in fives to 15.'],
+      ['8 socks in pairs. How many pairs?', ['2', '4', '6'], 1, 'A pair is 2.'],
     ]),
-    rem('grp-rem', 'Two kinds of division', [['sharing', 'Know the number of groups; find how many in each.'], ['grouping', 'Know how many in each group; find the number of groups.']]),
-    chk('grp-chk', [['20 children stand in rows of 5. How many rows?', '4 rows', '20 ÷ 5 = 4.'], ['18 socks are paired. How many pairs?', '9', '18 ÷ 2 = 9.']]),
   ],
   'tb1b-c13-stories': [
-    wk('ds-wk', 'A division story', 'Theo has 16 marbles. He puts them equally into 4 bags. How many marbles are in each bag?', [
-      ['16 shared equally into 4 groups.', '', <Groups key="a" g={4} each={4} />],
-      ['16 ÷ 4 = 4', 'Think: 4 groups of what make 16? 4 × 4 = 16.'],
-    ], 'There are 4 marbles in each bag.'),
-    wo('ds-wo', 'Equal means equal', ['16 into 4 bags: 5, 5, 3, 3', <Row key="w"><Dots n={5} cols={5} /><Dots n={5} cols={5} /><Dots n={3} cols={5} /><Dots n={3} cols={5} /></Row>], ['16 into 4 bags: 4, 4, 4, 4', <Groups key="r" g={4} each={4} />], 'Dividing means every group gets the same number.'),
-    rem('ds-rem', 'Division stories', [['equal', 'Every group gets the same.'], ['think ×', 'What times 4 makes 16?']]),
-    chk('ds-chk', [['8 ÷ 2 = ?', '4'], ['30 ÷ 10 = ?', '3']]),
+    example('ds-wk', 'A division story', 'Theo has 16 marbles. He puts them equally into 4 bags. How many marbles are in each bag?', [
+      ['kai', 'Share 16 equally into 4 bags.', <Dots key="a" n={16} cols={8} />, null, { top: true }],
+      ['bolt', 'One into each bag, again and again.', <Groups key="b" g={4} each={4} sprite="marble" size={0.6} />, null, { left: true }],
+      ['pip', '16 ÷ 4 = *4* marbles each.', <Eq key="c">16 ÷ 4 = 4</Eq>],
+    ], { payoff: <span>There are <b>4</b> marbles in each bag.</span> }),
+    oops('ds-wo', 'Equal means equal', [
+      ['bolt', '10 shared by 2: 6 and 4!', <Row key="a" gap={0.6}><Dots n={6} cols={3} /><Dots n={4} cols={2} /></Row>, 'wrong'],
+      ['pip', 'Equal shares: *5 and 5*.', <Groups key="b" g={2} each={5} size={0.7} />, 'right', { left: true }],
+    ], { intro: 'In equal sharing, every group has the *same number*.' }),
+    quiz('ds-chk', [
+      ['20 stickers shared equally by 4 children. How many each?', ['4', '5', '16'], 1, '4 groups. How many in each?'],
+      ['6 ÷ 2 = ?', ['3', '4', '8'], 0, 'Share 6 into 2 groups.'],
+    ]),
   ],
   'tb1b-c13-word': [
-    wk('dw-wk', 'Division word problem', '35 cookies are packed in bags of 5. How many bags are there?', [
-      ['Groups of 5: how many groups?', 'This is grouping.'],
-      ['35 ÷ 5 = 7', 'Count in fives to 35: 5, 10, 15, 20, 25, 30, 35: 7 fives.'],
-    ], 'There are 7 bags.'),
-    rem('dw-rem', 'Division problems', [['share or group?', 'Decide which, then divide.'], ['answer sentence', 'Write the unit: bags, apples, boxes.']]),
-    chk('dw-chk', [['14 apples are shared equally by 2 boys. How many does each get?', '7', '14 ÷ 2 = 7.'], ['40 pencils are put into boxes of 10. How many boxes?', '4']]),
+    example('dw-wk', 'Division word problem', '35 cookies are packed in bags of 5. How many bags are there?', [
+      ['kai', 'Groups of 5. How many groups?', <Groups key="a" g={7} each={5} sprite="biscuit" size={0.5} />, null, { top: true, wide: true }],
+      ['pip', 'Count in fives to 35: *7* bags.', <NumLine key="b" from={0} to={35} every={5} jumps={[0, 1, 2, 3, 4, 5, 6].map((k) => ({ from: 5 * k, to: 5 * k + 5 }))} />, null, { left: true }],
+    ], { payoff: <span>35 ÷ 5 = <b>7</b> bags</span> }),
+    quiz('dw-chk', [
+      ['18 chairs in rows of 2. How many rows?', ['9', '16', '20'], 0, 'Count in twos to 18.'],
+      ['40 pencils in boxes of 10. How many boxes?', ['4', '30', '50'], 0, 'Count in tens to 40.'],
+    ]),
   ],
 
-  // ---------------------------------------------------------------- Ch 14
+  // ---------------------------------------------------------------- Ch 14: time
   'tb1b-c14-hour': [
-    ex('clk-hands', 'Reading a clock: o’clock and half past', [
-      ['A clock has a *short hand* for the *hour* and a *long hand* for the *minutes*.', <ClockFace key="a" h={3} m={0} size={14} />],
-      ['When the long hand points to *12*, it is *o’clock*. The short hand shows the hour: *3 o’clock*.', <ClockFace key="b" h={3} m={0} size={14} />],
-      ['When the long hand points to *6*, it is *half past*. The hour hand is halfway between two numbers.', <ClockFace key="c" h={3} m={30} size={14} />],
-      ['This is *half past 3*, also written *3.30*. The hour hand has passed 3 but not reached 4.', <ClockFace key="d" h={3} m={30} size={14} />],
+    learn('ck-hands', 'O’clock and half past', [
+      ['kai', '*Short hand*: hour. *Long hand*: minutes.', <Clock key="a" h={3} m={0} />, null, { top: true }],
+      ['jessie', 'Long hand on *12*: it is *3 o’clock*.', <Clock key="b" h={3} m={0} />, null, { left: true }],
+      ['pip', 'Long hand on *6*: *half past 3*.', <Clock key="c" h={3} m={30} />],
+    ], { intro: 'The *long hand* tells o’clock or half past. The *short hand* tells the hour.', payoff: <span>3 o’clock · half past 3 (3.30)</span> }),
+    oops('ck-wo', 'Half past: the hour it passed', [
+      ['bolt', 'The short hand is near 4. Half past 4!', <Clock key="a" h={3} m={30} />, 'wrong'],
+      ['pip', 'It has *passed 3*, not reached 4: *half past 3*.', <Clock key="b" h={3} m={30} />, 'right', { left: true }],
+    ], { intro: 'At half past, the hour hand is *between* two numbers.' }),
+    quiz('ck-chk', [
+      ['What time is it?', ['8 o’clock', '12 o’clock', 'half past 8'], 0, 'Where does the long hand point?', <Clock key="a" h={8} m={0} />],
+      ['What time is it?', ['half past 6', 'half past 5', '6 o’clock'], 1, 'Which number has the short hand passed?', <Clock key="b" h={5} m={30} />],
     ]),
-    wo('clk-wo', 'Half past: use the number it has passed', ['half past 4', <ClockFace key="w" h={3} m={30} size={10} />], ['half past 3', <ClockFace key="r" h={3} m={30} size={10} />], 'At half past, the hour hand is between two numbers. The hour is the number it has just passed (3), not the one it is moving to (4).'),
-    rem('clk-rem', 'O’clock and half past', [['short hand', 'shows the hour'], ['long hand at 12', 'o’clock'], ['long hand at 6', 'half past, e.g. 3.30']]),
-    chk('clk-chk', [['What time is it?', '8 o’clock', undefined, <ClockFace key="a" h={8} m={0} size={12} />], ['What time is it?', 'half past 11 (11.30)', undefined, <ClockFace key="b" h={11} m={30} size={12} />]]),
   ],
   'tb1b-c14-five': [
-    ex('five-how', 'Time to 5 minutes', [
-      ['The long hand moves around the clock in *60 minutes*. From one number to the next is *5 minutes*.', <ClockFace key="a" h={2} m={5} size={14} fives />],
-      ['Count the minutes in *fives*: at 1 it is 5 minutes, at 2 it is 10, at 3 it is 15 …', <ClockFace key="b" h={2} m={15} size={14} fives />],
-      ['This clock shows *2.20*: the hour hand is past 2, the minute hand at 4 (4 fives = 20).', <ClockFace key="c" h={2} m={20} size={14} fives />],
-      ['We write the hour, a dot, then the minutes: *2.20*. We say "two twenty".', <Eq key="d">2.20</Eq>],
-      ['For 5 minutes past, write *2.05*, with a 0 before the 5. Minutes always have two digits.', <Col key="e"><ClockFace h={2} m={5} size={10} fives /><Eq>2.05</Eq></Col>],
+    learn('fv-how', 'Time to 5 minutes', [
+      ['kai', 'From one number to the next is *5 minutes*.', <Clock key="a" h={2} m={5} fives />, null, { top: true }],
+      ['jessie', 'Count the long hand in fives: 5, 10, 15, 20.', <Clock key="b" h={2} m={20} fives />, null, { top: true, left: true }],
+      ['pip', 'Past 2, and 20 minutes: *2.20*.', <Eq key="c" size={1.2}>2.20</Eq>],
+    ], { intro: 'Write the hour, a dot, then the *minutes*: 2.20.', payoff: <span>5 minutes past 2 is written 2.05</span> }),
+    example('fv-wk', 'Read the time', 'What time does the clock show?', [
+      ['kai', 'The short hand has passed *7*.', <Clock key="a" h={7} m={40} fives />, null, { top: true }],
+      ['pip', 'Long hand at 8: 8 fives = *40*. It is 7.40.', <Eq key="b" size={1.2}>7.40</Eq>, null, { left: true }],
+    ], { payoff: <span>7.40: forty minutes past seven</span> }),
+    oops('fv-wo', 'Each number is 5 minutes', [
+      ['bolt', 'Long hand at 4. It is 2.04!', <Scrawl key="a" note="each number is 5 minutes">2.04</Scrawl>, 'wrong'],
+      ['pip', '4 fives = 20. It is *2.20*.', <Clock key="b" h={2} m={20} fives />, 'right', { left: true }],
+    ], { intro: 'For the long hand, each number means *5 minutes*.' }),
+    quiz('fv-chk', [
+      ['What time is it?', ['10.03', '10.15', '3.10'], 1, 'Count the long hand in fives.', <Clock key="a" h={10} m={15} fives />],
+      ['At 6.45, where is the long hand?', ['at 6', 'at 9', 'at 4'], 1, '45 is 9 fives.'],
+      ['How many minutes in 1 hour?', ['10', '60', '100'], 1, 'Once round the clock.'],
     ]),
-    wk('five-wk', 'Read the time', 'What time does the clock show?', [
-      ['The hour hand is past 7.', 'The hour is 7.', <ClockFace key="a" h={7} m={40} size={13} fives />],
-      ['The minute hand points to 8: 8 fives = 40 minutes.', 'Count 5, 10, 15 … 40.'],
-    ], '7.40 (forty minutes past seven)'),
-    wo('five-wo', 'The minute hand points to minutes, not hours', ['minute hand at 4: 2.04', <ClockFace key="w" h={2} m={20} size={10} fives />], ['minute hand at 4: 4 × 5 = 20, so 2.20', <ClockFace key="r" h={2} m={20} size={10} fives />], 'Each number on the clock means 5 minutes for the long hand.'),
-    rem('five-rem', 'Time to 5 minutes', [['each number = 5 min', 'Count the long hand in fives.'], ['write it', 'hour . minutes, e.g. 2.05, 2.20'], ['60 minutes', '1 hour = 60 minutes']]),
-    chk('five-chk', [['What time is it?', '10.15', undefined, <ClockFace key="a" h={10} m={15} size={12} fives />], ['Where is the minute hand at 6.45?', 'at 9', '9 × 5 = 45.'], ['How many minutes in 1 hour?', '60']]),
   ],
   'tb1b-c14-ampm': [
-    ex('ampm-what', 'a.m. and p.m.', [
-      ['The hour hand goes round *twice* in a day, so each time happens twice: 7 in the morning and 7 in the evening.', <Row key="a"><Col><Sprite name="sun" size={4} /><Cap>7 in the morning</Cap></Col><Col><Sprite name="star" size={4} /><Cap>7 in the evening</Cap></Col></Row>],
-      ['*a.m.* is from 12 midnight to 12 noon: the morning.', <Word key="b">a.m. = after midnight, before noon</Word>],
-      ['*p.m.* is from 12 noon to 12 midnight: the afternoon and night.', <Word key="c" colour="#7b3fe4">p.m. = after noon</Word>],
-      ['School starts at 7.30 a.m. Dinner is at 7.30 p.m.', <Table key="d" head={['activity', 'time']} rows={[['wake up', '6.30 a.m.'], ['recess', '10 a.m.'], ['play in the park', '5 p.m.'], ['sleep', '9 p.m.']]} />],
+    learn('ap-what', 'a.m. and p.m.', [
+      ['kai', '7 o’clock comes *twice* a day!', <Row key="a" gap={1}><Sprite name="sun" size={4} /><Sprite name="star" size={4} /></Row>, null, { top: true }],
+      ['jessie', '*a.m.*: midnight to noon. The morning.', <Stack key="b" gap={0.3}><Sprite name="sun" size={3.6} /><Eq>7.00 a.m.</Eq></Stack>, null, { left: true }],
+      ['pip', '*p.m.*: noon to midnight. Afternoon and night.', <Stack key="c" gap={0.3}><Sprite name="star" size={3.6} /><Eq>7.00 p.m.</Eq></Stack>],
+    ], { intro: '*a.m.* is before noon. *p.m.* is after noon.' }),
+    truefalse('ap-tf', 'Is it true?', [
+      ['Breakfast at 7.00 is 7.00 a.m.', true, 'Breakfast is in the morning.'],
+      ['Lunch at 12.30 is 12.30 a.m.', false, 'It is after noon: 12.30 p.m.'],
+      ['Bedtime at 9.00 at night is 9.00 p.m.', true, 'Night is after noon.'],
     ]),
-    rem('ampm-rem', 'a.m. and p.m.', [['a.m.', 'midnight to noon: morning'], ['p.m.', 'noon to midnight: afternoon, evening, night']]),
-    chk('ampm-chk', [['Lunch at 12.30: a.m. or p.m.?', 'p.m.', 'It is after 12 noon.'], ['Breakfast at 7 o’clock: a.m. or p.m.?', 'a.m.']]),
+    quiz('ap-chk', [
+      ['School starts at 7.30 in the morning. Write it.', ['7.30 a.m.', '7.30 p.m.'], 0, 'Morning is before noon.'],
+      ['Dinner at 7.00 in the evening. Write it.', ['7.00 a.m.', '7.00 p.m.'], 1, 'Evening is after noon.'],
+    ]),
   ],
 
-  // ---------------------------------------------------------------- Ch 15
+  // ---------------------------------------------------------------- Ch 15: money
   'tb1b-c15-count': [
-    ex('money-coins', 'Our coins and notes', [
-      ['Singapore coins: *5¢, 10¢, 20¢, 50¢* and *$1*. ¢ means cents.', <CashRow key="a" cs={[5, 10, 20, 50, 100]} />],
-      ['Notes: *$2, $5, $10, $50, $100*. $ means dollars.', <CashRow key="b" cs={[200, 500, 1000]} />],
-      ['To count money, *start with the coin or note worth the most*, then count on.', <CashRow key="c" cs={[50, 20, 20, 5]} />],
-      ['50¢ … 70¢, 90¢ … 95¢. That is *95 cents*.', <Eq key="d">50 → 70 → 90 → 95¢</Eq>],
-      ['*$1 = 100 cents*. We write dollars and cents like this: $3 and 40 cents.', <Eq key="e">100¢ = $1</Eq>],
+    learn('my-coins', 'Coins and notes', [
+      ['kai', 'Our coins. *¢* means cents.', <CashRow key="a" cs={[5, 10, 20, 50, 100]} />, null, { top: true, wide: true }],
+      ['jessie', 'Our notes. *$* means dollars.', <CashRow key="b" cs={[200, 500, 1000]} />, null, { top: true, left: true }],
+      ['pip', '*100 cents = $1*.', <Eq key="c">100¢ = $1</Eq>],
+    ], { intro: 'We count money in *cents (¢)* and *dollars ($)*.' }),
+    example('my-wk', 'Count the money', 'How much money is there?', [
+      ['kai', 'Start with the coin worth the *most*.', <CashRow key="a" cs={[50, 20, 20, 5]} />, null, { top: true }],
+      ['pip', 'Count on: 50¢, 70¢, 90¢, *95¢*.', <NumLine key="b" from={50} to={100} every={10} jumps={[{ from: 50, to: 70, text: '+20' }, { from: 70, to: 90, text: '+20' }, { from: 90, to: 95, text: '+5' }]} marks={[{ v: 95, text: '95', colour: G }]} />, null, { left: true }],
+    ], { payoff: <span>There is <b>95¢</b>.</span> }),
+    quiz('my-chk', [
+      ['How much is this?', ['80¢', '30¢', '70¢'], 0, '50¢, 70¢, 80¢.', <CashRow key="a" cs={[50, 20, 10]} />],
+      ['How much is this?', ['$17', '$8', '$15'], 0, '$10, $15, $17.', <CashRow key="b" cs={[1000, 500, 200]} />],
+      ['How many cents make $1?', ['10', '100', '50'], 1, '100¢ = $1.'],
     ]),
-    wk('money-wk', 'Count the money', 'How much money is there?', [
-      ['Start with the $10 note.', 'Start with the note worth the most.', <CashRow key="a" cs={[1000, 500, 200]} />],
-      ['Count on: $10 … $15 … $17.', 'Add $5, then add $2.'],
-    ], 'There is $17.'),
-    rem('money-rem', 'Counting money', [['¢ and $', '100¢ = $1'], ['biggest first', 'Start with the coin or note worth the most, then count on.']]),
-    chk('money-chk', [['How much is this?', '80¢', '50¢, 70¢, 80¢.', <CashRow key="a" cs={[50, 20, 10]} />], ['How many cents make $1?', '100']]),
   ],
   'tb1b-c15-exchange': [
-    ex('ex-what', 'Exchanging money', [
-      ['The same amount can be made in different ways. *$1* can be 2 × 50¢.', <Row key="a"><CashRow cs={[100]} /><Cap>=</Cap><CashRow cs={[50, 50]} /></Row>],
-      ['$1 can also be *5 × 20¢* or *10 × 10¢*.', <CashRow key="b" cs={[20, 20, 20, 20, 20]} />],
-      ['*$10* can be exchanged for 2 × $5 or 5 × $2.', <Row key="c"><CashRow cs={[1000]} /><Cap>=</Cap><CashRow cs={[500, 500]} /></Row>],
-      ['When we exchange, the *amount stays the same*; only the number of coins or notes changes.', <Eq key="d">$5 = $2 + $2 + $1</Eq>],
+    learn('xc-what', 'Exchanging money', [
+      ['kai', '$1 can be two 50¢ coins.', <Row key="a" gap={0.5}><CashRow cs={[100]} /><Cap>=</Cap><CashRow cs={[50, 50]} /></Row>, null, { top: true }],
+      ['jessie', 'Or five 20¢ coins!', <CashRow key="b" cs={[20, 20, 20, 20, 20]} />, null, { top: true, left: true, wide: true }],
+      ['pip', '$10 is two $5 notes.', <Row key="c" gap={0.5}><CashRow cs={[1000]} /><Cap>=</Cap><CashRow cs={[500, 500]} /></Row>, null, { wide: true }],
+    ], { intro: 'When we exchange, the *amount* stays the same.' }),
+    quiz('xc-chk', [
+      ['How many 10¢ coins make 50¢?', ['5', '10', '2'], 0, 'Count in tens to 50.'],
+      ['How many $2 notes make $10?', ['2', '5', '8'], 1, 'Count in twos to 10.'],
     ]),
-    rem('ex-rem', 'Exchanging', [['same amount', 'Different coins, same value.'], ['$1', '2 × 50¢, 5 × 20¢, 10 × 10¢']]),
-    chk('ex-chk', [['How many 10¢ coins make 50¢?', '5'], ['How many $2 notes make $10?', '5']]),
   ],
   'tb1b-c15-compare': [
-    ex('mc-how', 'Comparing amounts', [
-      ['To compare, *count each amount* first.', <Col key="a"><CashRow cs={[50, 20]} /><CashRow cs={[20, 20, 20, 10]} /></Col>],
-      ['70¢ and 70¢: they are the *same*, even with different coins.', <Eq key="b">70¢ = 70¢</Eq>],
-      ['$8 is *more than* $5. A toy for $5 is *cheaper*; one for $8 is *more expensive*.', <Row key="c"><Sprite name="teddy" size={4} /><Cap>$8</Cap><Sprite name="ball" size={4} /><Cap>$5</Cap></Row>],
-      ['More coins does not always mean more money: 2 × $1 is more than 5 × 10¢.', <Col key="d"><CashRow cs={[100, 100]} /><CashRow cs={[10, 10, 10, 10, 10]} /></Col>],
+    learn('mc-how', 'Comparing amounts', [
+      ['kai', 'Who has more? Count each first.', <Stack key="a" gap={0.4}><CashRow cs={[50, 20]} /><CashRow cs={[20, 20, 20, 10]} /></Stack>, null, { top: true }],
+      ['jessie', '70¢ and 70¢. The *same*!', <Eq key="b">70¢ = 70¢</Eq>, null, { left: true }],
+      ['pip', 'The ball costs less. It is *cheaper*.', <Row key="c" gap={0.6}><Stack gap={0.2}><Sprite name="teddy" size={3.4} /><Eq size={0.8}>$8</Eq></Stack><Stack gap={0.2}><Sprite name="ball" size={3.4} /><Eq size={0.8}>$5</Eq></Stack></Row>],
+    ], { intro: '*Count* each amount, then compare.' }),
+    oops('mc-wo', 'More coins is not more money', [
+      ['bolt', '5 coins beat 2 coins!', <Stack key="a" gap={0.4}><CashRow cs={[10, 10, 10, 10, 10]} /><CashRow cs={[100, 100]} /></Stack>, 'wrong'],
+      ['pip', '50¢ is less than $2. *$2 is more*.', <Eq key="b">50¢ &lt; $2</Eq>, 'right', { left: true }],
+    ], { intro: 'Count the *value*, not the number of coins.' }),
+    quiz('mc-chk', [
+      ['Which is more?', ['$2', '90¢'], 0, '$2 is 200¢.'],
+      ['A book costs $6. A game costs $9. Which is cheaper?', ['the book', 'the game'], 0, 'Cheaper costs less.'],
     ]),
-    rem('mc-rem', 'Comparing money', [['count first', 'Find each amount, then compare.'], ['cheaper / more expensive', 'The smaller price is cheaper.']]),
-    chk('mc-chk', [['Which is more, $2 or 90¢?', '$2', '$2 is 200¢.'], ['A book costs $6 and a game costs $9. Which is cheaper?', 'the book']]),
   ],
   'tb1b-c15-addsub': [
-    ex('mas-how', 'Adding and subtracting money', [
-      ['Add cents like numbers: 30¢ + 45¢ = *75¢*.', <Eq key="a">30¢ + 45¢ = 75¢</Eq>],
-      ['Add dollars like numbers: $12 + $5 = *$17*.', <Eq key="b">$12 + $5 = $17</Eq>],
-      ['*Change*: Felix pays $10 for a $7 toy. Change = $10 − $7 = *$3*.', <Row key="c"><CashRow cs={[1000]} /><Cap>− $7 =</Cap><CashRow cs={[200, 100]} /></Row>],
-      ['Always write the unit (¢ or $) in the answer.', <Word key="d">$3 change</Word>],
+    learn('ms-how', 'Adding and subtracting money', [
+      ['kai', 'Add cents like numbers.', <Eq key="a">30¢ + 45¢ = 75¢</Eq>, null, { top: true }],
+      ['jessie', 'Pay $10 for a $7 toy. The *change*?', <Row key="b" gap={0.5}><CashRow cs={[1000]} /><Cap>− $7</Cap></Row>, null, { top: true, left: true }],
+      ['pip', '$10 − $7 = *$3* change.', <CashRow key="c" cs={[200, 100]} />],
+    ], { intro: 'Add for a *total*. Subtract for *change* or what is *left*.', payoff: <span>Write ¢ or $ in every answer.</span> }),
+    example('ms-wk', 'How much altogether?', 'A pen costs 65¢. An eraser costs 30¢. How much do they cost altogether?', [
+      ['kai', '*Altogether*: add.', <Row key="a" gap={0.6}><Stack gap={0.2}><Sprite name="pencil" size={3} /><Eq size={0.8}>65¢</Eq></Stack><Stack gap={0.2}><Sprite name="block" size={3} /><Eq size={0.8}>30¢</Eq></Stack></Row>, null, { top: true }],
+      ['pip', '65 + 30 = *95*. 95¢!', <Vert key="b" rows={['65', '30']} op="+" ans="95" />, null, { left: true }],
+    ], { payoff: <span>They cost <b>95¢</b> altogether.</span> }),
+    quiz('ms-chk', [
+      ['$15 + $4 = ?', ['$19', '$11', '$55'], 0, 'Add like numbers.'],
+      ['Owen has 90¢. He spends 40¢. How much is left?', ['50¢', '130¢', '40¢'], 0, 'Left: subtract.'],
+      ['A cap costs $8. Nora pays $10. Her change?', ['$18', '$2', '$3'], 1, '$10 − $8.'],
     ]),
-    wk('mas-wk', 'How much altogether?', 'A pen costs 65¢ and an eraser costs 30¢. How much do they cost altogether?', [
-      ['65¢ + 30¢', 'Altogether: add.'],
-      ['= 95¢', '6 tens + 3 tens = 9 tens; 5 ones.'],
-    ], 'They cost 95¢ altogether.'),
-    rem('mas-rem', 'Adding and subtracting money', [['add', 'altogether, total cost'], ['subtract', 'left, change, how much more'], ['units', 'Write ¢ or $ in the answer.']]),
-    chk('mas-chk', [['$15 + $4 = ?', '$19'], ['Owen has 90¢. He spends 40¢. How much is left?', '50¢'], ['A cap costs $8. Nora pays $10. What is her change?', '$2']]),
   ],
 }

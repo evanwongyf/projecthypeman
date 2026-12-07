@@ -34,12 +34,15 @@ export type CheckQ = { q: string; show?: ReactNode; a: string; how?: string }
 // The deck around the slide: its scene, and which remarks belong to it.
 // ---------------------------------------------------------------------------
 
-type TeachDeck = { deck: string; scene: Scene }
+type TeachDeck = { deck: string; scene: Scene; index?: number }
 const TeachCtx = createContext<TeachDeck>({ deck: '', scene: 'class' })
 
+/** Which deck a teaching slide is in, and where in the deck it sits. */
+export const useTeachSpot = () => useContext(TeachCtx)
+
 /** decks.tsx wraps each teaching slide in this, so it takes its deck's scene. */
-export function TeachFrame({ deck, scene, children }: TeachDeck & { children: ReactNode }) {
-  return <TeachCtx.Provider value={{ deck, scene }}>{children}</TeachCtx.Provider>
+export function TeachFrame({ deck, scene, index, children }: TeachDeck & { children: ReactNode }) {
+  return <TeachCtx.Provider value={{ deck, scene, index }}>{children}</TeachCtx.Provider>
 }
 
 type Entry = string | null | undefined | (string | null)[]
@@ -79,8 +82,20 @@ function calloutsOf(e: Entry): Callout[] {
 export function md(text: ReactNode): ReactNode {
   if (typeof text !== 'string') return text
   return text.split(/(\*[^*]+\*)/).map((part, i) =>
-    part.startsWith('*') && part.endsWith('*') && part.length > 2 ? <mark key={i}>{withFracs(part.slice(1, -1))}</mark> : <Fragment key={i}>{withFracs(part)}</Fragment>
+    part.startsWith('*') && part.endsWith('*') && part.length > 2 ? <mark key={i}>{signs(withFracs(part.slice(1, -1)))}</mark> : <Fragment key={i}>{signs(withFracs(part))}</Fragment>
   )
+}
+
+/** The division sign is tiny in most fonts; draw it big and bold so it reads from the back of the room. */
+function signs(o: ReactNode): ReactNode {
+  if (Array.isArray(o)) return o.map((x, i) => <Fragment key={i}>{signs(x)}</Fragment>)
+  if (typeof o !== 'string' || !o.includes('÷')) return o
+  return o.split('÷').map((s, i) => (
+    <Fragment key={i}>
+      {i > 0 && <span className="lx-div">÷</span>}
+      {s}
+    </Fragment>
+  ))
 }
 
 const SPEAKERS: Record<string, CastId> = { pip: 'pip', bolt: 'bolt', jessie: 'jessie', kai: 'ravi' }
