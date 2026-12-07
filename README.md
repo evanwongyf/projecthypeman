@@ -418,6 +418,16 @@ question, works it out step by step, and then explains why each option is right
 or wrong. A false statement also gets a line on how to make it true. The steps
 are data in `scaffold-*.ts`, keyed by `"deck/slide"`.
 
+After the first page, the question stays on screen beside every page, with its
+picture if it has one. Each line of working shows its reason beside it in
+brackets, for example `26 − 20 = 6 cm (increase)`. `workLines()` splits the
+written steps into working and reasons. To set a line by hand, write it as
+`"working || reason"`.
+
+A question with a picture, graph or chart also gets a *Look at the picture* page.
+It goes through what the picture shows, one line at a time, before any working.
+Those lines are in `scaffold-pics.ts`, keyed `"deck/slide#question"`.
+
 The pictures are in `teach-vis.tsx`: ten-frames, number bonds, number lines, base-ten blocks,
 place-value charts, column sums with carrying and renaming, long division,
 arrays, fraction bars and circles, grids, rulers, picture graphs and tables.
