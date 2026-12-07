@@ -100,7 +100,34 @@
 
 .sc-title { margin: 0; font: 400 1.85em var(--lx-body); line-height: 1.1; }
 
-.sc-body { flex: 1; min-height: 0; display: flex; animation: sc-slide 0.3s ease-out; }
+.sc-main { flex: 1; min-height: 0; display: flex; gap: 1em; }
+.sc-body { flex: 1; min-width: 0; min-height: 0; display: flex; animation: sc-slide 0.3s ease-out; }
+
+/* The question, kept beside every page after the first. */
+.sc-ask { flex: 0 0 31%; min-width: 0; min-height: 0; display: flex; }
+.sc-ask-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 0.7em 0.9em;
+  overflow: hidden;
+  background: #fff;
+  border: 0.18em solid var(--ink);
+  border-radius: 0.8em;
+  box-shadow: 0.25em 0.25em 0 #ff8a1f;
+}
+.sc-ask-card .sc-note-tag { align-self: flex-start; }
+/* No picture: the question runs as a strip across the top. */
+.sc-main.is-strip { flex-direction: column; gap: 0.7em; }
+.sc-main.is-strip .sc-ask { flex: none; }
+.sc-main.is-strip .sc-ask-card { flex-direction: row; align-items: center; gap: 0.8em; padding: 0.5em 0.9em; }
+.sc-main.is-strip .sc-ask-q { font-size: 1.35em; }
+.sc-main.is-strip .sc-line p { font-size: 1.4em; }
+.sc-ask-q { margin: 0; font-size: 1.25em; font-weight: 800; line-height: 1.3; }
+.sc-ask-pic { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8em; overflow: hidden; }
+.sc-ask-pic svg, .sc-pic svg { max-width: 100%; height: auto; }
 .sc-body > * { flex: 1; min-width: 0; }
 @keyframes sc-slide { from { opacity: 0; transform: translateX(1.5em); } }
 
@@ -191,7 +218,9 @@
 
 /* ---------- work ---------- */
 
-.sc-work { display: flex; flex-direction: column; justify-content: center; gap: 0.55em; padding: 0 1em; }
+.sc-work { display: flex; flex-direction: column; gap: 0.55em; padding: 0.2em 1em 0.4em 0.2em; overflow-y: auto; }
+.sc-work > :first-child { margin-top: auto; }
+.sc-work > :last-child { margin-bottom: auto; }
 .sc-line {
   display: flex;
   align-items: center;
@@ -202,7 +231,17 @@
   border-radius: 0.6em;
   transition: opacity 0.3s, transform 0.3s;
 }
-.sc-line p { margin: 0; font-size: 1.55em; font-weight: 700; line-height: 1.25; }
+.sc-line p { margin: 0; font-size: 1.45em; font-weight: 700; line-height: 1.25; }
+.sc-w { font-weight: 800; }
+.sc-why { margin-left: 0.5em; font-size: 0.82em; font-weight: 600; color: #4a5070; }
+.sc-line.is-words p { font-weight: 600; font-style: italic; color: #3a3f5c; }
+.sc-line.is-words .sc-num { background: #8a90ad; }
+.sc-main.has-ask .sc-line p { font-size: 1.3em; }
+.sc-main.has-ask .sc-opt-text { font-size: 1.35em; }
+.sc-main.has-ask .sc-opt p { font-size: 1.12em; }
+.sc-look .sc-work { padding: 0; }
+.sc-look .sc-line p { font-size: 1.25em; }
+.sc-seen .sc-num { background: #3d7be0; font-size: 0.95em; }
 .sc-line.is-next { opacity: 0; transform: translateY(0.6em); }
 .sc-line.is-past { opacity: 0.6; }
 .sc-line.is-now { box-shadow: 0.25em 0.25em 0 #2f8a42; animation: sc-slide 0.3s ease-out; }

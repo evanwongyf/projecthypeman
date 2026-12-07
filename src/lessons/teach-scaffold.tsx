@@ -1,27 +1,31 @@
-import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import './teach-scaffold.css'
 import { md } from './teach'
 import { sfx } from './sfx'
 import { CAST, Sprite, type CastId } from './pixel'
 import { SCAFFOLDS } from './scaffold-all'
+import { PICS } from './scaffold-pics'
 
 /**
  * Find out more: a walk-through behind every quiz, true-or-false and matching
  * slide in the teaching part. It opens over the slide and takes the class
  * through the question one press at a time:
  *
- *   Quiz       read the question → work it out → check every option
- *   TrueFalse  read the statement → check it → why true, why false
+ *   Quiz       read the question → (look at the picture) → work it out → check every option
+ *   TrueFalse  read the statement → (look at the picture) → check it → why true, why false
  *   Match      how to match → every pair and why it belongs together
  *
- * The words come from scaffold-*.ts, keyed "deck/slide". A question without
- * written help still gets the read-through, the clue and the answer.
+ * After the first page the question, and its picture, stays beside every page,
+ * so nobody has to remember it. Each line of working shows its reason beside it
+ * in brackets. The words come from scaffold-*.ts, keyed "deck/slide"; what each
+ * picture shows comes from scaffold-pics.ts. A question without written help
+ * still gets the read-through, the clue and the answer.
  */
 
 /** Help for one quiz question: working lines, a line per option, and what to find. */
-export type QuizHelp = { steps: string[]; why: string[]; find?: string }
-/** Help for one true-or-false statement: working lines, and the corrected statement when it is false. */
-export type TFHelp = { steps: string[]; fix?: string }
+export type QuizHelp = { steps: string[]; why: string[]; find?: string; look?: string[] }
+/** Help for one true-or-false statement: working lines, the corrected statement when it is false, and what its picture shows. */
+export type TFHelp = { steps: string[]; fix?: string; look?: string[] }
 /** Help for a matching slide: a reason for each pair, in the order the pairs are written. */
 export type MatchHelp = { how?: string; why: string[] }
 
@@ -36,11 +40,107 @@ const tfHelp = (r: unknown): TFHelp | undefined => (Array.isArray(r) && Array.is
 /** Help written for this deck's slide, or for a slide that sits in many decks (keyed by its id alone). */
 const rowsFor = (deck: string, id: string) => SCAFFOLDS[`${deck}/${id}`] ?? SCAFFOLDS[id]
 
-export function findQuizHelp(deck: string, id: string, i: number) {
-  return quizHelp(rowsFor(deck, id)?.[i])
+/** What the question's picture shows, line by line. */
+const lookFor = (deck: string, id: string, i: number) => PICS[`${deck}/${id}#${i}`]
+
+export function findQuizHelp(deck: string, id: string, i: number): QuizHelp | undefined {
+  const h = quizHelp(rowsFor(deck, id)?.[i])
+  const look = lookFor(deck, id, i)
+  return look ? { steps: [], why: [], ...h, look } : h
 }
-export function findTFHelp(deck: string, id: string, i: number) {
-  return tfHelp(rowsFor(deck, id)?.[i])
+export function findTFHelp(deck: string, id: string, i: number): TFHelp | undefined {
+  const h = tfHelp(rowsFor(deck, id)?.[i])
+  const look = lookFor(deck, id, i)
+  return look ? { steps: [], ...h, look } : h
+}
+
+// ---------------------------------------------------------------------------
+// Working lines: the working, with its reason beside it in brackets.
+// ---------------------------------------------------------------------------
+
+/** One line of working: the maths, and why we do it. Either part can be empty. */
+export type WorkLine = { work: string; why: string }
+
+/** True when a piece of text is working (sums, numbers, measures) rather than words. */
+function isMath(c: string) {
+  const t = c.replace(/\*/g, '').trim()
+  if (!/\d/.test(t) && !/^[=≈→]/.test(t)) return false
+  if (/[=≈→]/.test(t)) return true
+  if (/\d\s*[×÷+−<>:]\s*[\d(]/.test(t) || /[×÷]\s*\d/.test(t)) return true
+  if (/^[\d\s,./$%°…ℓ¢\-–]+(cm|m|km|g|kg|ml|ℓ|cm²|m²|cm³|m³|h|min|s)?$/.test(t)) return true
+  if (/^([\d$][^,]{0,12})(,\s*[\d$][^,]{0,12}){2,}/.test(t)) return true
+  return false
+}
+
+const ANSWER_WORD = /\b(answer|total|altogether|result|sum|difference|product|quotient)\b/i
+
+/** One written step as lines. "work || why" is taken as written; otherwise reasons go beside the working that follows them. */
+function stepLines(step: string): WorkLine[] {
+  if (step.includes('||')) {
+    const [work, why] = step.split('||')
+    return [{ work: work.trim(), why: (why ?? '').trim() }]
+  }
+  const s = step.trim().replace(/\.$/, '')
+  const parts = s.split(/(?<=[a-z*)?!])\.\s+(?=[A-Z0-9*$=])|(?<=\d)\.\s+(?=[A-Z])/)
+  const out: WorkLine[] = []
+  let why: string[] = []
+  let worked = false
+  for (const raw of parts) {
+    const p = raw.trim()
+    const label = p.match(/^([^:=]{2,48}):\s+(.+)$/)
+    const so = p.match(/^(So|Then|Now|And)\s+(.*)$/)
+    const is = p.match(/^(.*?)\s+(?:is|are|makes?|equals?)\s+(.+)$/)
+    let work: string | null = null
+    let name: string | null = null
+    if (label && isMath(label[2]) && !isMath(label[1])) {
+      name = label[1]
+      work = label[2]
+    } else if (so && isMath(so[2])) work = so[2]
+    else if (isMath(p)) work = p
+    else if (is && ANSWER_WORD.test(is[1]) && isMath(is[2])) {
+      name = is[1]
+      work = is[2]
+    }
+    if (work !== null) {
+      out.push({ work, why: [...why, name].filter(Boolean).join('. ') })
+      why = []
+      worked = true
+    } else if (worked && out[out.length - 1].work && out[out.length - 1].why.length + p.length < 70) {
+      // Words straight after a line of working explain it: they go in its brackets.
+      const last = out[out.length - 1]
+      last.why = last.why ? `${last.why}: ${lower(p)}` : p
+    } else if (worked) out.push({ work: '', why: p })
+    else why.push(p)
+  }
+  if (why.length) out.push({ work: '', why: why.join('. ') })
+  return out
+}
+
+/** Written steps as working lines. A step that only gives a reason goes beside the next step when that step is only working. */
+export function workLines(steps: string[]): WorkLine[] {
+  const all = steps.map(stepLines)
+  const out: WorkLine[] = []
+  all.forEach((cur, i) => {
+    const next = all[i + 1]
+    if (cur.length === 1 && !cur[0].work && next?.[0]?.work && !next[0].why) next[0].why = cur[0].why
+    else out.push(...cur)
+  })
+  // A last line that only says the verdict is left to the answer box below.
+  while (out.length > 1 && !out[out.length - 1].work && /^(so,? )?(it is )?(true|false|yes|no)[.!]?$/i.test(out[out.length - 1].why.replace(/\*/g, '').trim())) out.pop()
+  return out
+}
+
+/** A reason starts with a small letter when it sits in brackets. */
+const lower = (s: string) => (/^[A-Z][a-z]/.test(s) && !/^(I|I'm)\b/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
+
+function Line({ line }: { line: WorkLine }) {
+  if (!line.work) return <p>{md(line.why)}</p>
+  return (
+    <p>
+      <span className="sc-w">{md(line.work)}</span>
+      {line.why && <span className="sc-why">({md(lower(line.why))})</span>}
+    </p>
+  )
 }
 export function findMatchHelp(deck: string, id: string): MatchHelp | undefined {
   const rows = rowsFor(deck, id)
@@ -127,7 +227,18 @@ function Say({ who, text, mood }: { who: Who; text: string; mood?: 'yay' | 'oops
 }
 
 /** One page of the walk-through: a heading, its body, and how many presses it takes. */
-export type ScPage = { tag: string; title: string; steps: number; body: (k: number) => ReactNode; say: (k: number) => { who: Who; text: string; mood?: 'yay' | 'oops' } }
+export type ScPage = { tag: string; title: string; steps: number; body: (k: number) => ReactNode; say: (k: number) => { who: Who; text: string; mood?: 'yay' | 'oops' }; ask?: ReactNode; askPic?: boolean }
+
+/** The question kept beside every page after the first, picture and all. */
+function Ask({ text, pic }: { text: string; pic?: ReactNode }) {
+  return (
+    <div className="sc-ask-card">
+      <span className="sc-note-tag">The question</span>
+      <p className="sc-ask-q">{md(marked(text))}</p>
+      {pic && <div className="sc-ask-pic">{pic}</div>}
+    </div>
+  )
+}
 
 /**
  * The walk-through over the slide. Next and back move through each page's steps,
@@ -193,8 +304,11 @@ export function Walkthrough({ pages, onClose }: { pages: ScPage[]; onClose: () =
           </button>
         </header>
         <h3 className="sc-title">{md(page.title)}</h3>
-        <div className="sc-body" key={here.pi}>
-          {page.body(here.k)}
+        <div className={`sc-main ${page.ask ? 'has-ask' : ''} ${page.ask && !page.askPic ? 'is-strip' : ''}`}>
+          {page.ask && <aside className="sc-ask">{page.ask}</aside>}
+          <div className="sc-body" key={here.pi}>
+            {page.body(here.k)}
+          </div>
         </div>
         <footer className="sc-foot">
           <button type="button" className="sc-nav" onClick={() => move(-1)} disabled={at === 0}>
@@ -278,17 +392,21 @@ function ReadPage({ text, pic, find, clue, k }: { text: string; pic?: ReactNode;
   )
 }
 
-function WorkPage({ steps, answer, k }: { steps: string[]; answer?: string; k: number }) {
+function WorkPage({ lines, answer, k }: { lines: WorkLine[]; answer?: string; k: number }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    box.current?.querySelector('.is-now, .sc-answer.is-in')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [k])
   return (
-    <div className="sc-work">
-      {steps.map((s, i) => (
-        <div key={i} className={`sc-line ${i < k ? 'is-past' : i === k ? 'is-now' : 'is-next'}`}>
+    <div className="sc-work" ref={box}>
+      {lines.map((l, i) => (
+        <div key={i} className={`sc-line ${l.work ? '' : 'is-words'} ${i < k ? 'is-past' : i === k ? 'is-now' : 'is-next'}`}>
           <span className="sc-num">{i + 1}</span>
-          <p>{md(s)}</p>
+          <Line line={l} />
         </div>
       ))}
       {answer !== undefined && (
-        <div className={`sc-answer ${k >= steps.length ? 'is-in' : ''}`}>
+        <div className={`sc-answer ${k >= lines.length ? 'is-in' : ''}`}>
           <span>Answer</span>
           {md(answer)}
         </div>
@@ -317,6 +435,41 @@ function OptionsPage({ choices, right, why, k }: { choices: string[]; right: num
   )
 }
 
+/** Look at the picture: the question and its picture, and what we see in it, one line at a time. */
+function LookPage({ text, pic, look, k }: { text: string; pic: ReactNode; look: string[]; k: number }) {
+  const lines = look.map((l) => stepLines(l)[0])
+  return (
+    <div className="sc-read has-pic sc-look">
+      <Card tone="#3d7be0">
+        <p className="sc-q">{md(marked(text))}</p>
+        <div className="sc-pic">{pic}</div>
+      </Card>
+      <div className="sc-work sc-seen">
+        {lines.map((l, i) => (
+          <div key={i} className={`sc-line ${i < k ? 'is-past' : i === k ? 'is-now' : 'is-next'}`}>
+            <span className="sc-num">👁</span>
+            <Line line={l} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** The "Look at the picture" page, when the question has a picture and we have written what it shows. */
+function lookPage(text: string, pic: ReactNode | undefined, look: string[] | undefined): ScPage[] {
+  if (!pic || !look?.length) return []
+  return [
+    {
+      tag: 'Look at the picture',
+      title: 'What does the picture tell us?',
+      steps: look.length,
+      body: (k) => <LookPage text={text} pic={pic} look={look} k={k} />,
+      say: (k) => (k === 0 ? { who: 'kai', text: 'Before any working, read the picture.' } : k === look.length - 1 ? { who: 'pip', text: 'Now we know what the picture says.', mood: 'yay' } : { who: 'kai', text: 'What else can we see?' }),
+    },
+  ]
+}
+
 // ---------------------------------------------------------------------------
 // The three kinds
 // ---------------------------------------------------------------------------
@@ -325,10 +478,11 @@ const plain = (s: string) => s.replace(/\*/g, '')
 
 export function quizPages(q: { q: string; pic?: ReactNode; choices: string[]; right: number; hint: string; yes?: string }, help?: QuizHelp): ScPage[] {
   const words = keyWordsIn(q.q)
-  const steps = help?.steps.length ? help.steps : [q.hint]
+  const lines = workLines(help?.steps.length ? help.steps : [q.hint])
   const why = help?.why ?? []
   const readSteps = (words.length ? 1 : 0) + (help?.find ? 1 : 0) + 1
   const ans = q.choices[q.right]
+  const ask = <Ask text={q.q} pic={q.pic} />
   return [
     {
       tag: 'Read it',
@@ -342,17 +496,22 @@ export function quizPages(q: { q: string; pic?: ReactNode; choices: string[]; ri
             ? { who: 'jessie', text: 'Here is a clue to get us started.' }
             : { who: 'kai', text: 'What does the question want us to find?' },
     },
+    ...lookPage(q.q, q.pic, help?.look),
     {
       tag: 'Work it out',
       title: 'Work it out, one step at a time',
-      steps: steps.length + 1,
-      body: (k) => <WorkPage steps={steps} answer={ans} k={k} />,
-      say: (k) => (k >= steps.length ? { who: 'pip', text: `So the answer is ${plain(ans)}.`, mood: 'yay' } : k === 0 ? { who: 'bolt', text: 'Let us start with the first step.' } : { who: 'bolt', text: 'Next step. Follow the working.' }),
+      steps: lines.length + 1,
+      ask,
+      askPic: !!q.pic,
+      body: (k) => <WorkPage lines={lines} answer={ans} k={k} />,
+      say: (k) => (k >= lines.length ? { who: 'pip', text: `So the answer is ${plain(ans)}.`, mood: 'yay' } : k === 0 ? { who: 'bolt', text: 'Let us start with the first step.' } : { who: 'bolt', text: 'Next step. Follow the working.' }),
     },
     {
       tag: 'Check the options',
       title: 'Why is each option right or wrong?',
       steps: q.choices.length,
+      ask,
+      askPic: !!q.pic,
       body: (k) => <OptionsPage choices={q.choices} right={q.right} why={why} k={k} />,
       say: (k) => (k === q.right ? { who: 'pip', text: `${plain(q.choices[k])} is right!`, mood: 'yay' } : { who: 'jessie', text: `Why not ${plain(q.choices[k])}? Let us see.`, mood: 'oops' }),
     },
@@ -360,8 +519,9 @@ export function quizPages(q: { q: string; pic?: ReactNode; choices: string[]; ri
 }
 
 export function tfPages(it: { text: string; answer: boolean; why: string; pic?: ReactNode }, help?: TFHelp): ScPage[] {
-  const steps = help?.steps.length ? help.steps : [it.why]
+  const lines = workLines(help?.steps.length ? help.steps : [it.why])
   const verdict = it.answer ? 'TRUE' : 'FALSE'
+  const ask = <Ask text={it.text} pic={it.pic} />
   return [
     {
       tag: 'Read it',
@@ -370,17 +530,22 @@ export function tfPages(it: { text: string; answer: boolean; why: string; pic?: 
       body: () => <ReadPage text={it.text} pic={it.pic} k={0} />,
       say: () => ({ who: 'kai', text: 'Is every part of it right? Read slowly.' }),
     },
+    ...lookPage(it.text, it.pic, help?.look),
     {
       tag: 'Check it',
       title: 'Check it, step by step',
-      steps: steps.length + 1,
-      body: (k) => <WorkPage steps={steps} answer={verdict} k={k} />,
-      say: (k) => (k >= steps.length ? { who: 'pip', text: `So the statement is ${verdict.toLowerCase()}.`, mood: 'yay' } : { who: 'bolt', text: k === 0 ? 'Test it with the numbers.' : 'Keep checking.' }),
+      steps: lines.length + 1,
+      ask,
+      askPic: !!it.pic,
+      body: (k) => <WorkPage lines={lines} answer={verdict} k={k} />,
+      say: (k) => (k >= lines.length ? { who: 'pip', text: `So the statement is ${verdict.toLowerCase()}.`, mood: 'yay' } : { who: 'bolt', text: k === 0 ? 'Test it with the numbers.' : 'Keep checking.' }),
     },
     {
       tag: 'True or false?',
       title: 'Why true? Why false?',
       steps: 2,
+      ask,
+      askPic: !!it.pic,
       body: (k) => (
         <div className="sc-tf">
           {[true, false].map((v, i) => {
