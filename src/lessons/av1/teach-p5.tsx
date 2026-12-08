@@ -1,6 +1,8 @@
 import { Eq, chk, ex, exTrick, exWhy, rem, tw, wk, wo } from '../teach'
 import { NLine, PVChart } from '../p4'
 import type { AvTeachDeck } from './build'
+import { C2, C3, C4, C5 } from './teach-p5b'
+import { C10, C6, C7, C8, C9 } from './teach-p5c'
 import { Col, Groups, Lines, Side, Tag, bar, units } from './vis'
 
 /** P5 teaching decks, by chapter. */
@@ -141,4 +143,4 @@ const C1: AvTeachDeck[] = [
   },
 ]
 
-export const TEACH: Record<number, AvTeachDeck[]> = { 1: C1 }
+export const TEACH: Record<number, AvTeachDeck[]> = { 1: C1, 2: C2, 3: C3, 4: C4, 5: C5, 6: C6, 7: C7, 8: C8, 9: C9, 10: C10 }

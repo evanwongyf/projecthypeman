@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 import { Box, Cubes, Fig, type Cube, type FigSpec } from '../p5g'
 import { BarG, Grid, LineG, Pie, Rope, TableFig, cross, foot, rayPt, type Pt } from './fig'
 
-const G = (spec: FigSpec, size = 20) => <Fig spec={{ ...spec, text: (spec.text ?? 1) * 1.25 }} size={size} />
+export const G = (spec: FigSpec, size = 20) => <Fig spec={{ ...spec, text: (spec.text ?? 1) * 1.25 }} size={size} />
 const W = 'none'
-const SH = '#b9c9e6'
+export const SH = '#b9c9e6'
 
 // chapter 6 corner points
 const c6q1 = { P: [11, 0] as Pt, Q: [16, 10] as Pt, T: [0, 10] as Pt }
@@ -16,7 +16,7 @@ const c6q4V = foot(c6q4.D, c6q4.F, c6q4.E)
 const c6q16F = cross([0, 0], [9, 18], [18, 0], [0, 18])
 
 /** Every cube in a block from (0,0,0) to (x,y,z) exclusive. */
-const block = (x: number, y: number, z: number, at: Cube = [0, 0, 0]): Cube[] => {
+export const block = (x: number, y: number, z: number, at: Cube = [0, 0, 0]): Cube[] => {
   const out: Cube[] = []
   for (let k = 0; k < z; k++) for (let j = 0; j < y; j++) for (let i = 0; i < x; i++) out.push([at[0] + i, at[1] + j, at[2] + k])
   return out
@@ -37,7 +37,7 @@ const A8 = (list: [string, number][], arcs: ReturnType<typeof arc>[], extra: Par
 }
 
 /** Where the ray from p at angle d1 meets the ray from q at angle d2 (degrees, maths direction). */
-const meet = (p: Pt, d1: number, q: Pt, d2: number): Pt => {
+export const meet = (p: Pt, d1: number, q: Pt, d2: number): Pt => {
   const u = rayPt([0, 0], d1, 1), v = rayPt([0, 0], d2, 1)
   const den = u[0] * v[1] - u[1] * v[0]
   const t = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / den
@@ -50,8 +50,8 @@ const xing = (a: Pt, b: Pt, c: Pt, d: Pt): Pt => {
   return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
 }
 /** A named-point figure: polygons, segments, ticks, rights and arcs written with the point letters ('BAC' = the angle at A). */
-type NamedFig = { P: Record<string, Pt>; polys?: string[]; shade?: string[]; segs?: string[]; dashed?: string[]; ticks?: [string, number?][]; arrows?: [string, number?][]; rights?: string[]; arcs?: [string, string, number?][]; flip?: boolean; hide?: string[]; size?: number; grid?: boolean }
-const N = (f: NamedFig) => {
+export type NamedFig = { P: Record<string, Pt>; polys?: string[]; shade?: string[]; segs?: string[]; dashed?: string[]; ticks?: [string, number?][]; arrows?: [string, number?][]; rights?: string[]; arcs?: [string, string, number?][]; flip?: boolean; hide?: string[]; size?: number; grid?: boolean }
+export const N = (f: NamedFig) => {
   const raw = Object.entries(f.P).map(([n, q]) => [n, [f.flip ? -q[0] : q[0], q[1]]] as [string, Pt])
   const xs = raw.map(([, q]) => q[0]), ys = raw.map(([, q]) => q[1])
   const x0 = Math.min(...xs), y0 = Math.min(...ys)
