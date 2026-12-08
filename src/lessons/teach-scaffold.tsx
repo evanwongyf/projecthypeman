@@ -68,7 +68,7 @@ function isMath(c: string) {
   const t = c.replace(/\*/g, '').trim()
   if (!/\d/.test(t) && !/^[=≈→]/.test(t)) return false
   if (/[=≈→]/.test(t)) return true
-  if (/\d\s*[×÷+−<>:]\s*[\d(]/.test(t) || /[×÷]\s*\d/.test(t)) return true
+  if (/\d(?:[°%¢]|\s?(?:cm|mm|km|m|kg|g|ml|ℓ|h|min|s)\b)?[²³]?\s*[×÷+−<>:]\s*[$\d(]/.test(t) || /[×÷]\s*\d/.test(t)) return true
   if (/^[\d\s,./$%°…ℓ¢\-–]+(cm|m|km|g|kg|ml|ℓ|cm²|m²|cm³|m³|h|min|s)?$/.test(t)) return true
   if (/^([\d$][^,]{0,12})(,\s*[\d$][^,]{0,12}){2,}/.test(t)) return true
   return false
@@ -127,6 +127,54 @@ export function workLines(steps: string[]): WorkLine[] {
     if (cur.length === 1 && !cur[0].work && next?.[0]?.work && !next[0].why) next[0].why = cur[0].why
     else out.push(...cur)
   })
+  // "= 115°" never stands alone: it carries on the working before it.
+  const lines: WorkLine[] = []
+  for (const l of out) {
+    const prev = lines[lines.length - 1]
+    const w = l.work.trim()
+    if (/^[=≈]/.test(w)) {
+      if (!prev?.work) {
+        // After words only ("48 of 100 shaded. = 48%."): the result is the working, the words its reason.
+        if (prev) lines.pop()
+        lines.push({ work: w.replace(/^[=≈]\s*/, ''), why: [prev?.why, l.why].filter(Boolean).join('; ') })
+        continue
+      }
+      const pw = prev.work.trim()
+      const chained = /[=≈→]/.test(pw.replace(/\*/g, ''))
+      if ((!prev.why || !l.why) && (!chained || pw.length + w.length < 44)) {
+        prev.work = `${pw} ${w}`
+        prev.why = prev.why || l.why
+        continue
+      }
+      const rhs = pw.split(/\s[=≈→]\s/).pop()!.replace(/\*/g, '').trim()
+      lines.push({ work: `${rhs} ${w}`, why: l.why })
+      continue
+    }
+    lines.push(l)
+  }
+  // A line that only names a number the next step uses ("90° (∠x and 47° make a right angle)") becomes that step's reason.
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const a = lines[i]
+    const b = lines[i + 1]
+    const lone = a.work.replace(/\*/g, '').trim()
+    if (a.why && /^[$]?\d[\d\s.,]*(?:°|%|¢|\s?[a-zℓ]{1,3})?$/.test(lone) && b.work && !b.why && b.work.includes(lone)) {
+      b.why = a.why
+      lines.splice(i, 1)
+      i--
+    }
+  }
+  // An angle property goes beside the step that uses it: "360° − 270° = 90° (angles at a point add up to 360°)".
+  for (let i = 0; i + 1 < lines.length; i++) {
+    const a = lines[i]
+    const b = lines[i + 1]
+    const fact = a.why.replace(/\*/g, '').match(ANGLE_FACT)?.[0]
+    const deg = fact?.match(/\d+°/)?.[0]
+    if (fact && deg && a.work && b.work && !b.why && !a.work.includes(deg) && b.work.includes(deg)) {
+      b.why = a.why
+      a.why = /[+]/.test(a.work) ? 'add the angles we know' : ''
+    }
+  }
+  out.splice(0, out.length, ...lines)
   // A last line that only says the verdict is left to the answer box below.
   while (out.length > 1 && !out[out.length - 1].work && /^(so,? )?(it is )?(true|false|yes|no)[.!]?$/i.test(out[out.length - 1].why.replace(/\*/g, '').trim())) out.pop()
   return out
@@ -135,12 +183,54 @@ export function workLines(steps: string[]): WorkLine[] {
 /** A reason starts with a small letter when it sits in brackets. */
 const lower = (s: string) => (/^[A-Z][a-z]/.test(s) && !/^(I|I'm)\b/.test(s) ? s[0].toLowerCase() + s.slice(1) : s)
 
+/** Angle properties: the reasons a geometry step rests on. They are marked in the brackets; other reasons stay plain. */
+const ANGLE_FACT = new RegExp(
+  [
+    String.raw`angles? on a straight line[^.;()]*?(?:180°|half turn)`,
+    String.raw`angles? at a point[^.;()]*?(?:360°|full turn)`,
+    String.raw`a straight line is (?:180°|a half turn)`,
+    String.raw`a full turn is 360°`,
+    String.raw`vertically opposite angles(?: are equal)?`,
+    String.raw`(?:sum of )?angles? (?:in|of) (?:a|any|the) triangles?[^.;()]*?180°`,
+    String.raw`angle sum of a triangle(?: is 180°)?`,
+    String.raw`base angles[^.;()]*?equal`,
+    String.raw`angles? (?:in|of) (?:a|any|the) (?:quadrilateral|four-sided figure)s?[^.;()]*?360°`,
+    String.raw`opposite angles[^.;()]*?equal`,
+    String.raw`(?:interior|co-interior|adjacent) angles[^.;()]*?180°`,
+    String.raw`(?:each angle (?:of|in) an )?equilateral triangle[^.;()]*?60°`,
+    String.raw`a right angle is 90°|right angles? (?:=|is) 90°`,
+    String.raw`angles? (?:in|that make) a right angle[^.;()]*?90°`,
+  ].join('|'),
+  'gi'
+)
+/** A reason as it sits in brackets: no highlights, except an angle property, which is marked. */
+function reason(why: string) {
+  return lower(why.replace(/\*/g, '')).replace(ANGLE_FACT, (m) => `*${m}*`)
+}
+
+/** Angle working always names the property it uses: "UV is a straight line" → "… : angles on a straight line add up to 180°". */
+function withAngleFact(work: string, why: string) {
+  const w = work.replace(/\*/g, '')
+  const plainWhy = why.replace(/\*/g, '')
+  if (!/°/.test(w) || new RegExp(ANGLE_FACT.source, 'i').test(plainWhy)) return why
+  const fact = /vertically|opposite/i.test(plainWhy)
+    ? 'vertically opposite angles are equal'
+    : /straight line|half turn/i.test(plainWhy) && /180/.test(w)
+      ? 'angles on a straight line add up to 180°'
+      : /\bpoint\b|full turn|whole turn|all the way round/i.test(plainWhy) && /360/.test(w)
+        ? 'angles at a point add up to 360°'
+        : /triangle/i.test(plainWhy) && /180/.test(w)
+          ? 'angles in a triangle add up to 180°'
+          : ''
+  return fact ? (why ? `${why}: ${fact}` : fact) : why
+}
+
 function Line({ line }: { line: WorkLine }) {
-  if (!line.work) return <p>{md(line.why)}</p>
+  if (!line.work) return <p>{md(line.why.includes('*') ? line.why : line.why.replace(ANGLE_FACT, (m) => `*${m}*`))}</p>
   return (
     <p>
       <span className="sc-w">{md(line.work)}</span>
-      {line.why && <span className="sc-why">({md(lower(line.why))})</span>}
+      {line.why && <span className="sc-why">({md(reason(withAngleFact(line.work, line.why)))})</span>}
     </p>
   )
 }
@@ -912,7 +1002,8 @@ function solveFor(ask: string, answer: string, earlier: { ask: string; answer: s
     const terms = lhs.split('+').map((x) => x.trim())
     if (!rhs || terms.length < 2 || !terms.includes(v)) continue
     const rest = terms.filter((t) => t !== v)
-    return [{ work: `${v} = ${rhs} − ${rest.join(' − ')} = *${answer}*`, why: 'take the other parts away from the total' }]
+    const fact = /°/.test(rhs) ? (/triangle/i.test(e.ask) ? 'angles in a triangle add up to 180°' : /quadrilateral|four-sided|parallelogram|rhombus|trapezium/i.test(e.ask) ? 'angles in a four-sided figure add up to 360°' : rhs.startsWith('360') ? 'angles at a point add up to 360°' : rhs.startsWith('180') ? 'angles on a straight line add up to 180°' : rhs.startsWith('90') ? 'angles in a right angle add up to 90°' : '') : ''
+    return [{ work: `${v} = ${rhs} − ${rest.join(' − ')} = *${answer}*`, why: fact || 'take the other parts away from the total' }]
   }
   return undefined
 }
