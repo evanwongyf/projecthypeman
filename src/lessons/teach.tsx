@@ -256,11 +256,43 @@ export function Explain({ id, title, beats, show, kind = 'explain' }: { id: stri
   )
 }
 
+/**
+ * Lines that carry on a calculation start with "=". Each gets, before it, the
+ * text of the line it carries on from up to that line's "=", drawn but unseen,
+ * so the two "=" signs sit exactly one above the other in any font and size.
+ * A short line with no "=" (like "$2.35") counts as the left-hand side.
+ */
+export function eqPads(lines: ReactNode[]): (string | undefined)[] {
+  let left: string | undefined
+  return lines.map((l) => {
+    if (typeof l !== 'string') {
+      left = undefined
+      return undefined
+    }
+    const t = l.trim()
+    if (t.startsWith('=')) return left
+    const i = t.indexOf('=')
+    left = i > 0 ? t.slice(0, i) : t.length <= 16 ? `${t} ` : undefined
+    return undefined
+  })
+}
+/** A line of working; given a pad, its "=" sits under the one above and any wrap stays under the "=". */
+export const EqLine = ({ pad, children }: { pad?: string; children: ReactNode }) =>
+  pad ? (
+    <span style={{ display: 'flex' }}>
+      <span aria-hidden style={{ visibility: 'hidden', whiteSpace: 'pre', flex: 'none' }}>{md(pad)}</span>
+      <span>{children}</span>
+    </span>
+  ) : (
+    <>{children}</>
+  )
+
 export function Worked({ id, title, problem, show, steps, answer }: { id: string; title: string; problem: string; show?: ReactNode; steps: WorkLine[]; answer: string }) {
   const done = steps.length
   const [k] = useSteps(steps.length + 1, { onMove: (n) => (n === done ? sfx.yes() : sfx.flip()) })
   const extra = useRemarks(id)
   const pic = latest(steps, k, show)
+  const pads = eqPads(steps.map((s) => s.work))
   const remark = k < done ? (extra[k] ?? steps[k].why) : (extra[done] ?? 'bolt: Read the question again. Does the answer make sense?')
   return (
     <Frame kind="worked" title={title} guide={<Guide remark={remark} fallback="bolt" mood={k === done ? 'yay' : undefined} />}>
@@ -274,7 +306,9 @@ export function Worked({ id, title, problem, show, steps, answer }: { id: string
           {steps.map((s, i) => (
             <div key={i} className={`tc-line ${state(i, k)}`}>
               <span className="tc-num">{i + 1}</span>
-              <div className="tc-math">{md(s.work)}</div>
+              <div className="tc-math">
+                <EqLine pad={pads[i]}>{md(s.work)}</EqLine>
+              </div>
             </div>
           ))}
           {k >= done && (
@@ -316,7 +350,9 @@ export function TwoWays({ id, title, problem, a, b, when }: { id: string; title:
             <ol className="tc-way-lines">
               {w.lines.map((l, j) => (
                 <li key={j} style={{ animationDelay: `${0.15 + j * 0.25}s` }}>
-                  <div className="tc-math">{md(l)}</div>
+                  <div className="tc-math">
+                    <EqLine pad={eqPads(w.lines)[j]}>{md(l)}</EqLine>
+                  </div>
                 </li>
               ))}
             </ol>
