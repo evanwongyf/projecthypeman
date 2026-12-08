@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { EqLine, eqPads, md } from '../teach'
+import { EqRows, eqLayout, md } from '../teach'
 import { useSlide, useSteps, type Scene } from '../kit'
 import { Backdrop } from '../scenes'
 import { sfx } from '../sfx'
@@ -115,7 +115,7 @@ function Choose({ q, fig, choiceFigs }: { q: AvQ; fig?: ReactNode; choiceFigs?: 
         <div className="av-work is-mcq">
           <span className="av-tag">Working</span>
           {q.w.map((w, i) => (
-            <Line key={i} text={w} state={i < k ? 'is-in' : 'is-hidden'} pad={eqPads(q.w.map((x) => split(x)[0]))[i]} />
+            <Line key={i} text={w} state={i < k ? 'is-in' : 'is-hidden'} rows={eqLayout(q.w.map((x) => split(x)[0]))[i]} />
           ))}
         </div>
       )}
@@ -128,12 +128,12 @@ function Choose({ q, fig, choiceFigs }: { q: AvQ; fig?: ReactNode; choiceFigs?: 
   )
 }
 
-function Line({ text, state, pad }: { text: string; state: string; pad?: string }) {
-  const [work, why] = split(text)
+function Line({ text, state, rows }: { text: string; state: string; rows: { node: ReactNode; pad?: string }[] }) {
+  const why = split(text)[1]
   return (
     <div className={`av-line ${state}`}>
       <span className="av-lmath">
-        <EqLine pad={pad}>{md(work)}</EqLine>
+        <EqRows rows={rows} />
       </span>
       {why && <span className="av-why">{md(why)}</span>}
     </div>
@@ -146,7 +146,7 @@ function Open({ q, fig, steps }: { q: AvQ; fig?: ReactNode; steps: Step[] }) {
   const [marked, setMarked] = useState<null | boolean>(null)
   const done = k >= steps.length
   // working lines only: a heading or an answer breaks the chain of "=" lines
-  const pads = eqPads(steps.map((s) => (s.kind === 'line' ? split(s.text)[0] : null)))
+  const lay = eqLayout(steps.map((s) => (s.kind === 'line' ? split(s.text)[0] : null)))
   const mark = (ok: boolean) => {
     setMarked(ok)
     report(ok ? 1 : 0)
@@ -163,11 +163,11 @@ function Open({ q, fig, steps }: { q: AvQ; fig?: ReactNode; steps: Step[] }) {
           if (s.kind === 'answer')
             return (
               <div key={i} className={`av-ans ${state}`}>
-                <span>Answer</span>
-                {md(s.text)}
+                <span className="av-ans-tag">Answer</span>
+                <span>{md(s.text)}</span>
               </div>
             )
-          return <Line key={i} text={s.text} state={state} pad={pads[i]} />
+          return <Line key={i} text={s.text} state={state} rows={lay[i]} />
         })}
       </div>
       {student && done && (

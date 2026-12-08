@@ -196,7 +196,7 @@
   background: #fff4b8;
   border: 0.15em solid var(--lx-ink);
 }
-.av-ans > span {
+.av-ans > .av-ans-tag {
   padding: 0.1em 0.45em;
   font-size: 0.7em;
   letter-spacing: 0.06em;

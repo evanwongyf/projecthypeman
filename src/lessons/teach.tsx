@@ -276,6 +276,46 @@ export function eqPads(lines: ReactNode[]): (string | undefined)[] {
     return undefined
   })
 }
+/**
+ * "a = b = c" becomes "a = b" then "= c": one "=" per row. Only a plain chain
+ * is split; an "=" inside brackets, or equations separated by commas, stay.
+ */
+export function eqChain(line: string): string[] {
+  const parts: string[] = []
+  let depth = 0, start = 0
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]
+    if (ch === '(') depth++
+    else if (ch === ')') depth--
+    else if (ch === '=' && depth === 0) {
+      parts.push(line.slice(start, i).trim())
+      start = i + 1
+    }
+  }
+  parts.push(line.slice(start).trim())
+  const eqs = parts.length - 1 - (parts[0] === '' ? 1 : 0)
+  if (eqs < 2 || parts.slice(1, -1).some((x) => /,\s/.test(x))) return [line]
+  const rows = parts[0] === '' ? [`= ${parts[1]}`] : [`${parts[0]} = ${parts[1]}`]
+  for (const x of parts.slice(2)) rows.push(`= ${x}`)
+  return rows
+}
+/** Lines of working laid out as rows: chains split, and each "=" row padded under the one above. */
+export function eqLayout(lines: ReactNode[]): { node: ReactNode; pad?: string }[][] {
+  const rows = lines.map((l) => (typeof l === 'string' ? eqChain(l) : [l]))
+  const pads = eqPads(rows.flat())
+  let k = 0
+  return rows.map((r) => r.map((node) => ({ node, pad: pads[k++] })))
+}
+/** One line of working: its rows, one "=" each, lined up. */
+export const EqRows = ({ rows }: { rows: { node: ReactNode; pad?: string }[] }) => (
+  <>
+    {rows.map((r, i) => (
+      <span key={i} style={{ display: 'block' }}>
+        <EqLine pad={r.pad}>{typeof r.node === 'string' ? md(r.node) : r.node}</EqLine>
+      </span>
+    ))}
+  </>
+)
 /** A line of working; given a pad, its "=" sits under the one above and any wrap stays under the "=". */
 export const EqLine = ({ pad, children }: { pad?: string; children: ReactNode }) =>
   pad ? (
@@ -292,7 +332,7 @@ export function Worked({ id, title, problem, show, steps, answer }: { id: string
   const [k] = useSteps(steps.length + 1, { onMove: (n) => (n === done ? sfx.yes() : sfx.flip()) })
   const extra = useRemarks(id)
   const pic = latest(steps, k, show)
-  const pads = eqPads(steps.map((s) => s.work))
+  const lay = eqLayout(steps.map((s) => s.work))
   const remark = k < done ? (extra[k] ?? steps[k].why) : (extra[done] ?? 'bolt: Read the question again. Does the answer make sense?')
   return (
     <Frame kind="worked" title={title} guide={<Guide remark={remark} fallback="bolt" mood={k === done ? 'yay' : undefined} />}>
@@ -303,11 +343,11 @@ export function Worked({ id, title, problem, show, steps, answer }: { id: string
       <div className={`tc-body ${pic.el ? '' : 'is-text'}`}>
         {pic.el && <Board tag="model" at={pic.at}>{pic.el}</Board>}
         <div className="tc-work">
-          {steps.map((s, i) => (
+          {steps.map((_, i) => (
             <div key={i} className={`tc-line ${state(i, k)}`}>
               <span className="tc-num">{i + 1}</span>
               <div className="tc-math">
-                <EqLine pad={pads[i]}>{md(s.work)}</EqLine>
+                <EqRows rows={lay[i]} />
               </div>
             </div>
           ))}
@@ -348,10 +388,10 @@ export function TwoWays({ id, title, problem, a, b, when }: { id: string; title:
             <div className="tc-side-head">{w.name}</div>
             {w.show && <div className="tc-side-pic">{w.show}</div>}
             <ol className="tc-way-lines">
-              {w.lines.map((l, j) => (
+              {w.lines.map((_, j) => (
                 <li key={j} style={{ animationDelay: `${0.15 + j * 0.25}s` }}>
                   <div className="tc-math">
-                    <EqLine pad={eqPads(w.lines)[j]}>{md(l)}</EqLine>
+                    <EqRows rows={eqLayout(w.lines)[j]} />
                   </div>
                 </li>
               ))}
