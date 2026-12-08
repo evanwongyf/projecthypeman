@@ -54,7 +54,7 @@ export function ItemAnalysis({ hw, roster }: { hw: Homework; roster: Student[] }
           </p>
         </div>
         <div className="flex gap-2">
-          <button type="button" className="btn btn-ghost" onClick={() => setRemoving(true)}>
+          <button type="button" className="btn btn-delete" onClick={() => setRemoving(true)}>
             <IconTrash />
             Remove
           </button>

@@ -562,7 +562,7 @@ export function JourneyLog({
               </button>
               <button
                 type="button"
-                className="btn btn-ghost btn-danger shrink-0 !px-2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                className="btn btn-delete shrink-0 !px-2"
                 disabled={removing === r.id}
                 aria-label="Remove this path from the log"
                 onClick={async () => {

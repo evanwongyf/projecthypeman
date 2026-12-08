@@ -281,6 +281,11 @@ def qclean(s):
     s = re.sub(r'\s+The number of marks is shown for each question\.?$', '', s)
     s = re.sub(r'\s+Write your answers in the spaces provided\.(\s*For questions which require units, give your answers in the units stated\.)?\s*$', '', s)
     s = re.sub(r'\s+(Write )?your answers? on the answer lines?\.?\s*$', '', s)
+    # P1 section instructions
+    s = re.sub(r'\s+Write your answers in the (blanks, circles or )?spaces given\.\s*$', '', s)
+    s = re.sub(r'\s+Show your working in the space below each question\.\s*$', '', s)
+    s = re.sub(r'\s+Read each question carefully\.[^?]*?(answer sentences|with its unit)\.\s*$', '', s)
+    s = re.sub(r'\s+Write a number sentence (for each question\. Then write your answer|and your answer) with its unit( for each question)?\.\s*$', '', s)
     return s.strip()
 
 

@@ -100,7 +100,7 @@ export function EffectsEditor() {
                     </button>
                     <button
                       type="button"
-                      className="btn btn-ghost btn-danger shrink-0 !px-2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                      className="btn btn-delete shrink-0 !px-2"
                       onClick={() => remove(b.id)}
                       disabled={removing === b.id}
                       aria-label={`Remove ${b.name}`}

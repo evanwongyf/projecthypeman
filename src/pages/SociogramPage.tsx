@@ -3,15 +3,18 @@ import type { PointerEvent as RPointerEvent } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useData, useRoster } from '../lib/data-context'
-import { displayName, formatStamp, initials } from '../lib/format'
+import { displayName, initials } from '../lib/format'
 import { RELATIONSHIP_LABELS, RELATIONSHIP_ORDER, RELATIONSHIP_TONE } from '../lib/relationships'
 import { POSITIVE, TIE_STYLE, classTies, insights, layout, pairKey, partners, type Tie } from '../lib/sociogram'
 import type { RelationshipKind, Student } from '../lib/types'
 import { Field, FieldGroup } from '../components/Field'
 import { IconPlus } from '../components/Icons'
-import { MetaItem, PageHeader } from '../components/PageHeader'
+import { Fact, FactRow } from '../components/Facts'
+import { PageHeader } from '../components/PageHeader'
 import { Modal } from '../components/Modal'
 import { Select } from '../components/Select'
+import { LinkEntryList, LinkEntryModal } from '../components/LinkEntries'
+import { FamilyPixels, RELATION_LABEL, relationOf, type Relation } from '../components/FamilyIcon'
 
 const W = 820
 const H = 580
@@ -29,6 +32,7 @@ export function SociogramPage() {
   const [hover, setHover] = useState<string | null>(null)
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
   const [adding, setAdding] = useState<{ from?: string } | null>(null)
+  const [showFamily, setShowFamily] = useState(true)
   const svg = useRef<SVGSVGElement>(null)
   const drag = useRef<{ id: string; moved: boolean } | null>(null)
 
@@ -39,6 +43,18 @@ export function SociogramPage() {
   const byId = useMemo(() => new Map(roster.map((s) => [s.id, s])), [roster])
   const plans = useMemo(() => data.seatingPlans.filter((p) => p.classId === classId), [data.seatingPlans, classId])
   const info = useMemo(() => insights(roster, ties, plans, data.students), [roster, ties, plans, data.students])
+  // Each contact is one family node; the same person on two profiles (siblings) links to both.
+  const family = useMemo(() => {
+    const by = new Map<string, { key: string; name: string; relation: Relation; students: string[] }>()
+    for (const st of roster)
+      for (const g of st.guardians) {
+        const key = `${g.name.trim().toLowerCase()}|${(g.phone ?? '').replace(/\D/g, '')}`
+        const f = by.get(key) ?? { key, name: g.name.trim(), relation: relationOf(g.relation), students: [] }
+        if (!f.students.includes(st.id)) f.students.push(st.id)
+        by.set(key, f)
+      }
+    return [...by.values()]
+  }, [roster])
 
   if (loading) return <p className="label p-8">loading class…</p>
   if (!cls) return <Navigate to="/classes" replace />
@@ -52,6 +68,22 @@ export function SociogramPage() {
   const short = (id: string) => {
     const s = byId.get(id)
     return s ? (s.preferredName?.trim() || s.fullName.split(/\s+/)[0]) : '?'
+  }
+
+  // Family sits just outside its student(s), fanned out, away from the middle of the map.
+  const famPos = new Map<string, { x: number; y: number }>()
+  const perStudent = new Map<string, number>()
+  for (const f of family) {
+    const pts = f.students.map(pos)
+    const cx = pts.reduce((n, p) => n + p.x, 0) / pts.length
+    const cy = pts.reduce((n, p) => n + p.y, 0) / pts.length
+    const owner = f.students[0]
+    const k = perStudent.get(owner) ?? 0
+    perStudent.set(owner, k + 1)
+    const base = Math.atan2(cy - H / 2, cx - W / 2) || 0
+    const a = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.62
+    const r = f.students.length > 1 ? 0 : 58
+    famPos.set(f.key, { x: Math.min(W - 16, Math.max(16, cx + Math.cos(a) * r)), y: Math.min(H - 22, Math.max(16, cy + Math.sin(a) * r + (f.students.length > 1 ? 34 : 0))) })
   }
 
   // Ties between the same two people are drawn as separate curves.
@@ -91,23 +123,13 @@ export function SociogramPage() {
     <>
       <PageHeader
         back={{ to: `/classes/${cls.id}`, label: cls.name }}
-        eyebrow={[cls.name, cls.subject].filter(Boolean).join(' · ')}
         title="Sociogram"
         meta={
-          <>
-            <MetaItem label="students">{roster.length}</MetaItem>
-            <MetaItem label="friendships">
-              <span className="mono" style={{ color: 'var(--collected)' }}>
-                {counts.friend + counts.close_friend}
-              </span>
-            </MetaItem>
-            <MetaItem label="conflicts">
-              <span className="mono" style={{ color: info.conflictPairs.length ? 'var(--overdue)' : undefined }}>
-                {info.conflictPairs.length}
-              </span>
-            </MetaItem>
-            <MetaItem label="no friendships recorded">{info.isolated.length}</MetaItem>
-          </>
+          <FactRow>
+            <Fact label="class">{cls.name}</Fact>
+            {cls.subject && <Fact label="subject">{cls.subject}</Fact>}
+            <Fact label="students">{roster.length}</Fact>
+          </FactRow>
         }
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setAdding({ from: selectedStudent?.id })} disabled={roster.length < 2}>
@@ -153,6 +175,23 @@ export function SociogramPage() {
                   </button>
                 )
               })}
+              {family.length > 0 && (
+                <button
+                  type="button"
+                  className="pick !inline-flex !w-auto items-center gap-2 !px-2.5 !py-1.5 text-xs"
+                  aria-pressed={showFamily}
+                  onClick={() => setShowFamily((v) => !v)}
+                  style={showFamily ? { borderColor: 'var(--ink-soft)', background: 'var(--panel)' } : { opacity: 0.5 }}
+                >
+                  <svg width="26" height="8" aria-hidden="true">
+                    <line x1="1" x2="25" y1="4" y2="4" stroke="var(--ink-soft)" strokeWidth={1.5} strokeDasharray="2 3" />
+                  </svg>
+                  Family
+                  <span className="mono" style={{ color: 'var(--ink-faint)' }}>
+                    {family.length}
+                  </span>
+                </button>
+              )}
               {Object.keys(moved).length > 0 && (
                 <button type="button" className="btn btn-ghost !py-1.5 text-xs" onClick={() => setMoved({})}>
                   Reset layout
@@ -210,6 +249,31 @@ export function SociogramPage() {
                       </g>
                     )
                   })}
+                  {showFamily &&
+                    family.map((f) => {
+                      const fp = famPos.get(f.key)!
+                      const dim = neighbours ? !f.students.some((id) => id === focus) : false
+                      return (
+                        <g key={f.key} opacity={dim ? 0.15 : 1}>
+                          {f.students.map((id) => {
+                            const sp = pos(id)
+                            return <line key={id} x1={fp.x} y1={fp.y} x2={sp.x} y2={sp.y} stroke="var(--ink-soft)" strokeWidth={1.3} strokeDasharray="2 3" />
+                          })}
+                          <g transform={`translate(${fp.x},${fp.y})`}>
+                            <circle r={12} fill="var(--panel)" stroke="var(--ink-soft)" strokeWidth={1.2} />
+                            <svg x={-8} y={-8} width={16} height={16} viewBox="0 0 10 10" shapeRendering="crispEdges">
+                              <FamilyPixels relation={f.relation} />
+                            </svg>
+                            <text y={22} textAnchor="middle" fontSize={9.5} fill="var(--ink-soft)" paintOrder="stroke" stroke="var(--panel)" strokeWidth={3} strokeLinejoin="round">
+                              {f.name.split(/\s+/)[0]}
+                            </text>
+                            <title>
+                              {f.name} · {RELATION_LABEL[f.relation]} of {f.students.map(name).join(' and ')}
+                            </title>
+                          </g>
+                        </g>
+                      )
+                    })}
                   {roster.map((s) => {
                     const p = pos(s.id)
                     const dim = neighbours ? !neighbours.has(s.id) && s.id !== focus : false
@@ -267,7 +331,7 @@ export function SociogramPage() {
                 </svg>
                 <p className="border-t px-4 py-2 text-[11px]" style={{ borderColor: 'var(--line)', color: 'var(--ink-faint)' }}>
                   Click a student or a line for details; drag students to tidy the map. Friendships pull students together and conflicts push them apart. A red badge counts a
-                  student’s conflicts; a dashed circle means no friendships are recorded.
+                  student’s conflicts; a dashed circle means no friendships are recorded. Small pixel figures are family from each student’s contacts; one linked to two students means they share family.
                   {outside > 0 && ` ${outside} relationship${outside === 1 ? '' : 's'} with people outside this class ${outside === 1 ? 'is' : 'are'} not drawn.`}
                 </p>
               </div>
@@ -472,27 +536,7 @@ function StudentPanel({
 }
 
 function TiePanel({ tie, name, onPick }: { tie: Tie; name: (id: string) => string; onPick: (studentId: string) => void }) {
-  const { reload } = useData()
-  const [draft, setDraft] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const notes = [...tie.notes].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-
-  async function addNote(e: React.FormEvent) {
-    e.preventDefault()
-    if (!draft.trim()) return
-    setBusy(true)
-    setError(null)
-    try {
-      await api.addRelationshipNote(tie.id, draft.trim())
-      setDraft('')
-      await reload()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save the note.')
-    } finally {
-      setBusy(false)
-    }
-  }
+  const [logging, setLogging] = useState(false)
 
   return (
     <div className="panel space-y-3 p-4 text-sm">
@@ -509,23 +553,11 @@ function TiePanel({ tie, name, onPick }: { tie: Tie; name: (id: string) => strin
           {name(tie.b)}
         </button>
       </p>
-      <ul className="space-y-2">
-        {notes.map((n) => (
-          <li key={n.id} className="border-l-2 pl-3" style={{ borderColor: 'var(--line)' }}>
-            <p className="whitespace-pre-wrap">{n.text}</p>
-            <p className="mono mt-0.5 text-[10px]" style={{ color: 'var(--ink-faint)' }}>
-              {formatStamp(n.createdAt)}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <form onSubmit={addNote} className="space-y-2">
-        <textarea className="field" rows={2} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Add a note: what you noticed, what changed" />
-        <button type="submit" className="btn w-full justify-center" disabled={busy || !draft.trim()}>
-          {busy ? 'Saving…' : 'Add note'}
-        </button>
-        {error && <p className="font-mono text-xs" style={{ color: 'var(--overdue)' }}>{error}</p>}
-      </form>
+      <button type="button" className="btn btn-primary w-full justify-center" onClick={() => setLogging(true)}>
+        <IconPlus />
+        Add note or incident
+      </button>
+      <LinkEntryList entries={tie.notes} />
       <p className="text-[11px]" style={{ color: 'var(--ink-faint)' }}>
         Change the type or delete it from{' '}
         <Link to={`/students/${tie.a}`} className="underline">
@@ -533,6 +565,7 @@ function TiePanel({ tie, name, onPick }: { tie: Tie; name: (id: string) => strin
         </Link>
         .
       </p>
+      {logging && <LinkEntryModal relId={tie.id} title={`${name(tie.a)} and ${name(tie.b)}`} onClose={() => setLogging(false)} />}
     </div>
   )
 }

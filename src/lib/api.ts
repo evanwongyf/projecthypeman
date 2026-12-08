@@ -145,8 +145,8 @@ export const api = {
   updateRelationship: (id: string, body: { kind: RelationshipKind }) =>
     send<Relationship>(`/api/relationships/${id}`, json('PATCH', body)),
   deleteRelationship: (id: string) => send<{ ok: true }>(`/api/relationships/${id}`, { method: 'DELETE' }),
-  addRelationshipNote: (id: string, text: string) =>
-    send<Entry>(`/api/relationships/${id}/notes`, json('POST', { text })),
+  addRelationshipNote: (id: string, text: string, kind: Entry['kind'] = 'note', tone: Entry['tone'] = 'neutral') =>
+    send<Entry>(`/api/relationships/${id}/notes`, json('POST', { text, kind, tone })),
   deleteRelationshipNote: (id: string, noteId: string) =>
     send<{ ok: true }>(`/api/relationships/${id}/notes/${noteId}`, { method: 'DELETE' }),
 

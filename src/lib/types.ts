@@ -2,6 +2,9 @@ export type Entry = {
   id: string
   text: string
   createdAt: string
+  /** On a relationship: a note or an incident, and whether it was good, neutral or bad. */
+  kind?: 'note' | 'incident'
+  tone?: 'positive' | 'neutral' | 'negative'
 }
 
 export const RELATIONSHIP_KINDS = ['friend', 'close_friend', 'conflict', 'romance', 'sibling', 'other'] as const

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../../lib/api'
 import { useData } from '../../lib/data-context'
-import { displayName, formatStamp, nameKey } from '../../lib/format'
+import { displayName, nameKey } from '../../lib/format'
 import {
   RELATIONSHIP_LABELS,
   RELATIONSHIP_ORDER,
@@ -16,6 +16,7 @@ import { IconPlus, IconTrash } from '../Icons'
 import { Modal } from '../Modal'
 import { Select } from '../Select'
 import { SeeAll } from './Journeys'
+import { LinkEntryList, LinkEntryModal } from '../LinkEntries'
 
 /** `limit` caps the list for the profile summary; `seeAllTo` links to the whole of it. */
 export function Relationships({ student, limit, seeAllTo }: { student: Student; limit?: number; seeAllTo?: string }) {
@@ -65,6 +66,12 @@ export function Relationships({ student, limit, seeAllTo }: { student: Student; 
         </p>
       ) : (
         <ul className="divide-y" style={{ borderColor: 'var(--line-soft)' }}>
+          <li className="rel-grid rel-head px-5 py-2">
+            <span>Type</span>
+            <span>Student</span>
+            <span>Notes</span>
+            <span />
+          </li>
           {(limit ? list.slice(0, limit) : list).map((r) => (
             <RelationshipRow key={r.id} rel={r} onRemove={() => remove(r.id)} busy={busy === r.id} />
           ))}
@@ -87,63 +94,43 @@ function RelationshipRow({
   onRemove: () => void
   busy: boolean
 }) {
-  const { reload } = useData()
   const [open, setOpen] = useState(false)
-  const [draft, setDraft] = useState('')
-  const [saving, setSaving] = useState(false)
+  const [logging, setLogging] = useState(false)
   const tone = RELATIONSHIP_TONE[rel.kind]
 
-  async function addNote(e: React.FormEvent) {
-    e.preventDefault()
-    if (!draft.trim()) return
-    setSaving(true)
-    try {
-      await api.addRelationshipNote(rel.id, draft.trim())
-      await reload()
-      setDraft('')
-    } finally {
-      setSaving(false)
-    }
-  }
-
   return (
-    <li className="group px-5 py-3.5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="chip"
-              style={{
-                color: tone,
-                borderColor: `color-mix(in srgb, ${tone} 45%, transparent)`,
-                background: `color-mix(in srgb, ${tone} 14%, var(--bg))`,
-              }}
-            >
-              <span className="chip-dot" />
-              {RELATIONSHIP_LABELS[rel.kind]}
-            </span>
-            {rel.otherStudentId ? (
-              <Link to={`/students/${rel.otherStudentId}`} className="font-medium hover:underline">
-                {rel.otherLabel}
-              </Link>
-            ) : (
-              <span className="font-medium">{rel.otherLabel}</span>
-            )}
-            {/* Said plainly, so it is obvious where the record actually lives. */}
-            {rel.mirrored && <span className="label">recorded on their profile</span>}
-          </div>
-          <button
-            type="button"
-            className="label mt-1.5 hover:text-[var(--ink)]"
-            onClick={() => setOpen((v) => !v)}
+    <li className="px-5 py-2.5">
+      <div className="rel-grid">
+        <span>
+          <span
+            className="chip"
+            style={{
+              color: tone,
+              borderColor: `color-mix(in srgb, ${tone} 45%, transparent)`,
+              background: `color-mix(in srgb, ${tone} 14%, var(--bg))`,
+            }}
           >
-            {rel.notes.length} {rel.notes.length === 1 ? 'note' : 'notes'} {open ? '▲' : '▼'}
-          </button>
-        </div>
-
+            <span className="chip-dot" />
+            {RELATIONSHIP_LABELS[rel.kind]}
+          </span>
+        </span>
+        <span className="min-w-0 text-sm">
+          {rel.otherStudentId ? (
+            <Link to={`/students/${rel.otherStudentId}`} className="font-medium hover:underline">
+              {rel.otherLabel}
+            </Link>
+          ) : (
+            <span className="font-medium">{rel.otherLabel}</span>
+          )}
+          {/* Said plainly, so it is obvious where the record actually lives. */}
+          {rel.mirrored && <span className="label ml-2">recorded on their profile</span>}
+        </span>
+        <button type="button" className="label text-left hover:text-[var(--ink)]" onClick={() => setOpen((v) => !v)}>
+          {rel.notes.length} {rel.notes.length === 1 ? 'entry' : 'entries'} {open ? '▲' : '▼'}
+        </button>
         <button
           type="button"
-          className="btn btn-ghost btn-danger shrink-0 !px-2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+          className="btn btn-delete !px-2"
           onClick={onRemove}
           disabled={busy}
           aria-label={`Remove relationship with ${rel.otherLabel}`}
@@ -153,30 +140,15 @@ function RelationshipRow({
       </div>
 
       {open && (
-        <div className="mt-3 border-t pt-3 hairline">
-          <ul className="space-y-2.5">
-            {rel.notes.map((n) => (
-              <li key={n.id} className="flex items-start gap-3">
-                <span className="mono w-[11ch] shrink-0 pt-0.5 text-[10px]" style={{ color: 'var(--ink-faint)' }}>
-                  {formatStamp(n.createdAt)}
-                </span>
-                <p className="min-w-0 flex-1 text-sm leading-relaxed whitespace-pre-wrap">{n.text}</p>
-              </li>
-            ))}
-          </ul>
-          <form onSubmit={addNote} className="mt-3 flex gap-2">
-            <input
-              className="field"
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              placeholder="Add a note…"
-            />
-            <button type="submit" className="btn shrink-0" disabled={saving || !draft.trim()}>
-              {saving ? '…' : 'Log'}
-            </button>
-          </form>
+        <div className="mt-3 space-y-3 border-t pt-3 hairline">
+          <button type="button" className="btn" onClick={() => setLogging(true)}>
+            <IconPlus />
+            Add note or incident
+          </button>
+          <LinkEntryList entries={rel.notes} />
         </div>
       )}
+      {logging && <LinkEntryModal relId={rel.id} title={`${RELATIONSHIP_LABELS[rel.kind]} · ${rel.otherLabel}`} onClose={() => setLogging(false)} />}
     </li>
   )
 }

@@ -60,27 +60,28 @@ export function StudentChrome({ student, section }: { student: Student; section?
               ? { to: `/classes/${cls.id}`, label: cls.name }
               : { to: '/students', label: 'All students' }
         }
-        eyebrow={cls ? [cls.name, cls.school, cls.subject].filter(Boolean).join(' · ') : 'unassigned, no class'}
         title={sectionLabel ? `${displayName(student)} · ${sectionLabel}` : displayName(student)}
         meta={
-          <>
-            {student.preferredName && <Meta label="full name">{student.fullName}</Meta>}
-            <Meta label="birthday" mono>
-              {student.birthday ? `${formatDate(student.birthday)}${years !== null ? ` · ${years} yrs` : ''}` : '-'}
-              {bday && bday.days <= 30 && (
-                <span style={{ color: 'var(--accent)' }}>{bday.days === 0 ? ' · today!' : ` · turns ${bday.turns} in ${bday.days}d`}</span>
-              )}
-            </Meta>
-            {student.address && (
-              <Meta label="home">
-                {[student.address.line1, student.address.line2].filter(Boolean).join(', ')} · S{student.address.postal}
+          <div className="fact-boxes">
+            <div className="fact-col">
+              <Meta label="full name">{student.fullName}</Meta>
+              {cls?.school && <Meta label="school">{cls.school}</Meta>}
+              <Meta label="class">{cls ? cls.name : 'Unassigned'}</Meta>
+            </div>
+            <div className="fact-col">
+              {cls?.subject && <Meta label="subject">{cls.subject}</Meta>}
+              <Meta label="birthday">
+                {student.birthday ? `${formatDate(student.birthday)}${years !== null ? ` · ${years} yrs` : ''}` : '-'}
+                {bday && bday.days <= 30 && (
+                  <span style={{ color: 'var(--accent)' }}>{bday.days === 0 ? ' · today!' : ` · turns ${bday.turns} in ${bday.days}d`}</span>
+                )}
               </Meta>
-            )}
-          </>
+            </div>
+          </div>
         }
         actions={
           <>
-            <button type="button" className="btn btn-ghost" onClick={() => setDeleting(true)}>
+            <button type="button" className="btn btn-delete" onClick={() => setDeleting(true)}>
               <IconTrash />
               Delete
             </button>
@@ -120,14 +121,12 @@ export function StudentChrome({ student, section }: { student: Student; section?
   )
 }
 
-function Meta({ label, mono, children }: { label: string; mono?: boolean; children: ReactNode }) {
+function Meta({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <span className="inline-flex items-baseline gap-2">
+    <div className="fact-box">
       <span className="label">{label}</span>
-      <span className={mono ? 'mono' : ''} style={{ color: 'var(--ink-soft)' }}>
-        {children}
-      </span>
-    </span>
+      <span className="fact-value">{children}</span>
+    </div>
   )
 }
 

@@ -100,7 +100,7 @@ export function SeatPicker({
             </div>
             <button
               type="button"
-              className="btn btn-ghost btn-danger shrink-0 !px-2"
+              className="btn btn-delete shrink-0 !px-2"
               onClick={onClear}
               disabled={busy}
               aria-label={`Clear ${occupant.fullName} from this seat`}

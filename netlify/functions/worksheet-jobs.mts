@@ -1,0 +1,39 @@
+import type { Config } from '@netlify/functions'
+import { requireSession } from './_shared/auth.js'
+import { readProject, removeProject, saveProject, validId } from './_shared/worksheet-store.js'
+
+/** One worksheet project: read it, rename it, change its header, restore an earlier version, or delete it. */
+export default async (req: Request, context: { params: { id: string } }) => {
+  const guard = await requireSession(req)
+  if ('response' in guard) return guard.response
+  const u = guard.session.username
+  const { id } = context.params
+  if (!validId(id)) return Response.json({ error: 'Bad id.' }, { status: 400 })
+
+  if (req.method === 'DELETE') {
+    await removeProject(u, id)
+    return Response.json({ ok: true })
+  }
+
+  const p = await readProject(u, id)
+  if (req.method === 'GET') return Response.json(p ?? { id, status: 'pending' }, { headers: { 'Cache-Control': 'no-store' } })
+  if (!p) return Response.json({ error: 'Not found.' }, { status: 404 })
+
+  const body = (await req.json().catch(() => ({}))) as { projectName?: string; title?: string; subtitle?: string; restore?: number }
+  const next = { ...p, updatedAt: new Date().toISOString() }
+  if (typeof body.projectName === 'string' && body.projectName.trim()) next.projectName = body.projectName.trim().slice(0, 120)
+  if (typeof body.title === 'string') next.title = body.title.trim().slice(0, 120)
+  if (typeof body.subtitle === 'string') next.subtitle = body.subtitle.trim().slice(0, 160)
+  if (typeof body.restore === 'number' && p.versions?.[body.restore]) {
+    const v = p.versions[body.restore]
+    next.worksheet = v.worksheet
+    next.title = v.title
+    next.subtitle = v.subtitle
+    next.versions = p.versions.slice(body.restore + 1)
+    next.chat = [...(p.chat ?? []), { role: 'assistant', text: `Restored the version from before “${v.note}”.`, at: next.updatedAt }]
+  }
+  await saveProject(u, next)
+  return Response.json(next)
+}
+
+export const config: Config = { path: '/api/worksheets/:id', method: ['GET', 'PATCH', 'DELETE'] }

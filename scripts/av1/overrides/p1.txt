@@ -1,0 +1,849 @@
+# P1 overrides: one working step per line
+
+== c1-q8
+q: Look at the umbrellas and the hats. Which sentence is correct?
+c: There are more umbrellas than hats. | There are more hats than umbrellas. | There are fewer umbrellas than hats. | There are as many umbrellas as hats.
+a: There are as many umbrellas as hats.
+== c1-q13
+a: Arvind is correct.
+w:
+18 is greater than 15, so Arvind is correct
+12 is smaller than 20, so Lena is wrong
+== c1-q14
+w:
+Greatest: 20
+Then 16
+Then 12
+Smallest: 8
+== c1-q16
+w:
+The numbers go up by 1
+After 6 comes 7
+After 11 comes 12
+After 14 comes 15
+== c1-q18
+a: 3 more stars
+w:
+There are 9 stars
+9 and 3 make 12
+Draw 3 more stars
+== c2-q11
+w:
+6 stars are shaded
+Count on from 6: 7, 8
+8 is 6 and 2
+== c2-q13
+w:
+1 box is filled
+9 boxes are empty
+9 and 1 make 10
+== c2-q14
+w:
+Box A has 9 balls
+Box B has no balls
+9 and 0 make 9
+== c2-q16
+w:
+Count on from 8 to 13
+9, 10, 11, 12, 13 is 5 more
+13 is 8 and 5
+== c2-q18
+a: 9 and 1
+w:
+9 and 1 make 10
+== c3-q14
+a: 17, 9, 8, 8
+w:
+9 + 8 = 17
+8 + 9 = 17
+17 − 9 = 8
+17 − 8 = 9
+== c3-q16
+a: 6 + 4 + 7 = 17
+w:
+6 + 4 = 10
+10 + 7 = 17
+== c3-q17
+a: 9 and 6
+w:
+9 + 6 = 15
+== c4-q10
+a: The 5th flower from the left
+w:
+Count from the right: 1st, 2nd, 3rd, 4th
+There are 8 flowers
+The 4th from the right is the 5th from the left
+== c4-q11
+a: The 7th ladybird from the left
+w:
+Count from the left: 1st, 2nd, 3rd, 4th, 5th, 6th, 7th
+It is also the 3rd from the right
+== c4-q18
+w:
+first comes 1st
+second comes 2nd
+third comes 3rd
+fourth comes 4th
+fifth comes 5th
+== c5-q13
+a: 47
+w:
+47 is greater than 45
+47 is smaller than 50
+== c5-q14
+w:
+36 and 39 have 3 tens
+36 is smaller than 39
+60 and 63 have 6 tens
+60 is smaller than 63
+== c5-q16
+w:
+The numbers go up by 5
+65 + 5 = 70
+80 + 5 = 85
+90 + 5 = 95
+== c5-q17
+w:
+The numbers go down by 2
+54 − 2 = 52
+48 − 2 = 46
+== c5-q18
+w:
+Across, each number is 1 more
+Down, each number is 10 more
+73 + 1 = 74
+85 + 1 = 86
+80 + 10 = 90
+== c6-q14
+a: 34 + 48 = 82
+w:
+Ones: 8 and 4 make 12
+Write 2, carry 1 ten
+Tens: 3 + 4 + 1 = 8
+The missing digits are 4 and 4
+== c6-q17
+a: 26 and 44
+w:
+26 + 44 = 70
+== c7-q3
+w:
+There are 4 fives
+5 + 5 + 5 + 5 = 20
+4 fives = 20
+== c7-q5
+w:
+6 bicycles
+2 wheels on each bicycle
+2 + 2 + 2 + 2 + 2 + 2 = 12
+6 × 2 = 12
+== c7-q6
+w:
+3 × 10 means 3 tens
+10 + 10 + 10 = 30
+== c7-q7
+w:
+Put 1 apple in each basket at a time
+Each basket gets 3 apples
+3 + 3 + 3 + 3 = 12
+== c7-q8
+w:
+1 group of 7 uses 7 footballs
+7 + 7 = 14
+There are 2 groups
+== c7-q9
+b.w:
+4 + 4 + 4 + 4 = 16
+4 groups of 4 = 16
+== c7-q10
+a: 3 sevens = 21
+w:
+There are 3 sevens
+7 + 7 = 14
+14 + 7 = 21
+== c7-q11
+a: 8 × 3 = 24
+w:
+8 piles
+3 books in each pile
+8 groups of 3
+8 × 3 = 24
+== c7-q12
+w:
+Draw 4 stars in each of the 3 rings
+3 groups of 4
+4 + 4 + 4 = 12
+3 × 4 = 12
+== c7-q13
+b.w:
+5 + 5 + 5 + 5 = 20
+There are 4 groups of 5
+== c7-q14
+a: 6 kites
+w:
+Give 1 kite to each child at a time
+Each child gets 6 kites
+6 + 6 + 6 = 18
+== c7-q15
+b.w:
+4 + 4 + 4 + 4 = 16
+There are 4 candies in each bag
+== c7-q16
+a.w:
+There are 5 rings
+Each ring has 3 chicks
+b.w:
+3 + 3 + 3 + 3 + 3 = 15
+3 + 5 = 8
+15 is not 8
+== c7-q17
+a.w:
+Count the jumps from 0 to 24
+Each jump is 4
+There are 6 jumps
+b.w:
+6 jumps of 4
+6 × 4 = 24
+== c7-q18
+a.w:
+2 plates have 4 plums
+2 plates have 3 plums
+Each plate with 3 plums needs 1 more
+1 + 1 = 2
+b.w:
+4 plates of 4 plums
+4 + 4 + 4 + 4 = 16
+== c7-q19
+q: Mr Yeo has 5 boxes. There are 6 mangoes in each box. How many mangoes does Mr Yeo have? Number sentence: ____ ____ ____ = ____
+a: Mr Yeo has 30 mangoes
+w:
+5 groups of 6
+5 × 6 = 30
+== c7-q20
+q: Mrs Ng buys 8 bags of buns. There are 4 buns in each bag. How many buns does she buy? Number sentence: ____ ____ ____ = ____
+a: She buys 32 buns
+w:
+8 groups of 4
+8 × 4 = 32
+== c7-q21
+b.w:
+4 + 4 + 4 + 4 + 4 = 20
+There are 4 biscuits on each plate
+c.w:
+5 groups of 4 = 20
+== c7-q22
+a.w:
+6 + 6 + 6 = 18
+There are 3 teams
+b.w:
+3 teams
+2 balls for each team
+3 × 2 = 6
+6 balls are needed
+== c8-q3
+w:
+20¢ + 10¢ = 30¢
+30¢ + 5¢ = 35¢
+== c8-q5
+w:
+$10 + $10 = $20
+$20 + $2 = $22
+== c8-q7
+w:
+10¢ + 10¢ + 10¢ + 10¢ + 10¢ = 50¢
+5 coins of 10¢ make 50¢
+== c8-q8
+w:
+$10 + $5 = $15
+That uses only 2 notes
+== c8-q9
+w:
+Start with the biggest coin: 50¢
+50¢ + 20¢ = 70¢
+70¢ + 20¢ = 90¢
+90¢ + 5¢ = 95¢
+== c8-q10
+w:
+Start with the biggest note: $10
+$10 + $10 = $20
+$20 + $5 = $25
+$25 + $2 = $27
+$27 + $2 = $29
+== c8-q11
+w:
+$1 = 100¢
+20¢ + 20¢ + 20¢ + 20¢ + 20¢ = 100¢
+5 coins of 20¢ make $1
+== c8-q12
+w:
+There are 6 coins of 5¢
+Count in fives
+5 × 6 = 30
+There is 30¢
+== c8-q13
+w:
+Count in tens
+10 + 10 + 10 + 10 + 10 = 50
+5 notes of $10 make $50
+== c8-q14
+a: The 50¢ coin, both 20¢ coins and the 10¢ coin
+w:
+$1 = 100¢
+50¢ + 20¢ = 70¢
+70¢ + 20¢ = 90¢
+90¢ + 10¢ = 100¢
+Do not circle the 5¢ coin
+== c8-q15
+a.w:
+2 + 2 + 2 + 2 + 2 = 10
+5 notes of $2 make $10
+b.w:
+50¢ + 50¢ = 100¢
+100¢ = $1
+== c8-q16
+a.w:
+50¢ + 20¢ = 70¢
+70¢ + 10¢ = 80¢
+Irfan has 80¢
+b.w:
+85¢ is more than 80¢
+Leo has more money
+== c8-q17
+w:
+$10 + $10 + $10 + $10 = $40
+$40 + $5 = $45
+Forty-five dollars
+== c8-q18
+w:
+$50 + $10 = $60
+$60 + $5 = $65
+$65 + $5 = $70
+$70 + $2 = $72
+== c8-q19
+w:
+50¢ + 20¢ = 70¢
+70¢ + 5¢ = 75¢
+$1 = 100¢
+100 − 75 = 25
+She needs 25¢ more
+== c8-q20
+w:
+$10 + $10 = $20
+$20 + $5 = $25
+$25 + $2 = $27
+Yu Xuan has $27
+40 − 27 = 13
+Danish has $13 more
+== c8-q21
+w:
+$10 + $10 = $20
+5 + 5 + 5 + 5 = 20
+4 × 5 = 20
+He gets 4 notes of $5
+== c8-q22
+a.w:
+3 notes of $10 make $30
+$37 − $30 = $7
+$5 + $2 = $7
+Circle three $10 notes, one $5 note and one $2 note
+b.w:
+10 + 10 + 10 = 30
+30 + 5 = 35
+35 + 2 = 37
+== c9-q9
+w:
+The straw starts at 0
+It ends at 9
+The straw is 9 cm long
+== c9-q10
+w:
+The nail starts at 1
+It ends at 6
+6 − 1 = 5
+The nail is 5 cm long
+== c9-q13
+a.w:
+The crayon starts at 0
+It ends at 7
+b.w:
+7 − 3 = 4
+The crayon is 4 cm longer than the paper clip
+== c9-q14
+w:
+E is 8 squares long
+F is 5 squares long
+G is 6 squares long
+5 is less than 6
+6 is less than 8
+F, G, E
+== c9-q15
+w:
+Put the 0 mark of the ruler at the start
+Draw a straight line to the 7 mark
+The line is 7 cm long
+== c9-q16
+a.w:
+16 cm is the longest
+Hong's crayon is the longest
+b.w:
+11 cm is the shortest
+Nur's crayon is the shortest
+== c9-q17
+w:
+The ribbon starts at 4
+It ends at 12
+12 − 4 = 8
+The ribbon is 8 cm long
+== c9-q18
+w:
+Strip X is 10 cm long
+Strip Y is 7 cm long
+10 − 7 = 3
+Strip X is 3 cm longer
+== c9-q19
+w:
+The ribbon is 15 cm long
+6 cm is cut off
+15 − 6 = 9
+The ribbon left is 9 cm long
+== c9-q20
+w:
+The ribbon starts at 2 and ends at 12
+12 − 2 = 10
+The ribbon is 10 cm long
+The crayon is 7 cm long
+10 − 7 = 3
+The ribbon is 3 cm longer
+== c9-q21
+w:
+The crayon is 13 cm long
+The pencil is 5 cm shorter
+13 − 5 = 8
+The pencil is 8 cm long
+== c9-q22
+a.w:
+Bottle B is as tall as 7 cubes
+Each cube is 1 cm tall
+b.w:
+11 − 7 = 4
+Bottle B is 4 cm shorter
+== c10-q9
+b.w:
+The hour hand is past 3
+The minute hand points to 5
+5, 10, 15, 20, 25
+It is 25 minutes past 3
+== c10-q10
+a: The hour hand just past 8 and the minute hand pointing to 2
+w:
+8:10 is 10 minutes past 8
+The long minute hand points to 2
+The short hour hand is just past 8
+== c10-q11
+w:
+Count in fives: 5, 10, 15, 20, 25, 30, 35
+35 minutes is at the 7
+Draw the long minute hand pointing to 7
+== c10-q12
+a: (a) am (b) pm
+a.a: am
+a.w:
+Morning times are am
+b.a: pm
+b.w:
+Evening times are pm
+w:
+== c10-q13
+a.w:
+10:20 means 20 minutes past 10
+b.w:
+It is in the morning
+Morning times are am
+== c10-q15
+a.w:
+Now it is 4:30
+Half an hour is 30 minutes
+30 minutes before 4:30 is 4:00
+b.w:
+30 minutes after 4:30 is 5:00
+== c10-q16
+b.w:
+The News starts at 5:00 pm
+Quiz Time starts at 5:30 pm
+From 5:00 to 5:30 is 30 minutes
+The News is 30 min long
+== c10-q17
+a.w:
+A lesson is about 1 hour
+b.w:
+Recess is shorter than 1 hour
+== c10-q18
+q: Nadia says the clock shows 4:55. Is she correct? Explain.
+a: No. The time is 3:55.
+w:
+The minute hand points to 11
+That is 55 minutes
+The hour hand has not reached 4 yet
+The hour is still 3
+The time is 3:55
+== c10-q19
+w:
+The lesson starts at 2:00
+Half an hour after 2:00 is 2:30
+Half an hour after 2:30 is 3:00
+It is in the afternoon
+She finishes at 3:00 pm
+== c10-q20
+w:
+30 + 30 = 60
+60 min = 1 h
+== c10-q21
+w:
+The movie ends at 8:15
+1 hour earlier the hour goes from 8 to 7
+The minutes stay at 15
+It is at night
+The movie starts at 7:15 pm
+== c10-q22
+a.w:
+School ends at 1:30 pm
+Half an hour after 1:30 is 2:00
+b.w:
+1 hour after 2:00 is 3:00
+The hour hand points to 3
+The minute hand points to 12
+== c11-q9
+a: 5
+w:
+The body is 1 rectangle
+There are 2 arms
+There are 2 legs
+1 + 2 + 2 = 5
+== c11-q12
+w:
+A quarter circle has 2 straight sides and 1 curved side
+The 1st shape is a quarter circle
+The 4th shape is a quarter circle
+== c11-q13
+w:
+A has a curved side
+B has 3 straight sides
+C has a curved side
+D has 4 straight sides
+E has a curved side
+B and D
+== c11-q14
+a.w:
+The bottom of the boat is a half circle
+b.w:
+The 2 sails are triangles
+== c11-q15
+w:
+The top is a half circle
+The stalk is a rectangle
+== c11-q16
+w:
+The rectangle is 4 dots across
+Join the middle dot of the top side to the middle dot of the bottom side
+Each half is a square
+== c11-q17
+w:
+Count the dots for each side
+Start at the same dot
+Draw all 7 sides
+== c11-q18
+w:
+Count the squares for each side
+Draw all 5 sides
+== c11-q19
+w:
+The wall is 1 square
+There are 2 square windows
+1 + 2 = 3 squares
+There are 2 triangles on the towers
+3 + 2 = 5
+== c11-q20
+w:
+1 circle uses 2 half circles
+4 circles
+2 + 2 + 2 + 2 = 8
+== c11-q21
+w:
+Small shapes: B, C, E, G
+4 small shapes
+Big shapes: A, D, F
+3 big shapes
+4 − 3 = 1
+== c11-q22
+w:
+The train uses 3 circles
+10 − 3 = 7
+== c12-q5
+w:
+Hen A laid 6 eggs
+Hen B laid 9 eggs
+9 − 6 = 3
+== c12-q6
+w:
+5 muffins
+4 waffles
+5 + 4 = 9
+== c12-q9
+b.w:
+6 books
+2 cups
+6 − 2 = 4
+== c12-q10
+a.w:
+Blue has the most stars
+9 pupils like blue
+b.w:
+Green has 4 stars
+== c12-q11
+a.w:
+Thursday has 6 badges
+That is the most
+b.w:
+3 + 5 = 8
+== c12-q12
+a.q: There are ____ more snails than butterflies.
+a.w:
+8 snails
+3 butterflies
+8 − 3 = 5
+b.w:
+10 ladybirds
+6 rabbits
+10 − 6 = 4
+== c12-q13
+w:
+Draw 7 balloons in the Blue row
+Draw 3 balloons in the Green row
+== c12-q14
+a.w:
+5 + 4 = 9
+9 + 8 = 17
+b.w:
+Basketball has 4
+That is the fewest
+== c12-q15
+a: Pineapple and watermelon
+w:
+6 pineapples
+3 watermelons
+6 + 3 = 9
+== c12-q16
+w:
+1A has 5
+1B has 8
+1C has 3
+1D has 6
+3, 5, 6, 8
+1C, 1A, 1D, 1B
+== c12-q17
+a.w:
+6 robots
+6 teddy bears
+b.w:
+6 robots
+4 puppets
+6 − 4 = 2
+== c12-q18
+a.w:
+Ian baked 4 biscuits
+4 + 3 = 7
+b.w:
+Leo baked 7 biscuits
+== c12-q19
+w:
+9 rabbits
+3 owls
+9 − 3 = 6
+== c12-q20
+w:
+Monday: 7 pupils
+Wednesday: 9 pupils
+7 + 9 = 16
+== c12-q21
+w:
+Prakash has 9 popsicles
+Nisha has 5 popsicles
+9 − 5 = 4
+== c12-q22
+w:
+6 + 3 = 9
+9 + 5 = 14
+== x1-q4
+w:
+8 + 2 = 10
+7 − 2 = 5
+8 + 7 = 10 + 5
+== x1-q8
+w:
+Give 1 blueberry to each plate at a time
+7 + 7 = 14
+There are 7 on each plate
+== x1-q11
+a: 14 − 5 = 9 and 14 − 9 = 5
+w:
+14 is the whole
+5 and 9 are the parts
+14 − 5 = 9
+14 − 9 = 5
+== x1-q12
+b.w:
+57 + 10 = 67
+== x1-q14
+w:
+Ones: 6 + 7 = 13
+Write 3, carry 1 ten
+Tens: 4 + 2 + 1 = 7
+46 + 27 = 73
+== x1-q15
+a.w:
+$10 + $10 = $20
+$20 + $5 = $25
+$25 + $2 = $27
+$27 + $2 = $29
+b.w:
+$2 + $2 = $4
+$4 = four $1 coins
+== x1-q16
+a.w:
+The crayon starts at 2
+It ends at 13
+13 − 2 = 11
+b.w:
+11 − 5 = 6
+== x1-q17
+b.w:
+Half an hour is 30 minutes
+30 minutes after 10:30 is 11:00
+== x1-q18
+b.q: How many more butterflies than bees did she see?
+b.w:
+6 butterflies
+2 bees
+6 − 2 = 4
+== x1-q19
+q: There were 13 turtles in a pond. 6 turtles swam away. How many turtles are left in the pond? Number sentence: ____ ____ ____ = ____
+a: There are 7 turtles left
+w:
+13 − 6 = 7
+== x1-q21
+w:
+5 bags of 4
+5 × 4 = 20
+== x1-q22
+w:
+The green ribbon starts at 2 and ends at 11
+11 − 2 = 9
+The green ribbon is 9 cm long
+9 + 7 = 16
+== x2-q1
+w:
+6 tens = 60
+14 ones = 1 ten and 4 ones
+60 + 14 = 74
+== x2-q2
+w:
+The ten frames show 13
+13 + 4 = 17
+== x2-q4
+w:
+The blocks show 56
+56 + 30 = 86
+== x2-q5
+w:
+5 + 5 + 5 = 15
+There are 3 groups of 5
+== x2-q8
+w:
+The pencil starts at 4
+It ends at 10
+10 − 4 = 6
+== x2-q9
+b.w:
+83 − 10 = 73
+== x2-q10
+w:
+The numbers go down by 2
+77 − 2 = 75
+73 − 2 = 71
+== x2-q11
+a.w:
+17 − 9 = 8
+b.w:
+17 − 9 = 8
+== x2-q12
+w:
+9 + 5 = 14
+17 − 3 = 14
+8 + 7 = 15
+20 − 6 = 14
+6 + 9 = 15
+== x2-q13
+a.w:
+Ones: 2 − 8 cannot be done
+Change 1 ten into 10 ones
+12 − 8 = 4
+Tens: 6 − 3 = 3
+72 − 38 = 34
+b.w:
+34 + 38 = 72
+== x2-q14
+a.w:
+20¢ + 20¢ + 20¢ = 60¢
+60¢ + 10¢ = 70¢
+70¢ + 5¢ = 75¢
+b.w:
+80¢ is more than 75¢
+Rose has more money
+== x2-q15
+a.w:
+2 ears
+1 nose
+2 + 1 = 3
+== x2-q16
+b.w:
+1 hour before 9:20 is 8:20
+== x2-q17
+a.w:
+5 + 5 + 5 = 15
+He can fill 3 tubes
+b.w:
+15 + 5 = 20
+5 + 5 + 5 + 5 = 20
+He can fill 4 tubes
+== x2-q18
+a.w:
+5 scones
+7 pizza
+5 + 7 = 12
+b.w:
+5 scones
+2 ice cream
+5 − 2 = 3
+== x2-q19
+w:
+16 − 7 = 9
+== x2-q20
+w:
+64 − 25 = 39
+39 − 18 = 21
+== x2-q21
+w:
+5 × 8 = 40
+40 − 6 = 34
+== x2-q22
+w:
+$10 + $10 = $20
+$20 + $5 = $25
+$25 + $2 = $27
+Jun has $27
+27 + 15 = 42
+== c3-q11
+w:
+9 needs 1 more to make 10
+Take 1 from 6, leaving 5
+9 + 6 = 10 + 5
+= 15

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useData } from '../../lib/data-context'
 import { displayName, dueRelative, formatDate, formatStamp } from '../../lib/format'
 import { formatPoints, pointsTone, recentAwards, tallyFor } from '../../lib/points'
@@ -32,6 +32,7 @@ export function HomeworkSummary({ student, limit, seeAllTo }: { student: Student
   const { data } = useData()
   const now = useNow()
   const [sort, setSort] = useState<Sort>('completion')
+  const navigate = useNavigate()
   const submissions = useSubmissions(student, sort)
   const cls = student.classId ? data.classes.find((c) => c.id === student.classId) : undefined
   const collected = submissions.filter((s) => s.state === 'collected').length
@@ -83,25 +84,41 @@ export function HomeworkSummary({ student, limit, seeAllTo }: { student: Student
           No homework set for {cls?.name} yet.
         </p>
       ) : (
-        <ul className="mt-2 divide-y border-t hairline" style={{ borderColor: 'var(--line-soft)' }}>
-          {list.map(({ hw, state }) => (
-            <li key={hw.id} className="row-hover">
-              <Link to={`/homework/${hw.id}`} className="flex items-center gap-3 px-5 py-2.5">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{hw.title}</p>
-                  <p className="mono mt-0.5 text-[10px]" style={{ color: 'var(--ink-faint)' }}>
-                    due {formatDate(hw.dueDate)} · {dueRelative(hw.dueDate, now)}
-                    {state === 'collected' && hw.collectedAt[student.id] ? ` · in ${formatStamp(hw.collectedAt[student.id])}` : ''}
-                  </p>
-                </div>
-                <span className={`${STATE_CHIP[state]} shrink-0`}>
-                  <span className="chip-dot" />
-                  {STATE_LABEL[state]}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-3 overflow-x-auto border-t hairline">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Homework</th>
+                <th>Due</th>
+                <th>Handed in</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map(({ hw, state }) => (
+                <tr key={hw.id} className="row-hover" onClick={() => navigate(`/homework/${hw.id}`)}>
+                  <td>
+                    <Link to={`/homework/${hw.id}`} className="font-medium" onClick={(e) => e.stopPropagation()}>
+                      {hw.title}
+                    </Link>
+                  </td>
+                  <td className="mono whitespace-nowrap">
+                    {formatDate(hw.dueDate)} <span style={{ color: 'var(--ink-faint)' }}>· {dueRelative(hw.dueDate, now)}</span>
+                  </td>
+                  <td className="mono whitespace-nowrap">
+                    {state === 'collected' && hw.collectedAt[student.id] ? formatStamp(hw.collectedAt[student.id]) : '-'}
+                  </td>
+                  <td>
+                    <span className={STATE_CHIP[state]}>
+                      <span className="chip-dot" />
+                      {STATE_LABEL[state]}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       {seeAllTo && limit && submissions.length > limit && <SeeAll to={seeAllTo} count={submissions.length} />}
     </section>
@@ -169,19 +186,28 @@ export function PointsSummary({ student, limit, seeAllTo }: { student: Student; 
               </div>
             )}
           </div>
-          <ul className="mt-3 divide-y border-t hairline" style={{ borderColor: 'var(--line-soft)' }}>
-            {ledger.map((a) => (
-              <li key={a.id} className="flex items-center gap-3 px-5 py-2">
-                <span className="mono w-[3.5ch] shrink-0 text-sm font-semibold" style={{ color: pointsTone(a.points) }}>
-                  {formatPoints(a.points)}
-                </span>
-                <span className="min-w-0 flex-1 truncate text-sm">{a.behaviourName}</span>
-                <span className="mono shrink-0 text-[10px]" style={{ color: 'var(--ink-faint)' }}>
-                  {formatStamp(a.createdAt)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-3 overflow-x-auto border-t hairline">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Effect</th>
+                  <th className="num">Points</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ledger.map((a) => (
+                  <tr key={a.id}>
+                    <td className="mono w-40 whitespace-nowrap">{formatStamp(a.createdAt)}</td>
+                    <td>{a.behaviourName}</td>
+                    <td className="num mono font-semibold" style={{ color: pointsTone(a.points) }}>
+                      {formatPoints(a.points)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
       {seeAllTo && limit && points.entries > limit && <SeeAll to={seeAllTo} count={points.entries} />}
