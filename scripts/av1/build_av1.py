@@ -164,6 +164,36 @@ def build_working(q):
         # sub-parts: "§(a) 13" then its mark lines
         subs = []
         cur = None
+        # P4 style: "(a) 25 790 (b) 9725" gives every answer; each "§(a) ..." line is then the explanation
+        many = re.findall(r'\(([a-e])\)\s*(.*?)\s*(?=\([a-e]\)|$)', ans)
+        if len(many) >= 2 and len({l for l, _ in many}) == len(many):
+            subs = [dict(l=l, a=tidy(re.sub(r'\s*\[\d+\]$', '', a)), w=[]) for l, a in many]
+            by = {s['l']: s for s in subs}
+            for w in work:
+                if w.startswith('§'):
+                    mm = re.match(r'^§\(([a-e])\)\s*(.*)$', w)
+                    cur = by.get(mm[1]) if mm else cur
+                    if cur is not None and mm and mm[2].strip():
+                        cur['w'].append(mm[2].strip())
+                elif cur is not None and w.startswith('+'):
+                    if cur['w']:
+                        cur['w'][-1] = cur['w'][-1].rstrip() + ' ' + w[1:].strip()
+                    else:
+                        cur['w'].append(w[1:].strip())
+            for s in subs:
+                steps = []
+                for l in s['w']:
+                    steps += split_steps(l)
+                steps = [x for x in steps if x and not re.match(r'^(the answer is|so the answer is)\b', x, re.I) and tidy(x) != s['a']]
+                out = []
+                for x in steps:
+                    for y in chain(x):
+                        out += [p[:1].upper() + p[1:] for p in re.split(r'\.\s+', y.rstrip('.')) if p.strip()]
+                s['w'] = out
+            res['subs'] = subs
+            res['a'] = join_lines([f"({s['l']}) {s['a']}" for s in subs])
+            res['w'] = []
+            return res
         # the answer line itself is usually part (a): "(a) $25 500 [1]"
         ma = re.match(r'^\(([a-e])\)\s*(.*?)\s*(\[\d+\])?$', ans)
         if ma:
@@ -226,11 +256,18 @@ def build_working(q):
 
 
 # ------------------------------------------------------------------ assemble
+def qclean(s):
+    """Drop answer blanks and page headings the PDF text ran into the question."""
+    s = re.sub(r'\s+EXAMINATION +End-of-Year.*$', '', s, flags=re.S)
+    s = re.sub(r'(\s*(\([a-e]\)\s*)?Ans:)+\s*$', '', s)
+    return s.strip()
+
+
 def qrec(q, tag):
     qid = f"{tag}-q{q['n']}"
     figs = q.get('figs') or []
     rec = dict(id=qid, n=q['n'], s=q.get('section') or '', m=q.get('marks') or 1)
-    rec['q'] = swap(join_lines(q['q']))
+    rec['q'] = qclean(swap(join_lines(q['q'])))
     if q.get('unit'):
         rec['u'] = q['unit']
     w = build_working(q)
@@ -243,7 +280,7 @@ def qrec(q, tag):
         wsubs = {s['l']: s for s in w.get('subs', [])}
         for s in q['subs']:
             ws = wsubs.get(s['l'], {})
-            subs.append(dict(l=s['l'], q=swap(join_lines(s['q'])), a=swap(ws.get('a', '')), w=[swap(x) for x in ws.get('w', [])], **({'u': s['unit']} if s.get('unit') else {})))
+            subs.append(dict(l=s['l'], q=qclean(swap(join_lines(s['q']))), a=swap(ws.get('a', '')), w=[swap(x) for x in ws.get('w', [])], **({'u': s['unit']} if s.get('unit') else {})))
         rec['subs'] = subs
     if 'r' in w:
         rec['r'] = w['r']

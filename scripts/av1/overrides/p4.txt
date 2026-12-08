@@ -1,0 +1,1230 @@
+# P4 overrides: one working step per line
+
+# chapter 1
+== c1-q1
+w:
+38 152 = 3 ten thousands 8 thousands 1 hundred 5 tens 2 ones
+The 8 is in the thousands place
+Value = 8000
+== c1-q2
+w:
+The digit 3 must be in the hundreds place
+9315 = 9 thousands 3 hundreds 1 ten 5 ones
+== c1-q3
+w:
+Seventy-four thousand = 74 000
+Fifty-one = 51
+74 000 + 51 = 74 051
+== c1-q4
+w:
+60 708 = 6 ten thousands 0 thousands 7 hundreds 0 tens 8 ones
+= 60 000 + 700 + 8
+== c1-q5
+w:
+All three have 5 thousands
+Compare the hundreds: 0 < 2 < 7
+5072 < 5207 < 5720
+== c1-q6
+w:
+63 548 is between 63 500 and 63 600
+The tens digit is 4 (round down)
+63 548 ≈ 63 500
+== c1-q7
+w:
+Add 1 to the thousands digit
+69 372 + 1000 = 70 372
+== c1-q8
+w:
+58 thousands = 58 000
+6 tens = 60
+58 000 + 60 = 58 060
+== c1-q13
+w:
+52 806 has 8 hundreds
+8 hundreds = 800
+a: 800
+== c1-q14
+w:
+25 640 has only 25 thousands (smallest)
+The rest have 26 thousands
+Compare their hundreds: 0 < 4 < 5
+26 054 < 26 405 < 26 540
+a: 25 640, 26 054, 26 405, 26 540
+
+# chapter 2
+== c2-q1
+w:
+28 ÷ 7 = 4 (no remainder)
+7 is a factor of 28
+== c2-q2
+w:
+6 × 6 = 36
+36 is a multiple of 6
+== c2-q3
+w:
+36 ÷ 8 = 4 r 4
+8 does not divide 36 exactly
+== c2-q4
+w:
+6th multiple of 8 = 6 × 8
+= 48
+== c2-q5
+w:
+54 ÷ 12 = 4 r 6
+54 is not a multiple of 12
+== c2-q6
+w:
+16 ÷ 8 = 2
+40 ÷ 8 = 5
+8 is a factor of both
+== c2-q7
+w:
+36 ÷ 4 = 9
+36 ÷ 9 = 4
+== c2-q9
+w:
+Multiples of 6 between 30 and 60: 36 42 48 54
+72 ÷ 36 = 2 (no remainder)
+72 ÷ 42 72 ÷ 48 and 72 ÷ 54 all leave remainders
+== c2-q10
+w:
+4 × 7 = 28
+Common multiples of 4 and 7: 28 56 84 …
+Only 28 is fewer than 50
+== c2-q12
+w:
+20 = 1 × 20
+= 2 × 10
+= 4 × 5
+Factors: 1 2 4 5 10 20
+a: 1, 2, 4, 5, 10, 20
+== c2-q14
+w:
+24 = 1 × 24 = 2 × 12 = 3 × 8 = 4 × 6
+36 = 1 × 36 = 2 × 18 = 3 × 12 = 4 × 9 = 6 × 6
+Common factors: 1 2 3 4 6 12
+a: 1, 2, 3, 4, 6, 12
+== c2-q17
+w:
+(i) 34 ÷ 6 = 5 r 4 (34 is not a multiple of 6)
+(ii) More than 4 bags could be 5 or 6 or 7 or more bags
+(ii) 5 bags may or may not be right
+(iii) 3 is a factor of 6
+(iii) A multiple of 6 can always be put into bags of 3
+a: (i) False (ii) Not possible to tell (iii) True
+== c2-q18
+w:
+Multiples of 9: 9 18 27 36 45 54
+54 ÷ 6 = 9 (also a multiple of 6)
+54 is the first common multiple greater than 50
+a: 54
+== c2-q22
+w:
+Multiples of 7 between 30 and 60: 35 42 49 56
+35 ÷ 4 = 8 r 3
+42 ÷ 4 = 10 r 2
+49 ÷ 4 = 12 r 1
+56 ÷ 4 = 14
+Only 35 leaves 3
+a: 35
+
+# chapter 3
+== c3-q1
+w:
+2408 × 6 = 2000 × 6 + 400 × 6 + 8 × 6
+= 12 000 + 2400 + 48
+= 14 448
+== c3-q2
+w:
+3045 ÷ 5 = 3000 ÷ 5 + 45 ÷ 5
+= 600 + 9
+= 609
+== c3-q3
+w:
+368 × 27 = 368 × 20 + 368 × 7
+= 7360 + 2576
+= 9936
+== c3-q4
+w:
+Number = 245 × 9 + 4
+= 2205 + 4
+= 2209
+== c3-q5
+w:
+$145 × 16 = $145 × 10 + $145 × 6
+= $1450 + $870
+= $2320
+== c3-q6
+w:
+250 ÷ 8 = 31 r 2
+31 boxes hold 248 pens
+1 more box for the last 2 pens
+31 + 1 = 32
+== c3-q7
+w:
+Marcus = 1 unit
+Kumar = 4 units
+5 units = $3150
+1 unit = $3150 ÷ 5
+= $630
+== c3-q8
+w:
+Badges given = 34 × 7
+= 238
+At first = 238 + 15
+= 253
+== c3-q10
+w:
+Box B = 1 unit
+Box A = 2 units
+Box C = 2 units − 25
+5 units − 25 = 2125
+5 units = 2125 + 25
+= 2150
+1 unit = 2150 ÷ 5
+= 430
+== c3-q14
+w:
+Smaller number = 1 unit
+Greater number = 5 units
+Difference = 5 units − 1 unit
+= 4 units
+4 units = 2156
+1 unit = 2156 ÷ 4
+= 539
+Greater number = 5 × 539
+= 2695
+
+# chapter 4
+== c4-q1
+w:
+1 whole = 6 sixths
+4 wholes = 4 × 6
+= 24 sixths
+== c4-q2
+w:
+5 wholes = 5 × 9
+= 45 ninths
+45 + 2 = 47
+5 2/9 = 47/9
+== c4-q3
+w:
+6/8 = 3/4 (both divide by 2)
+9/15 = 3/5 (both divide by 3)
+4/14 = 2/7 (both divide by 2)
+7 and 10 share no factor except 1
+== c4-q4
+w:
+Each whole is cut into 5 equal parts (each part is 1/5)
+A is 2 parts after 3
+A = 3 2/5
+== c4-q5
+w:
+Total triangles = 6 × 2
+= 12
+Shaded triangles = 5
+Fraction shaded = 5/12
+== c4-q6
+w:
+2/3 = 4/6
+4/6 + 1/6 = 5/6
+== c4-q7
+w:
+6/10 = 3/5
+9/15 = 3/5
+12/20 = 3/5
+15/20 = 3/4 (not 3/5)
+== c4-q8
+w:
+1 1/2 = 15/10
+9/5 = 18/10
+15/10 < 17/10 < 18/10
+== c4-q9
+w:
+Sister's time = 4/5 − 1/3
+= 12/15 − 5/15
+= 7/15 h
+== c4-q10
+w:
+Kueh = 3/10 + 1/4
+= 6/20 + 5/20
+= 11/20 kg
+Altogether = 6/20 + 11/20
+= 17/20 kg
+== c4-q13
+w:
+5 × 4 = 20
+6 × 4 = 24
+5/6 = 20/24
+== c4-q14
+w:
+Double each numerator and compare with the denominator
+5/9: 5 × 2 = 10 (more than 9)
+5/9 > 1/2
+4/10: 4 × 2 = 8 (less than 10)
+4/10 < 1/2
+6/12: 6 × 2 = 12
+6/12 = 1/2
+3/8: 3 × 2 = 6 (less than 8)
+3/8 < 1/2
+a: 4/10 and 3/8
+== c4-q18
+w:
+Each whole is cut into 4 equal parts (each part is 1/4)
+B is 3 parts after 2
+B = 2 3/4
+= 11/4
+a: 11/4
+
+# chapter 5
+== c5-q1
+w:
+Total shapes = 8 + 5
+= 13
+Triangles = 5
+Fraction = 5/13
+== c5-q2
+w:
+1/7 of 28 = 28 ÷ 7
+= 4
+3/7 of 28 = 3 × 4
+= 12
+== c5-q3
+w:
+1/8 of 40 = 5
+3/8 of 40 = 3 × 5
+= 15
+== c5-q4
+w:
+Green = 3 units
+Yellow = 8 − 3
+= 5 units
+8 units = 64
+1 unit = 8
+Difference = 5 − 3
+= 2 units
+= 16
+== c5-q5
+w:
+D24 = 3 units
+3 units = 27
+1 unit = 9
+Mao Shan Wang = 10 − 3
+= 7 units
+= 7 × 9
+= 63
+== c5-q6
+w:
+Red = 2 units
+2 units = 24
+1 unit = 12
+Altogether = 7 units
+= 7 × 12
+= 84
+== c5-q7
+w:
+Total triangles = 20
+3/4 of 20 = 15
+Shaded now = 6
+More to shade = 15 − 6
+= 9
+== c5-q8
+w:
+Left = 1 − 3/8
+= 5/8
+5 units = 40
+1 unit = 8
+At first = 8 units
+= 64
+== c5-q9
+w:
+Shaded stars = 6
+Total stars = 15
+6/15 = 2/5
+a: 2/5
+== c5-q14
+w:
+Fishball noodles = 5 units
+Laksa = 7 − 5
+= 2 units
+Difference = 5 − 2
+= 3 units
+3 units = 90
+1 unit = 90 ÷ 3
+= 30
+Laksa = 2 × 30
+= 60
+a: 60
+== c5-q16
+w:
+Spent = 3 units
+Kept = 10 − 3
+= 7 units
+Difference = 7 − 3
+= 4 units
+4 units = $280
+1 unit = $280 ÷ 4
+= $70
+Bicycle = 3 × $70
+= $210
+a: $210
+== c5-q19
+w:
+Total = 3 units
+Red = 1 unit
+Blue = 1 unit + 18
+Green = 22
+3 units = 1 unit + 1 unit + 18 + 22
+1 unit = 18 + 22
+= 40
+Total = 3 × 40
+= 120
+a: 120
+
+# chapter 6
+== c6-q1
+w:
+The hundredths place is the 2nd place after the decimal point
+41.36 = 4 tens 1 one 3 tenths 6 hundredths
+== c6-q2
+w:
+25.493: the 9 is the 2nd place after the decimal point
+9 hundredths = 0.09
+== c6-q3
+w:
+4 ones + 3 tenths + 8 thousandths
+= 4.308
+== c6-q4
+w:
+Write each with 4 decimal places
+0.7080 > 0.7000 > 0.6900 > 0.0799
+== c6-q5
+w:
+0.65 = 65/100
+= 13/20 (both divide by 5)
+== c6-q6
+w:
+6.948 is between 6.9 and 7.0
+The hundredths digit is 4 (round down)
+6.948 ≈ 6.9
+== c6-q7
+w:
+Write each with 3 decimal places
+0.580 < 5.008 < 5.080 < 5.800
+== c6-q8
+w:
+From 3.2 to 3.3 there are 10 equal steps
+Each step = 0.1 ÷ 10
+= 0.01
+P is 7 steps after 3.2
+P = 3.27
+== c6-q13
+w:
+From 6.4 to 6.5 there are 10 equal steps
+Each step = 0.01
+A is 7 steps after 6.4
+A = 6.47
+B is 8 steps after 6.5
+B = 6.58
+a: A = 6.47 B = 6.58
+== c6-q17
+w:
+3/4 = 75/100
+= 0.75
+7/10 = 0.7
+Write each with 3 decimal places
+0.750 > 0.705 > 0.700 > 0.070
+a: 3/4, 0.705, 7/10, 0.07
+== c6-q18
+w:
+0.06 = 6 hundredths
+= 6/100
+6 ÷ 100 = 0.06
+a: 100
+== c6-q19
+w:
+The tenths digit is 4 (less than 5)
+The ones digit stays the same
+70.48 ≈ 70
+a: 70
+
+# chapter 7
+== c7-q1
+w:
+0.70 + 46.18 = 46.88
+== c7-q2
+w:
+4.60 − 0.25 = 4.35
+== c7-q3
+w:
+6 hundredths × 8 = 48 hundredths
+= 0.48
+== c7-q4
+w:
+48 tenths ÷ 6 = 8 tenths
+= 0.8
+== c7-q5
+w:
+64 tenths = 6.4
+25 hundredths = 0.25
+6.40 − 0.25 = 6.15
+== c7-q6
+w:
+$2.35 × 6 = $2 × 6 + $0.35 × 6
+= $12 + $2.10
+= $14.10
+== c7-q7
+w:
+Bottles left = 6 − 2
+= 4
+4 bottles = 4.8 ℓ
+1 bottle = 4.8 ÷ 4
+= 1.2 ℓ
+6 bottles = 6 × 1.2
+= 7.2 ℓ
+== c7-q10
+w:
+5 ÷ 3 = 1.66…
+1.66… ≈ 1.7 (the hundredths digit is 6)
+== c7-q20
+w:
+Each jug = 1 unit
+Pail = 5 units
+5 + 4 = 9 units
+9 units = 10.35 ℓ
+1 unit = 10.35 ÷ 9
+= 1.15 ℓ
+Pail = 5 × 1.15
+= 5.75 ℓ
+a: 5.75 ℓ
+== c7-q23
+w:
+Money left altogether = $36.40 − $5.80
+= $30.60
+Xin Yi (after) = 3 units
+Arvind = 1 unit
+4 units = $30.60
+1 unit = $30.60 ÷ 4
+= $7.65
+Xin Yi (after) = 3 × $7.65
+= $22.95
+Xin Yi at first = $22.95 + $5.80
+= $28.75
+a: $28.75
+== c8-q1
+w:
+A square has 4 equal sides
+Side = 84 ÷ 4
+= 21 cm
+== c8-q2
+w:
+Area of a square = side × side
+6 × 6 = 36
+Side = 6 cm
+== c8-q3
+w:
+Breadth = area ÷ length
+= 52 ÷ 13
+= 4 m
+== c8-q4
+w:
+Length + breadth = 34 ÷ 2
+= 17 cm
+Breadth = 17 − 11
+= 6 cm
+Area = 11 × 6
+= 66 cm²
+== c8-q5
+w:
+Go round the figure side by side
+15 cm and 6 cm
+15 − 7 = 8 cm
+7 cm and 7 cm
+6 + 7 = 13 cm
+Perimeter = 15 + 6 + 8 + 7 + 7 + 13
+= 56 cm
+== c8-q8
+w:
+9 × 9 = 81
+Each side is 9 cm
+12 sides go round the outside
+Perimeter = 12 × 9
+= 108 cm
+== c8-q10
+w:
+Push the cut up to the top: the bottom pieces and the 6 cm side make 17 cm
+Rectangle part = 17 + 9 + 17 + 9
+= 52 cm
+The cut adds 2 more sides: 3 + 3 = 6 cm
+Perimeter = 52 + 6
+= 58 cm
+== c8-q11
+w:
+Area of one rectangle = 90 ÷ 2
+= 45 cm²
+Its breadth is 5 cm
+Length = 45 ÷ 5
+= 9 cm
+== c8-q14
+w:
+Length of wire = 4 × 15
+= 60 cm
+Half the perimeter = 60 ÷ 2
+= 30 cm
+1 length + 1 breadth = 30 cm
+Length = 2 units
+Breadth = 1 unit
+3 units = 30 cm
+1 unit = 10 cm
+Length = 2 × 10
+= 20 cm
+== c8-q15
+w:
+4 × 4 = 16
+Side of the smaller square = 4 cm
+Each fold halves one side
+Side of the paper = 2 × 4
+= 8 cm
+Perimeter = 4 × 8
+= 32 cm
+== c9-q1
+w:
+The marked angle is at F
+F goes in the middle of the name
+Its arms go to E and H
+∠EFH
+== c9-q2
+w:
+Check each angle against the corner of a square
+∠a, ∠b and ∠c are narrower than a right angle
+∠d opens wider than a right angle
+== c9-q3
+w:
+∠ at the bottom right is narrower than a right angle
+∠ at the top left is narrower than a right angle
+∠ at the middle is wider than a right angle
+2 angles are smaller than a right angle
+== c9-q4
+w:
+JK goes straight down
+KL goes straight across
+They meet at a right angle
+JK is perpendicular to KL
+== c9-q5
+w:
+The left arm lies on 0 of the outer scale
+Read the outer scale
+∠a is smaller than a right angle
+∠a = 38°
+== c9-q8
+w:
+∠AOB is smaller than a right angle
+∠BOC is smaller than a right angle
+∠AOC is greater than a right angle
+∠BOD is greater than a right angle
+∠BOD is an obtuse angle
+== c9-q13
+w:
+E is on the right of D
+Put the centre of the protractor on E, with ED along 0 of the outer scale
+Mark a dot at 124° on the outer scale
+Join E to the dot and label the end F
+124° is greater than a right angle: EF leans away from D
+Mark the angle with an arc and write 124°
+a: ∠DEF = 124° drawn and labelled
+== c9-q14
+w:
+∠p = 52°
+∠q = 28°
+∠r = 60°
+∠s = 40°
+∠q is the smallest
+a: ∠q
+== c9-q15
+w:
+The angles at K and M are 62°: smaller than a right angle
+The angles at L and N are 118°: greater than a right angle
+∠KLM (or ∠MNK)
+a: ∠KLM
+== c9-q16
+w:
+∠PQR = 90° (corner of a rectangle)
+∠PQT = 90° − 58°
+= 32°
+== c9-q17
+w:
+∠DAB = 90° (corner of the square)
+∠a + ∠b = 90° − 42°
+= 48°
+∠a = 1 unit
+∠b = 2 units
+3 units = 48°
+1 unit = 48° ÷ 3
+= 16°
+∠a = 16°
+== c9-q18
+w:
+On the inner scale BD is at 25 and BF is at 140
+140° − 25° = 115°
+∠ABE = 70°
+∠CBE = 110°
+∠DBF = 115°
+a: ∠DBF
+== c10-q1
+w:
+A square has 4 equal sides
+A square has 4 right angles
+Only R has both
+== c10-q2
+w:
+∠DAB = 90° (corner of a rectangle)
+∠BAE = 90° − 52°
+= 38°
+== c10-q3
+w:
+Height of Q = height of P + 5
+= 6 + 5
+= 11 cm
+== c10-q5
+w:
+AB goes 3 right and 1 down
+BC goes 1 right and 3 up
+Make the same move as BC from A
+1 right and 3 up from A is point X
+== c10-q7
+w:
+∠x + ∠y = 90° − 30°
+= 60°
+∠x = 2 units
+∠y = 1 unit
+3 units = 60°
+1 unit = 20°
+∠x = 2 × 20°
+= 40°
+== c10-q11
+w:
+∠BCD = 90° (corner of a rectangle)
+∠x + ∠y = 90° − 46°
+= 44°
+∠x = ∠y
+∠x = 44° ÷ 2
+= 22°
+== c10-q12
+w:
+From B to C the move is 2 right and 6 up
+Make the same move from A to get D
+D is 3 across and 1 down from the top-left corner of the grid
+Join A to D
+Join D to C
+Check: DC makes the same move as AB (3 right and 1 down)
+a: Rectangle ABCD drawn and labelled
+== c10-q14
+w:
+AB goes 2 right and 1 up
+At B turn the corner (swap the numbers): 1 left and 2 up
+Twice as long: BC goes 2 left and 4 up
+C is 3 across and 3 down from the top-left corner of the grid
+Make the same move from A to get D: 1 across and 4 down
+Join B to C
+Join C to D
+Join D to A
+a: Rectangle ABCD drawn and labelled
+== c10-q16
+w:
+Side of small square = 20 ÷ 4
+= 5 cm
+Side of big square = 36 ÷ 4
+= 9 cm
+ST = 5 + 9
+= 14 cm
+TU = 5 + 9
+= 14 cm
+STUV is a square
+Perimeter = 4 × 14
+= 56 cm
+== c11-q6
+w:
+Fold each figure along its dashed line
+In 3 the short top side lands on the long bottom side
+The two halves do not match
+a: 3
+== c11-q7
+w:
+The right side matches the left side
+Each side has 7 cm, 1 cm and 6 cm
+Perimeter = 7 + 7 + 1 + 1 + 6 + 6 + 10
+= 38 cm
+== c11-q9
+w:
+Try a line down the middle: the halves do not match
+Try a line across the middle: the halves do not match
+Try the slanted line from the top right corner to the bottom left corner
+Each shaded square has a partner the same distance away on the other side
+a: The slanted line from the top right corner to the bottom left corner
+== c11-q10
+w:
+Each shaded square needs a partner the same distance from the dashed line
+Count squares from the left and from the top
+Shade column 4 in row 3
+Shade column 3 in row 5
+a: Column 4 in row 3 and column 3 in row 5
+== c11-q12
+w:
+Each corner gets a partner the same distance below the line
+Count points along the grid lines from the top left corner
+Join in order: (1 across, 3 down) to (1 across, 5 down)
+Then to (3 across, 5 down)
+Then to (4 across, 6 down)
+Then to (5 across, 5 down)
+Then to (7 across, 5 down)
+Then to (8 across, 4 down)
+Then to (8 across, 3 down)
+a: The reflected half drawn below the line
+== c11-q13
+w:
+QR slants from the bottom left to the top right
+For each shaded square count across to the line, then the same number past it
+Count squares from the left and from the top
+Shade column 5 in row 5
+Shade column 6 in row 5
+Shade column 6 in row 6
+a: Column 5 in row 5, column 6 in row 5 and column 6 in row 6
+== c11-q14
+w:
+Each shaded square needs a partner the same distance from the dashed line
+Count squares from the left and from the top
+Shade column 1 in row 2
+Shade column 2 in row 4
+Shade column 4 in row 5
+a: Column 1 in row 2, column 2 in row 4 and column 4 in row 5
+== c11-q15
+w:
+Each corner of the given half has a partner across the slanted line
+Count points along the grid lines from the top left corner
+Join in order: (1 across, 1 down) to (1 across, 4 down)
+Then to (3 across, 4 down)
+Then to (4 across, 6 down)
+Then to (6 across, 6 down)
+a: The reflected half drawn
+== c12-q3
+w:
+In (4) the 3 squares in the middle column wrap round
+The top-left and bottom-left squares both fold onto the same face
+One face is left open
+a: 4
+== c12-q4
+w:
+A square pyramid has 1 square and 4 triangles
+(1) has only 3 triangles
+(4) has no square
+In (3) the 4 triangles join round one tip
+Folded, each side of the square gets one triangle
+a: 3
+== c12-q5
+w:
+In (2) both triangles are on top of the rectangles
+One end of the prism is covered twice
+The other end is left open
+a: 2
+== c12-q6
+w:
+The cuboid has 4 faces of 4 cm by 2 cm
+It has 2 squares of 2 cm by 2 cm
+In (3) the 4 long faces wrap round
+One square goes above and one below: they close the two ends
+a: 3
+== c12-q7
+w:
+A and D each make a 2 by 2 block with the shaded squares
+B folds onto a face that is already covered
+C closes the last open face
+a: Square C
+== c12-q8
+w:
+The net has 4 triangles and nothing else
+4 triangles fold into a triangular pyramid
+== c12-q9
+w:
+M, N and P are in a straight line
+L is above M at one end of the line
+Q is below P at the other end
+Squares at opposite ends of a Z shape are opposite faces
+a: Q
+== c12-q11
+w:
+B has a 2 by 2 block of squares
+In D the column of 4 wraps round
+The square at the top left folds onto the same face as the third square of the column
+a: B and D
+== c12-q12
+w:
+Cross out any one of these pairs
+The top-left square and the square at the right end of the second row
+The top-left square and the bottom-right square
+The two squares in the bottom row
+Each leaves 6 squares that fold into a cube with no overlap
+a: E.g. the two squares in the bottom row
+== c12-q13
+w:
+The left and bottom triangles cover the left and bottom sides of the square
+The triangle on the upper side of the right-hand triangle folds onto the top side
+The right side is covered twice: by the right-hand triangle and by the triangle joined to the bottom triangle
+The right-hand triangle cannot go, because the top triangle hangs from it
+Cut away the triangle joined to the bottom triangle
+a: The triangle joined to the slanting side of the bottom triangle
+== c12-q14
+w:
+Count squares from the left and from the top of the grid
+Any ONE of these squares works
+Column 2 in row 1
+Column 3 in row 1
+Column 4 in row 1
+Column 3 in row 5
+Each one folds onto the last open face of the cube
+a: Any one of column 2, 3 or 4 in row 1, or column 3 in row 5
+== c13-q1
+w:
+2 siblings: 12 pupils
+3 siblings: 5 pupils
+4 siblings: 2 pupils
+12 + 5 + 2 = 19
+== c13-q3
+w:
+Pei Shan + Siva = 68 + 95
+= 163
+== c13-q5
+w:
+4D donated 27 books
+2 × 27 = 54
+4E donated 54 books
+== c13-q6
+w:
+Jan to Feb: 1400 − 1100 = 300
+Mar to Apr: 1600 − 900 = 700
+May to Jun: 1200 − 1000 = 200
+The greatest decrease is from March to April
+== c13-q9
+w:
+January: 30 plants
+4 × 30 = 120
+May: 120 plants
+== c13-q10
+w:
+(a) 327 − 142 = 185
+(b) 186 + 61 = 247
+a: (a) 185 (b) 247
+== c13-q11
+w:
+(a) 16 + 26 + 12 = 54
+(b) Chess: 16 pupils
+2 × 16 = 32
+Robotics: 32 pupils
+a: (a) 54 (b) Robotics
+== c13-q12
+w:
+(a) 2021: 150 members
+2022: 110 members
+150 − 110 = 40
+(b) 2023 to 2024: 210 − 140 = 70
+This is the greatest increase
+a: (a) 40 (b) from 2023 to 2024
+== c13-q14
+w:
+(a) 4P: 12 + 15 + 11 = 38
+4Q: 9 + 17 + 8 = 34
+38 > 34: True
+(b) The table does not show boys and girls: Not possible to tell
+(c) Badminton: 12 + 9 = 21
+Football: 15 + 17 = 32
+Swimming: 11 + 8 = 19
+Swimming was chosen by the fewest: False
+a: (a) True (b) Not possible to tell (c) False
+== c13-q15
+w:
+4A is a right-angle sector
+4A = 1/4 of $520
+= $520 ÷ 4
+= $130
+4D = $520 − $130 − $139 − $176
+= $75
+== c13-q16
+w:
+1/3 of the pupils = 36
+Total = 3 × 36
+= 108
+Apple = 108 − 28 − 19 − 36
+= 25
+== x1-q1
+w:
+46 215: the 6 is in the thousands place
+Value = 6000
+== x1-q2
+w:
+58 296: the tens digit is 9
+9 is 5 or more: round up
+58 296 ≈ 58 300
+== x1-q3
+w:
+72 = 1 × 72
+= 2 × 36
+= 3 × 24
+= 4 × 18
+= 6 × 12
+= 8 × 9
+16 is not in any pair
+== x1-q4
+w:
+1 whole = 6 sixths
+4 wholes = 4 × 6
+= 24 sixths
+== x1-q5
+w:
+8 of the 12 squares are shaded
+8/12 = 2/3
+== x1-q6
+w:
+9/20 = 45/100
+= 0.45
+3 9/20 = 3.45
+== x1-q7
+w:
+The hundredths digit is the second digit after the point
+15.072: 0 tenths and 7 hundredths
+== x1-q8
+w:
+U folds onto itself along an upright line
+X folds along an upright line and across
+Y folds along an upright line
+R has no fold line
+== x1-q9
+w:
+2 books: 12 pupils
+3 books: 8 pupils
+4 books: 6 pupils
+12 + 8 + 6 = 26
+== x1-q10
+w:
+Side = 64 ÷ 4
+= 16 m
+Area = 16 × 16
+= 256 m²
+== x1-q11
+w:
+∠a, ∠c and ∠d are narrower than a right angle
+∠b opens wider than a right angle
+== x1-q12
+w:
+P, Q and S fold into cubes
+R has a 2 by 2 block of squares
+R is not a net of a cube
+== x1-q13
+w:
+56 tenths = 5.6
+28 hundredths = 0.28
+5.6 − 0.28 = 5.32
+== x1-q14
+w:
+Feb to Mar: 160 − 80 = 80
+Apr to May: 120 − 60 = 60
+The greatest decrease is from February to March
+== x1-q15
+w:
+At first Haziq had 38 more
+At the end Jun Kai had 6 more
+Each badge given changes the difference by 2
+Change in difference = 38 + 6
+= 44
+Badges given = 44 ÷ 2
+= 22
+== x2-q16
+w:
+The tens digit is 4
+4 is less than 5: the hundreds digit stays
+73 649 ≈ 73 600
+a: 73 600
+== x2-q17
+w:
+52 140 − 51 890 = 250
+The numbers go down by 250 each time
+51 890 − 250 = 51 640
+a: 51 640
+== x2-q20
+w:
+48 = 1 × 48
+= 2 × 24
+= 3 × 16
+= 4 × 12
+= 6 × 8
+a: 6, 8, 12, 16 and 24
+== x2-q22
+w:
+From 6.2 to 6.3 there are 10 equal intervals
+Each interval = 0.1 ÷ 10
+= 0.01
+P is 7 intervals after 6.2
+P = 6.27
+== x2-q23
+w:
+The tenths digit is 4
+4 is less than 5: round down
+59.48 ≈ 59
+a: 59
+== x2-q24
+w:
+586 × 7 = 4102
+The answer has 2 decimal places
+5.86 × 7 = 41.02
+== x2-q27
+w:
+Bag = cap + $28
+2 × cap = $86 − $28
+= $58
+Cap = $58 ÷ 2
+= $29
+Bag = $29 + $28
+= $57
+a: $57
+== x2-q28
+w:
+QP lies along 0° on the inner scale
+Read the inner scale where QR crosses it
+∠PQR = 142°
+== x2-q29
+w:
+∠ADC = 90° (corner of a rectangle)
+∠x = 90° − 24° − 37°
+= 29°
+== x2-q32
+w:
+After giving 1/4 away, 3/4 of the beads were left
+3/4 of the beads = 17 + 28
+= 45
+3 units = 45
+1 unit = 15
+Brother got 1 unit = 15 beads
+a: 15
+== x2-q33
+w:
+Each shaded square needs a partner the same distance from the dashed line
+Count columns from the left and rows from the top
+Shade column 1 in row 3
+Shade column 2 in row 5
+Shade column 4 in row 6
+a: Column 1 in row 3, column 2 in row 5 and column 4 in row 6
+== x2-q37
+w:
+After the morning 1 − 3/7 = 4/7 were left
+4/7 = 26 + 30
+= 56
+1/7 = 56 ÷ 4
+= 14
+Total = 7 × 14
+= 98
+a: 98
+== c1-q11
+w:
+16 300 − 15 550 = 750: the numbers go down by 750 each time
+14 800 − 750 = 14 050
+Check: 14 050 − 750 = 13 300
+a: 14 050
+== c1-q12
+w:
+47 961 is between 47 900 and 48 000
+The tens digit is 6
+6 is 5 or more: round up
+47 961 ≈ 48 000
+a: 48 000
+== c1-q15
+w:
+Numbers from 8295 to 8304 round to 8300
+8294 rounds down to 8290
+a: 8295
+== c2-q11
+w:
+50 = 1 × 50
+= 2 × 25
+= 5 × 10
+a: 5 and 10
+== c2-q13
+w:
+98 ÷ 7 = 14
+There is no remainder
+7 × 14 = 98
+a: Yes
+== c2-q16
+w:
+Multiples of 9: 36, 45, 54
+Only 45 is between 40 and 50
+a: 45
+== c3-q11
+w:
+3518 ÷ 9 = 390 remainder 8
+Check: 390 × 9 + 8 = 3518
+a: 8
+== c3-q21
+w:
+Haziq's beads do not change
+Haziq = 6 units
+Before: Fikri = 6 ÷ 2
+= 3 units
+After: Fikri = 6 ÷ 6
+= 1 unit
+Fikri lost 3 − 1 = 2 units
+2 units = 56
+1 unit = 56 ÷ 2
+= 28
+Haziq = 6 × 28
+= 168
+a: 168
+== c6-q11
+a: 0.058
+== c6-q12
+a: 0.41
+== c6-q14
+a: 3/40
+== c6-q15
+a: 4.65
+== c7-q11
+a: 6.54
+== c7-q12
+a: 27.63
+== c7-q13
+a: 3.52
+== c7-q14
+a: 3.15
+== c7-q16
+a: $25.90
+== c7-q17
+a: $9.70
+== c7-q18
+a: $7.85
+== c10-q13
+w:
+(a) A square has 4 right angles: False
+(b) Opposite sides of a rectangle are parallel: True
+(c) No lengths are given and the figure is not drawn to scale: Not possible to tell
+a: (a) False (b) True (c) Not possible to tell
+== c11-q11
+w:
+Each corner gets a partner the same distance on the other side of the line
+Count points along the grid lines from the top left corner
+Start at the top end of the line
+Go to (7 across, 1 down)
+Then to (9 across, 3 down)
+Then to (7 across, 3 down)
+Then to (7 across, 6 down)
+Then back to the line at (5 across, 6 down)
+a: The other half drawn
+== x2-q26
+w:
+6 × 587 = 3522
+3527 − 3522 = 5
+3527 ÷ 6 = 587 remainder 5
+a: 5
+== x2-q34
+w:
+The given side goes 3 squares right and 1 square up
+A side at right angles goes 1 square right and 3 squares down
+From each end go 1 right and 3 down to find the other two corners
+Join the four corners
+a: The square drawn
