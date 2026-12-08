@@ -9,11 +9,13 @@ export default async (req: Request, context: { params: { id: string } }) => {
   if ('response' in guard) return guard.response
 
   const { id } = context.params
-  const body = (await req.json()) as { text?: string }
+  const body = (await req.json()) as { text?: string; kind?: string; tone?: string }
   const text = body.text?.trim()
   if (!text) return Response.json({ error: 'Write something first.' }, { status: 400 })
 
-  const entry: Entry = { id: newId(), text, createdAt: nowIso() }
+  const kind = body.kind === 'incident' ? 'incident' : 'note'
+  const tone = body.tone === 'positive' || body.tone === 'negative' ? body.tone : 'neutral'
+  const entry: Entry = { id: newId(), text, createdAt: nowIso(), kind, tone }
 
   const ok = await mutate(guard.session.username, (data) => {
     for (const s of data.students) {

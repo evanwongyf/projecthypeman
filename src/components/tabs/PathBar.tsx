@@ -17,23 +17,35 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
   const out: Crumb[] = []
 
   switch (a) {
-    case 'students':
-      out.push({ label: 'Students', to: to(1) })
-      if (b) {
-        const s = data.students.find((x) => x.id === b)
-        out.push({ label: s ? s.preferredName || s.fullName : 'Student', to: to(2) })
-      }
+    case 'students': {
+      // A student in a class is reached through that class: Classes / 2E / Rayce.
+      const s = b ? data.students.find((x) => x.id === b) : undefined
+      const cls = s?.classId ? data.classes.find((x) => x.id === s.classId) : undefined
+      if (cls) {
+        out.push({ label: 'Classes', to: '/classes' })
+        out.push({ label: cls.name, to: `/classes/${cls.id}` })
+      } else out.push({ label: 'Students', to: to(1) })
+      if (b) out.push({ label: s ? s.preferredName || s.fullName : 'Student', to: to(2) })
       break
+    }
     case 'classes':
       out.push({ label: 'Classes', to: to(1) })
       if (b) out.push({ label: data.classes.find((x) => x.id === b)?.name ?? 'Class', to: to(2) })
       if (c) out.push({ label: humanise(c), to: to(3) })
       if (d) out.push({ label: 'Plan', to: to(4) })
       break
-    case 'homework':
-      out.push({ label: 'Homework', to: to(1) })
-      if (b) out.push({ label: data.homework.find((x) => x.id === b)?.title ?? 'Homework', to: to(2) })
+    case 'homework': {
+      // Homework lives under its class now: Classes / 2E / Homework / Fractions.
+      const hw = b ? data.homework.find((x) => x.id === b) : undefined
+      const cls = hw ? data.classes.find((x) => x.id === hw.classId) : undefined
+      if (cls) {
+        out.push({ label: 'Classes', to: '/classes' })
+        out.push({ label: cls.name, to: `/classes/${cls.id}` })
+        out.push({ label: 'Homework', to: `/classes/${cls.id}/homework` })
+      } else out.push({ label: 'Homework', to: to(1) })
+      if (b) out.push({ label: hw?.title ?? 'Homework', to: to(2) })
       break
+    }
     case 'documents':
       out.push({ label: 'Documents', to: to(1) })
       if (b) out.push({ label: 'Document', to: to(2) })

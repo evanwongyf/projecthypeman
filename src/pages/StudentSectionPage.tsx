@@ -24,7 +24,7 @@ export function StudentSectionPage() {
   return (
     <>
       <StudentChrome student={student} section={id} />
-      <div className={`p-5 sm:p-8 ${id === 'journeys' ? '' : 'mx-auto max-w-4xl'}`}>
+      <div className="p-5 sm:p-8">
         {id === 'homework' && <HomeworkSummary student={student} />}
         {id === 'points' && <PointsSummary student={student} />}
         {id === 'relationships' && <Relationships student={student} />}

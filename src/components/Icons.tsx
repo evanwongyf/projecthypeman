@@ -214,3 +214,10 @@ export const IconLessons = (p: Props) => (
     <path d="M7 17h6M10 13.5V17" />
   </Svg>
 )
+
+export const IconEye = (p: Props) => (
+  <Svg {...p}>
+    <path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10Z" />
+    <circle cx="10" cy="10" r="2.5" />
+  </Svg>
+)

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconTrash } from './Icons'
 import { Modal } from './Modal'
 
 export function ConfirmModal({
@@ -41,11 +42,11 @@ export function ConfirmModal({
           </button>
           <button
             type="button"
-            className="btn btn-danger"
-            style={{ borderColor: 'var(--overdue)', color: 'var(--overdue)' }}
+            className="btn btn-delete"
             onClick={go}
             disabled={busy}
           >
+            <IconTrash />
             {busy ? 'Working…' : confirmLabel}
           </button>
         </>

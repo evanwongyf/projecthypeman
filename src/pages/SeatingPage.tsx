@@ -168,7 +168,7 @@ export function SeatingPage() {
                 </button>
                 <button
                   type="button"
-                  className="btn btn-ghost btn-danger !px-2"
+                  className="btn btn-delete !px-2"
                   onClick={() => setDeleting(plan)}
                   aria-label="Delete this plan"
                 >

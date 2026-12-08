@@ -6,6 +6,7 @@ import { Field } from '../Field'
 import { IconEdit, IconPlus, IconTrash } from '../Icons'
 import { Modal } from '../Modal'
 import { SeeAll } from './Journeys'
+import { FamilyIcon, RELATIONS, RELATION_LABEL, relationOf, type Relation } from '../FamilyIcon'
 
 /** Parent and guardian contacts for one student. */
 export function Guardians({
@@ -53,45 +54,52 @@ export function Guardians({
           No contacts yet.
         </p>
       ) : (
-        <ul className="divide-y" style={{ borderColor: 'var(--line-soft)' }}>
-          {(limit ? guardians.slice(0, limit) : guardians).map((g) => (
-            <li key={g.id} className="group px-5 py-3.5">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="truncate font-medium">
-                    {g.name}
-                    {g.relation && (
-                      <span className="label ml-2 normal-case">{g.relation}</span>
-                    )}
-                  </p>
-                  <div className="mono mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px]" style={{ color: 'var(--ink-soft)' }}>
-                    {g.phone && <a href={`tel:${g.phone}`} className="hover:underline">{g.phone}</a>}
-                    {g.email && <a href={`mailto:${g.email}`} className="truncate hover:underline">{g.email}</a>}
-                  </div>
-                  {g.note && (
-                    <p className="mt-1.5 text-xs" style={{ color: 'var(--ink-faint)' }}>
-                      {g.note}
-                    </p>
-                  )}
-                </div>
-                <div className="flex shrink-0 gap-1 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                  <button type="button" className="btn btn-ghost !px-2" onClick={() => setEditing(g)} aria-label={`Edit ${g.name}`}>
-                    <IconEdit className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-danger !px-2"
-                    onClick={() => remove(g.id)}
-                    disabled={removing === g.id}
-                    aria-label={`Remove ${g.name}`}
-                  >
-                    <IconTrash className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Relation</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Note</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {(limit ? guardians.slice(0, limit) : guardians).map((g) => (
+                <tr key={g.id}>
+                  <td className="font-medium">{g.name}</td>
+                  <td>
+                    <span className="inline-flex items-center gap-2">
+                      <FamilyIcon relation={relationOf(g.relation)} />
+                      {RELATION_LABEL[relationOf(g.relation)]}
+                    </span>
+                  </td>
+                  <td className="mono whitespace-nowrap">{g.phone ? <a href={`tel:${g.phone}`} className="hover:underline">{g.phone}</a> : '-'}</td>
+                  <td className="mono">{g.email ? <a href={`mailto:${g.email}`} className="hover:underline">{g.email}</a> : '-'}</td>
+                  <td style={{ color: 'var(--ink-soft)' }}>{g.note || '-'}</td>
+                  <td className="num">
+                    <div className="inline-flex gap-1">
+                      <button type="button" className="btn btn-ghost !px-2" onClick={() => setEditing(g)} aria-label={`Edit ${g.name}`}>
+                        <IconEdit className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-delete !px-2"
+                        onClick={() => remove(g.id)}
+                        disabled={removing === g.id}
+                        aria-label={`Remove ${g.name}`}
+                      >
+                        <IconTrash className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {seeAllTo && limit && guardians.length > limit && <SeeAll to={seeAllTo} count={guardians.length} />}
@@ -113,7 +121,7 @@ function GuardianForm({
 }) {
   const { reload } = useData()
   const [name, setName] = useState(guardian?.name ?? '')
-  const [relation, setRelation] = useState(guardian?.relation ?? '')
+  const [relation, setRelation] = useState<Relation>(relationOf(guardian?.relation))
   const [phone, setPhone] = useState(guardian?.phone ?? '')
   const [email, setEmail] = useState(guardian?.email ?? '')
   const [note, setNote] = useState(guardian?.note ?? '')
@@ -128,7 +136,7 @@ function GuardianForm({
     try {
       const body = {
         name: name.trim(),
-        relation: relation.trim(),
+        relation: RELATION_LABEL[relation],
         phone: phone.trim(),
         email: email.trim(),
         note: note.trim(),
@@ -163,8 +171,23 @@ function GuardianForm({
         <Field label="Name" required>
           <input className="field" value={name} onChange={(e) => setName(e.target.value)} autoFocus required />
         </Field>
-        <Field label="Relationship to the student" hint="e.g. Mother, Grandfather, Guardian">
-          <input className="field" value={relation} onChange={(e) => setRelation(e.target.value)} />
+        <Field label="Relationship to the student">
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7" role="radiogroup" aria-label="Relationship to the student">
+            {RELATIONS.map((r) => (
+              <button
+                key={r}
+                type="button"
+                role="radio"
+                aria-checked={relation === r}
+                aria-pressed={relation === r}
+                className="pick !flex flex-col items-center gap-1 !px-1 !py-2 text-[11px]"
+                onClick={() => setRelation(r)}
+              >
+                <FamilyIcon relation={r} size={28} />
+                {RELATION_LABEL[r]}
+              </button>
+            ))}
+          </div>
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Phone">

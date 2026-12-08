@@ -539,6 +539,15 @@ body {
   border-color: var(--collected);
 }
 
+.btn.btn-delete,
+.btn.btn-delete:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+.btn.btn-delete:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
+.btn.btn-delete svg { color: #fff; }
+
 .btn-danger:hover:not(:disabled) {
   background: var(--overdue-dim);
   border-color: var(--overdue);
@@ -1412,6 +1421,115 @@ textarea.field {
 }
 .profile-tabs a:hover { color: var(--ink); }
 .profile-tabs a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.fact-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.fact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.fact-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.fact-col:empty { display: none; }
+.fact-box {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  max-width: 26rem;
+  padding: 0.3rem 0.6rem;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+}
+.fact-box .label { font-size: 10px; }
+.fact-value { font-size: 0.8rem; font-weight: 500; color: var(--ink); }
+
+.class-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  font-weight: 600;
+}
+.class-count .label { font-size: 10px; }
+
+.eye-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 9999px;
+  border: var(--border-w) solid var(--line);
+  background: var(--panel);
+  color: var(--ink-soft);
+  transition: background 0.15s, color 0.15s;
+}
+.eye-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.data-table th {
+  padding: 0.55rem 1rem;
+  text-align: left;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-bottom: var(--border-w) solid var(--line);
+  white-space: nowrap;
+}
+.data-table td { padding: 0.7rem 1rem; border-bottom: var(--border-w) solid var(--line-soft); vertical-align: middle; }
+.data-table tbody tr { cursor: pointer; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table .num { text-align: right; white-space: nowrap; }
+.hw-bar { height: 0.5rem; border-radius: 9999px; overflow: hidden; background: var(--overdue); }
+.hw-bar > div { height: 100%; background: var(--collected); }
+
+.rel-grid {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) 7rem 2.25rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+.rel-head > span {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.seg { display: inline-flex; border: var(--border-w) solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+.seg > button { padding: 0.45rem 0.95rem; font-size: 0.85rem; font-weight: 600; border-right: var(--border-w) solid var(--line); transition: background 0.15s; }
+.seg > button:last-child { border-right: 0; }
+.seg > button:hover:not(.on) { background: var(--panel-2); }
+.seg > button.on { background: var(--ink); color: var(--panel); }
+
+.ws-progress { width: 35%; animation: ws-slide 1.4s ease-in-out infinite; }
+@keyframes ws-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
+
+.ws-msg { max-width: 92%; padding: 0.45rem 0.65rem; border-radius: var(--radius); font-size: 0.82rem; line-height: 1.4; white-space: pre-wrap; border: var(--border-w) solid var(--line); }
+.ws-msg.user { margin-left: auto; background: var(--accent); border-color: var(--accent); color: #fff; }
+.ws-msg.assistant { background: var(--panel-2); }
+.ws-typing { color: var(--ink-faint); font-style: italic; }
+.ws-on { background: var(--panel-2); outline: var(--border-w) solid var(--accent); }
 
 .stat-strip {
   display: grid;

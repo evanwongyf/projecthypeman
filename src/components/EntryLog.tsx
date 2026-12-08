@@ -122,29 +122,36 @@ export function EntryLog({
           Nothing logged yet.
         </p>
       ) : (
-        <ul className="divide-y" style={{ borderColor: 'var(--line-soft)' }}>
-          {(limit ? entries.slice(0, limit) : entries).map((entry) => (
-            <li key={entry.id} className="group flex items-start gap-3 px-5 py-4">
-              {/* The timestamp is the spine of the log. */}
-              <span
-                className="mono w-[11ch] shrink-0 pt-0.5 text-[10px] leading-relaxed"
-                style={{ color: 'var(--ink-faint)' }}
-              >
-                {formatStamp(entry.createdAt)}
-              </span>
-              <p className="min-w-0 flex-1 text-sm leading-relaxed whitespace-pre-wrap">{entry.text}</p>
-              <button
-                type="button"
-                className="btn btn-ghost btn-danger shrink-0 !px-2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-                onClick={() => remove(entry.id)}
-                disabled={removing === entry.id}
-                aria-label="Delete entry"
-              >
-                <IconTrash className="h-3.5 w-3.5" />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Entry</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {(limit ? entries.slice(0, limit) : entries).map((entry) => (
+                <tr key={entry.id}>
+                  <td className="mono w-40 whitespace-nowrap align-top">{formatStamp(entry.createdAt)}</td>
+                  <td className="leading-relaxed whitespace-pre-wrap">{entry.text}</td>
+                  <td className="num w-12 align-top">
+                    <button
+                      type="button"
+                      className="btn btn-delete !px-2"
+                      onClick={() => remove(entry.id)}
+                      disabled={removing === entry.id}
+                      aria-label="Delete entry"
+                    >
+                      <IconTrash className="h-3.5 w-3.5" />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       {seeAllTo && limit && entries.length > limit && <SeeAll to={seeAllTo} count={entries.length} />}

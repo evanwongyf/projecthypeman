@@ -10,7 +10,8 @@ import { Avatar } from '../components/Avatar'
 import { ConfirmModal } from '../components/ConfirmModal'
 import { HomeworkFormModal } from '../components/HomeworkFormModal'
 import { IconCheck, IconEdit, IconTrash, IconUndo } from '../components/Icons'
-import { MetaItem, PageHeader } from '../components/PageHeader'
+import { Fact, FactRow } from '../components/Facts'
+import { PageHeader } from '../components/PageHeader'
 import { Select } from '../components/Select'
 import { ItemAnalysis } from '../components/homework/ItemAnalysis'
 
@@ -75,30 +76,22 @@ export function HomeworkDetailPage() {
   return (
     <>
       <PageHeader
-        back={{ to: cls ? `/classes/${cls.id}` : '/homework', label: cls ? cls.name : 'All homework' }}
-        eyebrow={[cls?.name, cls?.subject].filter(Boolean).join(' · ') || 'homework'}
+        back={{ to: cls ? `/classes/${cls.id}/homework` : '/homework', label: cls ? `${cls.name} homework` : 'All homework' }}
         title={hw.title}
         meta={
-          <>
-            <MetaItem label="due">
-              <span className="mono">{formatDate(hw.dueDate)}</span>
-            </MetaItem>
-            <span
-              className="mono text-xs"
-              style={{ color: late && t.outstanding > 0 ? 'var(--overdue)' : 'var(--ink-soft)' }}
-            >
-              {dueRelative(hw.dueDate, now)}
-            </span>
-            <MetaItem label="collected">
-              <span className="mono">
-                {t.collected}/{t.total}
-              </span>
-            </MetaItem>
-          </>
+          <FactRow>
+            {cls && <Fact label="class">{cls.name}</Fact>}
+            {cls?.subject && <Fact label="subject">{cls.subject}</Fact>}
+            <Fact label="assigned">{formatDate(hw.createdAt.slice(0, 10))}</Fact>
+            <Fact label="due">
+              {formatDate(hw.dueDate)}
+              <span style={{ color: late && t.outstanding > 0 ? 'var(--overdue)' : 'var(--ink-faint)' }}> · {dueRelative(hw.dueDate, now)}</span>
+            </Fact>
+          </FactRow>
         }
         actions={
           <>
-            <button type="button" className="btn btn-ghost" onClick={() => setDeleting(true)}>
+            <button type="button" className="btn btn-delete" onClick={() => setDeleting(true)}>
               <IconTrash />
               Delete
             </button>
@@ -145,13 +138,13 @@ export function HomeworkDetailPage() {
           <ItemAnalysis hw={hw} roster={[...rows.map((r) => r.student)].sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName)))} />
         ) : (
         <>
-        {/* state counters */}
-        <div className="mb-6 grid grid-cols-3 gap-3">
+        {/* state counters, then how much is in */}
+        <div className="mb-6 flex flex-wrap items-stretch gap-2">
           {(['assigned', 'overdue', 'collected'] as DisplayState[]).map((state) => (
-            <div key={state} className="panel p-4">
+            <div key={state} className="panel min-w-[6.5rem] px-3 py-2">
               <p className="label">{STATE_LABEL[state]}</p>
               <p
-                className="mono mt-1.5 text-2xl font-semibold"
+                className="mono mt-0.5 text-lg font-semibold"
                 style={{
                   color:
                     counts[state] === 0
@@ -167,6 +160,24 @@ export function HomeworkDetailPage() {
               </p>
             </div>
           ))}
+          <div className="panel min-w-[6.5rem] px-3 py-2">
+            <p className="label">handed in</p>
+            <p className="mono mt-0.5 text-lg font-semibold">
+              {t.collected}/{t.total}
+            </p>
+          </div>
+          <div className="panel min-w-[5rem] px-3 py-2">
+            <p className="label">%</p>
+            <p className="mono mt-0.5 text-lg font-semibold" style={{ color: t.total && t.collected === t.total ? 'var(--collected)' : undefined }}>
+              {t.total ? `${Math.round((t.collected / t.total) * 100)}%` : '-'}
+            </p>
+          </div>
+          <div className="panel flex min-w-[12rem] flex-1 flex-col justify-between px-3 py-2">
+            <p className="label">completion</p>
+            <div className="hw-bar mb-1.5" style={t.total ? undefined : { background: 'var(--panel-3)' }}>
+              <div style={{ width: t.total ? `${(t.collected / t.total) * 100}%` : '0%' }} />
+            </div>
+          </div>
         </div>
 
         <div className="mb-3 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">

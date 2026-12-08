@@ -5,7 +5,9 @@ import { StudentProfilePage } from './pages/StudentProfilePage'
 import { StudentSectionPage } from './pages/StudentSectionPage'
 import { ClassesPage } from './pages/ClassesPage'
 import { ClassDetailPage } from './pages/ClassDetailPage'
+import { ClassHomeworkPage } from './pages/ClassHomeworkPage'
 import { PointsPage } from './pages/PointsPage'
+import { WorksheetBuilderPage } from './pages/WorksheetBuilderPage'
 import { SeatingPage } from './pages/SeatingPage'
 import { SociogramPage } from './pages/SociogramPage'
 import { HomeworkPage } from './pages/HomeworkPage'
@@ -38,10 +40,12 @@ export const pageRoutes = (
     <Route path="/students/:studentId/:section" element={<StudentSectionPage />} />
     <Route path="/classes" element={<ClassesPage />} />
     <Route path="/classes/:classId" element={<ClassDetailPage />} />
+    <Route path="/classes/:classId/homework" element={<ClassHomeworkPage />} />
     <Route path="/classes/:classId/points" element={<PointsPage />} />
     <Route path="/classes/:classId/seating" element={<SeatingPage />} />
     <Route path="/classes/:classId/seating/:planId" element={<SeatingPage />} />
     <Route path="/classes/:classId/sociogram" element={<SociogramPage />} />
+    <Route path="/worksheets" element={<WorksheetBuilderPage />} />
     <Route path="/documents" element={<DocumentsPage />} />
     <Route path="/documents/:documentId" element={<DocumentLabPage />} />
     <Route

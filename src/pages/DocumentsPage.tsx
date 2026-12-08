@@ -127,7 +127,7 @@ export function DocumentsPage() {
                     </p>
                     <button
                       type="button"
-                      className="btn btn-ghost btn-danger !px-2"
+                      className="btn btn-delete !px-2"
                       onClick={() => setDeleting(summary)}
                       aria-label={`Delete ${summary.name}`}
                     >

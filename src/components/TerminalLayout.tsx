@@ -2,10 +2,8 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
-import { isOverdue, displayState } from '../lib/status'
-import { useNow } from '../lib/useNow'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconClass, IconDocument, IconHomework, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings } from './Icons'
+import { IconArchive, IconBook, IconClass, IconHomework, IconDocument, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -16,7 +14,7 @@ const NAV = {
   teaching: [
     { to: '/students', label: 'Students', Icon: IconRoster },
     { to: '/classes', label: 'Classes', Icon: IconClass },
-    { to: '/homework', label: 'Homework', Icon: IconHomework },
+    { to: '/worksheets', label: 'Worksheets', Icon: IconHomework },
     { to: '/documents', label: 'Documents', Icon: IconDocument },
     { to: '/lessons', label: 'Lessons', Icon: IconLessons },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
@@ -44,17 +42,10 @@ export function TerminalLayout() {
 
 function Shell() {
   const { user, logout } = useAuth()
-  const { data, loading, error } = useData()
+  const { error } = useData()
   const navigate = useNavigate()
   const [signingOut, setSigningOut] = useState(false)
   const { mode, open } = useTabs()
-
-  const now = useNow()
-  const outstanding = data.homework.reduce((sum, hw) => {
-    const roster = data.students.filter((s) => s.classId === hw.classId)
-    return sum + roster.filter((s) => displayState(hw, s.id, now) !== 'collected').length
-  }, 0)
-  const overdueCount = data.homework.filter((hw) => isOverdue(hw, now)).length
 
   async function signOut() {
     setSigningOut(true)
@@ -122,15 +113,7 @@ function Shell() {
         </nav>
 
         <div className="mt-auto hidden border-t p-5 lg:block hairline">
-          {mode === 'teaching' && (
-            <dl className="grid grid-cols-3 gap-3">
-              <SideStat label="outstanding" value={loading ? '-' : outstanding} tone={outstanding ? 'var(--assigned)' : 'var(--ink-faint)'} />
-              <SideStat label="past due" value={loading ? '-' : overdueCount} tone={overdueCount ? 'var(--overdue)' : 'var(--ink-faint)'} />
-              <SideStat label="students" value={loading ? '-' : data.students.length} tone="var(--ink-soft)" />
-            </dl>
-          )}
-
-          <div className={mode === 'teaching' ? 'mt-5 border-t pt-4 hairline' : ''}>
+          <div>
             <p className="truncate text-sm font-medium">{user?.name}</p>
             <p className="label mt-0.5 truncate">{user?.username}</p>
             <button type="button" className="btn btn-ghost mt-3 w-full" onClick={signOut} disabled={signingOut}>
@@ -157,16 +140,6 @@ function Shell() {
   )
 }
 
-function SideStat({ label, value, tone }: { label: string; value: number | string; tone: string }) {
-  return (
-    <div className="min-w-0">
-      <dt className="label truncate">{label}</dt>
-      <dd className="mono mt-1 text-sm font-semibold" style={{ color: tone }}>
-        {value}
-      </dd>
-    </div>
-  )
-}
 
 /** The tab strip and every mounted tab's page; only the one in front is visible. */
 function Workspace() {

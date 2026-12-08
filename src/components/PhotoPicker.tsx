@@ -75,7 +75,7 @@ export function PhotoPicker({
           {busy ? 'Working…' : showPhoto ? 'Replace' : 'Add photo'}
         </button>
         {showPhoto && (
-          <button type="button" className="btn btn-ghost btn-danger !px-2" onClick={remove} disabled={busy} aria-label="Remove photo">
+          <button type="button" className="btn btn-delete !px-2" onClick={remove} disabled={busy} aria-label="Remove photo">
             <IconTrash />
           </button>
         )}
