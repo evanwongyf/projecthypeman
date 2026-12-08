@@ -23,7 +23,7 @@ NAMES = {
     'Hassan': 'Idris', 'Jun Wei': 'Jia Le', 'Kai': 'Noah', 'Hafiz': 'Aqil', 'Gopal': 'Siva', 'Joe': 'Jay', 'Zul': 'Aiman', 'Dan': 'Ian',
     'Hakim': 'Fikri', 'Arif': 'Rizal', 'Tom': 'Owen', 'Chandra': 'Prakash', 'Wei Jie': 'Kang Wei', 'Farhan': 'Imran', 'Abel': 'Adam',
     'Bernard': 'Brandon', 'Carl': 'Calvin', 'Arun': 'Kiran', 'Dinesh': 'Rajesh', 'Aziz': 'Hadi', 'Rajan': 'Vikram', 'Ray': 'Rex',
-    'Raju': 'Mani', 'Wei': 'Hong',
+    'Raju': 'Mani', 'Wei': 'Hong', 'Faisal': 'Hamid', 'Melvin': 'Ivan', 'Cassandra': 'Natalie',
     # surnames after a title
     'Mr Tan': 'Mr Ng', 'Mrs Tan': 'Mrs Ng', 'Mr Lim': 'Mr Teo', 'Mrs Lim': 'Mrs Teo', 'Uncle Lim': 'Uncle Teo', 'Mr Lee': 'Mr Yeo',
     'Mrs Goh': 'Mrs Ho', 'Mrs Wong': 'Mrs Sim', 'Mrs Koh': 'Mrs Low', 'Mr Kumar': 'Mr Pillai', 'Mrs Raju': 'Mrs Menon',
@@ -164,6 +164,11 @@ def build_working(q):
         # sub-parts: "§(a) 13" then its mark lines
         subs = []
         cur = None
+        # the answer line itself is usually part (a): "(a) $25 500 [1]"
+        ma = re.match(r'^\(([a-e])\)\s*(.*?)\s*(\[\d+\])?$', ans)
+        if ma:
+            cur = dict(l=ma[1], a=tidy(ma[2]), w=[])
+            subs.append(cur)
         for w in work:
             if w.startswith('§'):
                 mm = re.match(r'^§\(([a-e])\)\s*(.*)$', w)
@@ -173,6 +178,12 @@ def build_working(q):
                 cur['w'].append(strip_mark(w))
             elif cur is not None and w.startswith('+'):
                 cur['a'] = tidy(cur['a'] + ' ' + w[1:])
+            elif cur is not None and w.strip():
+                # a plain line: either a wrapped piece of the line before, or a step of its own
+                if cur['w'] and (re.search(r'[=,;:(−+×÷]$', cur['w'][-1].strip()) or re.match(r'^[a-z]', w)):
+                    cur['w'][-1] = cur['w'][-1].rstrip() + ' ' + w.strip()
+                else:
+                    cur['w'].append(w.strip())
         for s in subs:
             steps = []
             for l in s['w']:
