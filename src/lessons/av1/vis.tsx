@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { MODEL_TONES, ModelSvg, type MBrace, type MPart, type MSpec } from '../bar-model'
-import { md } from '../teach'
+import { EqLine, eqPads, md } from '../teach'
 
 /**
  * Small pictures for the Additional V1 teaching slides, so a slide can say
@@ -33,7 +33,7 @@ export function Lines({ lines, hi }: { lines: string[]; hi?: number }) {
     <div className="avv-lines">
       {lines.map((l, i) => (
         <div key={i} className={i === hi ? 'is-hi' : ''}>
-          {md(l)}
+          <EqLine pad={eqPads(lines)[i]}>{md(l)}</EqLine>
         </div>
       ))}
     </div>
