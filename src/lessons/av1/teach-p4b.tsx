@@ -1,9 +1,8 @@
 import { Eq, chk, ex, exReal, exTrick, exWhy, rem, tw, wk, wo } from '../teach'
 import type { AvTeachDeck } from './build'
-import { type Pt } from './fig'
 import { numLine, sq } from './figs-p4'
 import { G, SH } from './figs-p5'
-import { Col, Lines, Side, Table, Tag, bar, units } from './vis'
+import { Lines, Side, Table, Tag, bar, units } from './vis'
 
 /** P4 teaching decks for chapters 5 to 8: fraction of a set, decimals, operations on decimals, area and perimeter. */
 

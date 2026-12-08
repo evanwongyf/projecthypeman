@@ -1,6 +1,6 @@
 import { Eq, chk, ex, exReal, exTrick, exWhy, rem, wk, wo } from '../teach'
 import type { AvTeachDeck } from './build'
-import { BarG, LineG, Pie, TableFig, rayPt, type Pt } from './fig'
+import { BarG, LineG, Pie, TableFig, rayPt } from './fig'
 import { compass, net, protractor, pyrNet, prismNet, sq, sqPyr, symGrid, triPrism, cylinder, cone } from './figs-p4'
 import { G, N, SH } from './figs-p5'
 import { Lines, Side, Table, Tag } from './vis'
@@ -73,7 +73,7 @@ export const C9: AvTeachDeck[] = [
         ['If ∠DCE = 62°, then ∠ECB = 28°, and ∠BCG = 90° − 28° = 62°. The two outer angles are equal.'],
       ]),
       exWhy('t-fold', 'Folding makes equal angles', [
-        ['When paper is folded along a line, the part that moves lands on an exact copy of itself. Angles on the fold line are copied too.', G({ w: 16, h: 16, polys: [{ pts: [[0, 0], [16, 0], [16, 16], [0, 16]], fill: W }, { pts: [[0, 0], [16, 0], rayPt([16, 0], 246, 16)], fill: SH }], segs: [{ a: [0, 0], b: [16, 7.1], dash: true }], size: 12 })],
+        ['When paper is folded along a line, the part that moves lands on an exact copy of itself. Angles on the fold line are copied too.', G({ w: 16, h: 16, polys: [{ pts: [[0, 0], [16, 0], [16, 16], [0, 16]], fill: W }, { pts: [[0, 0], [16, 0], rayPt([16, 0], 246, 16)], fill: SH }], segs: [{ a: [0, 0], b: [16, 7.1], dash: true }] }, 12)],
         ['So the angle between the fold and the old edge equals the angle between the fold and the new edge.'],
       ]),
       exTrick('t-compass', 'The 8-point compass', [

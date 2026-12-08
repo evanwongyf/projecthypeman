@@ -279,6 +279,8 @@ def qclean(s):
     # section instructions that run on after the last question of a section
     s = re.sub(r'\s+(Booklet [AB]:[A-Za-z ]*?\s)?Questions \d+[\d ,toand]*carry \d+ marks? each\..*$', '', s, flags=re.S)
     s = re.sub(r'\s+The number of marks is shown for each question\.?$', '', s)
+    s = re.sub(r'\s+Write your answers in the spaces provided\.(\s*For questions which require units, give your answers in the units stated\.)?\s*$', '', s)
+    s = re.sub(r'\s+(Write )?your answers? on the answer lines?\.?\s*$', '', s)
     return s.strip()
 
 

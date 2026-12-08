@@ -9,14 +9,11 @@ const C = (cubes: Cube[], size = 11) => <Cubes cubes={cubes} size={size} />
 const W = 'none'
 
 // SVG path pieces for circles, in figure units (y down, angles anticlockwise from east)
-const M = (p: Pt) => `M ${p[0]} ${p[1]}`
-const L = (p: Pt) => `L ${p[0]} ${p[1]}`
 /** An arc about c of radius r from angle a0 to a1 (the pen is already at the a0 point). */
 const A = (c: Pt, r: number, a0: number, a1: number) => {
   const e = rayPt(c, a1, r)
   return `A ${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 0 : 1} ${e[0]} ${e[1]}`
 }
-const at = (c: Pt, r: number, a: number) => M(rayPt(c, a, r))
 const circ = (c: Pt, r: number) => `M ${c[0] - r} ${c[1]} A ${r} ${r} 0 1 0 ${c[0] + r} ${c[1]} A ${r} ${r} 0 1 0 ${c[0] - r} ${c[1]} Z`
 const sq = (x: number, y: number, w: number, h: number): Pt[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]
 
@@ -62,7 +59,7 @@ const c7 = (() => {
 })()
 
 // chapter 8 and exam helpers
-const cells = (on: [number, number][], name: string, x0 = 0): FigPoly[] => on.map(([i, j]) => ({ pts: sq(x0 + i * 2, j * 2, 2, 2), fill: SH }))
+const cells = (on: [number, number][], _name: string, x0 = 0): FigPoly[] => on.map(([i, j]) => ({ pts: sq(x0 + i * 2, j * 2, 2, 2), fill: SH }))
 type FigPoly = { pts: Pt[]; fill?: string }
 const named = (figs: [[number, number][], string][], size = 22, gap = 1.6) => {
   let x = 0

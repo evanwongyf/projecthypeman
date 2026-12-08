@@ -25,7 +25,7 @@ const clock = (h: number, m: number, size = 9, hourHand = true) => {
     w: 20, h: 20,
     segs: Array.from({ length: 60 }, (_, i) => ({ a: at(c, i * 6, i % 5 ? 9.2 : 8.6), b: at(c, i * 6, 9.8) })),
     texts: Array.from({ length: 12 }, (_, i) => ({ at: at(c, (i + 1) * 30, 7.4), text: String(i + 1), size: s, anchor: 'middle' as const, bold: true })),
-    polys: [{ pts: ring(c, 9.8), fill: '#fff' }, ...(hourHand ? [{ pts: hand(c, ((h % 12) + m / 60) * 30, 4.8, 0.45), fill: DARK }] : []), { pts: hand(c, m * 6, 7.3, 0.3), fill: DARK }],
+    polys: [{ pts: ring(c, 9.8), fill: '#fff' }, ...(hourHand ? [{ pts: hand(c, ((h % 12) + m / 60) * 30, 4.8, 0.45), fill: DARK }] : []), ...(m >= 0 ? [{ pts: hand(c, m * 6, 7.3, 0.3), fill: DARK }] : []), ...(m < 0 ? [{ pts: ring(c, 0.4, 16), fill: DARK }] : [])],
   }, size)
 }
 /** A digital clock reading. */
@@ -46,14 +46,14 @@ const dial = (value: number, max: number, label: number, minor: number, unit: st
   }, size)
 }
 /** A measuring beaker filled to `value`, numbers every `label`, small marks every `minor`. */
-const beaker = (value: number, max: number, label: number, minor: number, unit: string, show = (v: number) => String(v)) => {
+const beaker = (value: number, max: number, label: number, minor: number, unit: string, show = (v: number) => String(v), size = 8) => {
   const H = 18, y = (v: number) => H - (v / (max * 1.12)) * H, s = fs(12, H, 1.35)
   return G({
     w: 12, h: H,
     polys: [{ pts: [[0, y(value)], [8, y(value)], [8, H], [0, H]], fill: '#cfe6fb' }, { pts: [[0, 0], [0, H], [8, H], [8, 0]], fill: W, open: true }],
     segs: Array.from({ length: Math.round(max / minor) }, (_, i) => { const v = (i + 1) * minor; return { a: [v % label ? 7 : 6.2, y(v)] as Pt, b: [8, y(v)] as Pt } }),
     texts: [...Array.from({ length: Math.round(max / label) }, (_, i) => ({ at: [8.6, y((i + 1) * label)] as Pt, text: show((i + 1) * label), size: s, anchor: 'start' as const })), { at: [4, 1.2], text: unit, size: s * 1.1, bold: true, anchor: 'middle' as const }],
-  }, 8)
+  }, size)
 }
 /** A ruler in cm with objects lying above it: [from, to, name]. */
 const ruler = (len: number, things: [number, number, string][]) => {
@@ -66,9 +66,9 @@ const ruler = (len: number, things: [number, number, string][]) => {
   }, Math.min(26, w * 1.15))
 }
 /** Coins: values in cents. */
-const coins = (cs: number[]) => G({ w: cs.length * 3.2, h: 3.2, paths: cs.map((v, i) => ({ d: circle([i * 3.2 + 1.6, 1.6], v >= 100 ? 1.5 : v >= 20 ? 1.35 : 1.15), fill: v >= 100 || v === 5 ? '#f6dd8f' : '#e3e6ec' })), texts: cs.map((v, i) => ({ at: [i * 3.2 + 1.6, 1.6] as Pt, text: v >= 100 ? `$${v / 100}` : `${v}¢`, size: fs(cs.length * 3.2, 3.2, 0.85), bold: true, anchor: 'middle' as const })) }, cs.length * 2.4)
+const coins = (cs: number[], size = cs.length * 2.4) => G({ w: cs.length * 3.2, h: 3.2, paths: cs.map((v, i) => ({ d: circle([i * 3.2 + 1.6, 1.6], v >= 100 ? 1.5 : v >= 20 ? 1.35 : 1.15), fill: v >= 100 || v === 5 ? '#f6dd8f' : '#e3e6ec' })), texts: cs.map((v, i) => ({ at: [i * 3.2 + 1.6, 1.6] as Pt, text: v >= 100 ? `$${v / 100}` : `${v}¢`, size: fs(cs.length * 3.2, 3.2, 0.85), bold: true, anchor: 'middle' as const })) }, size)
 /** Notes: dollar values. */
-const notes = (ns: number[]) => G({ w: ns.length * 7, h: 3.6, polys: ns.map((v, i) => ({ pts: sq(i * 7 + 0.2, 0.2, 6.4, 3.2), fill: v >= 10 ? '#f8d3d3' : v >= 5 ? '#d6ecd2' : '#e4d7f2' })), texts: ns.map((v, i) => ({ at: [i * 7 + 3.4, 1.8] as Pt, text: `$${v}`, size: fs(ns.length * 7, 3.6, 1.4), bold: true, anchor: 'middle' as const })) }, ns.length * 4.6)
+const notes = (ns: number[], size = ns.length * 4.6) => G({ w: ns.length * 7, h: 3.6, polys: ns.map((v, i) => ({ pts: sq(i * 7 + 0.2, 0.2, 6.4, 3.2), fill: v >= 10 ? '#f8d3d3' : v >= 5 ? '#d6ecd2' : '#e4d7f2' })), texts: ns.map((v, i) => ({ at: [i * 7 + 3.4, 1.8] as Pt, text: `$${v}`, size: fs(ns.length * 7, 3.6, 1.4), bold: true, anchor: 'middle' as const })) }, size)
 /** A column sum; '□' draws an empty box. The last row is under the line. */
 const colSum = (rows: string[], op: string) => {
   const n = Math.max(...rows.map((r) => r.length)), w = n + 1.6, h = rows.length * 1.6 + 0.6, s = fs(w, h, 1)

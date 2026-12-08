@@ -1,4 +1,4 @@
-import { Eq, chk, ex, exTrick, exWhy, rem, tw, wk, wo } from '../teach'
+import { Eq, chk, ex, exTrick, rem, tw, wk, wo } from '../teach'
 import { NLine, PVChart } from '../p4'
 import type { AvTeachDeck } from './build'
 import { C2, C3, C4, C5 } from './teach-p5b'

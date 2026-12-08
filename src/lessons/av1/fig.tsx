@@ -243,7 +243,6 @@ export function BarG({ title, cats, values, values2, legend, step, max, axis, ca
       <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
       {axis && <text transform={`translate(-46 ${H / 2}) rotate(-90)`} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{axis}</text>}
       {catAxis && <text x={W / 2} y={H + 42} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{catAxis}</text>}
-      {key(W - 70, H + 56)}
     </svg>
   )
 }
@@ -278,7 +277,6 @@ export function LineG({ title, cats, values, step, max, axis, catAxis, show }: {
       <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
       {axis && <text transform={`translate(-46 ${H / 2}) rotate(-90)`} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{axis}</text>}
       {catAxis && <text x={W / 2} y={H + 42} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{catAxis}</text>}
-      {key(W - 70, H + 56)}
     </svg>
   )
 }
