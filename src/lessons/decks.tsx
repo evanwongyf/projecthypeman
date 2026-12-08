@@ -227,25 +227,6 @@ const countDeck: Deck = {
       ),
     },
     {
-      id: 'story-oops',
-      title: 'Story: Bolt counts twice',
-      ref: 'C1.1',
-      notes: ['A common mistake: counting one object twice. Ask the class to spot it.'],
-      ask: ['What did Bolt do wrong?', 'How can Bolt make sure he counts each duck only once?'],
-      render: () => (
-        <Story
-          scene="pond"
-          cast={[{ who: 'bolt', x: 18 }, { who: 'jessie', x: 74, flip: true }]}
-          lines={[
-            { who: 'bolt', text: 'Easy! 1, 2, 3, 4! There are *4* ducks!', show: <SpriteRow name="duck" n={3} size={4} gap={1.5} /> },
-            { who: 'jessie', text: 'Hmm. Let’s look again. How many ducks can you see?', show: <SpriteRow name="duck" n={3} size={4} gap={1.5} /> },
-            { who: 'jessie', text: 'Oops! Bolt counted this duck *twice*.', show: <SpriteRow name="duck" n={3} size={4} gap={1.5} /> },
-            { who: 'bolt', text: 'Each thing gets *one* number only. 1, 2, 3. *3* ducks! Beep!', show: <span className="lx-bignum-inline">3</span> },
-          ]}
-        />
-      ),
-    },
-    {
       id: 'gallery',
       title: 'Numbers 0 to 10',
       ref: 'C1.2 · E4',

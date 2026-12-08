@@ -1,0 +1,41 @@
+/* Drawing that builds itself: what is new on a panel draws on, line by line, then its labels pop in. */
+.dr-new :is(line, polyline, polygon, path):not([stroke-dasharray]) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dr-draw 1s ease-out 0.15s forwards;
+}
+.dr-new :is(polygon, path)[fill]:not([fill='none']):not([stroke-dasharray]) {
+  animation: dr-draw 1s ease-out 0.15s forwards, dr-fill 0.6s ease-out 0.85s backwards;
+}
+.dr-new [stroke-dasharray] { animation: dr-fade 0.7s ease-out 0.3s backwards; }
+.dr-new :is(text, circle, rect) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dr-pop 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) 0.95s backwards;
+}
+@keyframes dr-draw { to { stroke-dashoffset: 0; } }
+@keyframes dr-fill { from { fill-opacity: 0; } }
+@keyframes dr-fade { from { opacity: 0; } }
+@keyframes dr-pop { from { opacity: 0; transform: scale(0.5); } }
+
+/* A picture that slides or rolls in, for whole objects rather than lines. */
+.dr-in { animation: dr-pop 0.5s cubic-bezier(0.3, 1.5, 0.6, 1) 0.2s backwards; }
+.dr-roll { display: inline-block; animation: dr-roll 2.6s ease-in-out 0.4s infinite; }
+@keyframes dr-roll {
+  0%, 100% { transform: translateX(-1.4em) rotate(90deg); }
+  50% { transform: translateX(1.4em) rotate(90deg); }
+}
+
+.dr-fig { max-width: 100%; overflow: visible; }
+.dr-pic { display: grid; justify-items: center; gap: 0.5em; }
+.dr-row { display: flex; align-items: center; justify-content: center; gap: 1.2em; flex-wrap: wrap; }
+.dr-group { display: grid; justify-items: center; gap: 0.3em; padding: 0.5em 0.8em; border: 0.12em dashed #8a93a8; border-radius: 0.6em; background: #fffdf5; }
+.dr-group b { font-family: var(--lx-clean); font-size: 0.8em; color: #3b4258; }
+.dr-tower { display: grid; justify-items: center; }
+.dr-tower > * { margin-top: -0.6em; }
+.dr-net { font-size: 0.8em; }
+.dr-net .p4-netstage { width: 16em; height: 13em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-new *, .dr-in, .dr-roll { animation: none !important; stroke-dashoffset: 0 !important; }
+}

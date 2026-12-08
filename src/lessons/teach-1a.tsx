@@ -3,7 +3,7 @@ import { Cap, Col, Eq, Row } from './teach'
 import { Bond, Dots, Frames, Things } from './teach-vis'
 import { ShapeSvg } from './shapes'
 import { Sprite } from './pixel'
-import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { NumLine, PairUp } from './teach-comic-pics'
 
 /**
@@ -18,12 +18,6 @@ const G = '#2f8a42'
 const Y = '#ffb020'
 
 /** A number bond and its number sentence side by side. */
-const BondEq = ({ whole, a, b, eq }: { whole: number | string; a: number | string; b: number | string; eq: string }) => (
-  <Row gap={1}>
-    <Bond whole={whole} a={a} b={b} size={0.9} />
-    <Eq size={0.9}>{eq}</Eq>
-  </Row>
-)
 
 export const TEACH_1A: Record<string, SlideDef[]> = {
   // ---------------------------------------------------------------- Ch 1: numbers to 10
@@ -48,10 +42,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['pip', '1, 2, 3 … 9. The last number is 9.', <NumLine key="b" from={0} to={10} marks={[{ v: 9, text: '9', colour: G }]} jumps={[{ from: 0, to: 9, text: '9 ducks' }]} />, null, { left: true }],
       ['bolt', 'Numeral *9*. Word *nine*.', <Stack key="c" gap={0.3}><Eq size={1.2}>9</Eq><Cap>nine</Cap></Stack>],
     ], { payoff: <span>There are <b>9</b> (nine) ducks.</span> }),
-    oops('n-wo', 'Count each thing once', [
-      ['bolt', 'I counted 6 stars!', <Scrawl key="a" note="one star counted twice">6</Scrawl>, 'wrong'],
-      ['pip', 'Touch and move each star once: *5* stars.', <Things key="b" n={5} sprite="star" cols={5} />, 'right', { left: true }],
-    ], { intro: 'Do not *skip* a thing or count it *twice*.' }),
     truefalse('n-tf', 'Is it true?', [
       ['The last number we say tells how many.', true, 'Count 1, 2, 3, 4. There are 4.'],
       ['0 means there is nothing.', true, 'An empty plate has 0 cupcakes.'],
@@ -86,10 +76,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['pip', '*1 more* than 6 is the next number: 7.', <NumLine key="b" from={0} to={10} jumps={[{ from: 6, to: 7, text: '+1', colour: G }]} marks={[{ v: 7, text: '7', colour: G }]} />, null, { top: true, left: true }],
       ['kai', '*1 less* than 6 is the number before: 5.', <NumLine key="c" from={0} to={10} jumps={[{ from: 6, to: 5, text: '−1', colour: R }]} marks={[{ v: 5, text: '5', colour: R }]} />, null, { top: true }],
     ], { intro: 'Numbers further along the number line are *greater*.', payoff: <span>1 less than 6 is 5 · 1 more than 6 is 7</span> }),
-    oops('cm-wo', 'Bigger is not more', [
-      ['bolt', 'Elephants are bigger, so 3 elephants are more!', <Stack key="a"><Things n={3} sprite="elephant" cols={5} /><Things n={5} sprite="bee" cols={5} size={0.6} /></Stack>, 'wrong'],
-      ['pip', 'Match them. 2 bees are left over: *5 bees are more*.', <PairUp key="b" a="elephant" b="bee" na={3} nb={5} />, 'right', { left: true }],
-    ], { intro: 'Count the things. Their *size* does not matter.' }),
     truefalse('cm-tf', 'Is it true?', [
       ['9 is greater than 6.', true, '9 comes after 6 when we count.'],
       ['1 more than 7 is 6.', false, '1 more is the next number: 8.'],
@@ -124,10 +110,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['bolt', 'Count on from 6 to 9: 7, 8, 9.', <NumLine key="b" from={5} to={10} jumps={[{ from: 6, to: 7 }, { from: 7, to: 8 }, { from: 8, to: 9 }]} />, null, { left: true }],
       ['pip', 'That is 3 jumps. The missing part is *3*.', <Bond key="c" whole={9} a={6} b={3} hi="b" />],
     ], { payoff: <span>6 and <b>3</b> make 9</span> }),
-    oops('b-wo', 'The whole is the biggest', [
-      ['bolt', 'Whole 3, parts 5 and 8.', <Bond key="a" whole={3} a={5} b={8} />, 'wrong'],
-      ['pip', 'The whole holds both parts. It goes on top: *8*.', <Bond key="b" whole={8} a={5} b={3} hi="whole" />, 'right', { left: true }],
-    ], { intro: 'Both parts are *inside* the whole, so the whole is the biggest number.' }),
     match('b-match', 'Bonds of 10', [
       ['2', '8'],
       ['7', '3'],
@@ -157,10 +139,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['bolt', 'Start at 5. Count on 4: 6, 7, 8, 9.', <NumLine key="b" from={0} to={10} jumps={[5, 6, 7, 8].map((k) => ({ from: k, to: k + 1 }))} />, null, { left: true }],
       ['pip', '5 + 4 = 9. There are *9* fish.', <Eq key="c">5 + 4 = 9</Eq>],
     ], { payoff: <span>There are <b>9</b> fish in the tank now.</span> }),
-    oops('a-wo', 'Do not count the start twice', [
-      ['bolt', '5 + 3: 5, 6, 7. So 7!', <Scrawl key="a" note="counted 5 again">5 + 3 = 7</Scrawl>, 'wrong'],
-      ['pip', 'Start *at* 5. Count 3 jumps: 6, 7, 8.', <NumLine key="b" from={0} to={10} jumps={[{ from: 5, to: 6 }, { from: 6, to: 7 }, { from: 7, to: 8 }]} marks={[{ v: 8, text: '8', colour: G }]} />, 'right', { left: true }],
-    ], { intro: 'Count the *jumps* after the first number.' }),
     truefalse('a-tf', 'Is it true?', [
       ['3 + 4 = 7', true, 'Start at 4 and count on 3: 5, 6, 7.'],
       ['6 + 0 = 0', false, 'Adding 0 changes nothing: 6 + 0 = 6.'],
@@ -218,10 +196,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['bolt', 'Count back 3 from 10: 9, 8, 7.', <NumLine key="b" from={0} to={10} jumps={[{ from: 10, to: 9 }, { from: 9, to: 8 }, { from: 8, to: 7 }]} />, null, { left: true }],
       ['pip', '10 − 3 = 7. Check: 7 + 3 = 10.', <Eq key="c">10 − 3 = 7</Eq>],
     ], { payoff: <span>Faris has <b>7</b> crayons left.</span> }),
-    oops('s-wo', 'The whole comes first', [
-      ['bolt', '3 − 8 = 5', <Scrawl key="a" note="cannot take 8 from 3">3 − 8</Scrawl>, 'wrong'],
-      ['pip', 'Take away from the whole: *8 − 3 = 5*.', <Bond key="b" whole={8} a={3} b={5} hi="whole" />, 'right', { left: true }],
-    ], { intro: 'In subtraction, the *whole* is written first.' }),
     truefalse('s-tf', 'Is it true?', [
       ['9 − 3 = 6', true, 'Count back 3 from 9: 8, 7, 6.'],
       ['6 − 6 = 6', false, 'Take all 6 away: 0 are left.'],
@@ -246,10 +220,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['kai', 'Add the parts both ways.', <Stack key="b" gap={0.3}><Eq size={0.9}>2 + 7 = 9</Eq><Eq size={0.9}>7 + 2 = 9</Eq></Stack>, null, { left: true }],
       ['pip', 'Take each part from the whole.', <Stack key="c" gap={0.3}><Eq size={0.9}>9 − 2 = 7</Eq><Eq size={0.9}>9 − 7 = 2</Eq></Stack>],
     ]),
-    oops('f-wo', 'Subtraction starts with the whole', [
-      ['bolt', '2 − 9 = 7', <Scrawl key="a" note="swapped the whole">2 − 9 = 7</Scrawl>, 'wrong'],
-      ['pip', 'The whole goes first: *9 − 2 = 7*.', <BondEq key="b" whole={9} a={2} b={7} eq="9 − 2 = 7" />, 'right', { left: true, wide: true }],
-    ], { intro: 'Adding facts can swap. Subtracting facts *cannot*.' }),
     truefalse('f-tf', 'Is it true?', [
       ['4 + 6 = 10, so 10 − 6 = 4.', true, 'Same family: 4, 6 and 10.'],
       ['4 − 3 = 1 is in the family of 3, 4 and 7.', false, 'The family uses only 3, 4 and 7.'],
@@ -273,10 +243,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['bolt', 'A *rectangle* has 4 sides. Opposite sides match.', <ShapeSvg key="b" kind="rectangle" size={8} colour={Y} marks={{ sides: 4 }} />, null, { top: true, left: true }],
       ['kai', 'Shapes are all around us!', <Row key="c" gap={0.8}><Sprite name="orange" size={4} /><Sprite name="block" size={4} /><Sprite name="book" size={4} /></Row>],
     ], { intro: 'Squares and rectangles both have *4 sides* and *4 corners*.' }),
-    oops('sh-wo', 'Turning does not change a shape', [
-      ['bolt', 'This turned square is a new shape!', <ShapeSvg key="a" kind="square" size={6} rot={45} colour={G} />, 'wrong'],
-      ['pip', 'Still 4 equal sides. It is still a *square*.', <ShapeSvg key="b" kind="square" size={6} rot={45} colour={G} marks={{ sides: 4 }} />, 'right', { left: true }],
-    ], { intro: 'Turning, size and colour do not change a shape’s *name*.' }),
     match('sh-match', 'Shapes and names', [
       [<ShapeSvg key="a" kind="triangle" size={3} colour={R} />, 'triangle'],
       [<ShapeSvg key="b" kind="circle" size={3} />, 'circle'],
@@ -380,10 +346,6 @@ export const TEACH_1A: Record<string, SlideDef[]> = {
       ['kai', 'Pip is *between* Ravi and Jessie.', <OrdRow key="a" sprites={['ravi', 'pip', 'jessie']} hi={1} plain />, null, { top: true }],
       ['pip', 'The ball is *above* the book, *below* the teddy.', <Stack key="b" gap={0.2}><Sprite name="teddy" size={3} /><Sprite name="ball" size={3} /><Sprite name="book" size={3} /></Stack>, null, { left: true }],
     ], { intro: '*before, after, between, above, below, left, right* tell where things are.' }),
-    oops('o-wo', '3rd is one thing', [
-      ['bolt', 'Colour the 3rd star. I coloured 3!', <OrdRow key="a" sprites={['star', 'star', 'star', 'star', 'star']} hi={[0, 1, 2]} plain />, 'wrong', { wide: true }],
-      ['pip', '*The 3rd* is just one star, in 3rd place.', <OrdRow key="b" sprites={['star', 'star', 'star', 'star', 'star']} hi={2} />, 'right', { left: true, wide: true }],
-    ], { intro: '*3 stars* is how many. *The 3rd star* is one star.' }),
     match('o-match', 'Ordinal numbers', [
       ['1st', 'first'],
       ['2nd', 'second'],

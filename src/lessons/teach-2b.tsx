@@ -2,7 +2,7 @@ import type { SlideDef } from './decks'
 import { Cap, Eq, Row } from './teach'
 import { FCircle, Groups, Table } from './teach-vis'
 import { CashRow } from './b1b'
-import { FracBar, Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { FracBar, Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox } from './teach-comic-pics'
 import { comicTables } from './teach-comic-tables'
 
@@ -16,13 +16,6 @@ const T3 = comicTables(3)
 const T4 = comicTables(4)
 
 /** A circle cut into d parts, not all equal when uneven. */
-const Uneven = () => (
-  <svg viewBox="0 0 120 120" style={{ width: '6em' }}>
-    <circle cx={60} cy={60} r={54} fill="#fff" stroke="#1d2238" strokeWidth={4} />
-    <path d="M60 60 L60 6 A54 54 0 0 1 113 70 Z" fill="#ff9a2e" stroke="#1d2238" strokeWidth={4} />
-    <line x1={60} y1={60} x2={20} y2={96} stroke="#1d2238" strokeWidth={4} />
-  </svg>
-)
 
 export const TEACH_2B: Record<string, SlideDef[]> = {
   // ---------------------------------------------------------------- Ch 8: word problems
@@ -36,10 +29,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['kai', '(a) More: add. 245 + 128 = 373.', <BarBox key="a" rows={[{ name: 'Nora', parts: [{ v: 245, label: '245' }] }, { name: 'Owen', parts: [{ v: 245, label: '245', tone: 1 }, { v: 128, label: '128', tone: 3 }] }]} />, null, { top: true, wide: true }],
       ['pip', '(b) Use Owen’s 373: 245 + 373 = *618*.', <Eq key="b">245 + 373 = 618</Eq>, null, { left: true }],
     ], { payoff: <span>(a) Owen has <b>373</b>. (b) They have <b>618</b> altogether.</span> }),
-    oops('w-wo', 'Which bar does it ask about?', [
-      ['bolt', '(b) Altogether: 245 + 128 = 373!', <Scrawl key="a" note="128 is not Owen’s total">373</Scrawl>, 'wrong'],
-      ['pip', 'Owen has 373, not 128. 245 + 373 = *618*.', <BarBox key="b" rows={[{ parts: [{ v: 245, label: '245' }, { v: 373, label: '373', tone: 1 }] }]} total={{ v: 618 }} />, 'right', { left: true, wide: true }],
-    ], { intro: 'Read *which bar* the question asks about.' }),
     quiz('w-chk', [
       ['Ali has 320 cards. Ben has 145 fewer. How many does Ben have?', ['175', '465', '185'], 0, 'Fewer: subtract.'],
       ['Then how many do they have altogether?', ['465', '495', '320'], 1, '320 + 175.'],
@@ -54,10 +43,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['kai', 'He spent $135 + $90 = $225.', <Eq key="a">$135 + $90 = $225</Eq>, null, { top: true }],
       ['pip', 'Left: $400 − $225 = *$175*.', <BarBox key="b" unit="$" rows={[{ parts: [{ v: 225, label: '$225' }, { v: 175, label: '?', tone: 3 }] }]} total={{ v: '$400' }} />, null, { left: true, wide: true }],
     ], { payoff: <span>Faris had <b>$175</b> left.</span> }),
-    oops('m-wo', 'Do not stop after step 1', [
-      ['bolt', 'He spent $225. Done!', <Scrawl key="a" note="that is only step 1">$225</Scrawl>, 'wrong'],
-      ['pip', 'The question asks what is *left*: *$175*.', <Eq key="b">$400 − $225 = $175</Eq>, 'right', { left: true }],
-    ], { intro: 'Read the question again. Did you answer *it*?' }),
     quiz('m-chk', [
       ['A tank had 500 fish. 120 were sold on Monday and 80 on Tuesday. How many are left?', ['300', '200', '700'], 0, 'Add the sold fish, then subtract.'],
     ]),
@@ -83,10 +68,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['bolt', 'Then coins: 50¢, 70¢, 75¢.', <CashRow key="b" cs={[50, 20, 5]} />, null, { top: true, left: true }],
       ['pip', '$17 and 75¢ = *$17.75*.', <Eq key="c" size={1.1}>$17.75</Eq>],
     ], { payoff: <span>There is <b>$17.75</b>.</span> }),
-    oops('dc-wo', 'Two places for cents', [
-      ['bolt', '$4 and 5 cents = $4.5', <Scrawl key="a" note="that reads $4 and 50¢">$4.5</Scrawl>, 'wrong'],
-      ['pip', '5 cents needs a 0 first: *$4.05*.', <Eq key="b" size={1.1}>$4.05</Eq>, 'right', { left: true }],
-    ], { intro: 'The cents *always* take two places after the dot.' }),
     quiz('dc-chk', [
       ['12 dollars and 40 cents = ?', ['$12.04', '$12.40', '$1240'], 1, 'Two places for cents.'],
       ['9 dollars and 8 cents = ?', ['$9.8', '$9.08', '$98'], 1, '8 cents needs a 0 first.'],
@@ -103,10 +84,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['kai', '2000¢ = *$20*.', <Eq key="a">2000¢ = $20</Eq>, null, { top: true }],
       ['pip', '80¢ is left: *$20.80*.', <Eq key="b">2080¢ = $20.80</Eq>, null, { left: true }],
     ], { payoff: <span>2080¢ = <b>$20.80</b></span> }),
-    oops('cv-wo', 'Watch the zeros', [
-      ['bolt', '$6.05 = 65¢', <Scrawl key="a" note="lost the dollars">65¢</Scrawl>, 'wrong'],
-      ['pip', '$6 = 600¢. 600 + 5 = *605¢*.', <Eq key="b">$6.05 = 605¢</Eq>, 'right', { left: true }],
-    ], { intro: 'Each dollar is *100 cents*. Keep the zeros.' }),
     match('cv-match', 'Same amount', [
       ['$5.25', '525¢'],
       ['$2.50', '250¢'],
@@ -124,10 +101,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['jessie', '12 dollars > 9 dollars. *$12.50 is more*.', <Eq key="b">$12.50 &gt; $9.95</Eq>, null, { left: true }],
       ['pip', 'Same dollars? Compare cents: *$4.80 > $4.65*.', <Eq key="c">$4.80 &gt; $4.65</Eq>, null, { top: true }],
     ], { intro: 'Compare the *dollars* first, then the *cents*.', payoff: <span>cheapest = smallest amount</span> }),
-    oops('mc-wo', 'Dollars first', [
-      ['bolt', '95 > 20, so $0.95 > $1.20!', <Scrawl key="a" note="compared cents first">$0.95 &gt; $1.20</Scrawl>, 'wrong'],
-      ['pip', '1 dollar > 0 dollars. *$1.20 is more*.', <Eq key="b">$1.20 &gt; $0.95</Eq>, 'right', { left: true }],
-    ], { intro: 'Look at the cents only when the dollars are the *same*.' }),
     truefalse('mc-tf', 'Is it true?', [
       ['$5.05 is more than $5.50.', false, 'Same dollars. 5¢ < 50¢.'],
       ['$10.00 is more than $9.99.', true, '10 dollars > 9 dollars.'],
@@ -148,10 +121,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['kai', 'Cost: $7.45 + $1.80 = *$9.25*.', <Eq key="a">$7.45 + $1.80 = $9.25</Eq>, null, { top: true }],
       ['bolt', 'Change: count up from $9.25 to $10.', <BarBox key="b" unit="$" rows={[{ parts: [{ v: 925, label: '$9.25' }, { v: 75, w: 120, label: '?', tone: 3 }] }]} total={{ v: '$10' }} />, null, { top: true, left: true, wide: true }],
     ], { payoff: <span>He got <b>$0.75</b> (75¢) change.</span> }),
-    oops('ms-wo', '100 cents make a dollar', [
-      ['bolt', '$2.60 + $1.70 = $3.130', <Scrawl key="a" note="cents go up to 99">$3.130</Scrawl>, 'wrong'],
-      ['pip', '130¢ = $1 and 30¢. *$4.30*.', <Eq key="b">$2.60 + $1.70 = $4.30</Eq>, 'right', { left: true }],
-    ], { intro: '100¢ or more? Change *100¢ into $1*.' }),
     quiz('ms-chk', [
       ['$4.25 + $3.50 = ?', ['$7.75', '$7.57', '$1.25'], 0, 'Dollars, then cents.'],
       ['$5 − $1.20 = ?', ['$4.20', '$3.80', '$6.20'], 1, 'Count up from $1.20.'],
@@ -181,10 +150,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['jessie', 'Each part is *one half*: 1/2.', <FracBar key="b" d={2} shade={1} />, null, { left: true }],
       ['pip', '4 equal parts? Each is *one quarter*: 1/4.', <FCircle key="c" d={4} shade={1} size={1.3} />, null, { top: true }],
     ], { intro: 'A *fraction* is part of a whole cut into *equal parts*.', payoff: <span>2 halves = 1 whole · 4 quarters = 1 whole</span> }),
-    oops('hq-wo', 'Equal parts only', [
-      ['bolt', '2 parts, so each is a half!', <Uneven key="a" />, 'wrong'],
-      ['pip', 'The parts are *not equal*. Not halves.', <FCircle key="b" d={2} shade={1} size={1.2} />, 'right', { left: true }],
-    ], { intro: 'Halves and quarters must be *equal* parts.' }),
     quiz('hq-chk', [
       ['What fraction is shaded?', ['1/2', '1/4', '1/3'], 1, 'How many equal parts?', <FCircle key="a" d={4} shade={1} size={1} />],
       ['How many quarters make 1 whole?', ['2', '4', '1'], 1, 'Count the equal parts.'],
@@ -200,10 +165,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['kai', '8 equal pieces. 3 eaten.', <FracBar key="a" d={8} shade={3} />, null, { top: true }],
       ['pip', '5 are left: *5/8*.', <FracBar key="b" d={8} shade={5} colour="#9fd0ff" />, null, { left: true }],
     ], { payoff: <span>She ate <b>3/8</b>. <b>5/8</b> is left.</span> }),
-    oops('fm-wo', 'Count all the parts', [
-      ['bolt', '3 shaded, 5 not. That is 3/5!', <FracBar key="a" d={8} shade={3} name="3/5" />, 'wrong'],
-      ['pip', 'The denominator counts *all* 8 parts: *3/8*.', <FracBar key="b" d={8} shade={3} />, 'right', { left: true }],
-    ], { intro: 'The denominator is the number of *all* the equal parts.' }),
     match('fm-match', 'Fractions', [
       [<FracBar key="a" d={4} shade={3} name=" " w={10} />, '3/4'],
       [<FracBar key="b" d={3} shade={1} name=" " w={10} />, '1/3'],
@@ -221,10 +182,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['jessie', '3/5 > 2/5: more parts of the same size.', <Eq key="b">3/5 &gt; 2/5</Eq>, null, { left: true }],
       ['pip', 'Numerator 1? More parts means *smaller* parts.', <Stack key="c" gap={0.4}><FracBar d={2} shade={1} /><FracBar d={4} shade={1} colour="#9fd0ff" /></Stack>, null, { top: true }],
     ], { intro: 'Draw the bars the *same length*, then compare.', payoff: <span>1/2 &gt; 1/4</span> }),
-    oops('fc-wo', 'A bigger denominator is not bigger', [
-      ['bolt', '8 > 3, so 1/8 > 1/3!', <Scrawl key="a" note="compared denominators">1/8 &gt; 1/3</Scrawl>, 'wrong'],
-      ['pip', 'Eighths are smaller pieces. *1/3 > 1/8*.', <Stack key="b" gap={0.4}><FracBar d={3} shade={1} /><FracBar d={8} shade={1} colour="#9fd0ff" /></Stack>, 'right', { left: true }],
-    ], { intro: 'Cut into *more* parts, each part is *smaller*.' }),
     cheat('fc-rem', 'Comparing fractions', [
       [<Eq key="a">3/5 &gt; 2/5</Eq>, 'Same denominator: bigger *numerator* wins'],
       [<Eq key="b">1/2 &gt; 1/4</Eq>, 'Numerator 1: smaller *denominator* wins'],
@@ -244,10 +201,6 @@ export const TEACH_2B: Record<string, SlideDef[]> = {
       ['kai', 'Eaten: 2/8 + 3/8 = 5/8.', <FracBar key="a" d={8} shade={5} />, null, { top: true }],
       ['pip', 'Left: 8/8 − 5/8 = *3/8*.', <Eq key="b">8/8 − 5/8 = 3/8</Eq>, null, { left: true }],
     ], { payoff: <span><b>3/8</b> of the pie was left.</span> }),
-    oops('fa-wo', 'Do not add the denominators', [
-      ['bolt', '1/5 + 2/5 = 3/10', <Scrawl key="a" note="added the denominators">3/10</Scrawl>, 'wrong'],
-      ['pip', 'The parts are still fifths: *3/5*.', <FracBar key="b" d={5} shade={3} />, 'right', { left: true }],
-    ], { intro: 'The denominator names the *size* of the parts. It stays the same.' }),
     quiz('fa-chk', [
       ['2/7 + 4/7 = ?', ['6/14', '6/7', '2/7'], 1, 'Add the numerators only.'],
       ['5/6 − 1/6 = ?', ['4/6', '4/0', '6/6'], 0, 'Subtract the numerators only.'],

@@ -3,7 +3,7 @@ import { Cap, Eq, Row } from './teach'
 import { LDiv, Table, Vert } from './teach-vis'
 import { PVChart } from './p4'
 import { CellFig, HundredGrid, IsoDraw, NetFlat, RectiFig, Solid, isoBox, mirror, rectFig, type Fig, type SCell } from './p4b'
-import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, FracSteps, NumLine, Pie } from './teach-comic-pics'
 
 /**
@@ -22,7 +22,6 @@ const RED = '#e8423f'
 const hop = (k: string, x: number, lo: number, hi: number, step: number, to: number, mid: number) => (
   <NumLine key={k} from={lo} to={hi} step={step} marks={[{ v: x, colour: RED }]} labels={[x, lo, hi, mid]} jumps={[{ from: x, to, colour: RED }]} />
 )
-const RECT6: SCell[] = [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]]
 
 export const TEACH_4B: Record<string, SlideDef[]> = {
   // ---------------------------------------------------------------- Ch 9: decimals
@@ -32,10 +31,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', '3 tenths = 3/10 = *0.3*.', <HundredGrid key="b" shaded={3} tenths />, null, { top: true, left: true }],
       ['pip', 'On a number line: steps of 0.1.', <NumLine key="c" from={0} to={1} step={0.1} marks={[{ v: 0.3 }, { v: 0.7, colour: BLUE }]} labels={[0, 0.3, 0.7, 1]} />, null, { top: true, wide: true }],
     ], { intro: 'The *decimal point* separates the ones from the tenths.', payoff: <span>10 tenths = 1 whole: 10 × 0.1 = 1</span> }),
-    oops('t-wo', 'Write the zero before the point', [
-      ['bolt', '3 tenths = .3', <Scrawl key="a" note="no ones digit">.3</Scrawl>, 'wrong'],
-      ['pip', 'The 0 shows no ones: *0.3*.', <PVChart key="b" n="0.3" />, 'right', { left: true }],
-    ], { intro: 'Always write the zero: 0.3, 0.75, 0.125.' }),
     quiz('t-chk', [
       ['Write 7 tenths as a decimal.', ['7.0', '0.7', '0.07'], 1, '7 tenths: 7 in the tenths place.'],
       ['2 ones and 9 tenths = ?', ['2.9', '29', '0.29'], 0, 'Ones, point, tenths.'],
@@ -59,10 +54,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['kai', '1000 equal parts. One part is *0.001*.', <Eq key="a">1/1000 = 0.001</Eq>, null, { top: true }],
       ['jessie', 'Tenths, hundredths, *thousandths*.', <PVChart key="b" n="2.345" />, null, { left: true, wide: true }],
     ], { intro: '1 g = *0.001 kg* · 1 ml = 0.001 ℓ · 1 m = 0.001 km', payoff: <span>2 kg 345 g = 2.345 kg · 1 ℓ 50 ml = 1.05 ℓ</span> }),
-    oops('th-wo', 'Thousandths take three places', [
-      ['bolt', '3 kg 8 g = 3.8 kg', <Scrawl key="a" note="that is 3 kg 800 g">3.8 kg</Scrawl>, 'wrong'],
-      ['pip', '8 g = 8 thousandths: *3.008 kg*.', <PVChart key="b" n="3.008" />, 'right', { left: true, wide: true }],
-    ], { intro: 'Grams are *thousandths* of a kilogram.' }),
     quiz('th-chk', [
       ['Write 45 thousandths as a decimal.', ['0.45', '0.045', '4.5'], 1, 'Three places after the point.'],
       ['Value of the 7 in 1.247?', ['0.7', '0.07', '0.007'], 2, 'The third place.'],
@@ -74,10 +65,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['kai', 'Line up the *decimal points*.', <Table key="a" head={['', 'O', '.', 't', 'h']} rows={[['0.7', 0, '.', 7, 0], ['0.65', 0, '.', 6, 5]]} />, null, { top: true }],
       ['pip', 'Tenths: 7 > 6. So *0.7 > 0.65*.', <Eq key="b">0.7 &gt; 0.65</Eq>, null, { left: true }],
     ], { intro: 'Compare place by place *from the left*.', payoff: <span>0.7 = 0.70 = 0.700: zeros at the end change nothing</span> }),
-    oops('dc-wo', 'More digits is not bigger', [
-      ['bolt', '0.65 > 0.7, because 65 > 7!', <Scrawl key="a" note="compare tenths first">0.65 &gt; 0.7</Scrawl>, 'wrong'],
-      ['pip', '0.7 = 0.70. *0.70 > 0.65*.', <Stack key="b" gap={0.4}><HundredGrid shaded={70} size={0.6} /><HundredGrid shaded={65} size={0.6} /></Stack>, 'right', { left: true }],
-    ], { intro: '7 tenths beat 6 tenths.' }),
     quiz('dc-chk', [
       ['Which is greater?', ['0.5', '0.48'], 0, '0.50 vs 0.48.'],
       ['3.09 ? 3.1', ['>', '<', '='], 1, '0 tenths < 1 tenth.'],
@@ -102,10 +89,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', '1 decimal place: hundredths digit 6. *3.46 ≈ 3.5*.', hop('b', 3.46, 3.4, 3.5, 0.01, 3.5, 3.45), null, { top: true, left: true }],
       ['pip', '2 decimal places: look at the thousandths.', hop('c', 1.274, 1.27, 1.28, 0.001, 1.27, 1.275), null, { top: true }],
     ], { intro: 'Look at the *next place*: 0–4 down, 5–9 up.' }),
-    oops('dr-wo', 'Keep the places you were asked for', [
-      ['bolt', '2.996 to 2 decimal places is 3.', <Scrawl key="a" note="no decimal places">3</Scrawl>, 'wrong'],
-      ['pip', 'Show two places: *3.00*.', <Eq key="b">2.996 ≈ 3.00</Eq>, 'right', { left: true }],
-    ], { intro: '2 decimal places means *two digits* after the point.' }),
     quiz('dr-chk', [
       ['Round 7.52 to the nearest whole number.', ['7', '8', '7.5'], 1, 'Tenths digit 5.'],
       ['Round 0.648 to 1 decimal place.', ['0.6', '0.7', '0.65'], 0, 'Hundredths digit 4.'],
@@ -155,10 +138,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', 'Tenths: 6 + 8 = 14. Rename 10 tenths as 1 one.', <Vert key="b" rows={['3.65', '2.80']} op="+" carry="1   " ans=" .45" />, null, { top: true, left: true }],
       ['pip', 'Bring the point down: *6.45*.', <Vert key="c" rows={['3.65', '2.80']} op="+" carry="1   " ans="6.45" />],
     ], { intro: 'Tenths under tenths, hundredths under hundredths.', payoff: <span>Estimate: 4 + 3 = 7. 6.45 is close ✓</span> }),
-    oops('da-wo', 'Line up the points, not the last digits', [
-      ['bolt', '3.65 + 2.8 = 3.93', <Vert key="a" rows={['3.65', ' 2.8']} op="+" ans="3.93" />, 'wrong'],
-      ['pip', 'The 8 is tenths: *6.45*.', <Vert key="b" rows={['3.65', '2.80']} op="+" carry="1   " ans="6.45" />, 'right', { left: true }],
-    ], { intro: '2.8 is 2 ones and 8 *tenths*.' }),
     quiz('da-chk', [
       ['4.72 + 1.15 = ?', ['5.87', '5.77', '6.87'], 0, 'No renaming needed.'],
       ['0.68 + 0.57 = ?', ['1.25', '0.115', '1.15'], 0, '15 hundredths: rename.'],
@@ -194,10 +173,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', '2.34 has 2 decimal places. So does the answer.', <Vert key="b" rows={['2.34', '3']} op="×" carry="1 1 " ans="7.02" />, null, { top: true, left: true }],
       ['pip', 'Check: 2 × 3 = 6. 7.02 is close ✓', <Eq key="c">2 × 3 = 6 → 7.02</Eq>],
     ], { intro: 'Multiply as whole numbers, then *count the decimal places*.' }),
-    oops('dm-wo', 'Put the point back', [
-      ['bolt', '2.34 × 3 = 702', <Scrawl key="a" note="about 2 × 3 = 6">702</Scrawl>, 'wrong'],
-      ['pip', 'Two decimal places: *7.02*.', <Eq key="b">2.34 × 3 = 7.02</Eq>, 'right', { left: true }],
-    ], { intro: '*Estimate* to see where the point goes.' }),
     quiz('dm-chk', [
       ['1.6 × 4 = ?', ['6.4', '64', '0.64'], 0, '16 × 4 = 64.'],
       ['0.25 × 8 = ?', ['2', '20', '0.2'], 0, '25 × 8 = 200.'],
@@ -210,10 +185,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', '2 ones, 1 left. 15 tenths ÷ 3 = 5.', <LDiv key="b" by={3} n="7.56" q="2.5 " lines={['6   ', '-   ', '1 5 ', '1 5 ', '--- ', '  0 ']} size={0.8} />, null, { left: true }],
       ['pip', '6 hundredths ÷ 3 = 2. *2.52*.', <LDiv key="c" by={3} n="7.56" q="2.52" lines={['6   ', '-   ', '1 5 ', '1 5 ', '--- ', '   6', '   6', '   -', '   0']} size={0.75} />, null, { top: true }],
     ], { intro: 'Divide as usual. Keep the point *lined up*.', payoff: <span>Something left? Add a zero: 4.2 ÷ 5 = 4.20 ÷ 5 = 0.84</span> }),
-    oops('dd-wo', 'The answer needs its zero too', [
-      ['bolt', '4.2 ÷ 5 = .84', <Scrawl key="a" note="no ones digit">.84</Scrawl>, 'wrong'],
-      ['pip', '4 ÷ 5 = 0 ones. *0.84*.', <Eq key="b">4.2 ÷ 5 = 0.84</Eq>, 'right', { left: true }],
-    ], { intro: '4 ones cannot be shared by 5: write *0*.' }),
     quiz('dd-chk', [
       ['8.4 ÷ 4 = ?', ['2.1', '21', '2.01'], 0, '8 ÷ 4, then 4 ÷ 4.'],
       ['3.6 ÷ 8 = ?', ['0.45', '4.5', '0.405'], 0, 'Add a zero: 3.60.'],
@@ -277,10 +248,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', 'Perimeter 30 cm: length + breadth = *15 cm*.', <RectiFig textScale={1.5} key="b" fig={rectFig(9, 6, ['9 cm', '? cm', null, null])} size={14} />, null, { top: true, left: true }],
       ['pip', 'Breadth = 15 − 9 = *6 cm*.', <Eq key="c">30 ÷ 2 − 9 = 6</Eq>],
     ], { intro: 'From the area: *divide*. From the perimeter: *halve, then subtract*.' }),
-    oops('rs-wo', 'Half the perimeter is length + breadth', [
-      ['bolt', 'Breadth = 30 − 9 = 21 cm', <Scrawl key="a" note="2 lengths, 2 breadths">21 cm</Scrawl>, 'wrong'],
-      ['pip', '30 ÷ 2 = 15. 15 − 9 = *6 cm*.', <RectiFig textScale={1.5} key="b" fig={rectFig(9, 6, ['9 cm', '6 cm', '9 cm', '6 cm'])} size={12} />, 'right', { left: true }],
-    ], { intro: 'The perimeter goes round *two* lengths and *two* breadths.' }),
     quiz('rs-chk', [
       ['Area 72 m², breadth 6 m. Length?', ['12 m', '66 m', '30 m'], 0, '72 ÷ 6.'],
       ['Perimeter 40 cm, length 12 cm. Breadth?', ['8 cm', '28 cm', '16 cm'], 0, '20 − 12.'],
@@ -354,10 +321,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', 'A cube’s net has *6 squares*.', <NetFlat key="b" net="cross" size={1.5} />, null, { left: true }],
       ['pip', 'Pyramid: 1 square, 4 triangles. Prism: 2 triangles, 3 rectangles.', <Row key="c"><NetFlat net="pyramid" size={1.2} /><NetFlat net="prism" size={1.2} /></Row>, null, { top: true, wide: true }],
     ], { intro: 'Fold it in your head: no two faces may *overlap*.' }),
-    oops('nt-wo', 'Not every 6 squares is a net', [
-      ['bolt', '6 squares in a row makes a cube!', <NetFlat key="a" net="row" size={1} />, 'wrong'],
-      ['pip', 'It folds round and *overlaps*. Try the cross.', <NetFlat key="b" net="cross" size={1.3} />, 'right', { left: true }],
-    ], { intro: 'A cube has 4 faces round the middle and *1 top, 1 bottom*.' }),
     cheat('so-rem', 'Solids', [
       [<Solid key="a" kind="triPrism" size={5} />, '*Prism*: two identical bases'],
       [<Solid key="b" kind="sqPyramid" size={5} />, '*Pyramid*: triangles to a point'],
@@ -376,10 +339,6 @@ export const TEACH_4B: Record<string, SlideDef[]> = {
       ['jessie', 'The fold is the *line of symmetry*.', <CellFig key="b" cells={TREE} cols={8} rows={6} colour={GREEN} lines={[{ axis: 'v', at: 4 }]} />, null, { top: true, left: true }],
       ['pip', 'A square has *4* lines of symmetry.', <CellFig key="c" cells={[[0, 0], [1, 0], [0, 1], [1, 1]]} cols={2} rows={2} lines={[{ axis: 'v', at: 1 }, { axis: 'h', at: 1 }, { axis: 'd' }, { axis: 'a' }]} size={1.4} />],
     ], { intro: 'A line of symmetry can be *vertical*, *horizontal* or *slanting*.' }),
-    oops('sy-wo', 'Equal halves are not always mirror halves', [
-      ['bolt', 'A rectangle’s diagonal is a line of symmetry.', <CellFig key="a" cells={RECT6} cols={3} rows={2} lines={[{ axis: 'd' }]} size={0.9} />, 'wrong'],
-      ['pip', 'The corners do not match. It has *2* lines.', <CellFig key="b" cells={RECT6} cols={3} rows={2} lines={[{ axis: 'v', at: 1.5 }, { axis: 'h', at: 1 }]} size={0.9} />, 'right', { left: true }],
-    ], { intro: 'Test by *folding*, not by cutting in half.' }),
     truefalse('sy-tf', 'Is it a line of symmetry?', [
       ['The letter A has a vertical line of symmetry.', true, 'Its left and right halves match.'],
       ['The letter F has a line of symmetry.', false, 'No fold makes its halves match.'],

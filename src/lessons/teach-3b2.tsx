@@ -3,7 +3,7 @@ import { Cap, Col, Eq, Row } from './teach'
 import { Grid, Table, Word } from './teach-vis'
 import { Beaker, ClockSec, GridFigure, KgDial, rectCells } from './p3'
 import { ClockFace } from './b1b'
-import { Scrawl, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { TimeBar } from './teach-comic-pics'
 
 /** Teaching slides for Textbook 3B, chapters 11 to 13, as comic strips. */
@@ -19,10 +19,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['pip', 'Change 2 m 35 cm into centimetres.', <Eq key="b" size={0.8}>2 m 35 cm = 200 cm + 35 cm = 235 cm</Eq>, null, { top: true, left: true }],
       ['bolt', 'Back again: 408 cm is *4 m 8 cm*.', <Eq key="c" size={0.8}>408 cm = 400 cm + 8 cm = 4 m 8 cm</Eq>],
     ], { intro: '*1 m = 100 cm*. Each metre is 100 centimetres.' }),
-    oops('mc-wo', 'Each metre is 100 cm', [
-      ['bolt', '4 m 8 cm = 48 cm.', <Scrawl key="a">48 cm</Scrawl>, 'wrong'],
-      ['pip', '4 m is 400 cm. Add 8 cm: *408 cm*.', <Eq key="b">4 m 8 cm = 408 cm</Eq>, 'right', { left: true }],
-    ], { intro: 'Change the metres to centimetres *first*.' }),
     match('mc-match', 'Centimetres and metres', [
       ['235 cm', '2 m 35 cm'],
       ['408 cm', '4 m 8 cm'],
@@ -41,10 +37,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['pip', 'Change 3 km 250 m into metres: *3250 m*.', <Eq key="b" size={0.8}>3000 m + 250 m = 3250 m</Eq>, null, { left: true }],
       ['bolt', 'Metres take *three places*. Watch the zeros!', <Table key="c" head={['km and m', 'm']} rows={[['2 km 500 m', '2500 m'], ['2 km 50 m', '2050 m'], ['2 km 5 m', '2005 m']]} />, null, { top: true }],
     ], { intro: '*1 km = 1000 m*: about 12 minutes of walking.' }),
-    oops('km-wo', 'Three places for metres', [
-      ['bolt', '2 km 50 m = 250 m.', <Scrawl key="a">250 m</Scrawl>, 'wrong'],
-      ['jessie', '2 km is 2000 m. Add 50 m: *2050 m*.', <Eq key="b">2 km 50 m = 2050 m</Eq>, 'right', { left: true }],
-    ], { intro: 'Write a 0 to hold the hundreds place.' }),
     quiz('km-chk', [
       ['4 km = ? m', ['40 m', '400 m', '4000 m', '4 m'], 2, '1 km = 1000 m.'],
       ['1 km 80 m = ? m', ['180 m', '1080 m', '1800 m', '1008 m'], 1, '1000 m + 80 m.'],
@@ -57,10 +49,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['pip', '10 marks from 1 kg to 2 kg. Each is 100 g.', <KgDial key="b" grams={1600} maxKg={5} />, null, { top: true, left: true }],
       ['bolt', '6 marks past 1 kg: *1 kg 600 g*.', <Eq key="c" size={0.8}>1 kg 600 g = 1600 g</Eq>],
     ], { intro: 'Read a scale: find what *each mark* stands for first.' }),
-    oops('kg-wo', 'Three places for grams', [
-      ['bolt', '2 kg 45 g = 245 g.', <Scrawl key="a">245 g</Scrawl>, 'wrong'],
-      ['pip', '2 kg is 2000 g. Add 45 g: *2045 g*.', <Eq key="b">2 kg 45 g = 2045 g</Eq>, 'right', { left: true }],
-    ], { intro: '*1 kg = 1000 g*. Write a 0 in the hundreds place.' }),
     truefalse('kg-tf', 'Is it true?', [
       ['3 kg = 3000 g', true, '3 × 1000 g.'],
       ['4 kg 250 g = 4025 g', false, '4000 g + 250 g = 4250 g.'],
@@ -94,10 +82,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['pip', 'Change 1 ℓ 250 ml into millilitres: *1250 ml*.', <Eq key="b" size={0.8}>1000 ml + 250 ml = 1250 ml</Eq>, null, { left: true }],
       ['bolt', 'Back again: 3040 ml is *3 ℓ 40 ml*.', <Eq key="c" size={0.8}>3040 ml = 3 ℓ 40 ml</Eq>],
     ], { intro: '*1 ℓ = 1000 ml*, just like 1 kg = 1000 g.' }),
-    oops('lm-wo', 'Not every unit uses 1000', [
-      ['bolt', '1 kg = 1000 g, so 1 m = 1000 cm!', <Scrawl key="a">1000 cm</Scrawl>, 'wrong'],
-      ['pip', 'Metres and centimetres use 100: *1 m = 100 cm*.', <Eq key="b">1 m = 100 cm</Eq>, 'right', { left: true }],
-    ], { intro: 'km–m, kg–g and ℓ–ml use *1000*. m–cm uses *100*.' }),
     match('lm-match', 'Big and small units', [
       ['1 km', '1000 m'],
       ['1 kg', '1000 g'],
@@ -164,10 +148,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['pip', 'Its area is *1 square centimetre*: 1 cm².', <Eq key="b">1 cm²</Eq>, null, { left: true }],
       ['bolt', 'Count the 1-cm squares. This one is *12 cm²*.', <Grid key="c" w={4} h={3} shade="all" unit="cm" />],
     ], { intro: 'Small areas are measured in *cm²*: a stamp, a book cover.' }),
-    oops('cm2-wo', 'Area uses square units', [
-      ['bolt', 'The area is 12 cm.', <Scrawl key="a">12 cm</Scrawl>, 'wrong'],
-      ['pip', 'cm is a length. Squares are counted in *cm²*.', <Eq key="b">12 cm²</Eq>, 'right', { left: true }],
-    ], { intro: 'Write the little *²*: it means square units.' }),
     quiz('cm2-chk', [
       ['How do we write *8 square centimetres*?', ['8 cm', '8 cm²', '8² cm', '8 m²'], 1, 'Square units have a little 2.'],
       ['What is the area?', ['7 cm²', '10 cm²', '10 cm', '14 cm²'], 1, 'Count the 1-cm squares.', <Grid key="b" w={5} h={2} shade="all" unit="cm" />],
@@ -199,10 +179,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['jessie', 'Add every side once. Tick each one off.', <Eq key="a" size={0.8}>6 + 4 + 3 + 2 + 3 + 2</Eq>, null, { top: true }],
       ['kai', 'The perimeter is *20 cm*.', <Eq key="b">= 20 cm</Eq>, null, { left: true }],
     ], { intro: 'Count *every* side, even the short ones.' }),
-    oops('pe-wo', 'Area or perimeter?', [
-      ['bolt', 'A 5 cm by 3 cm rectangle: perimeter is 15 cm.', <Grid key="a" w={5} h={3} shade="all" size={0.7} />, 'wrong'],
-      ['pip', '15 counts the squares inside. Around it: *16 cm*.', <Grid key="b" w={5} h={3} perim size={0.7} />, 'right', { left: true }],
-    ], { intro: '*Area* is inside. *Perimeter* is around.' }),
     quiz('pe-chk', [
       ['A square has sides of 4 cm. Its perimeter is?', ['16 cm', '8 cm', '16 cm²', '12 cm'], 0, 'A square has 4 equal sides.'],
       ['A triangle has sides 5 cm, 6 cm and 7 cm. Its perimeter is?', ['17 cm', '18 cm', '210 cm', '11 cm'], 1, 'Add all three sides.'],
@@ -257,10 +233,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['jessie', '2 min is 120 s. Add 15 s.', <Eq key="a" size={0.8}>2 min 15 s = 135 s</Eq>, null, { top: true }],
       ['kai', '90 s is 60 s and 30 s.', <Eq key="b" size={0.8}>90 s = 1 min 30 s</Eq>, null, { top: true, left: true }],
     ], { intro: 'Every *60 seconds* make a minute.' }),
-    oops('se-wo', '60, not 100', [
-      ['bolt', '1 min 20 s = 120 s.', <Scrawl key="a">120 s</Scrawl>, 'wrong'],
-      ['pip', '1 min is 60 s. Add 20 s: *80 s*.', <Eq key="b">1 min 20 s = 80 s</Eq>, 'right', { left: true }],
-    ], { intro: 'Time does *not* count in hundreds.' }),
     quiz('se-chk', [
       ['3 min = ? s', ['300 s', '180 s', '30 s', '160 s'], 1, '3 × 60.'],
       ['100 s = ?', ['1 min 40 s', '1 min', '10 min', '1 min 0 s'], 0, '60 s is 1 min.'],
@@ -277,10 +249,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['kai', 'Afternoon or evening? *Add 12* to the hours.', <Eq key="b">3.45 p.m. → 15 45</Eq>, null, { top: true, left: true }],
       ['bolt', '13 or more? Take away 12 and write p.m.', <Eq key="c">18 20 → 6.20 p.m.</Eq>, null, { top: true }],
     ], { intro: 'After noon, the 24-hour clock keeps counting: 13, 14, 15 …' }),
-    oops('h24-wo', 'Add 12 only after noon', [
-      ['bolt', '8.15 a.m. → add 12 → 20 15.', <Scrawl key="a">20 15</Scrawl>, 'wrong'],
-      ['pip', 'a.m. hours stay the same: *08 15*.', <Eq key="b">8.15 a.m. → 08 15</Eq>, 'right', { left: true }],
-    ], { intro: 'Only *p.m.* hours (after 12 noon) get 12 added.' }),
     match('h24-match', '12-hour and 24-hour', [
       ['4.10 p.m.', '16 10'],
       ['6.45 a.m.', '06 45'],
@@ -306,10 +274,6 @@ export const TEACH_3B2: Record<string, SlideDef[]> = {
       ['pip', 'Jump to the next hour, 14 00: 20 min.', <TimeBar key="a" start={m(13, 40)} end={m(16, 5)} showDur={false} />, null, { top: true }],
       ['kai', 'Then 2 h, then 5 min. It takes *2 h 25 min*.', <TimeBar key="b" start={m(13, 40)} end={m(16, 5)} />, null, { left: true }],
     ], { intro: 'Jump to *whole hours* on the timeline.', payoff: <span>20 min + 2 h + 5 min = 2 h 25 min</span> }),
-    oops('du-wo', 'Times don’t subtract like numbers', [
-      ['bolt', '1605 − 1340 = 265. So 2 h 65 min!', <Scrawl key="a" note="65 min?">2 h 65 min</Scrawl>, 'wrong'],
-      ['pip', 'An hour has 60 min, not 100. Use a timeline!', <Eq key="b">2 h 25 min</Eq>, 'right', { left: true }],
-    ], { intro: 'Don’t subtract clock times like ordinary numbers.' }),
     cheat('du-rem', 'Time', [
       [<ClockSec key="a" h={10} m={10} s={15} size={5} />, '*60 s = 1 min*'],
       [<Eq key="b" size={0.7}>60 min = 1 h</Eq>, 'Not 100!'],

@@ -1,9 +1,9 @@
 import type { SlideDef } from './decks'
-import { Cap, Eq, Row } from './teach'
+import { Eq, Row } from './teach'
 import { PicGraph, Table } from './teach-vis'
 import { Container, Solid } from './p2'
 import { ShapeSvg } from './shapes'
-import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, LitreJug, Pattern, Tally } from './teach-comic-pics'
 
 /**
@@ -33,10 +33,6 @@ export const TEACH_2B2: Record<string, SlideDef[]> = {
       ['jessie', 'Pour each into same-sized cups and count.', <Row key="b" gap={0.6}><Container v={{ name: 'vase · 4 cups', shape: 'vase', fill: 0.8 }} size={5} /><Container v={{ name: 'teapot · 6 cups', shape: 'teapot', fill: 0.8 }} size={5} /></Row>, null, { top: true, left: true, wide: true }],
       ['pip', 'The teapot holds *2 cups more*.', <Eq key="c">6 − 4 = 2</Eq>],
     ], { intro: 'Compare volumes by pouring into *same-sized* cups.' }),
-    oops('v-wo', 'Taller does not mean more', [
-      ['bolt', 'The vase is taller, so it holds more!', <Row key="a" gap={0.6}><Container v={{ name: 'tall vase', shape: 'vase', fill: 0.9 }} size={6} /><Container v={{ name: 'wide barrel', shape: 'barrel', fill: 0.9 }} size={5} /></Row>, 'wrong', { wide: true }],
-      ['pip', 'Pour and count: the barrel holds more.', <Row key="b" gap={0.6}><Stack gap={0.2}><Cap>vase</Cap><Eq>5 cups</Eq></Stack><Stack gap={0.2}><Cap>barrel</Cap><Eq>9 cups</Eq></Stack></Row>, 'right', { left: true }],
-    ], { intro: 'Do not guess from the shape. *Pour and count*.' }),
     quiz('v-chk', [
       ['A bottle fills 7 cups. A jug fills 4 cups. Which holds more?', ['the bottle', 'the jug'], 0, '7 cups or 4 cups?'],
       ['How many more cups does the bottle hold?', ['3', '11', '4'], 0, '7 − 4.'],
@@ -48,10 +44,6 @@ export const TEACH_2B2: Record<string, SlideDef[]> = {
       ['jessie', 'Read the mark at the *top of the water*.', <LitreJug key="b" l={3} max={5} />, null, { top: true, left: true }],
       ['pip', 'It shows *3 ℓ*.', <Eq key="c" size={1.2}>3 ℓ</Eq>],
     ], { intro: 'A big carton of milk holds about *1 litre*.' }),
-    oops('l-wo', 'Read at the top of the water', [
-      ['bolt', 'The jug says 5 ℓ at the top!', <Scrawl key="a" note="that is the jug’s size">5 ℓ</Scrawl>, 'wrong'],
-      ['pip', 'The water comes up to *2 ℓ*.', <LitreJug key="b" l={2} max={5} />, 'right', { left: true }],
-    ], { intro: 'Read the mark at the *top of the liquid*, at eye level.' }),
     quiz('l-chk', [
       ['How much water is in the jug?', ['4 ℓ', '3 ℓ', '5 ℓ'], 0, 'Read the top of the water.', <LitreJug key="a" l={4} max={5} />],
       ['How much water is in the jug?', ['2 ℓ', '1 ℓ', '3 ℓ'], 1, 'Read the top of the water.', <LitreJug key="b" l={1} max={5} />],
@@ -72,10 +64,6 @@ export const TEACH_2B2: Record<string, SlideDef[]> = {
       ['kai', 'Added: 245 + 38 = 283.', <Eq key="a">245 ℓ + 38 ℓ = 283 ℓ</Eq>, null, { top: true }],
       ['bolt', 'Used: 283 − 120 = 163.', <BarBox key="b" rows={[{ parts: [{ v: 120, label: '120 ℓ', tone: 1 }, { v: 163, label: '?', tone: 3 }] }]} total={{ v: '283 ℓ' }} />, null, { top: true, left: true, wide: true }],
     ], { payoff: <span>There are <b>163 ℓ</b> of water now.</span> }),
-    oops('vs-wo', 'Keep the unit', [
-      ['bolt', 'The answer is 163.', <Scrawl key="a" note="163 what?">163</Scrawl>, 'wrong'],
-      ['pip', 'Write the unit: *163 ℓ*.', <Eq key="b">163 ℓ</Eq>, 'right', { left: true }],
-    ], { intro: 'Always write *ℓ* in a volume answer.' }),
     quiz('vs-chk', [
       ['A pail has 8 ℓ. A tub has 15 ℓ. Total?', ['23 ℓ', '7 ℓ', '13 ℓ'], 0, 'Total: add.'],
     ]),
@@ -102,10 +90,6 @@ export const TEACH_2B2: Record<string, SlideDef[]> = {
       ['kai', 'Read the *key* first!', <PicGraph key="a" title="Snacks sold" icon="bun" per={2} unit="snack" rows={SNACKS} />, null, { top: true, wide: true }],
       ['pip', 'Each picture is *2*. 4 donut pictures: *8*.', <PicGraph key="b" title="Snacks sold" icon="bun" per={2} unit="snack" rows={SNACKS} hi={2} />, null, { left: true, wide: true }],
     ], { intro: 'In a picture graph, one picture can stand for *more than one*.' }),
-    oops('pg-wo', 'Read the key first', [
-      ['bolt', '3 bun pictures. 3 buns sold!', <PicGraph key="a" title="Snacks sold" icon="bun" per={2} unit="snack" rows={SNACKS} hi={0} />, 'wrong', { wide: true }],
-      ['pip', 'Each is 2: 3 × 2 = *6* buns.', <Eq key="b">3 × 2 = 6</Eq>, 'right', { left: true }],
-    ], { intro: 'Count the pictures, then use the *key*.' }),
     quiz('pg-chk', [
       ['How many tarts were sold?', ['2', '4', '8'], 1, 'Each picture is 2.', <PicGraph key="a" title="Snacks sold" icon="bun" per={2} unit="snack" rows={SNACKS} />],
       ['How many more donuts than tarts?', ['4', '2', '12'], 0, '8 − 4.'],
@@ -121,10 +105,6 @@ export const TEACH_2B2: Record<string, SlideDef[]> = {
       ['bolt', 'Our class voted for fruits.', <TallyRows key="a" rows={[['apple', 7], ['pear', 5], ['grapes', 9]]} />, null, { top: true, wide: true }],
       ['kai', 'Grapes got the most: *9*.', <Eq key="b">9 &gt; 7 &gt; 5</Eq>, null, { left: true }],
     ], { intro: 'A *tally chart* shows the counts. Write the number too.' }),
-    oops('t-wo', 'The fifth mark crosses', [
-      ['bolt', 'Five lines in a row: 5!', <Row key="a" gap={0}><Tally n={4} size={1.2} /><Tally n={1} size={1.2} /></Row>, 'wrong'],
-      ['pip', 'The 5th mark *crosses* the four.', <Tally key="b" n={5} size={1.4} />, 'right', { left: true }],
-    ], { intro: 'Bundle every *5* with a line across.' }),
     quiz('t-chk', [
       ['What number is this?', ['8', '13', '3'], 0, 'One bundle of 5, and 3 more.', <Tally key="a" n={8} size={1.2} />],
       ['What number is this?', ['15', '10', '14'], 2, 'Two bundles of 5, and 4 more.', <Tally key="b" n={14} size={1} />],
@@ -152,10 +132,6 @@ export const TEACH_2B2: Record<string, SlideDef[]> = {
       ['jessie', 'A *cuboid*: like a box.', <Solid key="b" kind="cuboid" size={5} colour="#ffc98a" />, null, { top: true, left: true }],
       ['pip', 'A *cylinder*, a *cone* and a *sphere*.', <Row key="c" gap={0.4}><Solid kind="cylinder" size={3.6} colour="#9be39b" /><Solid kind="cone" size={3.6} colour="#ff9fb8" /><Solid kind="sphere" size={3.6} colour="#c9b6ff" /></Row>, null, { top: true, wide: true }],
     ], { intro: '*3-D shapes* are solid. We can hold them.' }),
-    oops('so-wo', 'Cube or cuboid?', [
-      ['bolt', 'Any box is a cube!', <Solid key="a" kind="cuboid" size={5} colour="#ffc98a" />, 'wrong'],
-      ['pip', 'A cube’s faces are *all squares*. This is a *cuboid*.', <Row key="b" gap={0.4}><Solid kind="cube" size={4} /><Solid kind="cuboid" size={4} colour="#ffc98a" /></Row>, 'right', { left: true }],
-    ], { intro: 'Every cube is a box shape, but only *equal* square faces make a cube.' }),
     match('so-match', 'Solids and names', [
       [<Solid key="a" kind="cylinder" size={2.6} colour="#9be39b" />, 'cylinder'],
       [<Solid key="b" kind="cone" size={2.6} colour="#ff9fb8" />, 'cone'],

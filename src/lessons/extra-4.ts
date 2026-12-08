@@ -7,7 +7,6 @@ export const EXTRA_4: Extras = {
       ['kai', '47 000, 48 000, 49 000 …', '+1000 each time'],
       ['jessie', '49 thousands + 1 thousand.', '50 thousands = 50 000'],
     ]],
-    wo: ['Rename 10 thousands', ['After 49 000 comes 410 000!', '410 000', 'wrote 10 on the end'], ['10 thousands make 1 ten thousand.', '49 000 + 1000 = 50 000'], 'Rename *10 of a place* into the next place.'],
   },
   'tb4a-c1-compare': {
     ex: ['Order four numbers', 'Order 36 901, 39 610, 36 190 from the *greatest*.', [
@@ -33,7 +32,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'Look at the hundreds digit: 5.', '7549 → 5'],
       ['jessie', '5 rounds up.', '7549 ≈ 8000'],
     ]],
-    wo: ['Look at one place only', ['7449: the 4 rounds up to 5, so 8000!', '8000', 'rounded in a chain'], ['Hundreds digit 4: round down.', '7449 ≈ 7000'], 'Look at the *hundreds digit* only.'],
   },
   'tb4a-c2-cfactors': {
     ex: ['Common factors of 12 and 30', 'Find the common factors of 12 and 30.', [
@@ -41,7 +39,6 @@ export const EXTRA_4: Extras = {
       ['jessie', 'Factors of 30.', '1, 2, 3, 5, 6, 10, 15, 30'],
       ['pip', 'In both lists.', '1, 2, 3, 6'],
     ]],
-    wo: ['Check both numbers', ['4 is a factor of 8, so it is common!', '4', 'only checked 8'], ['4 does not divide 30.', '30 ÷ 4 = 7 R 2'], 'A common factor divides *both*.'],
   },
   'tb4a-c2-multiples': {
     ex: ['Is it a multiple?', 'Is 72 a multiple of 8?', [
@@ -54,7 +51,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'Multiples of 10.', '10, 20, 30, 40'],
       ['jessie', 'Which is also a multiple of 4?', '20 ÷ 4 = 5'],
     ], 'The first common multiple is *20*.'],
-    wo: ['Multiples are big, factors are small', ['A common multiple of 4 and 6 is 2!', '2', 'that is a factor'], ['Multiples are in both tables.', '12, 24, 36'], 'Multiples are *equal or greater* than the number.'],
   },
   'tb4a-c3-mul1': {
     ex: ['Multiply with carrying', '3426 × 5 = ?', [
@@ -62,7 +58,6 @@ export const EXTRA_4: Extras = {
       ['jessie', 'Tens: 10 + 3 = 13. Hundreds: 20 + 1 = 21.', '3 tens, 1 hundred'],
       ['pip', 'Thousands: 15 + 2 = 17.', '3426 × 5 = 17 130'],
     ]],
-    wo: ['Add the carried digit', ['Tens: 2 × 5 = 10. Write 0!', '17 100', 'forgot the carry'], ['Add the carried 3.', '10 + 3 = 13'], 'Add carries *after* multiplying.'],
   },
   'tb4a-c3-div': {
     ex: ['Divide with a remainder', '2458 ÷ 3 = ?', [
@@ -75,21 +70,18 @@ export const EXTRA_4: Extras = {
       ['kai', 'Add down the column.', '18 + 21 + 16'],
       ['jessie', 'Add in steps.', '39 + 16 = 55'],
     ]],
-    wo: ['Read the right row and column', ['Girls in 4B? I read 21.', '21', 'that is boys'], ['Row 4B, column Girls.', '17'], 'Put one finger on the *row*, one on the *column*.'],
   },
   'tb4a-c5-mixed': {
     ex: ['Read a number line', 'A mark is 3 steps past 2. Each step is 1/4. What number is it?', [
       ['kai', '3 steps of 1/4.', '3/4'],
       ['jessie', 'After 2 wholes.', '2 3/4'],
     ]],
-    wo: ['Wholes and parts', ['2 wholes and 3/4 is 5/4!', '5/4', 'added 2 to the top'], ['Write the wholes in front.', '2 3/4'], 'A mixed number = *wholes + a fraction*.'],
   },
   'tb4a-c5-improper': {
     ex: ['Proper or improper?', 'Sort: 5/6, 6/6, 7/6.', [
       ['kai', 'Top less than bottom: proper.', '5/6 < 1'],
       ['jessie', 'Top equal or more: improper.', '6/6 = 1, 7/6 > 1'],
     ]],
-    wo: ['Equal to 1 counts as improper', ['4/4 is proper. It is not more than 1!', 'proper', 'top = bottom'], ['Numerator ≥ denominator: improper.', '4/4 = 1 → improper'], 'Improper means *1 or more*.'],
   },
   'tb4a-c5-convert': {
     ex: ['Improper to mixed', 'Write 19/4 as a mixed number.', [
@@ -102,14 +94,12 @@ export const EXTRA_4: Extras = {
       ['kai', 'Rename as twelfths.', '2/3 = 8/12, 3/4 = 9/12'],
       ['jessie', '9 twelfths > 8 twelfths.', '3/4 > 2/3'],
     ]],
-    wo: ['Bigger digits are not bigger fractions', ['5/8 has bigger digits, so 5/8 > 3/4!', '5/8', 'compared digits'], ['Rename: 3/4 = 6/8.', '6/8 > 5/8'], 'Make the denominators *the same* first.'],
   },
   'tb4a-c6-set': {
     ex: ['Fraction of money', 'Find 3/4 of $36.', [
       ['kai', '4 units = $36. 1 unit = $9.', '36 ÷ 4 = 9'],
       ['jessie', '3 units.', '3 × 9 = $27'],
     ]],
-    wo: ['Divide by the bottom, times the top', ['3/4 of 36: 36 ÷ 3 × 4 = 48!', '48', 'upside down'], ['÷ denominator, × numerator.', '36 ÷ 4 × 3 = 27'], 'A fraction of a set is *less* than the set.'],
   },
   'tb4a-c7-naming': {
     ex: ['Name the angle', 'Arms go from Q to P and from Q to R. Name the angle.', [
@@ -134,7 +124,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'No tenths: write 0.', '5 . 0 3'],
       ['jessie', 'The decimal is 5.03.', '5 + 0.03 = 5.03'],
     ]],
-    wo: ['Fill the empty tenths', ['5 ones, 3 hundredths = 5.3!', '5.3', 'that is 3 tenths'], ['Write 0 in the tenths.', '5.03'], 'Hundredths are *two places* after the point.'],
   },
   'tb4b-c9-thousandths': {
     ex: ['Grams to kilograms', 'Write 2 kg 75 g in kg.', [
@@ -153,7 +142,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'Each is 0.1 more.', '+0.1'],
       ['jessie', '9 tenths + 1 tenth = 1 one.', '2.9 + 0.1 = 3'],
     ]],
-    wo: ['Rename 10 tenths', ['After 2.9 comes 2.10!', '2.10', '2.10 = 2.1'], ['10 tenths make 1 whole.', '2.9 + 0.1 = 3'], 'Rename past 9.'],
   },
   'tb4b-c9-rounding': {
     ex: ['Round money', 'Round $12.68 to the nearest dollar.', [
@@ -166,14 +154,12 @@ export const EXTRA_4: Extras = {
       ['kai', '× 5 to make 100.', '3/20 = 15/100'],
       ['jessie', '15 hundredths.', '0.15'],
     ]],
-    wo: ['Do not copy the digits', ['3/20 = 3.20!', '3.20', 'copied digits'], ['Make the denominator 100.', '3/20 = 15/100 = 0.15'], 'Rename to tenths, hundredths or thousandths.'],
   },
   'tb4b-c9-d2f': {
     ex: ['Decimal to fraction', 'Write 0.24 as a fraction in its simplest form.', [
       ['kai', '24 hundredths.', '0.24 = 24/100'],
       ['jessie', 'Divide both by 4.', '24/100 = 6/25'],
     ]],
-    wo: ['Simplify fully', ['0.24 = 12/50. Done!', '12/50', 'can still ÷ 2'], ['Keep dividing.', '12/50 = 6/25'], 'Stop when only 1 divides both.'],
   },
   'tb4b-c10-add': {
     ex: ['Add money', '$4.75 + $3.60 = ?', [
@@ -187,7 +173,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'Write 8.3 as 8.30.', '8.30 − 4.76'],
       ['jessie', 'Rename and subtract.', '= 3.54'],
     ], 'Check: 3.54 + 4.76 = *8.30* ✓'],
-    wo: ['Fill in the zero', ['8.3 − 4.76: 6 − nothing = 6!', '4.46', 'empty place'], ['Write 8.30, then rename.', '8.30 − 4.76 = 3.54'], 'Give both numbers the *same places*.'],
   },
   'tb4b-c10-mul': {
     ex: ['Multiply money', '$2.45 × 4 = ?', [
@@ -206,7 +191,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'Which number times itself is 81?', '9 × 9 = 81'],
       ['jessie', '4 sides of 9 cm.', '4 × 9 = 36 cm'],
     ]],
-    wo: ['Side from area: square root', ['Area 64 cm², so side = 64 ÷ 4 = 16!', '16 cm', 'used perimeter rule'], ['Side × side = 64.', '8 × 8 = 64 → 8 cm'], '*Area*: side × side. *Perimeter*: 4 × side.'],
   },
   'tb4b-c12-rects': {
     ex: ['Area to perimeter', 'A rectangle has an area of 54 cm² and a length of 9 cm. Find its perimeter.', [
@@ -219,7 +203,6 @@ export const EXTRA_4: Extras = {
       ['kai', 'The steps move sides out to the rectangle.', 'same as 10 by 7'],
       ['jessie', 'Perimeter of the rectangle.', '2 × (10 + 7) = 34 cm'],
     ]],
-    wo: ['Find the missing sides', ['I added the 4 labelled sides.', '22 cm', 'missed 2 sides'], ['An L-shape has 6 sides.', 'add all 6 sides'], 'Count every side before adding.'],
   },
   'tb4b-c12-area': {
     ex: ['Split an L-shape', 'An L-shape: a 6 × 4 rectangle and a 3 × 2 rectangle. Find its area.', [
@@ -227,7 +210,6 @@ export const EXTRA_4: Extras = {
       ['jessie', 'Area B.', '3 × 2 = 6'],
       ['pip', 'Add the parts.', '24 + 6 = 30 cm²'],
     ]],
-    wo: ['Do not multiply all the sides', ['Area = 6 × 4 × 3 × 2!', '144 cm²', 'not a rectangle'], ['Split into rectangles, then add.', '24 + 6 = 30 cm²'], 'Area of each rectangle, *then add*.'],
   },
   'tb4b-c13-solids': {
     ex: ['Count a pyramid', 'A square pyramid: faces, edges, vertices?', [
@@ -235,14 +217,12 @@ export const EXTRA_4: Extras = {
       ['jessie', '4 base edges + 4 sloping edges.', '8 edges'],
       ['pip', '4 base corners + the apex.', '5 vertices'],
     ]],
-    wo: ['Prism or pyramid?', ['It has a triangle face, so it is a pyramid!', 'pyramid', 'two triangle bases'], ['Two identical bases: a prism.', 'triangular prism'], 'A pyramid has *one* base and meets at a point.'],
   },
   'tb4b-c13-drawing': {
     ex: ['Draw a cuboid', 'Draw a 3 × 2 × 2 cuboid on isometric dot paper.', [
       ['kai', 'Draw the front face: 3 across, 2 up.', 'front 3 × 2'],
       ['jessie', 'Slope back 2 dots for the depth.', 'depth 2'],
     ]],
-    wo: ['Keep upright edges upright', ['I made every edge slant.', 'all slanted', 'not vertical'], ['Vertical edges go straight up.', 'vertical stays vertical'], 'Only the *other* edges slope.'],
   },
   'tb4b-c13-nets': {
     ex: ['Which solid?', 'A net has 1 square and 4 triangles. What solid does it make?', [
@@ -261,6 +241,5 @@ export const EXTRA_4: Extras = {
       ['kai', 'Same distance, other side.', '3 squares right'],
       ['jessie', 'Same row.', '1 down'],
     ]],
-    wo: ['Mirror, do not copy', ['I copied the half next to it.', 'same way round', 'not flipped'], ['Flip it over the line.', 'mirror image'], 'Each point is the *same distance* from the line.'],
   },
 }
