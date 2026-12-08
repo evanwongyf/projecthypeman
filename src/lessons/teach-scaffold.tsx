@@ -1,4 +1,5 @@
-import { Fragment, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { Fragment, isValidElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import './teach-scaffold.css'
 import { md } from './teach'
 import { sfx } from './sfx'
@@ -235,7 +236,7 @@ function Ask({ text, shown, pic }: { text: string; shown?: ReactNode; pic?: Reac
   return (
     <div className="sc-ask-card">
       <span className="sc-note-tag">The question</span>
-      <p className="sc-ask-q">{shown ?? md(marked(text))}</p>
+      <p className="sc-ask-q">{shown ?? md(text)}</p>
       {pic && <div className="sc-ask-pic">{pic}</div>}
     </div>
   )
@@ -285,8 +286,13 @@ export function Walkthrough({ pages, onClose }: { pages: ScPage[]; onClose: () =
   }, [move, onClose])
   const say = page.say(here.k)
   const last = at === flat.length - 1
-  return (
-    <div className="sc" onPointerDown={(e) => e.stopPropagation()}>
+  // Always cover the whole slide, whatever opened it, so nothing on the slide pokes through.
+  const anchor = useRef<HTMLSpanElement>(null)
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  useLayoutEffect(() => setHost(anchor.current?.closest<HTMLElement>('.lx-slide') ?? anchor.current?.parentElement ?? null), [])
+  if (!host) return <span ref={anchor} hidden />
+  return createPortal(
+    <div className="sc" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
       <div className="sc-sheet">
         <header className="sc-head">
           <span className="sc-badge">Find out more</span>
@@ -327,7 +333,8 @@ export function Walkthrough({ pages, onClose }: { pages: ScPage[]; onClose: () =
           )}
         </footer>
       </div>
-    </div>
+    </div>,
+    host
   )
 }
 
@@ -418,23 +425,45 @@ function WorkPage({ lines, answer, k }: { lines: (WorkLine & { earlier?: boolean
 }
 
 function OptionsPage({ choices, right, why, k }: { choices: ReactNode[]; right: number; why: string[]; k: number }) {
+  const answer = choices[right]
   return (
     <div className="sc-opts" style={{ gridTemplateColumns: choices.length > 3 ? '1fr 1fr' : `repeat(${choices.length}, minmax(0, 1fr))` }}>
       {choices.map((c, i) => {
         const ok = i === right
+        const open = i <= k
         return (
-          <div key={i} className={`sc-opt ${i <= k ? 'is-in' : ''} ${ok ? 'is-right' : 'is-wrong'}`}>
+          <div key={i} className={`sc-opt ${open ? 'is-in' : ''} ${i === k ? 'is-now' : ''} ${ok ? 'sc-ok' : 'sc-no'}`}>
             <div className="sc-opt-head">
               <span className="sc-opt-letter">{'ABCD'[i] ?? i + 1}</span>
               <span className="sc-opt-text">{c === 'True' || c === 'False' ? tfOption(c) : typeof c === 'number' ? String(c) : md(c)}</span>
-              {i <= k && <span className="sc-opt-mark">{ok ? '✓' : '✗'}</span>}
+              {open && <TfBadge value={ok} />}
             </div>
-            <p>{md(why[i] || (ok ? 'This matches our working.' : 'This does not match our working.'))}</p>
+            {open && (
+              <div className="sc-opt-why">
+                <span className="sc-opt-verdict">{ok ? 'Right' : 'Not this one'}</span>
+                <p>{md(reasonFor(why[i], ok, answer, c))}</p>
+              </div>
+            )}
           </div>
         )
       })}
     </div>
   )
+}
+
+/** One plain sentence or two for an option: no "Yes!"/"No." in front (the badge says that), ending with the answer when it is wrong. */
+function reasonFor(why: string | undefined, ok: boolean, answer: ReactNode, option?: ReactNode): string {
+  let r = (why ?? '').trim().replace(/^(yes|no|correct|wrong|right|nope)[!.,:]?\s*/i, '')
+  if (r) r = r[0].toUpperCase() + r.slice(1)
+  if (r && !/[.!?]$/.test(r)) r += '.'
+  const a = typeof answer === 'string' || typeof answer === 'number' ? String(answer) : ''
+  if (ok) return r || 'This matches our working.'
+  if (!r) return a ? `Our working gives *${a}*.` : 'This does not match our working.'
+  if (!a || a === 'True' || a === 'False' || r.includes(a)) return r
+  // How far off a wrong number is says more than "it is wrong": 295° is 180° too much.
+  const o = typeof option === 'string' || typeof option === 'number' ? String(option) : ''
+  const off = o ? optionWhy(o, a).split('. ')[0] : ''
+  return /too (much|little|big|small)/.test(off) && !/too /.test(r) ? `${r} ${off}, so the answer is *${a}*.` : `${r} The answer is *${a}*.`
 }
 
 /** Look at the picture: the question and its picture, and what we see in it, one line at a time. */
@@ -553,14 +582,17 @@ export function tfPages(it: { text: string; answer: boolean; why: string; pic?: 
           {[true, false].map((v, i) => {
             const ok = v === it.answer
             return (
-              <div key={String(v)} className={`sc-opt ${i <= k ? 'is-in' : ''} ${ok ? 'is-right' : 'is-wrong'}`}>
+              <div key={String(v)} className={`sc-opt ${i <= k ? 'is-in' : ''} ${i === k ? 'is-now' : ''} ${ok ? 'sc-ok' : 'sc-no'}`}>
                 <div className="sc-opt-head">
-                  <TfBadge value={v} />
-                  <span className="sc-opt-text">{v ? 'True' : 'False'}</span>
-                  {i <= k && <span className="sc-opt-mark">{ok ? '✓' : '✗'}</span>}
+                  <span className="sc-opt-text">{tfOption(v ? 'True' : 'False')}</span>
                 </div>
-                <p>{md(ok ? it.why : v ? `It is not true. ${it.why}` : `It is not false. ${it.why}`)}</p>
-                {ok && !it.answer && help?.fix && (
+                {i <= k && (
+                  <div className="sc-opt-why">
+                    <span className="sc-opt-verdict">{ok ? 'Right' : 'Not this one'}</span>
+                    <p>{md(ok ? it.why : `The statement is ${it.answer ? 'true' : 'false'}. ${it.why}`)}</p>
+                  </div>
+                )}
+                {i <= k && ok && !it.answer && help?.fix && (
                   <div className="sc-fix">
                     <span>Make it true</span>
                     {md(help.fix)}
@@ -799,14 +831,19 @@ export function claimPages({ prompt, visual, claims, why }: { prompt: ReactNode;
       body: (k) => (
         <div className="sc-opts sc-claims">
           {claims.map((c, i) => (
-            <div key={c.who} className={`sc-opt ${i <= k ? 'is-in' : ''} ${c.right ? 'is-right' : 'is-wrong'}`}>
+            <div key={c.who} className={`sc-opt ${i <= k ? 'is-in' : ''} ${i === k ? 'is-now' : ''} ${c.right ? 'sc-ok' : 'sc-no'}`}>
               <div className="sc-opt-head">
                 <Sprite name={CAST[c.who].sprite} size={2.6} />
                 <span className="sc-opt-text">{CAST[c.who].name}</span>
                 {i <= k && <TfBadge value={c.right} />}
               </div>
               <p className="sc-claim-said">“{md(c.text)}”</p>
-              <p>{md(c.right ? why : `This does not fit. ${right.length ? `${right.join(' and ')} ${right.length > 1 ? 'are' : 'is'} right: ` : ''}${why}`)}</p>
+              {i <= k && (
+                <div className="sc-opt-why">
+                  <span className="sc-opt-verdict">{c.right ? 'Right' : 'Not right'}</span>
+                  <p>{md(c.right ? why : `${right.length ? `${right.join(' and ')} ${right.length > 1 ? 'are' : 'is'} right. ` : ''}${why}`)}</p>
+                </div>
+              )}
             </div>
           ))}
         </div>

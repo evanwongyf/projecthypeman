@@ -13,12 +13,12 @@
   border-radius: 999px;
   box-shadow: 0 0.2em 0 var(--ink, #1d2238);
   cursor: pointer;
-  animation: sc-nudge 2.6s 1.5s ease-in-out infinite;
+  animation: sc-glow 2.8s 1.5s ease-in-out infinite;
 }
 .sc-more:hover { background: #2c63bd; }
 .sc-more:active { transform: translateY(0.15em); box-shadow: 0 0.05em 0 var(--ink, #1d2238); }
 .sc-more svg { width: 1.1em; height: 1.1em; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
-@keyframes sc-nudge { 0%, 88%, 100% { transform: none; } 92% { transform: rotate(-4deg); } 96% { transform: rotate(4deg); } }
+@keyframes sc-glow { 0%, 70%, 100% { box-shadow: 0 0.2em 0 var(--ink, #1d2238), 0 0 0 0 rgb(61 123 224 / 0.5); } 85% { box-shadow: 0 0.2em 0 var(--ink, #1d2238), 0 0 0 0.45em rgb(61 123 224 / 0); } }
 
 /* The row above a quiz: progress dots on the left, the button on the right. */
 .cm-qbar { display: flex; align-items: center; justify-content: center; gap: 1em; position: relative; }
@@ -28,11 +28,11 @@
 
 /* ---------- the sheet ---------- */
 
-.sc, .cm > .sc {
+.sc {
   --ink: #1d2238;
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 60;
   display: flex;
   padding: 1.1em 1.4em;
   background: rgb(29 34 56 / 0.55);
@@ -275,20 +275,23 @@
   background: #fff;
   border: 0.2em solid var(--ink);
   border-radius: 0.8em;
-  opacity: 0.25;
-  transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.3s;
+  transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.3s, background 0.3s;
 }
-.sc-opt p { margin: 0; font-size: 1.3em; font-weight: 600; line-height: 1.3; visibility: hidden; }
-.sc-opt.is-in { opacity: 1; }
-.sc-opt.is-in p { visibility: visible; }
-.sc-opt.is-in.is-right { background: #e9f8e6; box-shadow: 0.3em 0.3em 0 #2f8a42; }
-.sc-opt.is-in.is-wrong { background: #fff0ef; box-shadow: 0.3em 0.3em 0 #e8423f; }
+/* Not looked at yet: the option is there, waiting, with no verdict. */
+.sc-opt:not(.is-in), .sc-main .sc-opt:not(.is-in) { box-shadow: none; border-style: dashed; border-color: #9aa1b5; background: #fffdf8; }
+.sc-opt:not(.is-in) .sc-opt-letter { background: #9aa1b5; }
+.sc-opt:not(.is-in) .sc-opt-text { color: #6b7490; }
+.sc-opt.is-now { transform: translateY(-0.15em); }
+.sc-opt p { margin: 0; font-size: 1.2em; font-weight: 600; line-height: 1.35; }
+.sc-opt-why { display: flex; flex-direction: column; gap: 0.25em; animation: sc-fade 0.3s ease-out; }
+.sc-opt-verdict { align-self: flex-start; padding: 0.1em 0.55em; font-size: 0.85em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; border-radius: 999px; }
+.sc-opt.sc-ok .sc-opt-verdict { background: #2f8a42; }
+.sc-opt.sc-no .sc-opt-verdict { background: #e8423f; }
+.sc-opt.is-in.sc-ok { background: #e9f8e6; box-shadow: 0.3em 0.3em 0 #2f8a42; }
+.sc-opt.is-in.sc-no { background: #fff0ef; box-shadow: 0.3em 0.3em 0 #e8423f; }
 .sc-opt-head { display: flex; align-items: center; gap: 0.6em; }
 .sc-opt-letter { flex: none; display: grid; place-items: center; width: 1.7em; height: 1.7em; font-weight: 900; color: #fff; background: var(--ink); border-radius: 0.35em; }
-.sc-opt-text { flex: 1; font: 700 1.6em var(--lx-body); line-height: 1.15; }
-.sc-opt-mark { flex: none; font-size: 2em; font-weight: 900; line-height: 1; animation: sc-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
-.sc-opt.is-right .sc-opt-mark { color: #2f8a42; }
-.sc-opt.is-wrong .sc-opt-mark { color: #e8423f; }
+.sc-opt-text { flex: 1; font-size: 1.6em; font-weight: 800; line-height: 1.15; }
 .sc-fix { margin-top: 0.2em; padding: 0.4em 0.7em; font-size: 1.25em; font-weight: 800; background: #fff7c2; border: 0.13em dashed var(--ink); border-radius: 0.4em; }
 .sc-fix span { display: block; font-size: 0.65em; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: #b05a00; }
 
@@ -320,5 +323,6 @@
 .sc-line.is-earlier { background: #f3f6ff; border-style: dashed; }
 .sc-before { margin-left: auto; flex: none; padding: 0.1em 0.5em; font-size: 0.8em; font-weight: 800; color: #3d7be0; background: #fff; border: 0.12em solid #3d7be0; border-radius: 999px; white-space: nowrap; }
 .sc-claims { grid-template-columns: repeat(auto-fit, minmax(12em, 1fr)); }
-.sc-opt p.sc-claim-said { font-style: italic; font-weight: 700; visibility: visible; }
-.sc-opt-head .tf-badge { margin-left: auto; font-size: 1.6em; }
+.sc-opt p.sc-claim-said { font-style: italic; font-weight: 700; color: #3a4260; }
+.sc-opt-head > .tf-badge { margin-left: auto; font-size: 1.7em; animation: sc-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.sc-opt-text .tf-badge { font-size: 1em; }

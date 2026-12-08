@@ -442,6 +442,12 @@ activity writes its own steps. There is no general guide. Three builders in
 - `taskPages()` for hands-on activities. The activity gives its own
   `"working || reason"` lines, an answer and checks.
 
+Every walkthrough looks the same. It opens over the whole slide, whatever opened
+it: it is rendered into `.lx-slide` through a portal. The question sits in a plain
+strip or card. Every option, true/false or claim is one card: its name, a white
+round tick or cross badge, a *Right* or *Not this one* pill, and one or two plain
+sentences. Wrong numbers also say how far off they are ("295° is 180° too much").
+
 `act-work.ts` builds the working that several activities share: column sums,
 long multiplication and division, decimals, ordering, sequences and number bonds.
 `opSteps()` in `p5.tsx` does order of operations one step at a time.
