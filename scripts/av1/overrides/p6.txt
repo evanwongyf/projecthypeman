@@ -1,0 +1,2353 @@
+# P6 overrides: one step per line, reasons in brackets at the end.
+
+# chapter 1
+== c1-q1
+w:
+3 wholes = 3 × 5 fifths = 15 fifths
+15 fifths + 4 fifths = 19 fifths
+3 4/5 = 19/5
+== c1-q2
+w:
+Blue and yellow = 1 − 1/4 = 3/4 of the buttons
+Blue = 2 units and yellow = 1 unit
+3 units = 3/4
+Blue = 2 units = 2/3 × 3/4
+= 1/2
+== c1-q3
+w:
+Money left = 1/2 of his money
+This is 2/3 of the money after the gift
+Money after the gift = 1/2 ÷ 2/3 = 3/4 of his money
+Gift = 1 − 3/4 = 1/4 of his money
+1/4 of his money = $36
+His money = $36 × 4 = $144
+== c1-q4
+w:
+Children on the ride = 5 units (2 units girls and 3 units boys)
+All the girls = 2 ÷ 1/3 = 6 units
+All the boys = 3 ÷ 1/4 = 12 units
+All the children = 6 + 12 = 18 units
+Fraction on the ride = 5/18
+== c1-q5
+w:
+Girl winners = 3/10 × 60 = 18
+Boy winners = 60 − 18 = 42
+Girls = 18 ÷ 1/6 = 108
+Boys = 42 ÷ 1/4 = 168
+108 + 168 = 276
+== c1-q6
+w:
+Yellow = 4 parts
+Red = 3 × 4 = 12 parts
+Yellow left = 1/4 × 4 = 1 part
+Red left = 2 × 1 part = 2 parts (2/3 of the buttons left were red)
+Red used = 12 − 2 = 10 parts
+Fraction of red used = 10/12 = 5/6
+== c1-q7
+w:
+Dividing by 2 is the same as multiplying by 1/2
+3/4 ÷ 2 = 3/4 × 1/2
+= 3/8
+== c1-q8
+w:
+How many thirds are in 2 wholes?
+Each whole has 3 thirds
+2 ÷ 1/3 = 2 × 3
+= 6
+== c1-q9
+w:
+5/6 ÷ 2/3 = 5/6 × 3/2
+= 15/12
+= 1 1/4
+== c1-q10
+w:
+4/9 × 3/8 = 12/72
+= 1/6
+a: 1/6
+== c1-q11
+w:
+9 ÷ 3/4 = 9 × 4/3
+= 36/3
+= 12
+a: 12
+== c1-q12
+a: 90
+== c1-q13
+w:
+3 ÷ 2/5 = 3 × 5/2
+= 15/2
+= 7 1/2
+Only full bottles count
+a: 7
+== c1-q14
+w:
+5/6 − 1/3 − 1/4 = 10/12 − 4/12 − 3/12
+= 3/12
+= 1/4
+a: 1/4 ℓ
+== c1-q15
+w:
+Shops R and S = 1 − 3/8 − 1/5
+= 40/40 − 15/40 − 8/40
+= 17/40
+Shop R = 17/40 ÷ 2
+= 17/80
+a: 17/80
+== c1-q16
+w:
+At 13 00 the tank had 90 ℓ
+90 ℓ is 2/3 of the tank
+Capacity = 90 ÷ 2/3 = 90 × 3/2
+= 135 ℓ
+At 15 00 the tank had 20 ℓ
+20/135 = 4/27
+a: 4/27
+== c1-q17
+w:
+Handbag = 3 scarves
+Handbag = 1/4 ÷ 2 = 1/8 of her money
+Remaining money = 1 − 1/4 = 3/4
+Coat = 2/3 × 3/4 = 1/2 of her money
+Coat − handbag = 1/2 − 1/8
+= 3/8 of her money
+3/8 of her money = $45
+Her money = $45 ÷ 3/8 = $45 × 8/3
+= $120
+a: $120
+== c1-q18
+w:
+2/3 + 3/4 = 8/12 + 9/12
+= 17/12 kg
+17/12 − 1/2 = 17/12 − 6/12
+= 11/12 kg
+11/12 ÷ 4 = 11/12 × 1/4
+= 11/48 kg
+a: 11/48 kg
+== c1-q19
+w:
+She had 1 − 3/4 = 1/4 of her badges left
+Each friend got 1/4 ÷ 3 = 1/12 of the badges
+1/12 × 84 = 7
+a: 7
+== c1-q20
+w:
+Pears left = 1 unit
+Pears at first = 3 units (he sold 2/3 and kept 1/3)
+Papayas left = 2 units
+Papayas at first = 2 units + 200
+3 units + 2 units + 200 = 2200
+5 units = 2000
+1 unit = 400
+Pears = 3 × 400 = 1200
+Papayas = 2 × 400 + 200 = 1000
+1200 − 1000 = 200
+a: 200
+== c1-q21
+w:
+4 bows use as much ribbon as 6 bags
+12 bows use as much as 3 × 6 = 18 bags
+Ribbon used = 18 + 9
+= 27 bags' worth
+27 bags' worth = 3/5 of the roll
+Whole roll = 27 ÷ 3/5 = 27 × 5/3
+= 45 bags' worth
+Rest = 45 − 27 = 18
+a: 18
+== c1-q22
+w:
+Papayas sold = 180 ÷ 3/5 = 180 × 5/3
+= 300
+All the papayas = 300 ÷ 1/3
+= 900
+Unsold = 900 − 300 = 600
+Red unsold = 3/4 × 600 = 450 (1/4 of them were yellow)
+Red at first = 180 + 450 = 630
+a: 630
+== c1-q23
+q: Mrs Ng bought 3/4 kg of flour. She used 1/6 kg of it to bake a cake. She packed the rest of the flour equally into bags of 1/12 kg each. How many bags did she fill?
+w:
+Flour left = 3/4 − 1/6
+= 9/12 − 2/12
+= 7/12 kg
+7/12 ÷ 1/12 = 7/12 × 12
+= 7
+a: 7
+== c1-q24
+w:
+First ribbon: 45 cm = 1 − 4/7 = 3/7 of it
+First ribbon = 45 ÷ 3/7 = 105 cm
+Second ribbon: 45 cm = 1 − 2/5 = 3/5 of it
+Second ribbon = 45 ÷ 3/5 = 75 cm
+105 + 75 = 180 cm
+== c1-q25
+w:
+Curry puffs sold = 1/3 of the curry puffs
+Sardine puffs sold = 3/5 of the sardine puffs
+Let each kind sold be 3 units
+Curry puffs = 3 ÷ 1/3 = 9 units
+Sardine puffs = 3 ÷ 3/5 = 5 units
+All the puffs = 9 + 5 = 14 units
+Puffs sold = 3 + 3 = 6 units
+6/14 = 3/7
+== c1-q26
+w:
+5 ÷ 3/8 = 5 × 8/3
+= 40/3
+= 13 1/3
+He cuts 13 full pieces of 3/8 m
+13 × 3/8 = 39/8
+= 4 7/8 m
+5 − 4 7/8 = 1/8 m
+a: 1/8 m
+== c1-q27
+w:
+Xin Yi had 5/8 of her badges left
+Arvind had 3/4 of his badges left
+Let the number each had left be 15 units
+Xin Yi at first = 15 ÷ 5/8 = 24 units
+Xin Yi gave away 24 − 15 = 9 units
+Arvind at first = 15 ÷ 3/4 = 20 units
+Arvind gave away 20 − 15 = 5 units
+9 + 5 = 14 units
+14 units = 1260
+1 unit = 1260 ÷ 14 = 90
+Arvind at first = 20 × 90 = 1800
+a: 1800
+== c1-q28
+a.a: 3/8
+a.w:
+Kueh left after giving = 1 − 3/5 = 2/5 of the remaining kueh
+2/5 of the remaining kueh = 1/4 of all the kueh
+Remaining kueh = 1/4 ÷ 2/5 = 1/4 × 5/2
+= 5/8 of all the kueh
+Kept for family = 1 − 5/8
+= 3/8
+b.a: 4
+b.w:
+3/8 of the kueh = 48
+All the kueh = 48 ÷ 3/8 = 128
+Kueh left = 1/4 × 128 = 32
+If all 10 boxes had 4 kueh there would be 10 × 4 = 40
+40 − 32 = 8 too many
+Each box of 2 has 2 fewer kueh
+8 ÷ 2 = 4 boxes had 2 kueh
+Check: 4 × 2 + 6 × 4 = 32
+a: (a) 3/8 (b) 4
+== c1-q29
+a.a: 250
+a.w:
+Muffins sold = 1/4 of the muffins
+Tarts sold = 2/3 of the tarts
+Cupcakes sold = 2/5 of the cupcakes
+Muffins sold = 2 units and tarts sold = 2 units
+Cupcakes sold = 4 units (twice as many as muffins)
+Muffins = 2 ÷ 1/4 = 8 units
+Tarts = 2 ÷ 2/3 = 3 units
+Cupcakes = 4 ÷ 2/5 = 10 units
+8 + 3 + 10 = 21 units
+21 units = 1050
+1 unit = 1050 ÷ 21 = 50
+Muffins − tarts = 8 − 3 = 5 units
+5 × 50 = 250
+b.a: 100
+b.w:
+Muffins at first = 8 × 50 = 400
+Muffins left = 3/4 × 400 = 300
+Cupcakes at first = 10 × 50 = 500
+Cupcakes left = 3/5 × 500 = 300
+Boxes = 300 ÷ 6 = 50 (the cupcakes run out first)
+Muffins packed = 50 × 4 = 200
+300 − 200 = 100
+a: (a) 250 (b) 100
+
+# chapter 2
+== c2-q1
+w:
+15% of the number = 600
+1% = 600 ÷ 15 = 40
+100% = 40 × 100 = 4000
+== c2-q2
+w:
+Money left = $150 − $45 = $105
+105/150 × 100% = 70%
+== c2-q3
+w:
+Decrease = 40 − 30 = 10
+10/40 × 100% = 25% (compare with the number at first)
+== c2-q4
+w:
+Ryan = 100% + 20% = 120% of Arvind's height
+120% = 168 cm
+1% = 168 ÷ 120 = 1.4 cm
+100% = 1.4 × 100 = 140 cm
+== c2-q5
+w:
+Red in P = 6% of 150 = 9
+Red in Q = 9% of 300 = 27
+Red marbles = 9 + 27 = 36
+All marbles = 150 + 300 = 450
+36 : 450 = 2 : 25
+== c2-q6
+w:
+Hat = 25% and jacket + bag = 75%
+Jacket = hat + $20
+75% = 25% + $20 + $180
+50% = $200
+1% = $200 ÷ 50 = $4
+Hat = 25 × $4 = $100
+Jacket = $100 + $20 = $120
+== c2-q7
+w:
+Plain : raisin = 5 : 9
+Plain = 20% = 1/5 of all the scones
+Plain = 5 units so all the scones = 25 units
+Raisin = 9 units
+Chocolate = 25 − 5 − 9 = 11 units
+11/25 × 100% = 44%
+== c2-q8
+w:
+Red = 1 unit and blue = 5 units
+All the crayons = 6 units
+Extra red = 100% of 1 unit = 1 unit
+Extra blue = 50% of 5 units = 2.5 units
+1 + 2.5 = 3.5 units = 210
+1 unit = 210 ÷ 3.5 = 60
+6 units = 6 × 60 = 360
+== c2-q9
+w:
+40% = $60
+1% = $60 ÷ 40 = $1.50
+100% = $1.50 × 100 = $150
+== c2-q10
+w:
+Kavya paid 100% − 20% = 80% of the original price
+80% = $96
+1% = $96 ÷ 80 = $1.20
+100% = $1.20 × 100 = $120
+== c2-q11
+w:
+Increase = $6 − $5 = $1
+1/5 × 100% = 20%
+a: 20%
+== c2-q12
+a: $610.40
+== c2-q13
+w:
+February = 300 units
+March = 225 units
+Decrease = 300 − 225 = 75 units
+75/300 × 100% = 25%
+a: 25%
+== c2-q14
+a: 1620
+== c2-q15
+a: $5000
+== c2-q16
+w:
+The speaker has the higher price so it gets 15% off
+Speaker = 85% of $320 = $272
+The smartwatch has the lower price so it gets 20% off
+Smartwatch = 80% of $180 = $144
+$272 + $144 = $416
+a: $416
+== c2-q17
+a: 240
+== c2-q18
+w:
+June = 120% of May
+July = 75% of June
+= 75% × 120%
+= 90% of May
+May − July = 100% − 90% = 10% of May
+10% of May = 15
+1% = 1.5
+July = 90 × 1.5 = 135
+a: 135
+== c2-q19
+a: 20%
+== c2-q20
+w:
+Green = 30% of the buttons
+Purple = 30% of the buttons − 20
+Red = 100% − 30% − 30% = 40% of the buttons + 20
+40% of the buttons + 20 = 260
+40% = 260 − 20 = 240
+1% = 240 ÷ 40 = 6
+Green = 30 × 6 = 180
+a: 180
+== c2-q21
+a: 25%
+== c2-q22
+w:
+Cost of 15 cartons = 90% of 15 × $10
+= 90% of $150
+= $135
+$1020 ÷ $135 = 7 remainder $75
+7 sets of 15 cartons = 105 cartons
+With the $75 left she buys $75 ÷ $10 = 7 more cartons (remainder $5)
+105 + 7 = 112
+a: 112
+== c2-q23
+w:
+The number of silver kites does not change
+Before: 24% = 6/25
+Silver = 6 units and all the kites = 25 units
+After: 20% = 1/5 = 6/30
+Silver = 6 units and all the kites = 30 units
+30 − 25 = 5 units = 150 gold kites
+1 unit = 150 ÷ 5 = 30
+Silver = 6 × 30 = 180
+a: 180
+== c2-q24
+q: During a sale, a microwave oven was sold at a 20% discount off its usual price. Mrs Ng paid $436 for it. This amount included 9% GST charged on the sale price. What was the usual price of the microwave oven?
+a: $500
+== c2-q25
+w:
+Sale price = 80% of the usual price = $48
+1% = $48 ÷ 80 = $0.60
+Usual price = $0.60 × 100 = $60
+Member pays $48 − $6 = $42
+Total discount = $60 − $42 = $18
+18/60 × 100% = 30%
+== c2-q26
+w:
+Choir + Robotics = 100% − 15% − 35% = 50%
+50% = 84 + 66 = 150 pupils
+1% = 150 ÷ 50 = 3 pupils
+Football − Drama = 35% − 15% = 20%
+20 × 3 = 60
+== c2-q27
+a: $28
+== c2-q28
+a.a: $18
+a.w:
+100% − 15% = 85%
+85% of the usual price = $102
+1% = $102 ÷ 85 = $1.20
+100% = $1.20 × 100 = $120
+Discount = $120 − $102 = $18
+b.a: 25%
+b.w:
+Discount on the iron = $39 − $18 = $21
+Usual price of the iron = $63 + $21 = $84
+21/84 × 100% = 25%
+a: (a) $18 (b) 25%
+== c2-q29
+a.a: 12/25
+a.w:
+100% − 52% = 48%
+48/100 = 12/25
+b.a: 1500
+b.w:
+English books taken away = 45 + 75 = 120
+Chinese books added = 120
+So the total number of books did not change
+60% − 52% = 8% of the total
+8% = 120
+1% = 120 ÷ 8 = 15
+100% = 15 × 100 = 1500
+a: (a) 12/25 (b) 1500
+== c2-q30
+a.a: Day 2
+a.w:
+Day 1: 80 − 70 = 10 sold
+Day 2: 70 − 40 = 30 sold
+Day 3: 40 − 30 = 10 sold
+Day 4: 30 − 20 = 10 sold
+Day 5: 20 − 20 = 0 sold
+Day 6: 20 − 10 = 10 sold
+The most were sold on Day 2
+b.a: 75%
+b.w:
+Sold in the first 4 days = 80 − 20 = 60
+60/80 × 100% = 75%
+c.a: $45
+c.w:
+Sold at a discount = 80 − 10 = 70 pairs
+Each was sold at 80% of the usual price
+70 × 80% = 56
+70 pairs at the sale price cost the same as 56 pairs at the usual price
+56 + 10 = 66 pairs at the usual price
+66 pairs = $2970
+1 pair = $2970 ÷ 66 = $45
+a: (a) Day 2 (b) 75% (c) $45
+
+# chapter 3
+== c3-q1
+w:
+Boys = 42 − 25 = 17
+Boys : girls = 17 : 25
+== c3-q2
+w:
+Pupils without spectacles = 50 − 20 = 30
+30 : 50 = 3 : 5
+== c3-q3
+w:
+Red = 3 units and green = 7 units
+7 units − 3 units = 4 units = 96
+1 unit = 96 ÷ 4 = 24
+Altogether = 10 units = 10 × 24 = 240
+== c3-q4
+w:
+Boys : girls = 3 : 4
+Children = 3 + 4 = 7 units
+Children : adults = 1 : 5 = 7 : 35
+Girls : adults = 4 : 35
+== c3-q5
+w:
+Children = 1 − 7/12 = 5/12 of the spectators
+Girls = 4/5 of the children
+Girls = 4/5 × 5/12 = 4/12 of the spectators
+Girls : adults = 4/12 : 7/12 = 4 : 7
+== c3-q6
+w:
+80 big biscuits use the same ingredients as 120 small biscuits
+Ingredients for 80 − 50 = 30 big biscuits are left
+30 is 3/8 of 80
+3/8 × 120 = 45 small biscuits
+== c3-q7
+w:
+24 : 18
+Divide both by 6
+= 4 : 3
+== c3-q8
+w:
+Pens = 2 units and crayons = 5 units
+5 units − 2 units = 3 units = 45
+1 unit = 45 ÷ 3 = 15
+Pens = 2 × 15 = 30
+== c3-q9
+w:
+Yong Jie = 5 units and Xin Yi = 3 units
+After spending $40 they had the same amount
+5 units − 3 units = 2 units = $40
+1 unit = $40 ÷ 2 = $20
+Yong Jie at first = 5 × $20 = $100
+== c3-q10
+w:
+Boys = 1 − 5/9 = 4/9 of the children
+Boys above 12 = 1/4 × 4/9 = 1/9 of the children
+Ratio = 1 : 9
+== c3-q11
+w:
+X : Y : Z in January = 12 : 20 : 24
+Divide each by 4
+= 3 : 5 : 6
+a: 3 : 5 : 6
+== c3-q12
+w:
+They spent the same amount so the difference stays the same
+Difference = $250 − $130 = $120
+After: 8 units − 3 units = 5 units = $120
+1 unit = $120 ÷ 5 = $24
+Kumar had 8 × $24 = $192 left
+Kumar spent $250 − $192 = $58
+Check: Esther had $130 − $58 = $72 = 3 × $24 left
+a: $58
+== c3-q13
+a: 80
+== c3-q14
+w:
+Ryan = 5 units − 30
+Pei Shan = 3 units + 10
+These are equal
+5 units − 3 units = 30 + 10
+2 units = 40
+1 unit = 20
+Pei Shan at first = 3 × 20 = 60
+Check: Ryan 100 − 30 = 70 and Pei Shan 60 + 10 = 70
+a: 60
+== c3-q15
+w:
+Sharpeners = 3 units and must be a multiple of 4
+Crayons = 4 units and must be a multiple of 5
+So 1 unit is a multiple of 20
+Smallest set = 60 sharpeners and 80 crayons
+60 ÷ 4 = 15 packs of sharpeners
+80 ÷ 5 = 16 packs of crayons
+Cost of one set = 15 × $1.49 + 16 × $2.49
+= $22.35 + $39.84
+= $62.19
+$124.38 ÷ $62.19 = 2 sets
+Crayons = 2 × 80 = 160
+a: 160
+== c3-q16
+w:
+Boxes of cakes : boxes of tarts = 3 : 1
+One group = 3 boxes of cakes and 1 box of tarts
+Cost of one group = 3 × $34.40 + $19.80
+= $103.20 + $19.80
+= $123
+Number of groups = $1845 ÷ $123 = 15
+Boxes of cakes = 3 × 15 = 45
+Cakes = 45 × 8 = 360
+a: 360
+== c3-q17
+w:
+Team Orange : Team Green = 1 : 2
+Team Orange is a multiple of 8 and Team Green a multiple of 6
+Let Team Orange = 24 units and Team Green = 48 units
+Girls in Team Orange = 3/8 × 24 = 9 units
+Girls in Team Green = 1/6 × 48 = 8 units
+(1) 9 units is more than 8 units so it is true
+Boys = 15 units + 40 units = 55 units
+(2) 55 units is always a multiple of 5 so it is true
+Participants = 72 units
+(3) 72 units could be 72 or 144 or more so we cannot tell
+a: (1) True (2) True (3) Not possible to tell
+== c3-q18
+w:
+Length + breadth = 64 ÷ 2
+= 32 cm
+5 units + 3 units = 8 units = 32 cm
+1 unit = 32 ÷ 8 = 4 cm
+Length = 5 × 4 = 20 cm
+Breadth = 3 × 4 = 12 cm
+Area = 20 × 12 = 240 cm²
+a: 240 cm²
+== c3-q19
+a: $40.10
+== c3-q20
+w:
+Haziq : Kavya = 1 : 3 = 12 units : 36 units (so that 1/4 of Haziq's is a whole number of units)
+Haziq gave 1/4 × 12 = 3 units to Kavya
+Haziq = 9 units and Kavya = 39 units
+Kavya gave 1/3 × 39 = 13 units to Haziq
+Haziq = 9 + 13 = 22 units
+22 units = 198
+1 unit = 198 ÷ 22 = 9
+Haziq at first = 12 × 9 = 108
+a: 108
+== c3-q21
+w:
+She gave away 36 ÷ 2 = 18 comics and 18 storybooks
+The difference between them stays the same
+Before: 2 : 5 with a difference of 3 units
+After: 3 : 8 with a difference of 5 units
+Make both differences 15
+Before: 2 : 5 = 10 : 25
+After: 3 : 8 = 9 : 24
+Comics went from 10 units to 9 units
+1 unit = 18
+Comics at first = 10 × 18 = 180
+a: 180
+== c3-q22
+a: 5 : 1 : 2
+== c3-q23
+w:
+Take 10 units of food
+Sausages = 1/5 × 10 = 2 units
+Nuggets = 3/10 × 10 = 3 units
+Crabsticks = 10 − 2 − 3 = 5 units
+A crabstick costs 1 part
+A sausage and a nugget each cost 5 parts
+Sausages = 2 × 5 = 10 parts
+Nuggets = 3 × 5 = 15 parts
+Crabsticks = 5 × 1 = 5 parts
+10 : 15 : 5 = 2 : 3 : 1
+a: 2 : 3 : 1
+== c3-q24
+q: Zara and Suresh had some buttons in the ratio 4 : 5. After Zara gave 18 buttons to Suresh, the ratio of the number of Zara's buttons to the number of Suresh's buttons became 1 : 2. How many buttons did Suresh have in the end?
+w:
+The total number of buttons does not change
+Before: 4 : 5 with a total of 9 units
+After: 1 : 2 with a total of 3 units
+After: 1 : 2 = 3 : 6 (total 9 units)
+Zara went from 4 units to 3 units
+1 unit = 18
+Suresh in the end = 6 × 18 = 108
+Check: before 72 and 90
+Check: after 54 and 108
+a: 108
+== c3-q25
+w:
+3 years ago: Arvind = 2 units and grandmother = 7 units
+In 9 years both are 12 years older
+In 9 years: Arvind = 2 units + 12 and grandmother = 7 units + 12
+5 × (2 units + 12) = 2 × (7 units + 12) (Arvind is 2/5 of his grandmother)
+10 units + 60 = 14 units + 24
+4 units = 36
+1 unit = 9
+Arvind 3 years ago = 2 × 9 = 18
+Arvind now = 18 + 3 = 21
+== c3-q26
+w:
+Boys in Team P = 1/3 of the team
+Boys in Team Q = 3/8 of the team
+The team size is a multiple of 3 and of 8
+Let each team have 24 pupils
+Boys = 8 + 9 = 17
+The number of boys is always a multiple of 17
+34 = 2 × 17
+== c3-q27
+w:
+Nadia = 5 units and Huda = 6 units
+Nadia used 3/5 × 5 units = 3 units
+Nadia had 2 units left
+6 units − 2 units = 4 units
+4 units = 56
+1 unit = 56 ÷ 4 = 14
+Nadia at first = 5 × 14 = 70
+a: 70
+== c3-q28
+w:
+Roses left = 4 units and lilies left = 1 unit
+She had the same number of each at first
+She sold 205 − 85 = 120 more lilies than roses
+Roses left − lilies left = 4 units − 1 unit
+= 3 units
+3 units = 120
+1 unit = 120 ÷ 3 = 40
+Roses left = 4 × 40 = 160
+Lilies left = 40
+Flowers left = 160 + 40 = 200
+a: 200
+== c3-q29
+a.a: 2 : 1
+a.w:
+Adults : total = 2 : 3
+Children = 3 − 2 = 1 part
+Adults : children = 2 : 1
+b.a: 196
+b.w:
+At first: adults = 2 units and children = 7 units
+In the end: adults = 2 units + 36 and children = 7 units − 150
+Adults in the end = 2 × children in the end
+2 units + 36 = 2 × (7 units − 150)
+2 units + 36 = 14 units − 300
+12 units = 336
+1 unit = 336 ÷ 12 = 28
+Children at first = 7 × 28 = 196
+a: (a) 2 : 1 (b) 196
+== c3-q30
+a.a: 60
+a.w:
+The storybooks did not change when the newspapers were sold
+5 : 4 = 15 : 12
+3 : 1 = 15 : 5
+Newspapers went from 12 units to 5 units
+7 units = 42
+1 unit = 42 ÷ 7 = 6
+Storybooks after the delivery = 15 × 6 = 90
+Storybooks at first = 90 − 30 = 60
+b.a: 20
+b.w:
+Before this sale: 90 storybooks and 5 × 6 = 30 newspapers
+Difference = 90 − 30 = 60
+They ended with the same number
+So the shop sold 60 more storybooks than newspapers
+4 units − 1 unit = 3 units = 60
+1 unit = 20
+Newspapers sold = 20
+a: (a) 60 (b) 20
+
+# chapter 4
+== c4-q1
+q: Marcus had $150. After buying 6 identical caps, he had $q left. Find the cost of each cap in terms of q.
+c: $(150 − 6q) | $(150 + q)/6 | $(150 − q)/6 | $(150 − q/6)
+r: 2
+a: $(150 − q)/6
+w:
+Money spent on 6 caps = $(150 − q)
+Cost of 1 cap = $(150 − q) ÷ 6
+= $(150 − q)/6
+== c4-q2
+w:
+Sharing equally means dividing
+Each pupil got n ÷ 8 candies
+== c4-q3
+w:
+1 pencil = $c
+1 marker = $(c + 4)
+8 pencils = $8c
+4 markers = 4 × (c + 4) = $(4c + 16)
+Total = 8c + 4c + 16
+= $(12c + 16)
+== c4-q4
+w:
+Tuesday + Wednesday = n + 10 + 56
+n + 66 = 96
+n = 96 − 66
+= 30
+== c4-q5
+r: 1
+a: p + 6
+w:
+He gets 6 more beads so we add 6
+p + 6
+== c4-q6
+w:
+4a + 3a = 7a
+7a − 2a = 5a
+== c4-q7
+w:
+3n − 4 = 3 × 5 − 4
+= 15 − 4
+= 11
+== c4-q8
+w:
+3 sketchbooks = 3 × $2 = $6
+Comic = $9k − $6
+= $(9k − 6)
+== c4-q9
+w:
+5y + 2 = 27
+5y = 27 − 2 = 25
+y = 25 ÷ 5
+= 5
+== c4-q10
+w:
+m bus rides cost 3 × m = $3m
+Money left = $80 − $3m
+80 − 3m = t
+== c4-q11
+w:
+5q − 8 + q ÷ 3 = 5 × 9 − 8 + 9 ÷ 3
+= 45 − 8 + 3
+= 40
+a: 40
+== c4-q12
+a: (4n + 50) cents
+== c4-q13
+w:
+Badges at first + 4m − 3 = 15m
+Badges at first = 15m + 3 − 4m
+= 11m + 3
+a: 11m + 3
+== c4-q14
+w:
+4p − 3 + 2p + 10 + 33 = 70 (perimeter)
+6p + 40 = 70
+6p = 30
+p = 30 ÷ 6
+= 5
+a: 5
+== c4-q15
+a: 5k + 15
+== c4-q16
+w:
+9y − 4y + y = 6y
+12 − 7 = 5
+9y + 12 − 4y − 7 + y = 6y + 5
+a: 6y + 5
+== c4-q17
+w:
+Dots: 4 then 7 then 10 then 13 (3 more each time)
+Figure n has 3n + 1 dots
+Lines: 3 then 6 then 9 then 12
+Figure n has 3n lines
+Figure 72: 3 × 72 + 1 = 217 dots
+Figure 72: 3 × 72 = 216 lines
+Total = 217 + 216 = 433
+a: 433
+== c4-q18
+w:
+Daughter's age now = 15n ÷ 5 = 3n years
+Age difference = 15n − 3n = 12n years
+The age difference does not change
+Mdm Ng's age then = 20 + 12n
+a: (12n + 20) years old
+== c4-q19
+q: A sharpener costs k cents. A marker costs 90 cents more than a sharpener. Pei Shan wants to buy 1 marker and 3 sharpeners but is short of 25 cents.
+w:
+a.q: Express the amount of money Pei Shan has in terms of k.
+a.a: (4k + 65) cents
+a.w:
+1 marker = (k + 90) cents
+3 sharpeners = 3k cents
+1 marker and 3 sharpeners = k + 90 + 3k = (4k + 90) cents
+Pei Shan has 4k + 90 − 25 = (4k + 65) cents
+b.q: Find how much money she has if k = 60. Give your answer in dollars.
+b.a: $3.05
+b.w:
+4 × 60 + 65 = 305
+305 cents = $3.05
+a: (a) (4k + 65) cents (b) $3.05
+== c4-q20
+w:
+1 folder = $(y + 3)
+4 pens = $4y
+2 folders = 2 × (y + 3) = $(2y + 6)
+Total = 4y + 2y + 6 = 6y + 6
+6y + 6 = 24
+6y = 18
+y = 18 ÷ 6 = 3
+1 folder = $3 + $3 = $6
+a: $6
+== c4-q21
+w:
+Scones = 6n
+6n − 14 = 40
+6n = 40 + 14 = 54
+n = 54 ÷ 6
+= 9
+a: 9
+== c4-q22
+w:
+Amira has 3p beads
+Siva has 3p + 5 beads
+p + 3p + 3p + 5 = 68
+7p + 5 = 68
+7p = 63
+p = 63 ÷ 7 = 9
+a: 9
+== c4-q23
+a: $(7m + 5)
+== c4-q24
+q: Yong Jie saves $5 each day and Kavya saves $k each day. After 12 days, they have saved $132 altogether. Form an equation in k and solve it to find how much Kavya saves each day.
+w:
+Yong Jie saves 12 × $5 = $60
+Kavya saves $12k
+12k + 60 = 132
+12k = 72
+k = 72 ÷ 12 = 6
+a: $6
+== c4-q25
+q: Mrs Ng had $50h. She bought some shrimps at $12 per kg and had $8h left. How many kilograms of shrimps did she buy?
+c: 25h/6 kg | 29h/6 kg | 7h/2 kg | 504h kg
+r: 2
+a: 7h/2 kg
+w:
+Money spent = $50h − $8h = $42h
+Mass = 42h ÷ 12
+= 42h/12
+= 7h/2 kg
+== c4-q26
+w:
+Buy 3 and get 1 free: every 4 curry puffs cost 3 × $n = $3n
+22 ÷ 4 = 5 groups and 2 more
+5 groups cost 5 × $3n = $15n
+2 more cost $2n
+Total = $15n + $2n = $17n
+== c4-q27
+a.a: True
+a.w:
+Perimeter = 3m + 3 + 2m + 4m − 3
+Letter terms: 3m + 2m + 4m = 9m
+Number terms: 3 − 3 = 0
+Perimeter = 9m cm
+b.a: Not possible to tell
+b.w:
+When m = 3: AB = 12 cm and AC = 9 cm so AB is longer
+When m = 10: AB = 33 cm and AC = 37 cm so AC is longer
+It depends on the value of m
+a: (a) True (b) Not possible to tell
+== c4-q28
+a.a: $(12k + 10)
+a.w:
+Yu Xuan = 8k ÷ 4 = $2k
+Kumar = $(2k + 7)
+Shu Fen = 2k + 7 − 4 = $(2k + 3)
+Yu Xuan saved the least
+Total of the other 3 = 8k + 2k + 7 + 2k + 3
+= $(12k + 10)
+b.a: $20
+b.w:
+12k + 10 = 130
+12k = 120
+k = 120 ÷ 12 = 10
+Yu Xuan = 2 × $10 = $20
+a: (a) $(12k + 10) (b) $20
+== c4-q29
+w:
+Let the number of $10 notes be n
+Number of $5 notes = 3n
+Number of $2 notes = 3n + 10
+Value of $10 notes = $10n
+Value of $5 notes = 5 × 3n = $15n
+Value of $2 notes = 2 × (3n + 10) = $(6n + 20)
+Total = 10n + 15n + 6n + 20 = 31n + 20
+31n + 20 = 268
+31n = 248
+n = 248 ÷ 31 = 8
+Number of $2 notes = 3 × 8 + 10 = 34
+a: 34
+== c4-q30
+a.a: 21
+a.w:
+Xin Yi used 6h sticks
+Jia Le made h + 9 squares
+Jia Le used 4 × (h + 9) = (4h + 36) sticks
+Xin Yi used 6 more sticks than Jia Le
+6h = 4h + 36 + 6
+6h = 4h + 42
+2h = 42
+h = 42 ÷ 2 = 21
+b.a: 120
+b.w:
+Squares = 21 + 9 = 30
+Sticks = 30 × 4 = 120
+Check: Xin Yi used 21 × 6 = 126 and 126 − 6 = 120
+a: (a) 21 (b) 120
+
+# chapter 5
+== c5-q5
+w:
+The radius is half the diameter
+18 ÷ 2 = 9 cm
+== c5-q6
+w:
+Circumference = 2 × π × r
+= 2 × 22/7 × 7
+= 44 cm
+== c5-q7
+w:
+Radius = 20 ÷ 2 = 10 cm
+Area = π × r × r
+= 3.14 × 10 × 10
+= 314 cm²
+== c5-q8
+w:
+Curved edge = 1/2 × 2 × 22/7 × 14
+= 44 cm
+Straight edge = diameter = 2 × 14 = 28 cm
+Perimeter = 44 + 28 = 72 cm
+== c5-q9
+w:
+Area of square = 14 × 14 = 196 cm²
+Area of quarter circle = 1/4 × 22/7 × 14 × 14 = 154 cm²
+Shaded area = 196 − 154 = 42 cm²
+== c5-q10
+w:
+One turn = circumference = 22/7 × 70 = 220 cm
+44 m = 4400 cm
+4400 ÷ 220 = 20
+== c5-q11
+w:
+Area = π × r × r
+= 22/7 × 21 × 21
+= 1386 cm²
+a: 1386 cm²
+== c5-q12
+w:
+Area of quarter circle = 1/4 × 22/7 × 28 × 28
+= 616 cm²
+Each semicircle = 1/2 × 22/7 × 14 × 14 = 308 cm²
+One semicircle is added and an identical one is taken away
+Shaded area = 616 + 308 − 308
+= 616 cm²
+a: 616 cm²
+== c5-q13
+a: 565.2 cm²
+== c5-q14
+a: 1039.5 cm²
+== c5-q15
+a: 335.5 cm²
+== c5-q16
+a: 157 cm²
+== c5-q17
+q: The figure below is made up of a square of side 12 cm and a square of side 5 cm placed side by side with their bottom edges in line. A quarter circle of radius 12 cm is drawn with its centre at the top corner of the big square that is furthest from the small square. The shaded part is the region inside the step shape but outside the quarter circle. Find the perimeter of the shaded part. (Take π = 22/7)
+w:
+Curved edge = 1/4 × 2 × 22/7 × 12
+= 18 6/7 cm
+Bottom = 12 + 5 = 17 cm
+Side and top of the small square = 5 + 5 = 10 cm
+Side of the big square above the small square = 12 − 5 = 7 cm
+Straight edges = 17 + 10 + 7
+= 34 cm
+Perimeter = 18 6/7 + 34
+= 52 6/7 cm
+a: 52 6/7 cm
+== c5-q18
+a.a: 7 cm
+a.w:
+The diameter is 14 cm
+Radius = 14 ÷ 2 = 7 cm
+b.a: 76 cm
+b.w:
+Curved edge = 1/2 × 22/7 × 14
+= 22 cm
+Perimeter = 20 + 20 + 14 + 22
+= 76 cm
+a: (a) 7 cm (b) 76 cm
+== c5-q19
+q: Kavya drew a large semicircle and a small semicircle on a rectangular piece of paper of length 24 cm and breadth 8 cm, and shaded them, as shown below. The small semicircle is drawn on one long side of the paper and the large semicircle on the opposite long side. The diameter of the large semicircle is twice that of the small semicircle, and the two diameters together are as long as the paper. Find the total area of the unshaded parts of the paper. (Take π = 3.14)
+a: 66.4 cm²
+== c5-q20
+w:
+Area of garden = 3.14 × 20 × 20
+= 1256 m²
+Grass covers 3/4 of the garden
+3/4 × 1256 = 942 m²
+a: 942 m²
+== c5-q21
+a: $1320
+== c5-q22
+w:
+Area of rectangle = 15 × 14 = 210 m²
+The two semicircles make one circle of radius 7 m
+Area of circle = 22/7 × 7 × 7 = 154 m²
+Total area = 210 + 154 = 364 m²
+a: 364 m²
+== c5-q23
+w:
+Area of square = 20 × 20 = 400 cm²
+The four quarter circles make one circle of radius 10 cm
+Area of circle = 3.14 × 10 × 10 = 314 cm²
+Remaining area = 400 − 314 = 86 cm²
+a: 86 cm²
+== c5-q24
+q: Ryan is designing a logo for his school's recycling corner. He starts with a square of side 14 cm. He cuts away a quarter circle of radius 14 cm with its centre at one bottom corner of the square, and then adds a semicircle on the opposite side of the square, as shown below. Find the perimeter of the shaded logo. (Take π = 22/7)
+w:
+Curved edge of the quarter circle = 1/4 × 2 × 22/7 × 14
+= 22 cm
+Curved edge of the semicircle = 1/2 × 22/7 × 14
+= 22 cm
+The only straight edge left is the top of the square = 14 cm
+Perimeter = 22 + 22 + 14
+= 58 cm
+a: 58 cm
+== c5-q25
+w:
+Side of square = 84 ÷ 4 = 21 m
+The side of the square is the radius of each path
+One path = 2 × 22/7 × 21 = 132 m
+Two paths = 2 × 132 = 264 m
+== c5-q26
+w:
+Rectangle = 28 × 14 = 392 cm²
+The 2 quarter circles make a semicircle of radius 14 cm
+Semicircle = 1/2 × 22/7 × 14 × 14 = 308 cm²
+Shaded area = 392 − 308 = 84 cm²
+== c5-q27
+w:
+Total length of the 3 diameters = 34 + 4 + 4 = 42 cm
+Diameter of 1 semicircle = 42 ÷ 3 = 14 cm
+Radius = 14 ÷ 2 = 7 cm
+The semicircles do not overlap in area
+Area = 3 × 1/2 × 22/7 × 7 × 7
+= 3 × 77
+= 231 cm²
+a: 231 cm²
+== c5-q28
+a.a: 26.4 m
+a.w:
+Circumference of Wheel A = 22/7 × 42 = 132 cm
+Distance XY = 20 × 132 = 2640 cm
+= 26.4 m
+b.a: 60
+b.w:
+Radius of Wheel A = 42 ÷ 2 = 21 cm
+Radius of Wheel B = 21 ÷ 3 = 7 cm
+Circumference of Wheel B = 2 × 22/7 × 7 = 44 cm
+Number of turns = 2640 ÷ 44 = 60
+a: (a) 26.4 m (b) 60
+== c5-q29
+a.a: 28 cm
+a.w:
+Both perimeters include the curved edge of the semicircle
+Shaded part = AB + BC + CD + curved edge
+Semicircle = AD + curved edge
+BC = AD
+Difference = AB + CD = 2 × AB = 40 cm
+AB = 40 ÷ 2 = 20 cm
+5 units = 20 cm
+1 unit = 4 cm
+BC = 7 × 4 = 28 cm
+b.a: 252 cm²
+b.w:
+Area of rectangle = 20 × 28 = 560 cm²
+Radius of semicircle = 28 ÷ 2 = 14 cm
+Area of semicircle = 1/2 × 22/7 × 14 × 14 = 308 cm²
+Shaded area = 560 − 308 = 252 cm²
+a: (a) 28 cm (b) 252 cm²
+== c5-q30
+a.a: 504 cm²
+a.w:
+Along one side of the tile: radius + side of small square + radius = 4 radii
+4 radii = 56 cm
+Radius = 56 ÷ 4 = 14 cm
+Side of small square = 2 × 14 = 28 cm
+Small square = 28 × 28 = 784 cm²
+The four three-quarter circles make 3 whole circles
+3 × 22/7 × 14 × 14 = 1848 cm²
+Flower = 784 + 1848 = 2632 cm²
+Tile = 56 × 56 = 3136 cm²
+Shaded area = 3136 − 2632 = 504 cm²
+b.a: 488 cm
+b.w:
+Curved edges = 3 whole circumferences
+3 × 2 × 22/7 × 14 = 264 cm
+Sides of the tile = 4 × 56 = 224 cm
+Total perimeter = 264 + 224 = 488 cm
+a: (a) 504 cm² (b) 488 cm
+
+# chapter 6
+== c6-q2
+w:
+3.6 ℓ = 3600 ml
+3 ℓ 650 ml = 3650 ml
+3 7/10 ℓ = 3.7 ℓ = 3700 ml
+3600 ml < 3650 ml < 3700 ml
+== c6-q3
+w:
+The box holds 5 × 4 × 6 = 120 cubes
+Cubes in the box = 5 × 4 × 4 − 2 × 2 × 2
+= 80 − 8
+= 72
+120 − 72 = 48
+== c6-q5
+w:
+Find a number that multiplies by itself three times to give 125
+5 × 5 × 5 = 125
+Length = 5 cm
+== c6-q6
+w:
+Find a number that multiplies by itself to give 81
+9 × 9 = 81
+Side = 9 cm
+== c6-q10
+w:
+8 × 8 × 8 = 512
+Length of the cube = 8 cm
+Area of one face = 8 × 8
+= 64 cm²
+== c6-q11
+w:
+Base area = 475 ÷ 19
+= 25 cm²
+5 × 5 = 25
+Side of the base = 5 cm
+a: 5 cm
+== c6-q12
+a: 10 cm
+== c6-q13
+a: 16.5 cm
+== c6-q14
+w:
+Number of 1-cm cubes = 4 × 5 × 2
+= 40
+40 ÷ 6 = 6 remainder 4
+She can build 6 solids with 4 cubes left over
+a: 6
+== c6-q15
+a: 3360 cm³
+== c6-q16
+w:
+27 ℓ = 27 000 cm³
+30 × 30 × 30 = 27 000
+Length = 30 cm
+a: 30 cm
+== c6-q17
+a: 8 cm
+== c6-q18
+a: 43 200 cm³
+== c6-q19
+w:
+Pail D = 2 units = 3.6 ℓ
+1 unit = 3.6 ÷ 2 = 1.8 ℓ
+All the water = 6 units = 6 × 1.8 = 10.8 ℓ
+10.8 ℓ = 10 800 cm³
+Water poured into Tank A = 40% × 10 800
+= 4320 cm³
+Height of water = 4320 ÷ (30 × 20)
+= 7.2 cm
+80% of the height = 7.2 cm
+10% of the height = 0.9 cm
+Height of Tank A = 0.9 × 10 = 9 cm
+a: 9 cm
+== c6-q20
+w:
+Height of bottom cuboid = 45 − 28 = 17 cm
+Bottom cuboid = 30 × 14 × 17
+= 7140 cm³
+Top cuboid = 6 × 6 × 28
+= 1008 cm³
+Capacity = 7140 + 1008
+= 8148 cm³
+= 8.148 ℓ
+More water = 8.148 − 7.148
+= 1 ℓ
+a: 1 ℓ
+== c6-q21
+a: 12 cm
+== c6-q22
+a: 45 cm
+== c6-q23
+w:
+Base area of container = 20 × 20 = 400 cm²
+Height of water at first = 3/4 × 20 = 15 cm
+Volume of water = 400 × 15 = 6000 cm³
+Volume of block = 10 × 8 × 15 = 1200 cm³
+Total volume = 6000 + 1200 = 7200 cm³
+New height = 7200 ÷ 400 = 18 cm
+18 cm is less than 20 cm so the water does not overflow
+a: 18 cm (it does not overflow)
+== c6-q24
+q: Xin Yi has a rectangular tank with a square base. The tank is 24 cm tall and has a volume of 13 824 cm³. She fills the tank with water to the brim, then pours out 2/3 of the water.
+a.a: 24 cm
+a.w:
+Base area = 13 824 ÷ 24
+= 576 cm²
+24 × 24 = 576
+Side of the base = 24 cm
+b.q: Find the volume of water remaining in the tank.
+b.a: 4608 cm³
+b.w:
+Fraction left = 1 − 2/3 = 1/3
+Volume left = 1/3 × 13 824
+= 4608 cm³
+a: (a) 24 cm (b) 4608 cm³
+== c6-q25
+w:
+The cubes with exactly 2 painted faces lie along the 12 edges of the large cube
+The corner cubes on each edge have 3 painted faces
+Each edge has 5 − 2 = 3 cubes with exactly 2 painted faces
+12 × 3 = 36
+== c6-q26
+w:
+Each side of the larger box is 3 times as long
+The larger box holds 3 × 3 × 3 = 27 times as many cubes
+12 × 27 = 324
+== c6-q27
+w:
+8 × 8 = 64
+Side of the square base = 8 cm
+Height = 104 ÷ 8
+= 13 cm
+Volume = 64 × 13
+= 832 cm³
+a: 832 cm³
+== c6-q28
+a.a: 30 cm
+a.w:
+Both sections hold the same volume and have the same breadth
+So length × height of water is the same for both
+Length of A : length of B = 18 : 12 = 3 : 2
+5 units = 50 cm
+1 unit = 10 cm
+Length of A = 3 × 10 = 30 cm
+b.a: 14.4 cm
+b.w:
+Water in Section A = 30 × 20 × 12
+= 7200 cm³
+All the water = 2 × 7200
+= 14 400 cm³
+Base area of tank = 50 × 20 = 1000 cm²
+New height = 14 400 ÷ 1000
+= 14.4 cm
+a: (a) 30 cm (b) 14.4 cm
+== c6-q29
+a.a: 21 ℓ
+a.w:
+Volume of water = 30 × 20 × 35
+= 21 000 cm³
+= 21 ℓ
+b.a: 30 cm
+b.w:
+Base area of Tank X = 30 × 20 = 600 cm²
+Base area of Tank Y = 25 × 16 = 400 cm²
+For every 1 cm of water left in Tank X there are 2 cm in Tank Y
+1 cm in Tank X and 2 cm in Tank Y hold 600 × 1 + 400 × 2 = 1400 cm³
+Height left in Tank X = 21 000 ÷ 1400
+= 15 cm
+Height in Tank Y = 2 × 15
+= 30 cm
+c.a: 12 ℓ
+c.w:
+Water poured = 400 × 30
+= 12 000 cm³
+= 12 ℓ
+a: (a) 21 ℓ (b) 30 cm (c) 12 ℓ
+== c6-q30
+a: 20 cm
+
+# chapter 7
+== c7-q1
+w:
+∠x + ∠PSR = 180° (angles between parallel sides PS and QR)
+∠x = 180° − 64°
+= 116°
+== c7-q2
+w:
+AB is parallel to DC (opposite sides of a rectangle)
+∠x = ∠BAE (alternate angles)
+= 34°
+== c7-q3
+w:
+AB is parallel to DC
+∠w and ∠z lie between the parallel sides on the same side AD
+∠w + ∠z = 180°
+== c7-q4
+w:
+Angles in a four-sided figure add up to 360°
+Fourth angle = 360° − 64° − 116° − 98°
+= 82°
+== c7-q5
+w:
+BA = BC (sides of a rhombus)
+Triangle ABC is isosceles
+∠x = (180° − 108°) ÷ 2
+= 36°
+== c7-q6
+w:
+A rhombus has four equal sides
+Its opposite angles are equal
+Its opposite sides are parallel
+Its angles are 90° only when it is also a square
+== c7-q7
+w:
+∠ADE = 90° + 60° = 150°
+DA = DC = DE (square and equilateral triangle share side DC)
+Triangle ADE is isosceles
+∠x = (180° − 150°) ÷ 2
+= 15°
+== c7-q8
+w:
+AB = AD
+∠ABD = ∠ADB (isosceles triangle ABD)
+∠ADB = (180° − 112°) ÷ 2
+= 34°
+∠ADC = 180° − 70° (angles between parallel sides AD and BC)
+= 110°
+∠x = 110° − 34°
+= 76°
+== c7-q9
+w:
+∠BCD = ∠BAD = 68° (opposite angles of a rhombus)
+BE = BC
+∠BEC = ∠BCE = 68° (isosceles triangle BCE)
+∠x = 180° − 68° − 68°
+= 44°
+== c7-q10
+w:
+∠DCF = ∠DEF = 62° (opposite angles of a parallelogram)
+∠EDC = 180° − 62° (angles between parallel sides ED and FC)
+= 118°
+∠x = 360° − 90° − 118° (angles at a point D)
+= 152°
+== c7-q11
+w:
+∠BAD + ∠ABC = 180° (angles between parallel sides AD and BC)
+∠BAD = 180° − 57°
+= 123°
+== c7-q12
+w:
+∠TQR = (180° − 50°) ÷ 2 (isosceles triangle QTR)
+= 65°
+∠PQR = 90° (angle in a square)
+∠x = 90° + 65°
+= 155°
+== c7-q13
+w:
+∠PQR + ∠QRS = 180° (angles between parallel sides PQ and SR)
+2 × ∠PQR = 180° + 36°
+∠PQR = 216° ÷ 2
+= 108°
+== c7-q14
+w:
+∠BEC = 180° − 52° − 70° (angles on a straight line)
+= 58°
+∠EBC = 90° (angle in a rectangle)
+∠x = 180° − 90° − 58°
+= 32°
+== c7-q15
+w:
+∠DAC = (180° − 124°) ÷ 2 (isosceles triangle ADC)
+= 28°
+∠DAB = 180° − 124° (angles between parallel sides AB and DC)
+= 56°
+∠x = 56° − 28°
+= 28°
+== c7-q16
+w:
+∠ADE = ∠ABC = 70° (opposite angles of a parallelogram)
+∠AED = 180° − 70° − 26° (angle sum of triangle ADE)
+= 84°
+∠x = ∠AED (vertically opposite angles)
+= 84°
+== c7-q17
+w:
+∠DOF = ∠DEF = 110° (opposite angles of a rhombus)
+∠COD = 60° (equilateral triangle)
+∠AOC = 90° (square)
+∠x = 360° − 90° − 60° − 110° (angles at a point)
+= 100°
+== c7-q18
+w:
+∠BCD = 180° − 64° (angles between parallel sides AB and DC)
+= 116°
+∠DCE = 180° − 116° (angles on a straight line)
+= 64°
+∠x = (180° − 64°) ÷ 2 (isosceles triangle CDE)
+= 58°
+== c7-q19
+w:
+∠BAD = ∠BCD = 84° (opposite angles of a rhombus)
+∠DAE = 60° (equilateral triangle)
+∠BAE = 84° + 60°
+= 144°
+AB = AD = AE
+Triangle ABE is isosceles
+∠x = (180° − 144°) ÷ 2
+= 18°
+== c7-q20
+w:
+a.q: Find ∠BAE.
+a.a: 75°
+a.w:
+∠ABE = 90° − 60°
+= 30°
+AB = BC = BE (square and equilateral triangle)
+∠BAE = (180° − 30°) ÷ 2 (isosceles triangle ABE)
+= 75°
+b.q: Find ∠AED.
+b.a: 150°
+b.w:
+∠AEB = ∠BAE = 75° (isosceles triangle ABE)
+∠DEC = 75° (in the same way, triangle DCE)
+∠AED = 360° − 75° − 60° − 75° (angles at a point)
+= 150°
+a: (a) 75° (b) 150°
+== c7-q21
+w:
+a.q: Find ∠ABE.
+a.a: 44°
+a.w:
+∠BAE = 180° − 112° (angles between parallel sides AB and DC)
+= 68°
+∠AEB = ∠BAE = 68° (isosceles triangle ABE)
+∠ABE = 180° − 68° − 68°
+= 44°
+b.q: Find ∠x.
+b.a: 69°
+b.w:
+∠CED = 180° − 112° − 25° (angle sum of triangle CDE)
+= 43°
+∠x = 180° − 68° − 43° (angles on a straight line AED)
+= 69°
+a: (a) 44° (b) 69°
+== c7-q22
+w:
+∠DCF = 180° − 50° (angles between parallel sides DE and CF)
+= 130°
+∠BCF = 360° − 90° − 130° (angles at a point)
+= 140°
+CB = CD = CF
+∠BFC = (180° − 140°) ÷ 2 (isosceles triangle BCF)
+= 20°
+∠CFE = ∠EDC = 50° (opposite angles of a rhombus)
+∠BFE = 20° + 50°
+= 70°
+== c7-q23
+w:
+a.q: Find ∠AED.
+a.a: 64°
+a.w:
+∠AEC = ∠ABC = 116° (opposite angles of a parallelogram)
+∠AED = 180° − 116° (angles on a straight line)
+= 64°
+b.q: Find ∠x.
+b.a: 52°
+b.w:
+∠ADE = ∠AED = 64° (isosceles triangle ADE)
+∠x = 180° − 64° − 64°
+= 52°
+a: (a) 64° (b) 52°
+== c7-q24
+w:
+a.q: Find ∠DEB.
+a.a: 118°
+a.w:
+∠AED = 180° − 90° − 28° (angle sum of triangle ADE)
+= 62°
+∠DEB = 180° − 62° (angles on a straight line AEB)
+= 118°
+b.q: Find ∠DBC.
+b.a: 59°
+b.w:
+ED = EB (sides of a rhombus)
+∠EBD = (180° − 118°) ÷ 2 (isosceles triangle DEB)
+= 31°
+∠DBC = 90° − 31° (angle in a rectangle)
+= 59°
+a: (a) 118° (b) 59°
+== c7-q25
+w:
+∠ADC = ∠ABC = 76° (opposite angles of a rhombus)
+DA = DC
+∠ACD = (180° − 76°) ÷ 2 (isosceles triangle ACD)
+= 52°
+∠DAC = 52°
+∠x = 34° + 52° (exterior angle of triangle ADE)
+= 86°
+== c7-q26
+w:
+∠BAD = 180° − 106° (angles between parallel sides AB and DC)
+= 74°
+∠AEB = 180° − 96° (angles on a straight line)
+= 84°
+∠BAE = 180° − 58° − 84° (angle sum of triangle ABE)
+= 38°
+∠x = 74° − 38°
+= 36°
+== c7-q27
+w:
+∠ADC = 180° − 68° (angles between parallel sides AB and DC)
+= 112°
+∠ABC = 180° − 105° (angles between parallel sides AB and DC)
+= 75°
+∠ADC + ∠ABC = 112° + 75°
+= 187° (not 180°)
+∠DAB + ∠ABC = 68° + 75°
+= 143° (not 180°)
+AD is not parallel to BC
+ABCD is not a parallelogram
+a: (1) True (2) False (3) False
+== c7-q28
+w:
+a.q: Find ∠BCE.
+a.a: 140°
+a.w:
+∠BCD = 180° − 62° (angles between parallel sides AB and DC)
+= 118°
+∠BCE = 258° − 118°
+= 140°
+b.q: Find ∠x.
+b.a: 30°
+b.w:
+∠GCE = 360° − 258° − 42° (angles at a point)
+= 60°
+∠CGF = 180° − 60° (angles between parallel sides CE and GF)
+= 120°
+CG = GF (sides of a rhombus)
+∠x = (180° − 120°) ÷ 2 (isosceles triangle CGF)
+= 30°
+a: (a) 140° (b) 30°
+== c7-q29
+w:
+a.q: Find ∠PQS.
+a.a: 38°
+a.w:
+PQ = PS
+∠PQS = (180° − 104°) ÷ 2 (isosceles triangle PQS)
+= 38°
+b.q: Find ∠PQR.
+b.a: 76°
+b.w:
+∠SQR = 180° − 66° − 76° (angle sum of triangle QRS)
+= 38°
+∠PQR = 38° + 38°
+= 76°
+c.q: Is PQRS a parallelogram or a trapezium? Explain your answer using the angles.
+c.a: trapezium
+c.w:
+∠QPS + ∠PQR = 104° + 76°
+= 180° (so PS is parallel to QR)
+∠PSR = 38° + 76°
+= 114°
+∠QPS + ∠PSR = 104° + 114°
+= 218° (not 180°, so PQ is not parallel to SR)
+Only one pair of parallel sides (trapezium)
+a: (a) 38° (b) 76° (c) trapezium
+== c7-q30
+w:
+a.q: Find ∠FBE.
+a.a: 22°
+a.w:
+∠ABF = ∠AGF = 58° (opposite angles of a parallelogram)
+∠DCE = ∠CED = 40° (isosceles triangle CDE, DC = DE)
+∠CDE = 180° − 40° − 40°
+= 100°
+∠CBE = ∠CDE = 100° (opposite angles of a rhombus)
+∠FBE = 180° − 58° − 100° (angles on a straight line ABC)
+= 22°
+b.q: Find ∠DEF.
+b.a: 168°
+b.w:
+∠BEF = 180° − 22° − 70° (angle sum of triangle BEF)
+= 88°
+∠BED = 180° − 100° (angles between parallel sides BC and ED)
+= 80°
+∠DEF = 80° + 88°
+= 168°
+a: (a) 22° (b) 168°
+
+# chapter 8
+== c8-q1
+w:
+Average = 72 ÷ 4
+= 18
+== c8-q2
+w:
+Total of the 3 numbers = 3 × 27
+= 81
+Third number = 81 − 20 − 31
+= 30
+== c8-q3
+w:
+4 people spent an average of $15.50 each
+Total = 4 × $15.50
+= $62.00
+== c8-q4
+w:
+Total = 0 + 18 + 22 + 28 + 42
+= 110
+Average = 110 ÷ 5
+= 22
+== c8-q5
+w:
+Total = 0 + 14 + 19 + 21 + 21
+= 75
+Average = 75 ÷ 5
+= 15
+== c8-q6
+w:
+Mass of X and Y = 2 × 9
+= 18 kg
+Mass of all three boxes = 18 + 15
+= 33 kg
+Average = 33 ÷ 3
+= 11 kg
+== c8-q7
+w:
+Total mass = 3 × 50
+= 150 kg
+If Yong Jie gained 9 kg and Haziq gained 6 kg all three would be as heavy as Arvind
+3 × Arvind = 150 + 9 + 6
+= 165 kg
+Arvind = 165 ÷ 3
+= 55 kg
+== c8-q8
+w:
+Sum of the other 3 numbers = 1200 − 180
+= 1020
+Average = 1020 ÷ 3
+= 340
+== c8-q9
+w:
+Sum of the eight numbers = 8 × 45
+= 360
+Eighth number = 360 − 270
+= 90
+== c8-q10
+w:
+Total mass = 3 × 58
+= 174 kg
+Ryan + Pei Shan = 174 − 55
+= 119 kg
+Heavier one = (119 + 9) ÷ 2
+= 64 kg
+Lighter one = 64 − 9
+= 55 kg
+Ryan could be 64 kg (or 55 kg)
+== c8-q11
+w:
+Monday = 30 tarts
+Tuesday = 50 tarts
+Average = (30 + 50) ÷ 2
+= 40
+a: 40
+== c8-q12
+w:
+Total mass of 7 pupils = 7 × 41
+= 287 kg
+Total mass of 6 pupils = 6 × 40
+= 240 kg
+Grace's mass = 287 − 240
+= 47 kg
+a: 47 kg
+== c8-q13
+w:
+Total height = 32 × 138
+= 4416 cm
+= 44.16 m
+a: 44.16 m
+== c8-q14
+w:
+Total for 3 boys = 90 + 230 + 130
+= 450
+Average for 3 boys = 450 ÷ 3
+= 150
+New average = 150 + 30
+= 180
+Total for 4 children = 4 × 180
+= 720
+Huda's pebbles = 720 − 450
+= 270
+a: 270
+== c8-q15
+w:
+The 2 shares were shared among the other 6 children
+Each of the 6 got 9 more
+2 shares = 6 × 9
+= 54 buttons
+1 share = 54 ÷ 2
+= 27 buttons
+Total = 8 × 27
+= 216
+a: 216
+== c8-q16
+w:
+Pears + oranges = 2 × 420
+= 840
+Take away the extra 160 oranges
+2 units = 840 − 160
+= 680
+1 unit = 680 ÷ 2
+= 340 (pears)
+Oranges = 340 + 160
+= 500
+a: 500
+== c8-q17
+w:
+Total height = 3 × 154
+= 462 cm
+Brandon + Calvin = 462 − 150
+= 312 cm
+If they were equal each would be 312 ÷ 2 = 156 cm
+Calvin is taller (so at least 157 cm)
+Then Brandon = 312 − 157
+= 155 cm (still taller than Adam)
+a: 157 cm
+== c8-q18
+w:
+Total mass of 6 girls = 6 × 54
+= 324 kg
+Total mass of the 4 girls left = 4 × 50
+= 200 kg
+Mass of the 2 girls who left = 324 − 200
+= 124 kg
+Average = 124 ÷ 2
+= 62 kg
+a: 62 kg
+== c8-q19
+w:
+Average = 245 ÷ 7
+= 35
+a: 35
+== c8-q20
+w:
+Total needed for 4 games = 4 × 39.25
+= 157
+Total for 3 games = 3 × 34
+= 102
+Fourth game = 157 − 102
+= 55
+a: 55
+== c8-q21
+w:
+Total age of the three = 3 × 30
+= 90 years
+Total age of Mr Ng and Mrs Ng = 2 × 41
+= 82 years
+Son = 90 − 82
+= 8 years
+a: 8 years old
+== c8-q22
+w:
+Total mass = 3 × 48
+= 144 kg
+Take away Huda's extra 12 kg
+3 units = 144 − 12
+= 132 kg
+1 unit = 132 ÷ 3
+= 44 kg (Kavya)
+a: 44 kg
+== c8-q23
+w:
+Each new bag is $105 − $65 = $40 above the new average
+5 new bags are 5 × $40 = $200 above
+Each first bag is $65 − $45 = $20 below the new average
+Number of first bags = $200 ÷ $20
+= 10
+Bags altogether = 10 + 5
+= 15
+a: 15
+== c8-q24
+w:
+Total score = 4 × 70
+= 280
+Content (58) is a C
+Audience Engagement (82) is a B
+Body Language and Delivery are one B and one C
+Body Language + Delivery = 280 − 58 − 82
+= 140
+Delivery is lowest when it is the C
+Body Language is then the highest B (84)
+Delivery = 140 − 84
+= 56
+a: 56
+== c8-q25
+w:
+Try 9 5 3: average of the first two = (9 + 5) ÷ 2
+= 7
+7 = 3 + 4 (4 more than the third card)
+The numbers are all different
+== c8-q26
+w:
+Recorded total = 6 × 68
+= 408
+Correct total = 408 − 91 + 73
+= 390
+Correct average = 390 ÷ 6
+= 65
+== c8-q27
+w:
+a.a: True
+a.w:
+Same number of boys and girls
+Girls' average + boys' average = 2 × 45
+= 90 kg
+Girls' average = 90 − 48
+= 42 kg
+42 kg < 48 kg (same number of children)
+The girls' total mass is less
+b.a: Not possible to tell
+b.w:
+The girls' average is 42 kg
+Some girls could be heavier and some lighter
+a: (a) True (b) Not possible to tell
+== c8-q28
+w:
+a.a: 450
+a.w:
+Total = 420 + 360 + 540 + 480
+= 1800
+Average = 1800 ÷ 4
+= 450
+b.a: 600
+b.w:
+New average = 450 + 30
+= 480
+Total for 5 months = 5 × 480
+= 2400
+May = 2400 − 1800
+= 600
+a: (a) 450 (b) 600
+== c8-q29
+w:
+a.a: 1500 cm
+a.w:
+Total height = 10 × 150
+= 1500 cm
+b.a: 154 cm
+b.w:
+Make each girl 10 cm taller (then all 10 have the boys' average)
+Extra height = 4 × 10
+= 40 cm
+New total = 1500 + 40
+= 1540 cm
+Boys' average = 1540 ÷ 10
+= 154 cm
+a: (a) 1500 cm (b) 154 cm
+== c8-q30
+w:
+a.a: 50
+a.w:
+Pupils who did not borrow 2 books = 35 + 35 + 30
+= 100
+These are 2/3 of the pupils
+2 units = 100
+1 unit = 50
+b.q: What was the average number of books borrowed by each pupil?
+b.a: 1.5
+b.w:
+Total pupils = 100 + 50
+= 150
+Total books = 35 × 0 + 35 × 1 + 50 × 2 + 30 × 3
+= 225
+Average = 225 ÷ 150
+= 1.5
+a: (a) 50 (b) 1.5
+
+# exam paper 1
+== x1-q1
+w:
+739 528 is between 739 000 and 740 000
+The hundreds digit is 5 (round up)
+739 528 ≈ 740 000
+== x1-q2
+w:
+3.04 = 3 4/100
+= 3 1/25
+== x1-q3
+w:
+2.09 = 2.090
+2.099
+2.9 = 2.900
+Smallest to greatest: 2.09, 2.099, 2.9
+== x1-q4
+w:
+1 km = 1000 m
+6.05 km = 6.05 × 1000
+= 6050 m
+== x1-q5
+w:
+Chen's money = $90 − $54
+= $36
+Chen : total = 36 : 90
+= 2 : 5
+== x1-q6
+w:
+PQ goes 2 squares across and 3 squares down
+ST goes 2 squares across and 3 squares down
+PQ and ST have the same slant (parallel)
+== x1-q7
+w:
+A has 4 lines of symmetry
+B has 1 line of symmetry
+C has 2 lines of symmetry
+== x1-q8
+w:
+Breadth = 72 ÷ 12
+= 6 cm
+Perimeter = 2 × (12 + 6)
+= 36 cm
+== x1-q9
+w:
+R has a row of 4 with one square above one end and one below the other end
+It folds into a cube with no faces on top of each other
+== x1-q10
+w:
+Prakash read 16 books
+Half of 16 = 8
+Leo read 8 books
+== x1-q11
+w:
+∠ABE = 90° − 60°
+= 30°
+BA = BC = BE
+∠BEA = (180° − 30°) ÷ 2 (isosceles triangle ABE)
+= 75°
+∠CED = 75° (in the same way)
+∠x = 360° − 75° − 60° − 75° (angles at a point)
+= 150°
+== x1-q12
+w:
+30 large loaves use 30/48 = 5/8 of the flour
+Flour left = 1 − 5/8
+= 3/8
+Small loaves = 3/8 × 80
+= 30
+== x1-q13
+w:
+After the morning she sold 2/5 of the rest and kept 3/5 of the rest
+3/5 of the rest = 1/3 of all the scones
+The rest = 5/9 of all the scones
+40 scones = 1 − 5/9
+= 4/9 of all the scones
+All the scones = 40 ÷ 4 × 9
+= 90
+Sold = 90 − 1/3 × 90
+= 60
+== x1-q14
+w:
+Total = 4 × 91
+= 364
+Make the other three as large as possible: 99 + 98 + 97
+= 294
+Smallest = 364 − 294
+= 70
+== x1-q15
+w:
+Every 4 cupcakes cost 3 × $1.60 = $4.80
+22 = 5 × 4 + 2
+Cost = 5 × $4.80 + 2 × $1.60
+= $24.00 + $3.20
+= $27.20
+== x1-q16
+w:
+Big arc = 1/2 × 22/7 × 28
+= 44 cm
+Small arc = 1/2 × 22/7 × 14
+= 22 cm
+Straight edge = 28 − 14
+= 14 cm
+Perimeter = 44 + 22 + 14
+= 80 cm
+== x1-q17
+w:
+Base BC = 8 cm
+Height AD = 9 cm (outside the triangle)
+Area = 1/2 × 8 × 9
+= 36 cm²
+== x1-q18
+w:
+196 = 14 × 14 (14 tiles along each side)
+Shaded tiles = 4 × 14 − 4 (corners counted twice)
+= 52
+== x1-q19
+q: Work out each part.
+w:
+a.q: Round 48 652 to the nearest hundred.
+a.a: 48 700
+a.w:
+The tens digit is 5 (round up)
+48 652 ≈ 48 700
+b.q: Find the value of 72 − (8 + 4) ÷ 3 × 5.
+b.a: 52
+b.w:
+72 − (8 + 4) ÷ 3 × 5 = 72 − 12 ÷ 3 × 5
+= 72 − 4 × 5
+= 72 − 20
+= 52
+a: (a) 48 700 (b) 52
+== x1-q20
+q: Work out each part.
+w:
+a.q: Find the value of 6/7 ÷ 3.
+a.a: 2/7
+a.w:
+6/7 ÷ 3 = 6/7 × 1/3
+= 2/7
+b.q: Find the value of 5/8 ÷ 3/4. Give your answer in its simplest form.
+b.a: 5/6
+b.w:
+5/8 ÷ 3/4 = 5/8 × 4/3
+= 20/24
+= 5/6
+a: (a) 2/7 (b) 5/6
+== x1-q21
+q: Work out each part.
+w:
+a.q: Find the value of 0.46 × 30.
+a.a: 13.8
+a.w:
+0.46 × 3 = 1.38
+1.38 × 10 = 13.8
+b.q: Find the value of 7.2 ÷ 40.
+b.a: 0.18
+b.w:
+7.2 ÷ 4 = 1.8
+1.8 ÷ 10 = 0.18
+a: (a) 13.8 (b) 0.18
+== x1-q22
+w:
+7.48 a.m. + 17 min = 8.05 a.m.
+8.05 a.m. to 8.32 a.m. = 27 min
+a: 27 min
+== x1-q23
+q: Work out each part.
+w:
+a.q: Simplify 9m + 6 − 4m − 2.
+a.a: 5m + 4
+a.w:
+9m − 4m = 5m
+6 − 2 = 4
+9m + 6 − 4m − 2 = 5m + 4
+b.q: Find the value of (5n)/4 + 3 when n = 8.
+b.a: 13
+b.w:
+(5 × 8)/4 + 3 = 40 ÷ 4 + 3
+= 10 + 3
+= 13
+a: (a) 5m + 4 (b) 13
+== x1-q24
+q: At a camp, the number of boys increased by 20% and the number of girls decreased by 10%. Then there were as many boys as girls.
+w:
+a.q: Find the ratio of the number of boys to the number of girls at first.
+a.a: 3 : 4
+a.w:
+120% of the boys = 90% of the girls
+12 units of boys = 9 units of girls
+Boys : Girls = 9 : 12
+= 3 : 4
+b.q: There were 140 children at first. How many boys are there now?
+b.a: 72
+b.w:
+Boys at first = 3/7 × 140
+= 60
+Boys now = 120% × 60
+= 72
+a: (a) 3 : 4 (b) 72
+== x1-q25
+w:
+∠BEF = ∠GEF (folded)
+∠BEF = (180° − 48°) ÷ 2
+= 66°
+∠BFE = 180° − 90° − 66°
+= 24°
+∠GFE = ∠BFE = 24° (folded)
+∠x = 180° − 24° − 24° (angles on a straight line)
+= 132°
+a: 132°
+== x1-q26
+w:
+The teacher is 39 − 14 = 25 years above the new average
+The average of the children rose by 14 − 9 = 5 years
+Number of children = 25 ÷ 5
+= 5
+Check: 5 × 9 + 39 = 84
+6 × 14 = 84
+a: 5
+== x1-q27
+q: The line graph shows the height of a plant at the end of each week.
+w:
+a.q: Between which two weeks did the height of the plant increase the most?
+a.a: Week 3 and Week 4
+a.w:
+Week 0 to 1: 16 − 8 = 8 cm
+Week 1 to 2: 20 − 16 = 4 cm
+Week 2 to 3: 28 − 20 = 8 cm
+Week 3 to 4: 40 − 28 = 12 cm (the most)
+Week 4 to 5: 44 − 40 = 4 cm
+b.q: Find the average increase in height per week from Week 0 to Week 5.
+b.a: 7.2 cm
+b.w:
+Total increase = 44 − 8
+= 36 cm
+Average = 36 ÷ 5
+= 7.2 cm
+a: (a) Week 3 and Week 4 (b) 7.2 cm
+== x1-q28
+w:
+The salary fell by 10% of the April salary
+Savings fell by 20% of that 10%
+20% × 10% = 2% of the April salary
+2% = $90
+1% = $45
+100% = $4500
+a: $4500
+== x1-q29
+w:
+Area of triangle ABE = 1/2 × 12 × 12
+= 72 cm²
+Area of triangle DCF = 1/2 × 12 × 12
+= 72 cm²
+Shaded = 72 + 72 − 32 − 32 (take the overlap out of both)
+= 80 cm²
+a: 80 cm²
+== x1-q30
+w:
+Volume needed = 40 × 30 × 35
+= 42 000 cm³
+= 42 ℓ
+First 4 min = 4 × 6
+= 24 ℓ
+Water still needed = 42 − 24
+= 18 ℓ
+Time for the rest = 18 ÷ 9
+= 2 min
+Total time = 4 + 2
+= 6 min
+a: 6 min
+
+# exam paper 2
+== x2-q1
+w:
+14 × 14 × 14 = 2744
+Edge = 14 cm
+Area of one face = 14 × 14
+= 196 cm²
+a: 196 cm²
+== x2-q2
+q: The figure is a square made up of 4 identical rectangles and a shaded square. The shaded square has an area of 36 cm². Each rectangle has a perimeter of 28 cm.
+w:
+a.q: Find the perimeter of the figure.
+a.a: 56 cm
+a.w:
+Length + breadth of a rectangle = 28 ÷ 2
+= 14 cm (one side of the figure)
+Perimeter = 4 × 14
+= 56 cm
+b.q: Find the length of one rectangle.
+b.a: 10 cm
+b.w:
+6 × 6 = 36 (side of the shaded square is 6 cm)
+Length − breadth = 6 cm
+Length = (14 + 6) ÷ 2
+= 10 cm
+a: (a) 56 cm (b) 10 cm
+== x2-q3
+w:
+10.40 a.m. to 2.05 p.m. = 3 h 25 min
+First hour = $2.50
+Time left = 2 h 25 min
+2 h 25 min = 4 half hours and a part (5 charges)
+5 × $1.10 = $5.50
+Total = $2.50 + $5.50
+= $8.00
+a: $8.00
+== x2-q4
+w:
+5 jars = 4.35 − 2.1
+= 2.25 kg
+1 jar = 2.25 ÷ 5
+= 0.45 kg
+3 jars = 3 × 0.45
+= 1.35 kg
+Basket = 2.1 − 1.35
+= 0.75 kg
+= 750 g
+a: 750 g
+== x2-q5
+w:
+8 large trays = 8 × 30
+= 240 eggs (more than 222)
+7 large trays = 7 × 30
+= 210 eggs
+Eggs left = 222 − 210
+= 12 (1 small tray)
+a: 7
+== x2-q12
+w:
+a.a: 68°
+a.w:
+CE = CB
+∠CBE = ∠BEC = 34° (isosceles triangle BCE)
+∠BCE = 180° − 34° − 34°
+= 112°
+∠BCD = 180° − 112° (angles on a straight line)
+= 68°
+b.a: 90°
+b.w:
+CB = CD (sides of a rhombus)
+∠CBD = (180° − 68°) ÷ 2 (isosceles triangle BCD)
+= 56°
+∠DBE = 56° + 34°
+= 90°
+a: (a) 68° (b) 90°
+== x2-q13
+w:
+a.a: 138 cm
+a.w:
+AB = BC = CD = 42 ÷ 3
+= 14 cm
+Big arc = 1/2 × 22/7 × 42
+= 66 cm
+Small arc = 1/2 × 22/7 × 14
+= 22 cm
+Quarter arc = 1/4 × 2 × 22/7 × 14
+= 22 cm
+Straight edges AB and DE = 14 + 14
+= 28 cm
+Perimeter = 66 + 22 + 22 + 28
+= 138 cm
+b.a: 770 cm²
+b.w:
+Big half circle = 1/2 × 22/7 × 21 × 21
+= 693 cm²
+Small half circle = 1/2 × 22/7 × 7 × 7
+= 77 cm²
+Half ring = 693 − 77
+= 616 cm²
+Quarter circle = 1/4 × 22/7 × 14 × 14
+= 154 cm²
+Area = 616 + 154
+= 770 cm²
+a: (a) 138 cm (b) 770 cm²
+== x2-q14
+w:
+a.a: 16 875 cm³
+a.w:
+Height of water = 3/4 × 20
+= 15 cm
+Volume = 45 × 25 × 15
+= 16 875 cm³
+b.a: 15 cm
+b.w:
+Edge of U = 2 × edge of T
+Volume of U = 2 × 2 × 2 = 8 × volume of T
+Half of U = 4 × volume of T
+Volume of T + 4 × volume of T = 16 875 cm³
+5 × volume of T = 16 875 cm³
+Volume of T = 3375 cm³
+15 × 15 × 15 = 3375
+Edge of T = 15 cm
+c.a: 13.5 ℓ
+c.w:
+Half of U = 4 × 3375
+= 13 500 cm³
+= 13.5 ℓ
+a: (a) 16 875 cm³ (b) 15 cm (c) 13.5 ℓ

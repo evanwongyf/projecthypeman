@@ -353,6 +353,18 @@ def build(level):
                         hit = True
             if not hit:
                 print('  override for unknown id', k)
+    # ratios read "3 : 5", spaced on both sides, in questions about ratio
+    def ratio_space(x):
+        if isinstance(x, str):
+            return re.sub(r'(\d)\s?:\s?(?=\d)', r'\1 : ', x)
+        if isinstance(x, list):
+            return [ratio_space(y) for y in x]
+        if isinstance(x, dict):
+            return {k: (ratio_space(v) if k in ('q', 'a', 'w', 'c', 'subs') else v) for k, v in x.items()}
+        return x
+    for q in allq.values():
+        if 'ratio' in (q.get('q') or '').lower() or any('ratio' in (s.get('q') or '').lower() for s in q.get('subs', [])):
+            q.update(ratio_space(q))
     for c in out['chapters']:
         c['qs'] = [q for q in c['qs'] if not q.get('skip')]
         c['ex'] = [x for x in c['ex'] if not x.get('skip')]

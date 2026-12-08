@@ -178,7 +178,7 @@ export function TableFig({ title, rows }: { title?: string; rows: ReactNode[][] 
 }
 
 /** A bar graph with a value axis. Bars may be vertical (default) or horizontal. */
-export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal, tone = 1 }: { title?: string; cats: string[]; values: number[]; step: number; max?: number; axis?: string; catAxis?: string; horizontal?: boolean; tone?: number }) {
+export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal, tone = 1, show }: { title?: string; cats: string[]; values: number[]; step: number; max?: number; axis?: string; catAxis?: string; horizontal?: boolean; tone?: number; show?: boolean }) {
   const top = max ?? Math.ceil(Math.max(...values) / step) * step
   const ticks = Math.round(top / step)
   if (horizontal) {
@@ -223,6 +223,7 @@ export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal
         <g key={c}>
           <rect x={i * colW + colW * 0.18} y={y(values[i])} width={colW * 0.64} height={H - y(values[i])} fill={TONES[tone]} stroke={INK} strokeWidth="1.8" />
           <text x={i * colW + colW / 2} y={H + 18} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{c}</text>
+          {show && <text x={i * colW + colW / 2} y={y(values[i]) - 6} textAnchor="middle" fontSize="12.5" fontWeight="800" fill={INK}>{values[i]}</text>}
         </g>
       ))}
       <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
@@ -233,7 +234,7 @@ export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal
 }
 
 /** A line graph: points joined by straight lines on a grid. */
-export function LineG({ title, cats, values, step, max, axis, catAxis }: { title?: string; cats: string[]; values: number[]; step: number; max?: number; axis?: string; catAxis?: string }) {
+export function LineG({ title, cats, values, step, max, axis, catAxis, show }: { title?: string; cats: string[]; values: number[]; step: number; max?: number; axis?: string; catAxis?: string; show?: boolean }) {
   const top = max ?? Math.ceil(Math.max(...values) / step) * step
   const ticks = Math.round(top / step)
   const H = 220
@@ -258,6 +259,7 @@ export function LineG({ title, cats, values, step, max, axis, catAxis }: { title
       ))}
       <polyline points={values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} fill="none" stroke="#3f81e8" strokeWidth="3" strokeLinejoin="round" />
       {values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r="4.5" fill="#3f81e8" stroke={INK} strokeWidth="1.5" />)}
+      {show && values.map((v, i) => <text key={i} x={x(i)} y={y(v) - 10} textAnchor="middle" fontSize="12" fontWeight="800" fill={INK} stroke="#fff" strokeWidth="3" paintOrder="stroke">{v}</text>)}
       <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
       {axis && <text transform={`translate(-46 ${H / 2}) rotate(-90)`} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{axis}</text>}
       {catAxis && <text x={W / 2} y={H + 42} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{catAxis}</text>}
@@ -292,3 +294,10 @@ export const along = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t,
 
 /** The point r units from c in the direction deg (anticlockwise from east, as in maths; the figure's y goes down). */
 export const rayPt = (c: Pt, deg: number, r: number): Pt => [c[0] + r * Math.cos((deg * Math.PI) / 180), c[1] - r * Math.sin((deg * Math.PI) / 180)]
+
+/** The point where line ab crosses line cd. */
+export const xingPt = (a: Pt, b: Pt, c: Pt, d: Pt): Pt => {
+  const den = (a[0] - b[0]) * (c[1] - d[1]) - (a[1] - b[1]) * (c[0] - d[0])
+  const t = ((a[0] - c[0]) * (c[1] - d[1]) - (a[1] - c[1]) * (c[0] - d[0])) / den
+  return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
+}

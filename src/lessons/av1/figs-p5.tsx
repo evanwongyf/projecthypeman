@@ -50,7 +50,7 @@ const xing = (a: Pt, b: Pt, c: Pt, d: Pt): Pt => {
   return [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
 }
 /** A named-point figure: polygons, segments, ticks, rights and arcs written with the point letters ('BAC' = the angle at A). */
-export type NamedFig = { P: Record<string, Pt>; polys?: string[]; shade?: string[]; segs?: string[]; dashed?: string[]; ticks?: [string, number?][]; arrows?: [string, number?][]; rights?: string[]; arcs?: [string, string, number?][]; flip?: boolean; hide?: string[]; size?: number; grid?: boolean }
+export type NamedFig = { P: Record<string, Pt>; polys?: string[]; shade?: string[]; segs?: string[]; dashed?: string[]; ticks?: [string, number?][]; arrows?: [string, number?][]; rights?: string[]; arcs?: [string, string, number?, boolean?][]; flip?: boolean; hide?: string[]; size?: number; grid?: boolean }
 export const N = (f: NamedFig) => {
   const raw = Object.entries(f.P).map(([n, q]) => [n, [f.flip ? -q[0] : q[0], q[1]]] as [string, Pt])
   const xs = raw.map(([, q]) => q[0]), ys = raw.map(([, q]) => q[1])
@@ -65,7 +65,7 @@ export const N = (f: NamedFig) => {
     segs: [...(f.segs ?? []).map(two), ...(f.dashed ?? []).map((d) => ({ ...two(d), dash: true }))],
     marks: [...(f.ticks ?? []).map(([s, t]) => ({ ...two(s), ticks: t ?? 1 })), ...(f.arrows ?? []).map(([s, t]) => ({ ...two(s), arrows: t ?? 1 }))],
     rights: (f.rights ?? []).map((s) => ({ at: at(s[1]), a: at(s[0]), b: at(s[2]) })),
-    arcs: (f.arcs ?? []).map(([s, text, r]) => ({ at: at(s[1]), a: at(s[0]), b: at(s[2]), text, r: r ?? 1.6 })),
+    arcs: (f.arcs ?? []).map(([s, text, r, big]) => ({ at: at(s[1]), a: at(s[0]), b: at(s[2]), text, r: r ?? 1.6, big })),
     pts: Object.keys(P).filter((n) => !(f.hide ?? []).includes(n)).map((n) => ({ at: P[n], name: n })),
   }, f.size ?? 17)
 }
