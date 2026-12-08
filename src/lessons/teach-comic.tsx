@@ -705,18 +705,15 @@ type P = [Who, string, ReactNode, ('wrong' | 'right' | null)?, PanelOpts?]
 const panels = (ps: P[]): Panel[] => ps.map(([who, say, pic, mark, o]) => ({ who, say, pic, mark: mark ?? undefined, ...o }))
 type StripOpts = { intro?: string; payoff?: ReactNode; notes?: string[]; room?: Room }
 
-/** The learn, example and oops slides, so extra teaching can go after the last of them. */
-export const STRIPS = new WeakMap<SlideDef, 'learn' | 'example' | 'oops'>()
-const strip = (def: SlideDef, kind: 'learn' | 'example' | 'oops' = 'learn') => (STRIPS.set(def, kind), def)
+/** The learn and example slides, so extra teaching can go after the last of them. */
+export const STRIPS = new WeakMap<SlideDef, 'learn' | 'example'>()
+const strip = (def: SlideDef, kind: 'learn' | 'example' = 'learn') => (STRIPS.set(def, kind), def)
 
 export const learn = (id: string, title: string, ps: P[], o: StripOpts = {}) =>
   strip(slide(id, title, () => <Strip id={id} kind="learn" title={title} intro={o.intro} panels={panels(ps)} payoff={o.payoff} room={o.room} />, o.notes))
 
 export const example = (id: string, title: string, problem: string, ps: P[], o: StripOpts = {}) =>
   strip(slide(id, title, () => <Strip id={id} kind="example" title={title} intro={o.intro} problem={problem} panels={panels(ps)} payoff={o.payoff} room={o.room} />, o.notes), 'example')
-
-export const oops = (id: string, title: string, ps: P[], o: StripOpts = {}) =>
-  strip(slide(id, title, () => <Strip id={id} kind="oops" title={title} intro={o.intro} panels={panels(ps)} payoff={o.payoff} room={o.room} />, o.notes), 'oops')
 
 export const cheat = (id: string, title: string, cards: [ReactNode, string][], say: string, room?: Room) =>
   slide(id, title, () => <Cheat title={title} cards={cards.map(([pic, text]) => ({ pic, text }))} say={say} room={room} />)

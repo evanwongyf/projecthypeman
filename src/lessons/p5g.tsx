@@ -125,29 +125,34 @@ export function figBody(spec: FigSpec) {
         </g>
       )}
       {(spec.paths ?? []).filter((p) => p.under).map((p, i) => (
-        <path key={`pu${i}`} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
+        <path key={`pu${i}`} pathLength={p.dash ? undefined : 1} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
       ))}
       {(spec.polys ?? []).map((p, i) =>
         p.open ? (
-          <polyline key={`p${i}`} points={p.pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
+          <polyline key={`p${i}`} pathLength={p.dash ? undefined : 1} points={p.pts.map((q) => q.join(',')).join(' ')} fill="none" stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
         ) : (
-          <polygon key={`p${i}`} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill ?? '#ffe9b8'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
+          <polygon key={`p${i}`} pathLength={p.dash ? undefined : 1} points={p.pts.map((q) => q.join(',')).join(' ')} fill={p.fill ?? '#ffe9b8'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
         )
       )}
       {(spec.paths ?? []).filter((p) => !p.under).map((p, i) => (
-        <path key={`pa${i}`} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
+        <path key={`pa${i}`} pathLength={p.dash ? undefined : 1} d={p.d} fill={p.fill ?? 'none'} stroke={p.stroke ?? INK} strokeWidth={p.sw ?? sw} strokeDasharray={p.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinejoin="round" />
       ))}
       {(spec.arcs ?? []).map((a, i) => {
         const r = a.r ?? 1.1 * k
         const arc = arcPath(a.at, a.a, a.b, r, a.big)
-        const lr = r + (a.text && a.text.length > 3 ? 1.15 : 0.8) * k
+        // Push the label out along the bisector until its whole box clears both arms.
+        const n = (a.text ?? '').replace(/°/g, '').length + ((a.text ?? '').includes('°') ? 0.4 : 0)
+        const rho = Math.hypot(0.3 * fs * 0.95 * n, 0.45 * fs * 0.95)
+        const half = arc.sweep / 2
+        const clear = half < Math.PI / 2 ? (rho + 0.2 * k) / Math.sin(half) : 0
+        const lr = Math.max(r + rho + 0.15 * k, clear)
         const lp: P = [a.at[0] + lr * Math.cos(arc.mid), a.at[1] + lr * Math.sin(arc.mid)]
         return (
           <g key={`a${i}`}>
             {a.fill && <path d={`M ${a.at[0]} ${a.at[1]} L ${arc.d.slice(2)} Z`} fill={a.fill} stroke="none" />}
-            <path d={arc.d} fill="none" stroke={a.colour ?? '#e8423f'} strokeWidth={sw * 1.1} />
+            <path pathLength={1} d={arc.d} fill="none" stroke={a.colour ?? '#e8423f'} strokeWidth={sw * 1.1} />
             {a.text && (
-              <text x={lp[0]} y={lp[1]} fontSize={fs * 0.95} textAnchor="middle" dominantBaseline="central" fill={a.colour ?? '#c0302c'} className="p5-fig-t is-arc">
+              <text x={lp[0]} y={lp[1]} fontSize={fs * 0.95} textAnchor="middle" dominantBaseline="central" fill={a.colour ?? '#c0302c'} style={{ strokeWidth: fs * 0.3 }} className="p5-fig-t is-arc">
                 {a.text}
               </text>
             )}
@@ -155,7 +160,7 @@ export function figBody(spec: FigSpec) {
         )
       })}
       {(spec.segs ?? []).map((s, i) => (
-        <line key={`s${i}`} x1={s.a[0]} y1={s.a[1]} x2={s.b[0]} y2={s.b[1]} stroke={s.colour ?? INK} strokeWidth={s.sw ?? sw} strokeDasharray={s.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinecap="round" />
+        <line key={`s${i}`} pathLength={s.dash ? undefined : 1} x1={s.a[0]} y1={s.a[1]} x2={s.b[0]} y2={s.b[1]} stroke={s.colour ?? INK} strokeWidth={s.sw ?? sw} strokeDasharray={s.dash ? `${3 * sw} ${2 * sw}` : undefined} strokeLinecap="round" />
       ))}
       {(spec.rights ?? []).map((r, i) => {
         const q = 0.6 * k
@@ -164,7 +169,7 @@ export function figBody(spec: FigSpec) {
         const p1 = add(r.at, u)
         const p2 = add(add(r.at, u), v)
         const p3 = add(r.at, v)
-        return <polyline key={`r${i}`} points={`${p1.join(',')} ${p2.join(',')} ${p3.join(',')}`} fill="none" stroke={INK} strokeWidth={sw * 0.8} />
+        return <polyline key={`r${i}`} pathLength={1} points={`${p1.join(',')} ${p2.join(',')} ${p3.join(',')}`} fill="none" stroke={INK} strokeWidth={sw * 0.8} />
       })}
       {(spec.marks ?? []).map((m, i) => {
         const mid = mul(add(m.a, m.b), 0.5)
@@ -192,7 +197,10 @@ export function figBody(spec: FigSpec) {
         const dir = unit(sub(d.b, d.a))
         let n: P = [-dir[1], dir[0]]
         if (dot(n, sub(mid, centre)) < 0) n = mul(n, -1)
-        const p = add(mid, mul(n, (d.off ?? 1) * 0.9 * k))
+        // Far enough from the side that the whole label clears it, however big the text is.
+        const want = (d.off ?? 1) * 0.9 * k
+        const need = Math.abs(n[0]) * 0.3 * fs * d.text.length + Math.abs(n[1]) * 0.62 * fs + 0.4 * k
+        const p = add(mid, mul(n, Math.sign(want || 1) * Math.max(Math.abs(want), need)))
         return (
           <text key={`d${i}`} x={p[0]} y={p[1]} fontSize={fs} textAnchor="middle" dominantBaseline="central" fill={d.colour ?? '#1f4f8f'} className="p5-fig-t is-dim">
             {d.text}
@@ -464,6 +472,25 @@ export function TearCorners({ angles = [50, 60, 70] as [number, number, number] 
 // Angles at a point, on a straight line, vertically opposite
 // ===========================================================================
 
+/** The direction (degrees) through the middle of the widest gap between rays (unmarked ones first), where the vertex letter can sit clear of every line and arc. */
+function gapMid(rays: number[], arcs: { from: number; to: number; big?: boolean }[]) {
+  const ds = [...new Set(rays.map((d) => ((d % 360) + 360) % 360))].sort((a, b) => a - b)
+  const marked = (lo: number, hi: number) => arcs.some((a) => {
+    const f = ((rays[a.from] % 360) + 360) % 360
+    const t = ((rays[a.to] % 360) + 360) % 360
+    return (f === lo && t === hi) || (a.big && f === hi && t === lo)
+  })
+  let best = { size: -1, mid: 270, open: false }
+  ds.forEach((lo, i) => {
+    const hi = ds[(i + 1) % ds.length]
+    const size = ((hi - lo + 360) % 360) || 360
+    // An unmarked gap wins over a marked one of any size.
+    const score = size + (marked(lo, hi) ? 0 : 1000)
+    if (score > best.size) best = { size: score, mid: lo + size / 2, open: !marked(lo, hi) }
+  })
+  return best
+}
+
 /**
  * Rays out of one point O. `rays` are directions in degrees (anticlockwise
  * from east); `arcs` mark the angle between two of them; `lines` join two
@@ -477,9 +504,9 @@ export function angleSpec({ rays, arcs = [], names, o = 'O', r = 5, rights = [],
     w,
     h,
     segs: ends.map((e) => ({ a: O, b: e, sw: 0.16 * (Math.max(w, h) / 16) })),
-    arcs: arcs.map((a, i) => ({ at: O, a: ends[a.from], b: ends[a.to], text: a.text, colour: a.colour ?? COL[i % COL.length], r: 1 + (i % 2) * 0.35, big: a.big })),
+    arcs: arcs.map((a, i) => ({ at: O, a: ends[a.from], b: ends[a.to], text: a.text, colour: a.colour ?? COL[i % COL.length], r: 1.15 + (i % 2) * 0.45, big: a.big })),
     rights: rights.map(([i, j]) => ({ at: O, a: ends[i], b: ends[j] })),
-    pts: [{ at: O, name: o, dx: 0.2, dy: 0.9 }, ...(names ?? []).map((n, i) => ({ at: toward(O, rays[i], r + 0.7), name: n, dx: 0, dy: 0 }))].filter((p) => p.name),
+    pts: [{ at: toward(O, gapMid(rays, arcs).mid, gapMid(rays, arcs).open ? 0.95 : 0.62), name: o, dx: 0, dy: 0 }, ...(names ?? []).map((n, i) => ({ at: toward(O, rays[i], r + 0.7), name: n, dx: 0, dy: 0 }))].filter((p) => p.name),
   }
 }
 

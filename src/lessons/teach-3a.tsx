@@ -2,7 +2,7 @@ import type { SlideDef } from './decks'
 import { Cap, Col, Eq, Row } from './teach'
 import { B10, Vert, Word } from './teach-vis'
 import { CashRow } from './b1b'
-import { BigNum, Blocks, Expand, PlaceChart, PlaceWords, ReadOut, Scrawl, Sign, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { BigNum, Blocks, Expand, PlaceChart, PlaceWords, ReadOut, Sign, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, NumLine } from './teach-comic-pics'
 
 /**
@@ -34,11 +34,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['kai', 'Count on by ones. What comes after 2999?', <NumLine key="a" from={2995} to={3003} jumps={[{ from: 2997, to: 2998 }, { from: 2998, to: 2999 }]} marks={[{ v: 2999, text: '?', colour: '#e8423f' }]} />, null, { top: true }],
       ['pip', 'One more makes a new thousand: *3000*!', <NumLine key="b" from={2995} to={3003} jumps={[{ from: 2999, to: 3000, text: '+1', colour: '#e8423f' }]} marks={[{ v: 3000, text: '3000', colour: '#2f8a42' }]} />, null, { left: true }],
     ], { intro: '9 hundreds, 9 tens and 9 ones, plus 1, make the *next thousand*.', payoff: <span>2997, 2998, 2999, <b>3000</b>, 3001</span> }),
-    oops('c-wo', 'Every place needs a digit', [
-      ['kai', '4 thousands and 6 tens. So it is 460!', <Scrawl key="a" note="only 3 digits">460</Scrawl>, 'wrong'],
-      ['jessie', 'Look! The hundreds and ones places are empty.', <PlaceChart key="b" digits={[4, '', 6, '']} notes={[undefined, 'empty', undefined, 'empty']} />, null, { top: true, left: true }],
-      ['pip', 'Write a 0 in each empty place: *4060*.', <PlaceChart key="c" digits={[4, 0, 6, 0]} glow={[1, 3]} notes={[undefined, 'placeholder', undefined, 'placeholder']} />, 'right'],
-    ], { intro: 'An empty place still needs a digit: *0*.' }),
     truefalse('c-tf', 'Is it true?', [
       ['After 4999 comes 5000.', true, '4999 + 1 makes the next thousand.'],
       ['10 hundreds make 10 000.', false, '10 hundreds make 1000. 10 thousands make 10 000.'],
@@ -68,20 +63,11 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['jessie', 'Start from the left, with the thousands place.', <BigNum key="a" n="4362" point={0} size={1.3} />, null, { top: true }],
       ['pip', 'Then the hundreds. Say “and” before the tens and ones.', <ReadOut key="b" size={1.05} chunks={[{ digits: '4', words: 'four thousand,', place: 0 }, { digits: '3', words: 'three hundred', place: 1 }, { digits: '62', words: 'and sixty-two', place: 2 }]} />, null, { top: true, left: true }],
     ], { intro: 'Read from the greatest place to the smallest.', payoff: <span>4362 → four thousand, three hundred and sixty-two</span>, notes: ['Have the class read 4362 aloud together, then 2715 and 8406.'] }),
-    oops('p-zero', 'Zero as a placeholder', [
-      ['kai', '5 thousands and 3 tens. So the number is 53!', <Blocks key="a" th={5} t={3} />, 'wrong'],
-      ['jessie', 'Look! The hundreds and ones places are empty.', <PlaceChart key="b" digits={[5, '', 3, '']} notes={[undefined, 'empty', undefined, 'empty']} />, null, { top: true, left: true }],
-      ['pip', 'Write 0 in each empty place. The number is *5030*.', <PlaceChart key="c" digits={[5, 0, 3, 0]} glow={[1, 3]} notes={[undefined, 'placeholder', undefined, 'placeholder']} />, 'right'],
-    ], { intro: 'When a place is empty, we write *0* to hold the place. The 0 is a *placeholder*.', notes: ['Without the zeros, 5 thousands and 3 tens would read as 53.'] }),
     example('p-wk', 'Writing numbers from words', 'Write *seven thousand and fifty* in numerals.', [
       ['bolt', 'Seven thousand: write 7 in the thousands place.', <PlaceChart key="a" digits={[7, '', '', '']} hi={0} />, null, { top: true }],
       ['kai', 'There are no hundreds. Write 0 as a placeholder.', <PlaceChart key="b" digits={[7, 0, '', '']} glow={[1]} notes={[undefined, 'placeholder']} />, null, { top: true, left: true }],
       ['pip', 'Fifty is 5 tens and 0 ones.', <PlaceChart key="c" digits={[7, 0, 5, 0]} glow={[3]} />, null, { top: true }],
     ], { intro: 'Fill the place-value chart from the greatest place.', payoff: <span>seven thousand and fifty = <b style={{ color: '#2f8a42' }}>7050</b></span> }),
-    oops('p-wo', 'One digit in each place', [
-      ['bolt', 'Seven thousand is 7000. Fifty is 50. So, 700050?', <Scrawl key="a" note="6 digits!">700050</Scrawl>, 'wrong'],
-      ['pip', 'A 4-digit number has only four places.', <PlaceChart key="b" digits={[7, 0, 5, 0]} values />, 'right', { left: true }],
-    ], { intro: 'Each place holds only *one digit*.', notes: ['7 thousands is the digit 7 in the thousands place, not "7000" written in front.'] }),
     cheat('p-rem', 'Place value', [
       [<PlaceChart key="a" digits={[4, 3, 6, 2]} abbr size={1} />, '4 places: Th, H, T, O'],
       [<BigNum key="b" n="4362" point={1} size={1} />, 'The value of this 3 is *300*'],
@@ -117,10 +103,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['bolt', 'On a number line, greater numbers are further right.', <NumLine key="a" from={4300} to={4360} step={10} marks={[{ v: 4325, text: '4325', colour: '#3d7be0' }, { v: 4352, text: '4352', colour: '#e8423f' }]} />, null, { top: true }],
       ['kai', 'Order 3190, 3901, 3091, 3109. Smallest first!', <Eq key="b" size={0.8}>3091 &lt; 3109 &lt; 3190 &lt; 3901</Eq>, null, { top: true, left: true }],
     ], { intro: 'To *order* numbers, compare them place by place.', payoff: <span>smallest → greatest: 3091, 3109, 3190, 3901</span> }),
-    oops('cp-wo', 'Compare from the left', [
-      ['bolt', '9 ones beat 0 ones, so 2899 > 3010!', <Scrawl key="a" note="started at the ones">2899 &gt; 3010</Scrawl>, 'wrong'],
-      ['pip', 'The thousands decide first. 3 > 2, so *3010 > 2899*.', <Two key="b" a="3010" b="2899" hi={0} />, 'right', { left: true }],
-    ], { intro: 'The digit on the *left* has the greatest value.' }),
     truefalse('cp-tf', 'Is it true?', [
       ['5001 > 4999', true, '5 thousands is more than 4 thousands.'],
       ['6705 > 6750', false, 'Same thousands and hundreds. 0 tens < 5 tens.', <Two key="b" a="6705" b="6750" hi={2} />],
@@ -145,10 +127,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['kai', 'Check another pair: 5320 − 4320 is also 1000.', <NumLine key="b" from={4000} to={9000} step={1000} jumps={[{ from: 8320, to: 7320, text: '−1000' }, { from: 5320, to: 4320, text: '−1000' }]} />, null, { top: true, left: true }],
       ['pip', 'The rule is subtract 1000. The missing number is *6320*.', <Eq key="c" size={0.8}>7320 − 1000 = 6320</Eq>],
     ], { intro: 'Find the change, *check it on every pair*, then use it.', payoff: <span>8320, 7320, <b>6320</b>, 5320, 4320</span> }),
-    oops('pt-wo', 'Rename when a place passes 9', [
-      ['kai', '4990 + 10: 99 tens and 1 more ten is 49100!', <Scrawl key="a" note="5 digits!">49100</Scrawl>, 'wrong'],
-      ['pip', '10 tens make 1 hundred. 10 hundreds make 1 thousand: *5000*.', <Vert key="b" rows={['4990', '10']} op="+" carry="11  " ans="5000" />, 'right', { left: true }],
-    ], { intro: 'A place holds only 0 to 9. *10 in a place* moves 1 to the next place.' }),
     match('pt-match', 'More and less', [
       ['100 more than 6943', '7043'],
       ['1000 less than 5208', '4208'],
@@ -199,10 +177,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['kai', 'Round each number to the nearest hundred.', <Eq key="a" size={0.8}>2456 → 2500 · 3678 → 3700</Eq>, null, { top: true }],
       ['pip', '2500 + 3700 = 6200. Close to 6134, so it makes sense!', <Eq key="b">2500 + 3700 = 6200</Eq>, null, { left: true }],
     ], { intro: 'An *estimate* tells us if the answer is about right.' }),
-    oops('ad-wo', 'Add the carried digit', [
-      ['bolt', 'I got 5024. Easy!', <Vert key="a" rows={['2456', '3678']} op="+" ans="5024" />, 'wrong'],
-      ['jessie', 'Add the carried 1 in each place: *6134*.', <Vert key="b" rows={['2456', '3678']} op="+" carry="111 " ans="6134" />, 'right', { left: true }],
-    ], { intro: 'When a place makes 10 or more, *carry* the 1 to the next place.' }),
     match('ad-match', 'Match the sums', [
       ['1263 + 4521', '5784'],
       ['4568 + 1432', '6000'],
@@ -226,10 +200,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['pip', 'Rename across the zeros: 5 thousands, 9 hundreds, 9 tens, 10 ones.', <Vert key="b" rows={['6000', '2345']} op="−" over={['5', '9', '9', '10']} strike="xxxx" />, null, { top: true, left: true }],
       ['bolt', 'Now subtract each place: *3655*.', <Vert key="c" rows={['6000', '2345']} op="−" over={['5', '9', '9', '10']} strike="xxxx" ans="3655" />],
     ], { intro: 'Rename *one place at a time* across the zeros.', payoff: <span>6000 − 2345 = 3655</span> }),
-    oops('sb-wo', 'Top minus bottom', [
-      ['kai', '8 − 2 = 6 in the ones. So 3236!', <Vert key="a" rows={['4352', '1528']} op="−" ans="3236" />, 'wrong'],
-      ['pip', 'Always top minus bottom. Rename first: *2824*.', <Vert key="b" rows={['4352', '1528']} op="−" over={['3', '13', '4', '12']} strike="xxxx" ans="2824" />, 'right', { left: true }],
-    ], { intro: 'Never swap the digits. If the top is smaller, *rename*.' }),
     truefalse('sb-tf', 'Is it true?', [
       ['7205 − 3482 = 3723', true, 'Check: 3723 + 3482 = 7205.'],
       ['In 52 − 18, we can do 8 − 2 in the ones.', false, 'Top minus bottom. Rename: 12 − 8 = 4.'],
@@ -253,10 +223,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['kai', '72 − 29? Take 30, then give 1 back.', <Eq key="b">72 − 30 + 1 = 43</Eq>, null, { top: true, left: true }],
       ['pip', '100 − 37? Count up from 37 to 100.', <NumLine key="c" from={30} to={100} step={10} jumps={[{ from: 37, to: 40, text: '3' }, { from: 40, to: 100, text: '60' }]} />, null, { top: true }],
     ], { intro: 'Take away *tens, then ones*. Or count up.', payoff: <span>83 − 27 = 56 · 72 − 29 = 43 · 100 − 37 = 63</span> }),
-    oops('mn-wo', 'Adjust the right way', [
-      ['bolt', '72 − 29 = 72 − 30 − 1 = 41.', <Scrawl key="a">41</Scrawl>, 'wrong'],
-      ['jessie', 'Taking 30 took 1 too many. Give it back: *43*.', <Eq key="b">72 − 30 + 1 = 43</Eq>, 'right', { left: true }],
-    ], { intro: 'After rounding, think: did I take away *too much* or *too little*?' }),
     match('mn-match', 'Mental sums', [
       ['65 + 29', '94'],
       ['91 − 48', '43'],
@@ -282,10 +248,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['kai', '60¢ and $3 make *$3.60*.', <Eq key="b">$6.40 + $3.60 = $10</Eq>, null, { left: true }],
       ['pip', '$43.75 to $100? Jump to $44, then $50, then $100.', <Eq key="c" size={0.7}>25¢ + $6 + $50 = $56.25</Eq>, null, { top: true }],
     ], { intro: 'Make *friendly jumps*: to the next dollar, the next $10, then the target.' }),
-    oops('mk-wo', 'The cents must make 100', [
-      ['bolt', '45¢ needs 65¢ to make $1.', <Scrawl key="a" note="45 + 65 = 110">65¢</Scrawl>, 'wrong'],
-      ['pip', 'The tens make 90¢, the ones make 10¢: *55¢*.', <Eq key="b">45¢ + 55¢ = $1</Eq>, 'right', { left: true }],
-    ], { intro: 'Check: the two amounts must add to *100¢*.' }),
     match('mk-match', 'Pairs that make $1', [
       ['65¢', '35¢'],
       ['20¢', '80¢'],
@@ -309,10 +271,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['kai', 'Cents: 6 + 5 = 11 tens of cents. Carry 1.', <Vert key="b" rows={['27.65', '14.50']} op="+" carry=" 1   " ans="  .15" />, null, { top: true, left: true }],
       ['pip', 'Dollars, with the carried 1: *$42.15*.', <Vert key="c" rows={['27.65', '14.50']} op="+" carry="11   " ans="42.15" />],
     ], { intro: '*Way 2*: line up the dots and add like whole numbers.', payoff: <span>$27.65 + $14.50 = $42.15</span> }),
-    oops('ma-wo', 'Line up the dots', [
-      ['bolt', '$5.40 + $12 = $5.52. I lined up the right edge!', <Vert key="a" rows={['5.40', '12']} op="+" ans="5.52" />, 'wrong'],
-      ['jessie', 'Write $12 as $12.00. Dots in a line: *$17.40*.', <Vert key="b" rows={[' 5.40', '12.00']} op="+" ans="17.40" />, 'right', { left: true }],
-    ], { intro: 'Dollars under dollars, cents under cents.' }),
     truefalse('ma-tf', 'Is it true?', [
       ['$4.35 + $2.40 = $6.75', true, '$4 + $2 = $6 and 35¢ + 40¢ = 75¢.'],
       ['$12 is the same as $12.00.', true, 'Twelve dollars and no cents.'],
@@ -335,10 +293,6 @@ export const TEACH_3A: Record<string, SlideDef[]> = {
       ['jessie', '$10 − $3.65? Count up from $3.65.', <Eq key="a" size={0.8}>$3.65 → $4 → $10</Eq>, null, { top: true }],
       ['kai', '35¢ and $6 make *$6.35*.', <Eq key="b">35¢ + $6 = $6.35</Eq>, null, { left: true }],
     ], { intro: 'Taking from a whole dollar amount? *Count up* instead.', payoff: <span>$10 − $3.65 = $6.35</span> }),
-    oops('ms-wo', 'Write the cents of a whole dollar', [
-      ['bolt', '$5 − $1.25 = $4.25.', <Scrawl key="a">$4.25</Scrawl>, 'wrong'],
-      ['pip', 'Write $5 as $5.00. Then $5.00 − $1.25 = *$3.75*.', <Vert key="b" rows={['5.00', '1.25']} op="−" over={['4', ' ', '9', '10']} strike="x xx" ans="3.75" />, 'right', { left: true }],
-    ], { intro: 'The 25¢ comes out of one of the dollars.' }),
     match('ms-match', 'Match the differences', [
       ['$7.80 − $2.50', '$5.30'],
       ['$6.15 − $3.40', '$2.75'],

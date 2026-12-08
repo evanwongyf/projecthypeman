@@ -4,7 +4,7 @@ import { B10, Groups, Vert } from './teach-vis'
 import { Dial } from './p2'
 import { ClockFace } from './b1b'
 import { Sprite } from './pixel'
-import { Blocks, Scrawl, example, learn, oops, quiz, truefalse } from './teach-comic'
+import { Blocks, example, learn, quiz, truefalse } from './teach-comic'
 import { Balance, BarBox, NumLine, TimeBar } from './teach-comic-pics'
 import { comicTables } from './teach-comic-tables'
 
@@ -65,10 +65,6 @@ export const TEACH_2A2: Record<string, SlideDef[]> = {
       ['jessie', 'The *heavier* side of a balance goes *down*.', <Balance key="b" left="melon" right="cherry" tilt={1} />, null, { top: true, left: true }],
       ['pip', 'Level? The masses are *equal*.', <Balance key="c" left="apple" right="apple" tilt={0} />],
     ], { intro: 'Use a *balance* to compare masses: heavier, lighter, as heavy as.' }),
-    oops('ms-wo', 'Bigger is not always heavier', [
-      ['bolt', 'The balloon is bigger, so it is heavier!', <Row key="a" gap={0.6}><Sprite name="balloon" size={5} /><Sprite name="egg" size={3} /></Row>, 'wrong'],
-      ['pip', 'The balance shows the egg is *heavier*.', <Balance key="b" left="balloon" right="egg" tilt={-1} />, 'right', { left: true }],
-    ], { intro: 'Size does not tell mass. *Weigh* it to find out.' }),
     quiz('ms-chk', [
       ['Which is heavier?', ['the pumpkin', 'the apple'], 0, 'The heavier side goes down.', <Balance key="a" left="pumpkin" right="apple" tilt={1} />],
       ['On a balance, the lighter side goes …', ['up', 'down'], 0, 'The heavier side goes down.'],
@@ -90,10 +86,6 @@ export const TEACH_2A2: Record<string, SlideDef[]> = {
       ['jessie', 'What is *each small mark* worth? Here, 10 g.', <Dial key="b" value={350} max={500} unit="g" />, null, { top: true, left: true }],
       ['pip', '300 g and 5 marks of 10 g: *350 g*.', <Dial key="c" value={350} max={500} unit="g" sprite="apple" />],
     ], { intro: 'We write *g* for grams. Find what each mark is worth.' }),
-    oops('gm-wo', 'What is each mark worth?', [
-      ['bolt', '5 marks after 300. So 305 g!', <Scrawl key="a" note="each mark is 10 g">305 g</Scrawl>, 'wrong'],
-      ['pip', 'Each mark is 10 g: *350 g*.', <Dial key="b" value={350} max={500} unit="g" />, 'right', { left: true }],
-    ], { intro: 'Marks are *not always* worth 1.' }),
     quiz('gm-chk', [
       ['Weigh a strawberry in …', ['g', 'kg'], 0, 'A strawberry is light.'],
       ['What does the scale show?', ['250 g', '205 g', '300 g'], 0, 'Each small mark is 10 g.', <Dial key="b" value={250} max={500} unit="g" />],
@@ -146,10 +138,6 @@ export const TEACH_2A2: Record<string, SlideDef[]> = {
       ['kai', 'At 7.45 it is *quarter to 8*.', <Clock key="b" h={7} m={45} />, null, { left: true }],
       ['pip', '4.50 is *10 minutes to 5*.', <Clock key="c" h={4} m={50} />],
     ], { intro: 'After the half hour, we can say minutes *to* the next hour.' }),
-    oops('tm-wo', 'Which hour?', [
-      ['bolt', 'Hour hand near 6. It is 6.52!', <Clock key="a" h={5} m={52} />, 'wrong'],
-      ['pip', 'It has *passed 5*, not 6. It is *5.52*.', <Eq key="b" size={1.2}>5.52</Eq>, 'right', { left: true }],
-    ], { intro: 'Read the number the hour hand has *passed*.' }),
     quiz('tm-chk', [
       ['What time is it?', ['9.38', '8.38', '7.45'], 0, 'Count fives, then ones.', <Clock key="a" h={9} m={38} />],
       ['*Quarter to 3* is …', ['3.15', '2.45', '3.45'], 1, '15 minutes before 3.'],
@@ -175,10 +163,6 @@ export const TEACH_2A2: Record<string, SlideDef[]> = {
       ['jessie', '1 h 15 min = 60 + 15 = *75 min*.', <Eq key="b">1 h 15 min = 75 min</Eq>, null, { left: true }],
       ['pip', '90 min = 60 + 30 = *1 h 30 min*.', <Eq key="c">90 min = 1 h 30 min</Eq>, null, { top: true }],
     ], { intro: 'Change hours to minutes, or take *60 minutes* out as an hour.' }),
-    oops('cv-wo', 'An hour is 60 minutes', [
-      ['bolt', '100 min = 1 h', <Scrawl key="a" note="not 100">100 min = 1 h</Scrawl>, 'wrong'],
-      ['pip', '100 = 60 + 40. *1 h 40 min*.', <Eq key="b">100 min = 1 h 40 min</Eq>, 'right', { left: true }],
-    ], { intro: 'Time does not work in hundreds.' }),
     truefalse('cv-tf', 'Is it true?', [
       ['2 h = 120 min', true, '60 + 60 = 120.'],
       ['70 min = 1 h 70 min', false, '70 = 60 + 10: 1 h 10 min.'],

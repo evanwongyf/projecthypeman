@@ -34,7 +34,11 @@ export function NamedAngle({ deg, rot = 0, letters = ['A', 'B', 'C'], mark, size
   const [l2x, l2y] = pt(rot + deg, 140)
   const [m1x, m1y] = pt(rot, 30)
   const [m2x, m2y] = pt(rot + deg, 30)
-  const [tx, ty] = pt(rot + deg / 2, 48)
+  // The label sits far enough out along the bisector that it clears both arms.
+  const label = showDeg ? `${deg}°` : (mark ?? '')
+  const half = Math.hypot(5.4 * label.length, 9)
+  const lr = Math.min(118, Math.max(48, (half + 6) / Math.sin((Math.min(deg, 180) * Math.PI) / 360)))
+  const [tx, ty] = pt(rot + deg / 2, lr)
   const [vx, vy] = pt(rot + deg / 2 + 180, 20)
   return (
     <svg className="lx-angle p4-angle" viewBox="-160 -160 320 320" style={{ width: `${size}em`, height: `${size}em` }}>
@@ -57,8 +61,8 @@ export function NamedAngle({ deg, rot = 0, letters = ['A', 'B', 'C'], mark, size
           {letters[1]}
         </text>
         {(mark || showDeg) && (
-          <text x={tx} y={ty} fill="#2a63c9" fontSize="18">
-            {showDeg ? `${deg}°` : mark}
+          <text x={tx} y={ty} fill="#2a63c9" fontSize="18" stroke="#fff" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">
+            {label}
           </text>
         )}
       </g>
@@ -1574,7 +1578,7 @@ export type NetFace = { w: number; h: number; tri?: boolean; colour?: string; la
 
 const FACE_COLOURS = ['#ffd23f', '#ff8cb6', '#78e4f5', '#b7e86a', '#ffb36b', '#c9a7ff']
 
-function NetPiece({ face, t, edge, depth = 0, idx = { n: 0 } }: { face: NetFace; t: number; edge?: Edge; depth?: number; idx?: { n: number } }) {
+export function NetPiece({ face, t, edge, depth = 0, idx = { n: 0 } }: { face: NetFace; t: number; edge?: Edge; depth?: number; idx?: { n: number } }) {
   const colour = face.colour ?? FACE_COLOURS[idx.n++ % FACE_COLOURS.length]
   const clip = face.tri ? { top: 'polygon(50% 0, 100% 100%, 0 100%)', bottom: 'polygon(0 0, 100% 0, 50% 100%)', left: 'polygon(100% 0, 0 50%, 100% 100%)', right: 'polygon(0 0, 100% 50%, 0 100%)' }[edge ?? 'top'] : undefined
   return (

@@ -3,8 +3,9 @@ import { Eq } from './teach'
 import { Table } from './teach-vis'
 import { PercentGrid, RateArrows } from './p5'
 import { Fig, angleSpec, quadPts, quadSpec, trapPts, tri, type FigSpec, type P } from './p5g'
-import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, FracSteps, NumSteps, Pie } from './teach-comic-pics'
+import { paraDraw, rhomDiag, triDraw } from './teach-draw'
 
 /**
  * Teaching slides for Textbook 5B as comic strips: decimals × and ÷ by
@@ -37,8 +38,6 @@ const T_XYZ = tri(35, 50, { names: ['X', 'Y', 'Z'], at: [{ text: '35°' }, { tex
 const T_ABC = tri(56, 56, { names: ['C', 'B', 'A'], at: [{ text: '?' }, { text: '?' }, { text: '68°' }], ticks: [[0, 2], [1, 2]] })
 const T_KLM = tri(90, 40, { names: ['L', 'M', 'K'], at: [{ right: true }, { text: '40°' }, { text: '?' }] })
 const T_RIGHT_ISO = tri(45, 45, { at: [{ text: '45°' }, { text: '45°' }, { right: true }], ticks: [[0, 2], [1, 2]] })
-const T_DRAW = tri(50, 45, { names: ['B', 'C', 'A'], at: [{ text: '50°' }, { text: '45°' }], extra: (_, [b, c]) => ({ dims: [{ a: b, b: c, text: '5 cm', off: -0.8 }] }) })
-const T_DRAW_B = tri(50, 45, { names: ['B', 'C', ''], at: [{ text: '50°' }], extra: (_, [b, c]) => ({ dims: [{ a: b, b: c, text: '5 cm', off: -0.8 }] }) })
 
 const PARA = quadPts('parallelogram', 65)
 const RHOM = quadPts('rhombus', 60)
@@ -57,10 +56,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['jessie', '× 100: two places. × 1000: three.', <NumSteps key="b" steps={['0.25', '× 10', '2.5', '× 10', '25', '× 10', '250']} />, null, { top: true, left: true, wide: true }],
       ['pip', 'Count the zeros in 10, 100, 1000.', <Eq key="c" size={0.8}>3.064 × 1000 = 3064</Eq>, null, { top: true }],
     ], { intro: 'The number gets 10, 100 or 1000 *times bigger*.' }),
-    oops('dm-wo', 'Do not just add a zero', [
-      ['bolt', '0.25 × 10 = 0.250', <Scrawl key="a" note="same as 0.25">0.250</Scrawl>, 'wrong'],
-      ['pip', 'The digits move: *2.5*.', <NumSteps key="b" steps={['0.25', '× 10', '2.5']} />, 'right', { left: true }],
-    ], { intro: '× 10 must make the number *10 times bigger*.' }),
     quiz('dm-chk', [
       ['0.7 × 10 = ?', ['7', '0.70', '70'], 0, 'One place left.'],
       ['1.36 × 100 = ?', ['136', '13.6', '1360'], 0, 'Two places left.'],
@@ -89,10 +84,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['jessie', '÷ 100: two places. Write *0* in the ones.', <NumSteps key="b" steps={['35.6', '÷ 10', '3.56', '÷ 10', '0.356']} />, null, { top: true, left: true, wide: true }],
       ['pip', '÷ 1000: the tenths need a zero too.', <Eq key="c">35.6 ÷ 1000 = 0.0356</Eq>],
     ], { intro: 'The number gets 10, 100 or 1000 *times smaller*.' }),
-    oops('dd-wo', 'Keep every place', [
-      ['bolt', '4.2 ÷ 100 = 0.42', <Scrawl key="a" note="moved only 1 place">0.42</Scrawl>, 'wrong'],
-      ['pip', 'Two places: *0.042*.', <NumSteps key="b" steps={['4.2', '÷ 10', '0.42', '÷ 10', '0.042']} />, 'right', { left: true, wide: true }],
-    ], { intro: 'A zero holds the *empty* tenths place.' }),
     quiz('dd-chk', [
       ['6.7 ÷ 10 = ?', ['0.67', '67', '0.067'], 0, 'One place right.'],
       ['52 ÷ 100 = ?', ['0.52', '5.2', '0.052'], 0, 'Two places right.'],
@@ -125,10 +116,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['kai', '472 g ÷ 1000 = 0.472 kg.', <Eq key="a">7 kg 472 g = 7.472 kg</Eq>, null, { top: true }],
       ['pip', '0.05 kg × 1000 = 50 g.', <Eq key="b">2.05 kg = 2 kg 50 g</Eq>, null, { left: true }],
     ], { payoff: <span><b>7.472 kg</b> and <b>2 kg 50 g</b></span> }),
-    oops('cv-wo', 'Hundredths of a metre', [
-      ['bolt', '2 m 3 cm = 2.3 m', <Scrawl key="a" note="that is 2 m 30 cm">2.3 m</Scrawl>, 'wrong'],
-      ['pip', '3 cm = 3/100 m: *2.03 m*.', <Eq key="b">2 m 3 cm = 2.03 m</Eq>, 'right', { left: true }],
-    ], { intro: '3 cm goes in the *hundredths* place.' }),
     quiz('cv-chk', [
       ['0.54 m = ?', ['54 cm', '5.4 cm', '540 cm'], 0, '× 100.'],
       ['12.06 km = ?', ['12 060 m', '12 600 m', '1206 m'], 0, '× 1000.'],
@@ -167,10 +154,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['kai', '1 min first: 42 ÷ 3 = 14.', <RateArrows key="a" heads={['time', 'turns']} rows={[['3 min', '42'], ['1 min', '14']]} ops={['÷ 3']} ask={1} />, null, { top: true }],
       ['pip', '7 min: 14 × 7 = *98*.', <RateArrows key="b" heads={['time', 'turns']} rows={[['3 min', '42'], ['1 min', '14'], ['7 min', '98']]} ops={['÷ 3', '× 7']} ask={2} />, null, { left: true }],
     ], { payoff: <span>It turns <b>98</b> times.</span> }),
-    oops('rt-wo', 'Which way to divide', [
-      ['bolt', '$75 for 5 hours: 5 ÷ 75', <Scrawl key="a" note="hours ÷ dollars?">5 ÷ 75</Scrawl>, 'wrong'],
-      ['pip', 'Amount ÷ hours: *$15 per hour*.', <RateArrows key="b" heads={['time', 'pay']} rows={[['5 h', '$75'], ['1 h', '$15']]} ops={['÷ 5']} ask={1} />, 'right', { left: true }],
-    ], { intro: 'The rate is the amount for *1 hour*.' }),
     quiz('rt-chk', [
       ['A tap fills 12 ℓ in 6 min. The rate?', ['2 ℓ per min', '72 ℓ per min', '6 ℓ per min'], 0, '12 ÷ 6.'],
       ['$11 per hour. Pay for 8 hours?', ['$88', '$19', '$80'], 0, '11 × 8.'],
@@ -204,10 +187,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['jessie', 'We write *35%*: “thirty-five per cent”.', <Eq key="b">35% = 35/100 = 0.35</Eq>, null, { left: true }],
       ['pip', 'The whole is *100%*. The rest is 65%.', pct('c', '100%', [[35, '35%'], [65, '65%']]), null, { top: true, wide: true }],
     ], { intro: '*%* means *out of 100*.' }),
-    oops('pc-wo', 'Per cent is out of 100', [
-      ['bolt', '7 out of 100 = 70%', <Scrawl key="a" note="70 out of 100">70%</Scrawl>, 'wrong'],
-      ['pip', '7 hundredths = *7%*.', <PercentGrid key="b" shaded={7} />, 'right', { left: true }],
-    ], { intro: 'The number of hundredths *is* the percentage.' }),
     quiz('pc-chk', [
       ['48 of 100 squares shaded. Percentage?', ['48%', '52%', '4.8%'], 0, 'Out of 100.'],
       ['48% shaded. Percentage not shaded?', ['52%', '48%', '62%'], 0, '100% − 48%.'],
@@ -224,10 +203,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['kai', 'Make all three percentages.', <Stack key="a" gap={0.3}><FracSteps steps={['3/5', '×20', '60/100']} /><Eq size={0.8}>0.58 = 58%</Eq></Stack>, null, { top: true }],
       ['pip', '60%, 58%, 62%: *62%* wins.', <Eq key="b">62% &gt; 60% &gt; 58%</Eq>, null, { left: true }],
     ], { payoff: <span><b>62%</b> is the greatest.</span> }),
-    oops('pv-wo', 'Tenths are tens of per cent', [
-      ['bolt', '0.7 = 7%', <Scrawl key="a" note="7 tenths, not 7 hundredths">7%</Scrawl>, 'wrong'],
-      ['pip', '0.7 = 0.70 = *70%*.', <PercentGrid key="b" shaded={70} />, 'right', { left: true }],
-    ], { intro: 'Write *two* decimal places first.' }),
     match('pv-match', 'Same amount', [
       ['9/25', '36%'],
       ['0.04', '4%'],
@@ -274,10 +249,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['bolt', 'GST on *$96*: 9/100 × 96 = $8.64.', <Eq key="b">9/100 × $96 = $8.64</Eq>, null, { top: true, left: true }],
       ['pip', 'Pay $96 + $8.64 = *$104.64*.', <Eq key="c">$96 + $8.64 = $104.64</Eq>],
     ], { payoff: <span><b>$104.64</b> is paid.</span> }),
-    oops('gs-wo', 'A discount is subtracted', [
-      ['bolt', '15% off $60: I pay $9.', <Scrawl key="a" note="that is the saving">$9</Scrawl>, 'wrong'],
-      ['pip', 'Pay what is left: $60 − $9 = *$51*.', <Eq key="b">$60 − $9 = $51</Eq>, 'right', { left: true }],
-    ], { intro: 'You pay *85%* of the price.' }),
     cheat('gs-rem', 'Percentage', [
       [<Eq key="a" size={0.7}>35% = 35/100</Eq>, '% means out of 100'],
       [<Eq key="b" size={0.7}>30/100 × $80</Eq>, '% of an amount'],
@@ -298,10 +269,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['jessie', '? = 180° − 50° = *130°*.', <Eq key="b">180° − 50° = 130°</Eq>, null, { left: true }],
       ['pip', 'Three angles: x = 180° − 40° − 70° = *70°*.', fig('c', LINE_3, 10), null, { top: true }],
     ], { intro: 'Angles on a straight line *add up to 180°*.' }),
-    oops('al-wo', 'A line is 180°, not 360°', [
-      ['bolt', '? = 360° − 50° = 310°', fig('a', LINE_2, 8), 'wrong'],
-      ['pip', 'Half turn: 180° − 50° = *130°*.', fig('b', LINE_2, 8), 'right', { left: true }],
-    ], { intro: '360° is a *whole* turn, round a point.' }),
     quiz('al-chk', [
       ['Two angles on a line. One is 65°. The other?', ['115°', '295°', '25°'], 0, '180° − 65°.'],
       ['30°, 90° and ? on a straight line.', ['60°', '240°', '120°'], 0, '180° − 120°.'],
@@ -379,10 +346,6 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['kai', '∠B + ∠C = 180° − 68° = 112°.', fig('a', T_ABC, 8), null, { top: true }],
       ['pip', 'Base angles are equal: 112° ÷ 2 = *56°*.', <Eq key="b">112° ÷ 2 = 56°</Eq>, null, { left: true }],
     ], { payoff: <span>∠B = <b>56°</b></span> }),
-    oops('tu-wo', 'Halve what is left', [
-      ['bolt', 'Top angle 30°. Base angle = 180° − 30° = 150°!', <Scrawl key="a" note="that is both base angles">150°</Scrawl>, 'wrong'],
-      ['pip', 'Halve it: 150° ÷ 2 = *75°*.', <Eq key="b">(180° − 30°) ÷ 2 = 75°</Eq>, 'right', { left: true }],
-    ], { intro: 'The two base angles *share* what is left.' }),
     cheat('tu-rem', 'Triangles', [
       [fig('a', T_EQUI, 6), '*Equilateral*: all 60°'],
       [fig('b', T_ISO, 6), '*Isosceles*: base angles equal'],
@@ -395,9 +358,10 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
   ],
   'tb5b-c11-draw': [
     example('td-how', 'Drawing a triangle', 'Draw triangle ABC with BC = 5 cm, ∠B = 50° and ∠C = 45°.', [
-      ['kai', 'Draw BC 5 cm. Mark 50° at B.', fig('a', T_DRAW_B, 9), null, { top: true }],
-      ['bolt', 'Mark 45° at C. The lines meet at A.', fig('b', T_DRAW, 9), null, { top: true, left: true }],
-      ['pip', 'Check: ∠A = 180° − 50° − 45° = *85°*.', <Eq key="c">∠A = 85°</Eq>],
+      ['kai', 'Use a ruler: draw BC 5 cm long.', <div key="a">{triDraw(0)}</div>, null, { top: true }],
+      ['jessie', 'Put the protractor on B. Mark 50° and draw a long arm.', <div key="b">{triDraw(1)}</div>, null, { top: true }],
+      ['bolt', 'Put the protractor on C. Mark 45° and draw an arm.', <div key="c">{triDraw(2)}</div>, null, { top: true }],
+      ['pip', 'The arms meet at A. Check: ∠A = 180° − 50° − 45° = *85°*.', <div key="d">{triDraw(3)}</div>, null, { top: true }],
     ], { payoff: <span>ruler · protractor · set square</span> }),
     quiz('td-chk', [
       ['∠P = 70°, ∠Q = 60°. ∠R should be?', ['50°', '130°', '60°'], 0, '180° − 130°.'],
@@ -445,8 +409,8 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
       ['pip', 'Opposite angles: ∠B = *65°*, ∠C = *115°*.', <Eq key="b" size={0.8}>∠B = ∠D, ∠C = ∠A</Eq>, null, { left: true }],
     ], { payoff: <span>∠A = 115°, ∠B = 65°, ∠C = 115°</span> }),
     example('qu-rhom', 'In a rhombus, with a diagonal', 'EFGH is a rhombus. ∠EFG = 120°. Find ∠FEG.', [
-      ['kai', 'EF = FG, so triangle EFG is *isosceles*.', qfig('a', RHOM, { kind: 'rhombus', marks: false, angles: false, names: EFGH, diag: [[0, 2]] }, 8), null, { top: true }],
-      ['pip', '(180° − 120°) ÷ 2 = *30°*.', <Eq key="b">60° ÷ 2 = 30°</Eq>, null, { left: true }],
+      ['kai', 'A rhombus has 4 equal sides, so EF = FG: triangle EFG is *isosceles*.', <div key="a">{rhomDiag(0)}</div>, null, { top: true }],
+      ['pip', 'Base angles of an isosceles triangle are equal: (180° − 120°) ÷ 2 = *30°*.', <div key="b" className="dr-pic">{rhomDiag(1)}<Eq size={0.6}>{'(180° − 120°) ÷ 2 = 30°'}</Eq></div>, null, { top: true }],
     ], { payoff: <span>∠FEG = <b>30°</b></span> }),
     cheat('qu-rem', 'Four-sided figures', [
       [qfig('a', PARA, { kind: 'parallelogram', angles: false }, 5), '*Parallelogram*: 2 pairs parallel'],
@@ -460,9 +424,10 @@ export const TEACH_5B: Record<string, SlideDef[]> = {
   ],
   'tb5b-c12-draw': [
     example('qd-how', 'Drawing a parallelogram', 'Draw ABCD with DC = 6 cm, AD = 4 cm and ∠D = 65°.', [
-      ['kai', 'Draw DC 6 cm. Mark 65° at D. DA = 4 cm.', qfig('a', PARA, { kind: 'parallelogram', marks: false, angles: ['', '', '', '65°'] }, 8), null, { top: true }],
-      ['bolt', 'From A, draw a line *parallel* to DC: 6 cm.', qfig('b', PARA, { kind: 'parallelogram', angles: false }, 8), null, { top: true, left: true }],
-      ['pip', 'Join B to C. Check: BC = 4 cm ✓', <Eq key="c" size={0.8}>BC = 4 cm, ∠B = 65°</Eq>],
+      ['kai', 'Use a ruler: draw DC 6 cm long.', <div key="a">{paraDraw(0)}</div>, null, { top: true }],
+      ['jessie', 'At D, mark 65°. Draw DA 4 cm long.', <div key="b">{paraDraw(1)}</div>, null, { top: true }],
+      ['bolt', 'From A, draw AB *parallel* to DC, 6 cm long.', <div key="c">{paraDraw(2)}</div>, null, { top: true }],
+      ['pip', 'Join B to C. Check: BC = 4 cm and ∠B = 65° ✓', <div key="d">{paraDraw(3)}</div>, null, { top: true }],
     ], { payoff: <span>Slide a set square along a ruler for parallel lines.</span> }),
     truefalse('qd-tf', 'Is it true?', [
       ['Every square is a rhombus.', true, '4 equal sides, 2 pairs parallel.'],

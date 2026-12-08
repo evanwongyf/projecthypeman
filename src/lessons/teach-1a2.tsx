@@ -1,7 +1,7 @@
 import type { SlideDef } from './decks'
 import { Cap, Eq, Row } from './teach'
 import { Bond, Frames, PicGraph, Things } from './teach-vis'
-import { BigNum, Blocks, Expand, PlaceChart, Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { BigNum, Blocks, Expand, PlaceChart, Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { NumLine } from './teach-comic-pics'
 
 /**
@@ -41,10 +41,6 @@ export const TEACH_1A2: Record<string, SlideDef[]> = {
       ['bolt', '10, and 4 more: 11, 12, 13, 14.', <Frames key="b" n={10} n2={4} />, null, { left: true }],
       ['pip', '1 ten and 4 ones: *14*, fourteen.', <PlaceChart key="c" digits={[1, 4]} />],
     ], { payoff: <span>There are <b>14</b> crayons.</span> }),
-    oops('t-wo', 'Write the tens digit first', [
-      ['bolt', 'I hear “seven” first. Seventeen is 71!', <Scrawl key="a" note="digits swapped">71</Scrawl>, 'wrong'],
-      ['pip', 'Seventeen is 1 ten and 7 ones: *17*.', <PlaceChart key="b" digits={[1, 7]} hi={0} />, 'right', { left: true }],
-    ], { intro: 'The *tens* digit is always written on the *left*.' }),
     match('t-match', 'Numerals and words', [
       ['12', 'twelve'],
       ['15', 'fifteen'],
@@ -67,10 +63,6 @@ export const TEACH_1A2: Record<string, SlideDef[]> = {
       ['bolt', 'Order 16, 11, 19, from the *smallest*.', <NumLine key="a" from={10} to={20} marks={[{ v: 11, text: '11', colour: B }, { v: 16, text: '16', colour: G }, { v: 19, text: '19', colour: R }]} />, null, { top: true }],
       ['kai', '12, 14, 16, 18: each is *2 more*.', <NumLine key="b" from={10} to={20} jumps={[{ from: 12, to: 14, text: '+2' }, { from: 14, to: 16, text: '+2' }, { from: 16, to: 18, text: '+2' }]} />, null, { top: true, left: true }],
     ], { intro: 'Smaller numbers are further *left* on the number line.', payoff: <span>smallest → greatest: 11, 16, 19</span> }),
-    oops('c-wo', 'Read the question', [
-      ['bolt', 'Order from the *greatest*: 11, 16, 19.', <Scrawl key="a" note="that is smallest first">11, 16, 19</Scrawl>, 'wrong'],
-      ['pip', 'Greatest first: *19, 16, 11*.', <Eq key="b">19, 16, 11</Eq>, 'right', { left: true }],
-    ], { intro: 'Check: *smallest* first, or *greatest* first?' }),
     truefalse('c-tf', 'Is it true?', [
       ['13 is smaller than 18.', true, 'Same tens. 3 ones < 8 ones.'],
       ['9 is greater than 12.', false, '12 has a ten. 9 has no tens.'],
@@ -134,10 +126,6 @@ export const TEACH_1A2: Record<string, SlideDef[]> = {
       ['bolt', 'Take 7 from the ten: 10 − 7 = 3.', <Frames key="b" n={10} n2={5} cross={7} crossAt={3} />, null, { left: true }],
       ['pip', 'Add the ones back: 3 + 5 = *8*.', <Eq key="c">3 + 5 = 8</Eq>],
     ], { payoff: <span>15 − 7 = 8</span> }),
-    oops('su-wo', 'Do not swap the ones', [
-      ['bolt', '13 − 6: 6 − 3 = 3. So 13!', <Scrawl key="a" note="took 3 from 6">13 − 6 = 13</Scrawl>, 'wrong'],
-      ['pip', '10 − 6 = 4, and 4 + 3 = *7*.', <Frames key="b" n={10} n2={3} cross={6} crossAt={4} />, 'right', { left: true }],
-    ], { intro: 'We take 6 *from* 13. We do not take 3 from 6.' }),
     truefalse('su-tf', 'Is it true?', [
       ['12 − 5 = 7', true, '10 − 5 = 5, and 5 + 2 = 7.'],
       ['18 − 4 = 12', false, '8 − 4 = 4, so 14.'],
@@ -194,10 +182,6 @@ export const TEACH_1A2: Record<string, SlideDef[]> = {
       ['bolt', '82 = 80 + 2', <Expand key="b" n="82" />, null, { left: true }],
       ['pip', 'Tens word, a hyphen, the ones word.', <Cap key="c">eighty-two</Cap>],
     ], { payoff: <span>82 = 8 tens 2 ones = <b>eighty-two</b></span> }),
-    oops('h-wo', 'Tens on the left', [
-      ['bolt', '5 tens and 3 ones is 35.', <Scrawl key="a" note="digits swapped">35</Scrawl>, 'wrong'],
-      ['pip', 'Tens go on the left: *53*.', <PlaceChart key="b" digits={[5, 3]} hi={0} />, 'right', { left: true }],
-    ], { intro: '53 and 35 are *different* numbers.' }),
     match('h-match', 'Numbers and words', [
       ['64', 'sixty-four'],
       ['46', 'forty-six'],
@@ -243,10 +227,6 @@ export const TEACH_1A2: Record<string, SlideDef[]> = {
       ['jessie', '10 more than 46? The tens digit goes up.', <NumLine key="a" from={30} to={60} every={10} jumps={[{ from: 46, to: 56, text: '+10' }]} marks={[{ v: 56, text: '56', colour: G }]} />, null, { top: true }],
       ['kai', '10 less than 46 is *36*.', <NumLine key="b" from={30} to={60} every={10} jumps={[{ from: 46, to: 36, text: '−10', colour: R }]} marks={[{ v: 36, text: '36', colour: R }]} />, null, { left: true }],
     ], { intro: '10 more or 10 less changes only the *tens digit*.' }),
-    oops('hc-wo', 'Tens before ones', [
-      ['bolt', '9 > 1, so 29 > 31!', <Scrawl key="a" note="looked at the ones first">29 &gt; 31</Scrawl>, 'wrong'],
-      ['pip', '3 tens > 2 tens. *31 > 29*.', <Two key="b" a="31" b="29" hi={0} />, 'right', { left: true }],
-    ], { intro: 'Always compare the *tens* before the ones.' }),
     truefalse('hc-tf', 'Is it true?', [
       ['72 is greater than 68.', true, '7 tens > 6 tens.'],
       ['10 more than 85 is 86.', false, '10 more changes the tens: 95.'],

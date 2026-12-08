@@ -2,7 +2,7 @@ import type { SlideDef } from './decks'
 import { Cap, Eq, Row } from './teach'
 import { Arr, B10, Dots, Groups, Vert } from './teach-vis'
 import { Sprite } from './pixel'
-import { BigNum, Blocks, Expand, PlaceChart, ReadOut, Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { BigNum, Blocks, Expand, PlaceChart, ReadOut, Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, NumLine } from './teach-comic-pics'
 
 /**
@@ -38,10 +38,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['jessie', '100, 200, 300 … 310, 320 … 321, 322.', <Eq key="b" size={0.8}>300 → 320 → 322</Eq>, null, { top: true, left: true }],
       ['pip', 'It is *322*!', <PlaceChart key="c" digits={[3, 2, 2]} counts />],
     ], { intro: 'Count the *hundreds*, then the *tens*, then the *ones*.', payoff: <span>3 hundreds, 2 tens, 2 ones = <b>322</b></span> }),
-    oops('k-wo', 'Counting past a hundred', [
-      ['bolt', '197, 198, 199 … 1100!', <Scrawl key="a" note="not a 3-digit number">1100</Scrawl>, 'wrong'],
-      ['pip', '199 + 1 makes a new hundred: *200*.', <NumLine key="b" from={195} to={203} jumps={[{ from: 199, to: 200, text: '+1', colour: R }]} marks={[{ v: 200, text: '200', colour: G }]} />, 'right', { left: true }],
-    ], { intro: '9 tens and 9 ones, plus 1, make the *next hundred*.' }),
     quiz('k-chk', [
       ['What comes after 599?', ['5100', '600', '590'], 1, '599 + 1 makes a new hundred.'],
       ['Count in tens: 370, 380, 390, ?', ['400', '391', '3100'], 0, '10 more than 390.'],
@@ -62,10 +58,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['bolt', 'Hundreds first. Then say “and”.', <ReadOut key="a" chunks={[{ digits: '2', words: 'two hundred', place: 1 }, { digits: '46', words: 'and forty-six', place: 2 }]} />, null, { top: true, wide: true }],
       ['pip', '305 is *three hundred and five*.', <PlaceChart key="b" digits={[3, 0, 5]} glow={[1]} />, null, { left: true }],
     ], { intro: 'Read from the *greatest* place to the smallest.' }),
-    oops('p-wo', 'Zero holds the place', [
-      ['bolt', 'Four hundred and six is 46!', <Scrawl key="a" note="that is forty-six">46</Scrawl>, 'wrong'],
-      ['pip', 'No tens: write 0 in the tens place. *406*.', <PlaceChart key="b" digits={[4, 0, 6]} glow={[1]} notes={[undefined, 'placeholder']} />, 'right', { left: true }],
-    ], { intro: 'An empty place still needs a digit: *0*.' }),
     match('p-match', 'Numbers and words', [
       ['406', 'four hundred and six'],
       ['460', 'four hundred and sixty'],
@@ -85,10 +77,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['jessie', 'Same hundreds. Look at the tens.', <Two key="b" a="452" b="425" glow={[0]} />, null, { top: true, left: true }],
       ['pip', '5 tens > 2 tens. *452 > 425*.', <Two key="c" a="452" b="425" hi={1} />],
     ], { intro: 'Start at the *hundreds*. Stop at the first place that is different.', payoff: <span>452 &gt; 425</span> }),
-    oops('c-wo', 'Compare from the left', [
-      ['bolt', '9 ones beat 1 one, so 289 > 301!', <Scrawl key="a" note="started at the ones">289 &gt; 301</Scrawl>, 'wrong'],
-      ['pip', '3 hundreds > 2 hundreds. *301 > 289*.', <Two key="b" a="301" b="289" hi={0} />, 'right', { left: true }],
-    ], { intro: 'The *hundreds* decide first.' }),
     truefalse('c-tf', 'Is it true?', [
       ['512 > 498', true, '5 hundreds > 4 hundreds.'],
       ['670 > 706', false, '6 hundreds < 7 hundreds.'],
@@ -121,10 +109,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['pip', 'None left over: 8 is *even*.', <Pairs key="b" n={8} />, null, { left: true }],
       ['bolt', '7 has one left over: 7 is *odd*.', <Pairs key="c" n={7} />],
     ], { intro: '*Even* numbers pair up. *Odd* numbers have one left over.', payoff: <span>even ones digits: 0, 2, 4, 6, 8 · odd: 1, 3, 5, 7, 9</span> }),
-    oops('oe-wo', 'Look at the ones digit', [
-      ['bolt', '417 starts with 4, so it is even!', <Scrawl key="a" note="looked at the hundreds">417 is even</Scrawl>, 'wrong'],
-      ['pip', 'Only the *ones digit* tells. 417 ends in 7: *odd*.', <BigNum key="b" n="417" point={2} label="ones" />, 'right', { left: true }],
-    ], { intro: 'Odd or even? Look at the *ones digit* only.' }),
     truefalse('oe-tf', 'Is it true?', [
       ['14 is even.', true, 'It ends in 4.'],
       ['571 is even.', false, 'It ends in 1: odd.'],
@@ -170,10 +154,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['kai', 'Tens: 3 + 7 + 1 = 11. Write 1, carry 1.', <Vert key="b" rows={['438', '275']} op="+" carry="11 " ans=" 13" hi={1} />, null, { top: true, left: true }],
       ['pip', 'Hundreds: 4 + 2 + 1 = *7*.', <Vert key="c" rows={['438', '275']} op="+" carry="11 " ans="713" hi={2} />],
     ], { payoff: <span>438 + 275 = 713</span> }),
-    oops('ar-wo', 'One digit in each place', [
-      ['bolt', '7 + 5 = 12, so I write 12 in the ones!', <Scrawl key="a" note="two digits in one place">47 + 5 = 412</Scrawl>, 'wrong'],
-      ['pip', 'Write 2. Carry the ten: *52*.', <Vert key="b" rows={['47', '5']} op="+" carry="1 " ans="52" />, 'right', { left: true }],
-    ], { intro: 'Each place holds *one digit*. Carry the ten.' }),
     truefalse('ar-tf', 'Is it true?', [
       ['256 + 178 = 434', true, 'Carry twice: ones 4, tens 3, hundreds 4.'],
       ['345 + 265 = 500', false, 'Ones 10, tens 11, hundreds 6: 610.'],
@@ -207,10 +187,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['kai', 'Rename 1 hundred: 6 hundreds, 10 tens.', <Vert key="b" rows={['702', '347']} op="−" over={['6', '10', '']} strike="xx " ans="" />, null, { top: true, left: true }],
       ['pip', 'Then 1 ten: 9 tens, 12 ones. *355*!', <Vert key="c" rows={['702', '347']} op="−" over={['6', '9', '12']} strike="xxx" ans="355" />],
     ], { intro: 'A 0 in the tens? Rename a *hundred* first.', payoff: <span>702 − 347 = 355</span> }),
-    oops('sr-wo', 'Smaller minus bigger', [
-      ['bolt', '542 − 318: 8 − 2 = 6. So 236!', <Scrawl key="a" note="took 2 from 8">236</Scrawl>, 'wrong'],
-      ['pip', 'Always top minus bottom. Rename: *224*.', <Vert key="b" rows={['542', '318']} op="−" over={[' ', '3', '12']} strike=" xx" ans="224" />, 'right', { left: true }],
-    ], { intro: 'Take the *bottom* digit from the *top* digit. Rename if you must.' }),
     quiz('sr-chk', [
       ['453 − 127 = ?', ['334', '326', '336'], 1, 'Rename 1 ten.'],
       ['600 − 248 = ?', ['352', '448', '462'], 0, 'Rename across the zeros.'],
@@ -276,10 +252,6 @@ export const TEACH_2A: Record<string, SlideDef[]> = {
       ['jessie', '4 groups of 3: *4 × 3*.', <Eq key="b">3 + 3 + 3 + 3</Eq>, null, { left: true }],
       ['pip', '*4 × 3 = 12*.', <Arr key="c" r={4} c={3} size={0.7} />],
     ], { intro: '*×* means groups of. We say *times*.', payoff: <span>4 × 3 = 12</span> }),
-    oops('mu-wo', 'Equal groups only', [
-      ['bolt', '3 groups, so 3 × 3!', <Row key="a" gap={0.6}><Dots n={3} cols={3} /><Dots n={2} cols={2} /><Dots n={4} cols={4} /></Row>, 'wrong'],
-      ['pip', 'Not equal groups. We can only add: 3 + 2 + 4.', <Eq key="b">3 + 2 + 4 = 9</Eq>, 'right', { left: true }],
-    ], { intro: 'We multiply only when the groups are *equal*.' }),
     quiz('mu-chk', [
       ['5 groups of 2 = ?', ['7', '10', '25'], 1, 'Count in twos 5 times.'],
       ['Which means 4 + 4 + 4?', ['3 × 4', '4 × 4', '4 + 3'], 0, '3 groups of 4.'],

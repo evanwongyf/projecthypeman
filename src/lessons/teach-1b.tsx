@@ -3,7 +3,7 @@ import { Cap, Eq, Row } from './teach'
 import { Dots, Groups, Vert } from './teach-vis'
 import { ClockFace, CashRow } from './b1b'
 import { Sprite } from './pixel'
-import { Blocks, Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { Blocks, Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, CmRuler, NumLine } from './teach-comic-pics'
 
 /**
@@ -48,10 +48,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['bolt', 'Ones: 2 + 5 = 7.', <Vert key="b" rows={['32', '25']} op="+" ans=" 7" hi={0} />, null, { top: true, left: true }],
       ['pip', 'Tens: 3 + 2 = 5. The answer is *57*.', <Vert key="c" rows={['32', '25']} op="+" ans="57" hi={1} />],
     ], { payoff: <span>32 + 25 = 57</span> }),
-    oops('ad-wo', 'Line up the ones', [
-      ['bolt', '43 + 6 = 103?', <Scrawl key="a" note="6 put under the tens">43 + 60</Scrawl>, 'wrong'],
-      ['pip', '6 is 6 *ones*. Put it under the 3.', <Vert key="b" rows={['43', '6']} op="+" ans="49" hi={0} />, 'right', { left: true }],
-    ], { intro: 'A 1-digit number goes in the *ones* column.' }),
     quiz('ad-chk', [
       ['54 + 3 = ?', ['84', '57', '58'], 1, 'Add the ones: 4 + 3.'],
       ['21 + 36 = ?', ['57', '47', '56'], 0, 'Ones: 1 + 6. Tens: 2 + 3.'],
@@ -68,10 +64,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['bolt', 'Ones: 7 + 9 = 16. Write 6, carry 1.', <Vert key="a" rows={['57', '29']} op="+" carry="1 " ans=" 6" hi={0} />, null, { top: true }],
       ['kai', 'Tens: 5 + 2 + 1 = 8.', <Vert key="b" rows={['57', '29']} op="+" carry="1 " ans="86" hi={1} />, null, { top: true, left: true }],
     ], { payoff: <span>57 + 29 = 86</span> }),
-    oops('ar-wo', 'Do not forget the carried ten', [
-      ['bolt', '38 + 46 = 74', <Scrawl key="a" note="forgot the 1 ten">74</Scrawl>, 'wrong'],
-      ['pip', 'Add the carried ten: 3 + 4 + 1 = *8*.', <Vert key="b" rows={['38', '46']} op="+" carry="1 " ans="84" hi={1} />, 'right', { left: true }],
-    ], { intro: 'Write the carried ten *above* the tens, and add it.' }),
     truefalse('ar-tf', 'Is it true?', [
       ['26 + 18 = 44', true, '6 + 8 = 14. Carry 1: 2 + 1 + 1 = 4.'],
       ['45 + 35 = 70', false, 'Carry the ten: 4 + 3 + 1 = 8. So 80.'],
@@ -127,10 +119,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['kai', '10 − 4 = 6. 5 − 3 = 2.', <Vert key="b" rows={['60', '34']} op="−" over={['5', '10']} strike="xx" ans="26" />, null, { top: true, left: true }],
       ['pip', 'Check: 26 + 34 = 60 ✓', <Eq key="c">26 + 34 = 60</Eq>],
     ], { payoff: <span>60 − 34 = 26</span> }),
-    oops('sr-wo', 'Do not swap the digits', [
-      ['bolt', '52 − 17: 7 − 2 = 5. So 45!', <Scrawl key="a" note="took 2 from 7">45</Scrawl>, 'wrong'],
-      ['pip', 'Rename first: 12 − 7 = 5. *35*.', <Vert key="b" rows={['52', '17']} op="−" over={['4', '12']} strike="xx" ans="35" />, 'right', { left: true }],
-    ], { intro: 'Always take the *bottom* digit from the *top* digit.' }),
     truefalse('sr-tf', 'Is it true?', [
       ['43 − 18 = 25', true, 'Rename: 13 − 8 = 5, 3 − 1 = 2.'],
       ['70 − 25 = 55', false, 'Rename: 10 − 5 = 5, 6 − 2 = 4. So 45.'],
@@ -173,10 +161,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['kai', 'Line one end up with *0*.', <CmRuler key="a" len={10} obj={9} label="ribbon" colour="#ff8cb6" />, null, { top: true, wide: true }],
       ['pip', 'The other end is at 9. It is *9 cm* long.', <Eq key="b">9 cm</Eq>, null, { left: true }],
     ], { payoff: <span>The ribbon is <b>9 cm</b> long.</span> }),
-    oops('ln-wo', 'Start at 0', [
-      ['bolt', 'The key ends at 8, so it is 8 cm!', <CmRuler key="a" len={10} obj={6} start={2} label="key" />, 'wrong', { wide: true }],
-      ['pip', 'It starts at 2. 8 − 2 = *6 cm*.', <Eq key="b">8 − 2 = 6 cm</Eq>, 'right', { left: true }],
-    ], { intro: 'Not at 0? Take the *start* from the *end*.' }),
     quiz('ln-chk', [
       ['How long is the strip?', ['5 cm', '6 cm', '4 cm'], 0, 'One end is at 0.', <CmRuler key="a" len={8} obj={5} />],
       ['A strip starts at 3 and ends at 10. How long is it?', ['10 cm', '13 cm', '7 cm'], 2, '10 − 3.'],
@@ -250,10 +234,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['kai', 'Equal groups of 4. Multiply!', <Row key="a" gap={0.4}><Sprite name="car" size={3} /><Sprite name="car" size={3} /><Sprite name="car" size={3} /></Row>, null, { top: true }],
       ['pip', '3 × 4 = *12* wheels.', <Groups key="b" g={3} each={4} label size={0.7} />, null, { left: true }],
     ], { payoff: <span>3 cars have <b>12</b> wheels.</span> }),
-    oops('ml-wo', '× is not +', [
-      ['bolt', '3 × 4 = 7', <Scrawl key="a" note="added 3 and 4">3 × 4 = 7</Scrawl>, 'wrong'],
-      ['pip', '3 groups of 4 = *12*.', <Groups key="b" g={3} each={4} size={0.7} />, 'right', { left: true }],
-    ], { intro: '3 × 4 means *4 added 3 times*.' }),
     match('ml-match', 'Groups and number sentences', [
       [<Groups key="a" g={2} each={5} size={0.4} />, '2 × 5 = 10'],
       [<Groups key="b" g={5} each={2} size={0.4} />, '5 × 2 = 10'],
@@ -312,10 +292,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['bolt', 'One into each bag, again and again.', <Groups key="b" g={4} each={4} sprite="marble" size={0.6} />, null, { left: true }],
       ['pip', '16 ÷ 4 = *4* marbles each.', <Eq key="c">16 ÷ 4 = 4</Eq>],
     ], { payoff: <span>There are <b>4</b> marbles in each bag.</span> }),
-    oops('ds-wo', 'Equal means equal', [
-      ['bolt', '10 shared by 2: 6 and 4!', <Row key="a" gap={0.6}><Dots n={6} cols={3} /><Dots n={4} cols={2} /></Row>, 'wrong'],
-      ['pip', 'Equal shares: *5 and 5*.', <Groups key="b" g={2} each={5} size={0.7} />, 'right', { left: true }],
-    ], { intro: 'In equal sharing, every group has the *same number*.' }),
     quiz('ds-chk', [
       ['20 stickers shared equally by 4 children. How many each?', ['4', '5', '16'], 1, '4 groups. How many in each?'],
       ['6 ÷ 2 = ?', ['3', '4', '8'], 0, 'Share 6 into 2 groups.'],
@@ -339,10 +315,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['jessie', 'Long hand on *12*: it is *3 o’clock*.', <Clock key="b" h={3} m={0} />, null, { left: true }],
       ['pip', 'Long hand on *6*: *half past 3*.', <Clock key="c" h={3} m={30} />],
     ], { intro: 'The *long hand* tells o’clock or half past. The *short hand* tells the hour.', payoff: <span>3 o’clock · half past 3 (3.30)</span> }),
-    oops('ck-wo', 'Half past: the hour it passed', [
-      ['bolt', 'The short hand is near 4. Half past 4!', <Clock key="a" h={3} m={30} />, 'wrong'],
-      ['pip', 'It has *passed 3*, not reached 4: *half past 3*.', <Clock key="b" h={3} m={30} />, 'right', { left: true }],
-    ], { intro: 'At half past, the hour hand is *between* two numbers.' }),
     quiz('ck-chk', [
       ['What time is it?', ['8 o’clock', '12 o’clock', 'half past 8'], 0, 'Where does the long hand point?', <Clock key="a" h={8} m={0} />],
       ['What time is it?', ['half past 6', 'half past 5', '6 o’clock'], 1, 'Which number has the short hand passed?', <Clock key="b" h={5} m={30} />],
@@ -358,10 +330,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['kai', 'The short hand has passed *7*.', <Clock key="a" h={7} m={40} fives />, null, { top: true }],
       ['pip', 'Long hand at 8: 8 fives = *40*. It is 7.40.', <Eq key="b" size={1.2}>7.40</Eq>, null, { left: true }],
     ], { payoff: <span>7.40: forty minutes past seven</span> }),
-    oops('fv-wo', 'Each number is 5 minutes', [
-      ['bolt', 'Long hand at 4. It is 2.04!', <Scrawl key="a" note="each number is 5 minutes">2.04</Scrawl>, 'wrong'],
-      ['pip', '4 fives = 20. It is *2.20*.', <Clock key="b" h={2} m={20} fives />, 'right', { left: true }],
-    ], { intro: 'For the long hand, each number means *5 minutes*.' }),
     quiz('fv-chk', [
       ['What time is it?', ['10.03', '10.15', '3.10'], 1, 'Count the long hand in fives.', <Clock key="a" h={10} m={15} fives />],
       ['At 6.45, where is the long hand?', ['at 6', 'at 9', 'at 4'], 1, '45 is 9 fives.'],
@@ -419,10 +387,6 @@ export const TEACH_1B: Record<string, SlideDef[]> = {
       ['jessie', '70¢ and 70¢. The *same*!', <Eq key="b">70¢ = 70¢</Eq>, null, { left: true }],
       ['pip', 'The ball costs less. It is *cheaper*.', <Row key="c" gap={0.6}><Stack gap={0.2}><Sprite name="teddy" size={3.4} /><Eq size={0.8}>$8</Eq></Stack><Stack gap={0.2}><Sprite name="ball" size={3.4} /><Eq size={0.8}>$5</Eq></Stack></Row>],
     ], { intro: '*Count* each amount, then compare.' }),
-    oops('mc-wo', 'More coins is not more money', [
-      ['bolt', '5 coins beat 2 coins!', <Stack key="a" gap={0.4}><CashRow cs={[10, 10, 10, 10, 10]} /><CashRow cs={[100, 100]} /></Stack>, 'wrong'],
-      ['pip', '50¢ is less than $2. *$2 is more*.', <Eq key="b">50¢ &lt; $2</Eq>, 'right', { left: true }],
-    ], { intro: 'Count the *value*, not the number of coins.' }),
     quiz('mc-chk', [
       ['Which is more?', ['$2', '90¢'], 0, '$2 is 200¢.'],
       ['A book costs $6. A game costs $9. Which is cheaper?', ['the book', 'the game'], 0, 'Cheaper costs less.'],

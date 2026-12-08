@@ -2,7 +2,7 @@ import type { SlideDef } from './decks'
 import type { SpriteName } from './pixel'
 import { Col, Eq, Row } from './teach'
 import { Arr, Groups, Table } from './teach-vis'
-import { cheat, learn, match, oops, quiz, Scrawl, truefalse } from './teach-comic'
+import { cheat, learn, match, quiz, truefalse } from './teach-comic'
 import { NumLine } from './teach-comic-pics'
 
 /**
@@ -59,10 +59,6 @@ export function comicTables(n: number): { table: SlideDef[]; more: SlideDef[]; d
       ['kai', 'No need to count every dot!', <Eq key="b" size={0.8}>{f.trick[1]}</Eq>, null, { left: true }],
       ['pip', `Turn it around: 4 × ${n} is ${n} × 4.`, <Row key="c" gap={0.8}><Arr r={4} c={n} size={0.55} /><Arr r={n} c={4} size={0.55} /></Row>, null, { top: true }],
     ], { intro: 'Build a hard fact from facts you *already know*.' }),
-    oops(`t${n}-wo`, 'Groups of, not add', [
-      ['bolt', `5 × ${n} = 5 + ${n} = ${5 + n}!`, <Scrawl key="a">{5 + n}</Scrawl>, 'wrong'],
-      ['pip', `× means groups of. 5 groups of ${n} = *${5 * n}*.`, <Groups key="b" g={5} each={n} size={0.6} />, 'right', { left: true }],
-    ], { intro: `5 × ${n} means *${n} added 5 times*.` }),
     cheat(`t${n}-rem`, `The table of ${n}`, [
       [<TableOf key="a" n={n} />, `1 × ${n} to 10 × ${n}`],
       [<Eq key="b" size={0.6}>{facts(n).map((r) => r[1]).join(' ')}</Eq>, f.pattern],
@@ -91,10 +87,6 @@ export function comicTables(n: number): { table: SlideDef[]; more: SlideDef[]; d
     ], { intro: `Neighbours in the table are *${n} apart*.` })
   const more: SlideDef[] = [
     moreLearn,
-    oops(`m${n}-wo`, `${n} more, not 1 more`, [
-      ['bolt', `${n} more than ${3 * n}? ${3 * n + 1}!`, <Scrawl key="a">{3 * n + 1}</Scrawl>, 'wrong'],
-      ['pip', `${n} more is a jump of ${n}: *${4 * n}*.`, <NumLine key="b" from={2 * n} to={5 * n} every={n} jumps={[{ from: 3 * n, to: 4 * n, text: `+${n}` }]} marks={[{ v: 4 * n, text: `${4 * n}`, colour: '#2f8a42' }]} />, 'right', { left: true }],
-    ], { intro: `${n} more means *add ${n}*. ${n} less means *take away ${n}*.` }),
     truefalse(`m${n}-tf`, 'Is it true?', [
       [`${n} more than ${5 * n} is ${6 * n}.`, true, `${5 * n} + ${n} = ${6 * n}.`],
       [`${n} less than ${3 * n} is ${4 * n}.`, false, `Less means take away: ${3 * n} − ${n} = ${2 * n}.`],
@@ -117,10 +109,6 @@ export function comicTables(n: number): { table: SlideDef[]; more: SlideDef[]; d
       ['bolt', 'One array, four facts.', <Arr key="a" r={3} c={n} size={0.6} />, null, { top: true }],
       ['kai', 'Multiply either way. Divide by either number.', <Col key="b" gap={0.3}><Eq size={0.6}>{`3 × ${n} = ${3 * n}`}</Eq><Eq size={0.6}>{`${n} × 3 = ${3 * n}`}</Eq><Eq size={0.6}>{`${3 * n} ÷ ${n} = 3`}</Eq><Eq size={0.6}>{`${3 * n} ÷ 3 = ${n}`}</Eq></Col>, null, { left: true }],
     ], { intro: '× and ÷ are a *family*: they use the same three numbers.' }),
-    oops(`d${n}-wo`, 'The total comes first', [
-      ['bolt', `${n} ÷ ${3 * n} = 3`, <Scrawl key="a">{`${n} ÷ ${3 * n}`}</Scrawl>, 'wrong'],
-      ['pip', `Start with the total: ${3 * n} ÷ ${n} = *3*.`, <Groups key="b" g={3} each={n} size={0.6} />, 'right', { left: true }],
-    ], { intro: 'In division, the *total* is written first.' }),
     match(`d${n}-match`, `Dividing by ${n}`, [
       [`${5 * n} ÷ ${n}`, '5'],
       [`${9 * n} ÷ ${n}`, '9'],

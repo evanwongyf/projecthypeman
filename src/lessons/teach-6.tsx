@@ -2,8 +2,9 @@ import type { SlideDef } from './decks'
 import { Eq } from './teach'
 import { Balance, RatioChain, RatioTable, SectorStrip, Terms, UnitBars, arcPath, circleSpec, gridCircleSpec } from './p6'
 import { Box, Fig, quadPts, quadSpec, tri, type FigSpec, type P } from './p5g'
-import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, Chart, DivStrip, FracSteps } from './teach-comic-pics'
+import { paraDiag } from './teach-draw'
 
 /**
  * Teaching slides for Textbook 6 as comic strips: dividing fractions, ratio,
@@ -68,10 +69,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', 'Sharing by 2 = taking *1/2 of it*.', <Eq key="b">1/2 ÷ 2 = 1/2 × 1/2 = 1/4</Eq>, null, { left: true }],
       ['pip', '2/3 ÷ 4 = 2/3 × 1/4 = 2/12 = *1/6*.', <DivStrip key="c" a={[2, 3]} share={4} />, null, { top: true, wide: true }],
     ], { intro: '*÷ 3 is × 1/3*. ÷ 4 is × 1/4.', payoff: <span>4/5 ÷ 4 = 4/5 × 1/4 = 1/5</span> }),
-    oops('fw-wo', 'Divide, do not multiply', [
-      ['bolt', '2/3 ÷ 4 = 8/3', <Scrawl key="a" note="bigger than 2/3!">8/3</Scrawl>, 'wrong'],
-      ['pip', 'Sharing makes it *smaller*: 1/6.', <Eq key="b">2/3 × 1/4 = 1/6</Eq>, 'right', { left: true }],
-    ], { intro: 'Each share must be *less* than the whole amount.' }),
     quiz('fw-chk', [
       ['3/5 ÷ 3 = ?', ['1/5', '9/5', '3/15'], 0, '3/5 × 1/3.'],
       ['1/6 ÷ 2 = ?', ['1/12', '1/3', '2/6'], 0, '1/6 × 1/2.'],
@@ -88,10 +85,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['kai', 'How many 3/4 m fit into 6 m?', <DivStrip key="a" a={[6, 1]} piece={[3, 4]} />, null, { top: true, wide: true }],
       ['pip', '6 × 4/3 = 24/3 = *8*.', <Eq key="b">6 ÷ 3/4 = 6 × 4/3 = 8</Eq>, null, { left: true }],
     ], { payoff: <span>There are <b>8</b> pieces.</span> }),
-    oops('wf-wo', 'Flip only the divisor', [
-      ['bolt', '4 ÷ 2/3 = 1/4 × 2/3', <Scrawl key="a" note="flipped the wrong one">1/6</Scrawl>, 'wrong'],
-      ['pip', 'Keep 4. Flip 2/3: 4 × 3/2 = *6*.', <Eq key="b">4 × 3/2 = 6</Eq>, 'right', { left: true }],
-    ], { intro: 'Only the number you *divide by* turns over.' }),
     quiz('wf-chk', [
       ['3 ÷ 1/4 = ?', ['12', '3/4', '7'], 0, '3 × 4.'],
       ['5 ÷ 1/3 = ?', ['15', '5/3', '8'], 0, '5 × 3.'],
@@ -148,10 +141,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', '× or ÷ *every term* by the same number.', <RatioChain key="b" heads={['egg', 'cheese']} rows={[[8, 4], [4, 2], [2, 1]]} ops={['÷ 2', '÷ 2']} />, null, { top: true, left: true }],
       ['pip', 'Simplest form: ÷ the *HCF*. 12 : 18 → *2 : 3*.', <Eq key="c">12 : 18 = 2 : 3</Eq>],
     ], { intro: 'The amounts change. The *ratio* stays the same.', payoff: <span>6 : 9 : 15 = 2 : 3 : 5</span> }),
-    oops('re-wo', 'Every term, the same way', [
-      ['bolt', '12 : 18, take 6 from both: 6 : 12.', <Scrawl key="a" note="subtracting is not allowed">6 : 12</Scrawl>, 'wrong'],
-      ['pip', 'Divide both by 6: *2 : 3*.', <RatioChain key="b" heads={['A', 'B']} rows={[[12, 18], [2, 3]]} ops={['÷ 6']} />, 'right', { left: true }],
-    ], { intro: 'Only *×* or *÷*, never + or −.' }),
     quiz('re-chk', [
       ['15 : 25 in simplest form?', ['3 : 5', '5 : 3', '1 : 10'], 0, '÷ 5.'],
       ['8 : 12 : 20 in simplest form?', ['2 : 3 : 5', '4 : 6 : 10', '1 : 3 : 5'], 0, '÷ 4.'],
@@ -189,10 +178,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', 'Boys are *2/5 of all* the pupils.', <Eq key="b">boys = 2/5 of all</Eq>, null, { left: true }],
       ['pip', 'Boys are *2/3 of the girls*.', <Eq key="c">boys = 2/3 of girls</Eq>, null, { top: true }],
     ], { intro: 'Fraction of *all*: the denominator is the *total units*.', payoff: <span>A is 3/4 of B → A : B = 3 : 4</span> }),
-    oops('rr-wo', 'Out of all, or out of the other?', [
-      ['bolt', '2 : 3, so boys are 2/3 of all.', <Scrawl key="a" note="that compares with the girls">2/3</Scrawl>, 'wrong'],
-      ['pip', 'All = 2 + 3 = 5 units. Boys: *2/5*.', <Eq key="b">2/(2 + 3) = 2/5</Eq>, 'right', { left: true }],
-    ], { intro: 'Add the units to find the *whole*.' }),
     quiz('rr-chk', [
       ['Red : blue = 4 : 5. Fraction red?', ['4/9', '4/5', '5/9'], 0, '4 out of 9 units.'],
       ['A is 2/7 of B. A : B?', ['2 : 7', '2 : 5', '7 : 2'], 0, '2 units to 7 units.'],
@@ -236,10 +221,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', 'Change ÷ *first amount* × 100%.', <Eq key="b">10/40 × 100% = 25%</Eq>, null, { left: true }],
       ['pip', 'A *decrease*: 80 → 60 is 20/80 = *25%*.', <BarBox key="c" rows={[{ name: 'before', parts: [{ v: 80, label: '80' }] }, { name: 'after', parts: [{ v: 60, label: '60' }, { v: 20, label: '−20', tone: 3 }] }]} />, null, { top: true, wide: true }],
     ], { intro: 'Always compare with the amount *at first*.' }),
-    oops('pc-wo', 'Divide by the first amount', [
-      ['bolt', '$40 → $50: 10/50 = 20%', <Scrawl key="a" note="divided by the new price">20%</Scrawl>, 'wrong'],
-      ['pip', 'It was $40 at first: *25%*.', <Eq key="b">10/40 × 100% = 25%</Eq>, 'right', { left: true }],
-    ], { intro: 'The change is compared with *before*.' }),
     quiz('pc-chk', [
       ['20 cm → 26 cm. % increase?', ['30%', '6%', '23%'], 0, '6/20.'],
       ['$250 → $200. % decrease?', ['20%', '25%', '50%'], 0, '50/250.'],
@@ -283,9 +264,9 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['pip', 'Base angles equal: *70°*.', <Eq key="b">140° ÷ 2 = 70°</Eq>, null, { left: true }],
     ], { payoff: <span>∠Q = <b>70°</b></span> }),
     example('au-para', 'A parallelogram with a diagonal', 'ABCD is a parallelogram, ∠D = 65°, ∠DAC = 40°. Find ∠BAC and ∠ACD.', [
-      ['kai', '∠DAB = 180° − 65° = 115°.', qfig('a', PARA, { kind: 'parallelogram', marks: false, angles: ['', '', '', '65°'], diag: [[0, 2]] }), null, { top: true }],
-      ['bolt', '∠BAC = 115° − 40° = *75°*.', <Eq key="b">115° − 40° = 75°</Eq>, null, { left: true }],
-      ['pip', 'Triangle ACD: 180° − 65° − 40° = *75°*.', <Eq key="c" size={0.8}>180° − 65° − 40° = 75°</Eq>, null, { top: true }],
+      ['kai', 'Interior angles between parallel sides add up to 180°: ∠DAB = 180° − 65° = 115°.', <div key="a">{paraDiag(0)}</div>, null, { top: true }],
+      ['bolt', '∠BAC = ∠DAB − ∠DAC = 115° − 40° = *75°*.', <div key="b" className="dr-pic">{paraDiag(1)}<Eq size={0.6}>{'115° − 40° = 75°'}</Eq></div>, null, { top: true }],
+      ['pip', 'Angles in a triangle add up to 180°. In triangle ACD: 180° − 65° − 40° = *75°*.', <div key="c" className="dr-pic">{paraDiag(2)}<Eq size={0.6}>{'180° − 65° − 40° = 75°'}</Eq></div>, null, { top: true }],
     ], { payoff: <span>∠BAC = 75°, ∠ACD = 75°</span> }),
     quiz('au-chk', [
       ['Rhombus PQRS, ∠Q = 70°. Diagonal PR. ∠QPR?', ['55°', '110°', '35°'], 0, 'Isosceles: (180° − 70°) ÷ 2.'],
@@ -317,10 +298,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', 'That number is *π*: about 3.14 or 22/7.', <Eq key="b">C = π × d = 2 × π × r</Eq>, null, { left: true }],
       ['pip', 'Diameter 14 cm: 22/7 × 14 = *44 cm*.', <Eq key="c">22/7 × 14 = 44</Eq>, null, { top: true }],
     ], { intro: '*Circumference = π × diameter*.', payoff: <span>r = 10 cm: 2 × 3.14 × 10 = 62.8 cm</span> }),
-    oops('cc-wo', 'Radius or diameter?', [
-      ['bolt', 'r = 10 cm, so C = 3.14 × 10.', <Scrawl key="a" note="π × r is only half">31.4 cm</Scrawl>, 'wrong'],
-      ['pip', 'Double it first: 3.14 × 20 = *62.8 cm*.', <Eq key="b">3.14 × 20 = 62.8</Eq>, 'right', { left: true }],
-    ], { intro: 'π × d needs the *diameter*.' }),
     quiz('cc-chk', [
       ['Diameter 7 cm. Circumference? (π = 22/7)', ['22 cm', '44 cm', '154 cm'], 0, '22/7 × 7.'],
       ['Radius 5 m. Circumference? (π = 3.14)', ['31.4 m', '15.7 m', '78.5 m'], 0, '2 × 3.14 × 5.'],
@@ -332,10 +309,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', '22 + 14 = *36 cm*.', <Eq key="b">22 + 14 = 36</Eq>, null, { left: true }],
       ['pip', 'Quarter circle: 11 + *two radii* = *25 cm*.', fig('c', QUARTER, 7), null, { top: true }],
     ], { intro: 'Perimeter = *curved part* + *straight sides*.' }),
-    oops('cs-wo', 'Do not forget the straight sides', [
-      ['bolt', 'The semicircle’s perimeter is 22 cm.', <Scrawl key="a" note="only the curve">22 cm</Scrawl>, 'wrong'],
-      ['pip', 'Go all the way round: *36 cm*.', fig('b', SEMI, 8), 'right', { left: true }],
-    ], { intro: 'The diameter is part of the *boundary*.' }),
     quiz('cs-chk', [
       ['Semicircle, diameter 7 cm. Perimeter? (π = 22/7)', ['18 cm', '11 cm', '25 cm'], 0, '11 + 7.'],
       ['Quarter circle, radius 14 cm. Perimeter? (π = 22/7)', ['50 cm', '22 cm', '36 cm'], 0, '22 + 14 + 14.'],
@@ -347,10 +320,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', 'They make a near-*rectangle*: π × r by r.', fig('b', gridCircleSpec(4).spec, 8), null, { top: true, left: true }],
       ['pip', 'Radius 7 cm: 22/7 × 7 × 7 = *154 cm²*.', <Eq key="c">22/7 × 7 × 7 = 154</Eq>],
     ], { intro: 'Area = *π × radius × radius*.', payoff: <span>d = 20 cm → r = 10 cm → 3.14 × 10 × 10 = 314 cm²</span> }),
-    oops('ca-wo', 'Radius × radius, not × 2', [
-      ['bolt', 'r = 10: 3.14 × 10 × 2 = 62.8 cm²', <Scrawl key="a" note="that is the circumference">62.8</Scrawl>, 'wrong'],
-      ['pip', 'r × r: 3.14 × 10 × 10 = *314 cm²*.', <Eq key="b">3.14 × 10 × 10 = 314</Eq>, 'right', { left: true }],
-    ], { intro: 'Area uses *r × r*: square units.' }),
     quiz('ca-chk', [
       ['Radius 14 cm. Area? (π = 22/7)', ['616 cm²', '88 cm²', '154 cm²'], 0, '22/7 × 14 × 14.'],
       ['Diameter 6 m. Area? (π = 3.14)', ['28.26 m²', '113.04 m²', '18.84 m²'], 0, 'r = 3.'],
@@ -473,10 +442,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['bolt', '5 tests: 82 × 5 = 410.', <Eq key="b">82 × 5 = 410</Eq>, null, { top: true, left: true }],
       ['pip', 'Fifth test: 410 − 320 = *90*.', <Eq key="c">410 − 320 = 90</Eq>],
     ], { payoff: <span>He scored <b>90</b>.</span> }),
-    oops('aw-wo', 'Averages do not add', [
-      ['bolt', 'The new average is 82, so the fifth test was 82.', <Scrawl key="a" note="work with totals">82</Scrawl>, 'wrong'],
-      ['pip', 'Go back to the totals: *90*.', <Eq key="b">410 − 320 = 90</Eq>, 'right', { left: true }],
-    ], { intro: 'The new score lifts *all five* tests by 2.' }),
     quiz('aw-chk', [
       ['3 children average 140 cm. A 152 cm child joins. New average?', ['143 cm', '146 cm', '144 cm'], 0, '(420 + 152) ÷ 4.'],
     ]),
@@ -489,10 +454,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', '3 more pencils: *n + 3*.', <Terms key="b" groups={[{ k: 1, letter: 'n', name: 'n' }, { n: 3, name: '+ 3' }]} />, null, { top: true, left: true }],
       ['pip', '8 boxes of m: *8m*, which means 8 × m.', <Terms key="c" groups={[{ k: 8, letter: 'm', name: '8m' }]} />, null, { top: true, wide: true }],
     ], { intro: 'A *letter* stands for an *unknown number*.', payoff: <span>n = 5 → n + 3 = 8 · p ÷ 3 = p/3</span> }),
-    oops('ae-wo', '8m means 8 × m', [
-      ['bolt', 'm = 4, so 8m = 84.', <Scrawl key="a" note="wrote the digits side by side">84</Scrawl>, 'wrong'],
-      ['pip', '8 × 4 = *32*.', <Eq key="b">8m = 8 × 4 = 32</Eq>, 'right', { left: true }],
-    ], { intro: 'A number next to a letter means *multiply*.' }),
     quiz('ae-chk', [
       ['6 less than k?', ['k − 6', '6 − k', '6k'], 0, 'Start with k.'],
       ['y = 7. 3y + 2 = ?', ['23', '39', '12'], 0, '21 + 2.'],
@@ -505,10 +466,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['jessie', 'Collect *like terms*: 4k + 6 − k = 3k + 6.', <Eq key="b">4k + 6 − k = 3k + 6</Eq>, null, { left: true }],
       ['pip', 'Numbers collect with numbers: *3a + 8*.', <Eq key="c" size={0.8}>2a + 5 + a + 3 = 3a + 8</Eq>, null, { top: true }],
     ], { intro: '*Like terms* have the same letter.' }),
-    oops('as-wo', 'Only like terms', [
-      ['bolt', '3y + 2 = 5y', <Terms key="a" groups={[{ k: 3, letter: 'y', name: '3y' }, { n: 2, name: '2' }]} />, 'wrong'],
-      ['pip', 'Boxes and ones are different. It stays *3y + 2*.', <Eq key="b">y = 10: 32 ≠ 50</Eq>, 'right', { left: true }],
-    ], { intro: 'You cannot add *boxes* to *loose ones*.' }),
     quiz('as-chk', [
       ['Simplify 7m − 2m + 4.', ['5m + 4', '9m', '5m − 4'], 0, '7m − 2m.'],
       ['Simplify 5 + 2x + 3x − 1.', ['5x + 4', '9x', '5x + 6'], 0, 'x terms, then numbers.'],
@@ -526,10 +483,6 @@ export const TEACH_6: Record<string, SlideDef[]> = {
       ['bolt', 'Then undo × 2: x = *4*.', <Eq key="b">2x ÷ 2 = 8 ÷ 2</Eq>, null, { left: true }],
       ['pip', 'Check: 2 × 4 + 3 = 11 ✓', <Eq key="c">2 × 4 + 3 = 11</Eq>, null, { top: true }],
     ], { payoff: <span>x = <b>4</b></span> }),
-    oops('aq-wo', 'Do the same to both sides', [
-      ['bolt', 'x + 7 = 12, so x = 19.', <Scrawl key="a" note="19 + 7 = 26">19</Scrawl>, 'wrong'],
-      ['pip', 'Undo + 7 with − 7: *x = 5*.', <Eq key="b">x = 12 − 7 = 5</Eq>, 'right', { left: true }],
-    ], { intro: '*Check* by putting the answer back in.' }),
     truefalse('aq-tf', 'Is it the answer?', [
       ['k − 4 = 9, so k = 13.', true, '13 − 4 = 9 ✓'],
       ['5y = 35, so y = 30.', false, '5 × 30 = 150. y = 7.'],

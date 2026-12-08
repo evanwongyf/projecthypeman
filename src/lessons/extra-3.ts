@@ -13,7 +13,6 @@ export const EXTRA_3: Extras = {
       ['kai', 'Sum: put them together.', '1250 + 840 = 2090'],
       ['jessie', 'Difference: how many more red pens.', '1250 − 840 = 410'],
     ], 'Sum *2090*, difference *410*.'],
-    wo: ['Difference means subtract', ['The difference of 50 and 30 is 80!', '80', 'added'], ['Difference is the gap.', '50 − 30 = 20'], '*Sum* adds. *Difference* subtracts.'],
   },
   'tb3a-c2-mental': {
     ex: ['Add 99 the quick way', '256 + 99 = ?', [
@@ -57,7 +56,6 @@ export const EXTRA_3: Extras = {
       ['kai', 'Across, like the horizon.', 'horizontal'],
       ['jessie', 'Up and down, like a flagpole.', 'vertical'],
     ], 'They meet at right angles: *perpendicular*.'],
-    wo: ['Slanted is neither', ['This slope is horizontal!', 'horizontal', 'it is tilted'], ['Horizontal lies flat. This slants.', 'slanted'], 'Horizontal is *flat*. Vertical is *straight up*.'],
   },
   'tb3b-c10-equiv': {
     ex: ['Fill the missing number', '2/3 = ?/12', [
@@ -88,7 +86,6 @@ export const EXTRA_3: Extras = {
       ['kai', '3 marks of 50 ml.', '3 × 50 = 150'],
       ['jessie', 'Add to 200 ml.', '200 + 150 = 350 ml'],
     ]],
-    wo: ['Read the top of the water', ['I read the bottom: 0 ml!', '0 ml', 'wrong line'], ['Read where the water stops.', '350 ml'], 'Look at the *top* of the water, at eye level.'],
   },
   'tb3b-c11-lml': {
     ex: ['Into litres and millilitres', 'Change 2600 ml into ℓ and ml.', [
@@ -101,7 +98,6 @@ export const EXTRA_3: Extras = {
       ['kai', '4 halves make 2 wholes.', '4 halves = 2'],
       ['jessie', 'Add the whole squares.', '6 + 2 = 8 square units'],
     ]],
-    wo: ['A half is not a whole', ['6 wholes + 4 halves = 10!', '10', 'halves counted as wholes'], ['Pair the halves first.', '6 + 2 = 8'], '*2 halves* make 1 square.'],
   },
   'tb3b-c12-cm2': {
     ex: ['Area of a rectangle', 'A rectangle is 4 cm long and 3 cm wide. Find its area.', [
@@ -114,14 +110,12 @@ export const EXTRA_3: Extras = {
       ['kai', 'Length × breadth.', '5 × 4 = 20'],
       ['jessie', 'Big surface: m².', '20 m²'],
     ]],
-    wo: ['Area uses square units', ['The area is 20 m.', '20 m', 'that is a length'], ['Area needs square units.', '20 m²'], 'Area is in *m²* or *cm²*.'],
   },
   'tb3b-c12-pm': {
     ex: ['Fence a square pen', 'A square pen has sides of 9 m. How much fence goes round it?', [
       ['kai', '4 equal sides.', '9 + 9 + 9 + 9'],
       ['jessie', 'Or 4 × 9.', '4 × 9 = 36 m'],
     ]],
-    wo: ['Go all the way round', ['40 m + 25 m = 65 m!', '65 m', 'only 2 sides'], ['A rectangle has 4 sides.', '40 + 25 + 40 + 25 = 130 m'], 'Add *every* side.'],
   },
   'tb3b-c13-h24': {
     ex: ['Into 24-hour time', 'Write 7.45 p.m. in 24-hour time.', [

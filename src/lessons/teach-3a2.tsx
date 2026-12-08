@@ -2,7 +2,7 @@ import type { SlideDef } from './decks'
 import { Eq, Row, md } from './teach'
 import { B10, Groups, LDiv, Vert, Word } from './teach-vis'
 import { comicTables } from './teach-comic-tables'
-import { Scrawl, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, Chart } from './teach-comic-pics'
 
 /** Teaching slides for Textbook 3A, chapters 4 to 7, as comic strips. */
@@ -47,10 +47,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['jessie', '7 units make 56. How much is 1 unit?', <BarBox key="a" rows={[{ parts: units(7, '?') }]} total={{ v: '56' }} />, null, { top: true , wide: true }],
       ['pip', 'Divide the total by the units: 56 ÷ 7 = *8*.', <Eq key="b">56 ÷ 7 = 8</Eq>, null, { left: true }],
     ], { intro: 'Know the total? *Divide* to find 1 unit.' }),
-    oops('u-wo', '“Times as many” means multiply', [
-      ['bolt', '3 times as many as 9? 9 + 3 = 12!', <Scrawl key="a">12</Scrawl>, 'wrong'],
-      ['pip', '3 times as many is 3 units of 9: *27*.', <BarBox key="b" rows={[{ name: '9', parts: units(1, '9') }, { name: '3×', parts: units(3, '9', 1) }]} />, 'right', { left: true , wide: true }],
-    ], { intro: '“3 *more* than” adds 3. “3 *times as many*” makes 3 units.' }),
     truefalse('u-tf', 'Is it true?', [
       ['“4 times as many as 5” is 9.', false, 'It is 4 units of 5: 4 × 5 = 20.'],
       ['If 7 units = 56, then 1 unit = 8.', true, '56 ÷ 7 = 8.'],
@@ -80,10 +76,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['kai', 'Tens: 6 × 6 = 36, plus 3 = 39. Carry 3.', <Vert key="b" rows={['365', '6']} op="×" carry=" 33 " ans="  90" hi={1} />, null, { top: true, left: true }],
       ['pip', 'Hundreds: 3 × 6 = 18, plus 3 = 21. *2190*!', <Vert key="c" rows={['365', '6']} op="×" carry=" 33 " ans="2190" hi={2} />],
     ], { intro: 'Same steps, one more place.', payoff: <span>365 × 6 = 2190 · estimate: 400 × 6 = 2400 ✓</span> }),
-    oops('ml-wo', 'Add the carried number', [
-      ['bolt', '46 × 3: 18, then 4 × 3 = 12. So 128!', <Vert key="a" rows={['46', '3']} op="×" ans="128" />, 'wrong'],
-      ['jessie', 'Multiply, *then* add the carried 1: 12 + 1 = 13. *138*.', <Vert key="b" rows={['46', '3']} op="×" carry=" 1 " ans="138" />, 'right', { left: true }],
-    ], { intro: 'Multiply first, then add the carried number. Never multiply it.' }),
     match('ml-match', 'Match the products', [
       ['52 × 4', '208'],
       ['129 × 5', '645'],
@@ -111,10 +103,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['pip', 'Tens: 5 ÷ 4 = 1, with 1 ten left.', <LDiv key="b" by={4} n="852" q="21 " lines={['8  ', '-  ', ' 5 ', ' 4 ', ' - ', ' 1 ']} />, null, { top: true, left: true }],
       ['bolt', '12 ones ÷ 4 = 3. The answer is *213*.', <LDiv key="c" by={4} n="852" q="213" lines={['8  ', '-  ', ' 5 ', ' 4 ', ' - ', ' 12', ' 12', ' --', '  0']} />],
     ], { intro: 'Hundreds, then tens, then ones. *Rename* what is left each time.', payoff: <span>852 ÷ 4 = 213</span> }),
-    oops('dv-wo', 'Write the zero', [
-      ['bolt', '618 ÷ 6 = 13. Done!', <LDiv key="a" by={6} n="618" q=" 13" />, 'wrong'],
-      ['pip', '1 ten can’t be shared by 6. Write 0: *103*.', <LDiv key="b" by={6} n="618" q="103" />, 'right', { left: true }],
-    ], { intro: 'If a place cannot be shared, write *0* in the answer.', notes: ['Check: 13 × 6 = 78, not 618.'] }),
     truefalse('dv-tf', 'Is it true?', [
       ['84 ÷ 4 = 21', true, '8 tens ÷ 4 = 2 tens, then 4 ÷ 4 = 1.'],
       ['618 ÷ 6 = 13', false, 'Write the 0 for the tens: 103.'],
@@ -144,10 +132,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['jessie', '30 ÷ 4 = 7 R 2. 7 full cars.', <Groups key="a" g={7} each={4} extra={2} size={0.55} />, null, { top: true }],
       ['kai', 'The 2 left still need a car! 7 + 1 = *8*.', <Eq key="b">7 + 1 = 8 cars</Eq>, null, { left: true }],
     ], { intro: 'Think about the story: does the remainder need *one more*?', payoff: <span>8 cars are needed.</span> }),
-    oops('r-wo', 'Too many left over', [
-      ['bolt', '17 ÷ 3 = 4 R 5', <Groups key="a" g={3} each={4} extra={5} size={0.6} />, 'wrong'],
-      ['pip', '5 left is enough for one more each: *5 R 2*.', <Groups key="b" g={3} each={5} extra={2} size={0.6} />, 'right', { left: true }],
-    ], { intro: 'The remainder must be *smaller than the divisor*.' }),
     quiz('r-chk', [
       ['29 ÷ 4 = ?', ['7 R 1', '6 R 5', '7 R 2', '8 R 1'], 0, '7 × 4 = 28.'],
       ['100 ÷ 7 = ?', ['14 R 2', '13 R 9', '14', '15 R 2'], 0, '14 × 7 = 98.'],
@@ -167,10 +151,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['kai', 'Undo the last step: 610 − 240 = 370.', <Eq key="b" size={0.8}>610 − 240 = 370</Eq>, null, { top: true, left: true }],
       ['pip', 'Undo the first step: 370 + 125 = *495*.', <Eq key="c" size={0.8}>370 + 125 = 495</Eq>],
     ], { intro: 'Start from the end. *Undo* each step with the opposite operation.', payoff: <span>He had 495 stickers at first.</span> }),
-    oops('ws-wo', 'Undo with the opposite', [
-      ['bolt', 'He gave away 125, so 370 − 125 = 245.', <Scrawl key="a">245</Scrawl>, 'wrong'],
-      ['pip', 'Giving away is undone by *adding*: 370 + 125 = 495.', <Eq key="b">370 + 125 = 495</Eq>, 'right', { left: true }],
-    ], { intro: 'Backwards, *add* what was taken and *take* what was added.' }),
     truefalse('ws-tf', 'Is it true?', [
       ['To undo “bought 240”, we subtract 240.', true, 'Buying added 240, so take it away.'],
       ['To undo “gave away 125”, we subtract 125.', false, 'Giving away took 125. Add it back.'],
@@ -193,10 +173,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['pip', '4 units = 96 cm, so 1 unit = 24 cm.', <Eq key="b" size={0.8}>96 ÷ 4 = 24</Eq>, null, { left: true }],
       ['bolt', 'Ivy has 3 units: 3 × 24 = *72 cm*.', <Eq key="c" size={0.8}>3 × 24 = 72</Eq>],
     ], { intro: 'Find *1 unit* first, then the units you need.', payoff: <span>Ivy’s ribbon is 72 cm · check: 72 + 24 = 96 ✓</span> }),
-    oops('wf-wo', 'Count all the units', [
-      ['bolt', '3 units = 96 cm, so 1 unit = 32 cm.', <Scrawl key="a">96 ÷ 3</Scrawl>, 'wrong'],
-      ['jessie', 'Omar’s unit counts too! 4 units: 96 ÷ 4 = *24*.', <BarBox key="b" rows={[{ name: 'Omar', parts: units(1, '24') }, { name: 'Ivy', parts: units(3, '24', 1) }]} total={{ v: '96' }} />, 'right', { left: true , wide: true }],
-    ], { intro: 'The total covers *every* unit in the model.' }),
     match('wf-match', 'Words and operations', [
       ['share equally', '÷'],
       ['altogether', '+'],
@@ -230,10 +206,6 @@ export const TEACH_3A2: Record<string, SlideDef[]> = {
       ['bolt', '“How many more”: subtract. 15 − 8 = *7*.', <Eq key="b" size={0.8}>15 − 8 = 7</Eq>, null, { left: true }],
       ['kai', '“Altogether”: add them all. *45*.', <Eq key="c" size={0.6}>12 + 8 + 15 + 10 = 45</Eq>],
     ], { intro: 'Read the bars, then choose the operation.', payoff: <span>Aisha read 7 more · 45 books altogether</span> }),
-    oops('bg-wo', 'Read the scale', [
-      ['bolt', 'Aisha’s bar is 3 lines high. She read 3 books!', <Chart key="a" {...BOOKS} focus={{ cat: 2 }} />, 'wrong'],
-      ['pip', 'Each line is 5. Count 5, 10, 15: *15 books*.', <Eq key="b">5, 10, 15</Eq>, 'right', { left: true }],
-    ], { intro: 'Count by the *scale*, not by the lines.' }),
     cheat('bg-rem', 'Bar graphs', [
       [<Word key="a">Books read this month</Word>, 'The *title*: what it is about'],
       [<Eq key="b" size={0.8}>0, 5, 10, 15</Eq>, 'The *scale*: each line’s worth'],

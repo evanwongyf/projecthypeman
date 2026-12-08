@@ -3,7 +3,7 @@ import { Cap, Col, Eq, Row } from './teach'
 import { Word } from './teach-vis'
 import { AngleSvg, GridLines } from './p3'
 import { ClockFace } from './b1b'
-import { FracBar, Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { FracBar, Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { FracSteps } from './teach-comic-pics'
 
 /**
@@ -86,10 +86,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['kai', 'Look for angles in a clock and in shapes.', <Row key="a"><ClockFace h={2} m={0} size={7} /><AngleSvg deg={40} rot={20} size={7} colour={GREEN} /></Row>, null, { top: true }],
       ['pip', 'A triangle has *3* angles. A square has *4*.', <Row key="b"><Tri /><Sq /></Row>, null, { left: true }],
     ], { intro: 'Count the *corners* to count the angles.' }),
-    oops('an-wo', 'Longer arms, bigger angle?', [
-      ['bolt', 'This angle has longer arms, so it is bigger!', <AngleSvg key="a" deg={40} size={10} />, 'wrong'],
-      ['pip', 'Size is the *turn*, not the arm length. 90° turns more.', <Row key="b"><AngleSvg deg={40} size={9} /><AngleSvg deg={90} size={5} colour={GREEN} /></Row>, 'right', { left: true }],
-    ], { intro: 'Making the arms longer does *not* change the turn.' }),
     truefalse('an-tf', 'Is it true?', [
       ['An angle is made by two lines that meet.', true, 'The meeting point is the corner.'],
       ['A rectangle has 4 angles.', true, 'It has 4 corners.'],
@@ -111,10 +107,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['jessie', 'Bigger than a right angle: *obtuse*.', <AngleSvg key="b" deg={130} size={8} colour={RED} />, null, { top: true, left: true }],
       ['kai', 'The checker fits *only* the right angle exactly.', <Row key="c" gap={0.6}><AngleSvg deg={45} size={6} colour={GREEN} /><AngleSvg deg={90} size={6} /><AngleSvg deg={130} size={6} colour={RED} /></Row>],
     ], { intro: 'Compare each angle with a *right angle*.', payoff: <span>acute &lt; right angle &lt; obtuse</span> }),
-    oops('ak-wo', 'A turned right angle', [
-      ['bolt', 'It is tilted, so it is not a right angle.', <AngleSvg key="a" deg={90} rot={30} size={8} />, 'wrong'],
-      ['pip', 'It still fits the checker. It is a *right angle*!', <AngleSvg key="b" deg={90} rot={30} size={8} colour={GREEN} />, 'right', { left: true }],
-    ], { intro: 'Turning the page does *not* change the size of an angle.' }),
     match('ak-match', 'Name the angle', [
       [<AngleSvg key="a" deg={40} size={3} colour={GREEN} />, 'acute'],
       [<AngleSvg key="b" deg={90} size={3} />, 'right angle'],
@@ -134,10 +126,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['pip', 'They are *perpendicular*. We write AB ⊥ CD.', <Eq key="b">AB ⊥ CD</Eq>, null, { left: true }],
       ['bolt', 'Tilted lines can be perpendicular too.', <GridLines key="c" segs={[seg([1, 1], [5, 5], 'PQ'), seg([2, 6], [6, 2], 'RS', RED)]} cols={8} rows={7} size={0.9} />, null, { top: true }],
     ], { intro: 'Lines that meet at a *right angle* are *perpendicular*.', payoff: <span>⊥ means “is perpendicular to”</span> }),
-    oops('pp-wo', 'Check, don’t guess', [
-      ['bolt', 'They look nearly square. Perpendicular!', <GridLines key="a" segs={[seg([1, 5], [8, 5], 'AB'), seg([3, 1], [5, 5], 'CD', RED)]} cols={9} rows={6} size={0.8} />, 'wrong'],
-      ['jessie', 'Test with a checker. Only a right angle counts.', <GridLines key="b" segs={[seg([1, 5], [8, 5], 'AB'), seg([4, 1], [4, 5], 'CD', GREEN)]} cols={9} rows={6} size={0.8} />, 'right', { left: true }],
-    ], { intro: 'Use a right-angle checker or a *set square* to test.' }),
     truefalse('pp-tf', 'Is it true?', [
       ['Perpendicular lines meet at a right angle.', true, 'That is what perpendicular means.'],
       ['PQ ⊥ RS means PQ is parallel to RS.', false, '⊥ means perpendicular.'],
@@ -169,10 +157,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['pip', 'They are *parallel*. We write AB // CD.', <Eq key="b">AB // CD</Eq>, null, { left: true }],
       ['bolt', 'Slanted lines can be parallel too.', <GridLines key="c" segs={[seg([1, 5], [4, 1], 'PQ'), seg([4, 6], [7, 2], 'RS', RED)]} cols={9} rows={7} size={0.9} />, null, { top: true }],
     ], { intro: '*Parallel* lines stay the *same distance apart*.', payoff: <span>// means “is parallel to”</span> }),
-    oops('pl-wo', 'Short lines can be parallel', [
-      ['bolt', 'Different lengths, so they are not parallel.', <GridLines key="a" segs={[seg([1, 1], [3, 1], 'AB'), seg([4, 3], [8, 3], 'CD', RED)]} cols={9} rows={4} size={0.8} />, 'wrong'],
-      ['jessie', 'Extend them. They never meet, so they *are* parallel.', <GridLines key="b" segs={[seg([0, 1], [9, 1], 'AB', undefined, true), seg([0, 3], [9, 3], 'CD', GREEN, true)]} cols={9} rows={4} size={0.8} />, 'right', { left: true }],
-    ], { intro: 'Parallel is about *direction*, not length.' }),
     truefalse('pl-tf', 'Is it true?', [
       ['Parallel lines never meet.', true, 'They stay the same distance apart.'],
       ['The opposite sides of a rectangle are parallel.', true, 'Top and bottom, left and right.'],
@@ -235,10 +219,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['kai', 'Or divide both by the same number.', <FracSteps key="b" steps={['6/9', '÷3', '2/3']} />, null, { top: true, left: true }],
       ['pip', '3 × 4 = 12, so multiply 2 by 4 too: *8*.', <FracSteps key="c" steps={['2/3', '×4', '8/12']} />],
     ], { intro: 'Do the *same* to the numerator and the denominator.' }),
-    oops('eq-wo', 'Do the same to both', [
-      ['bolt', '2/3 = 4/12. I multiplied the bottom by 4.', <Bars key="a" bars={[[3, 2], [12, 4, RED]]} />, 'wrong'],
-      ['pip', 'Multiply *both* by 4: *8/12*. Same amount!', <Bars key="b" bars={[[3, 2], [12, 8, GREEN]]} />, 'right', { left: true }],
-    ], { intro: '4 times as many parts → 4 times as many *shaded* parts.' }),
     match('eq-match', 'Equivalent pairs', [
       ['1/2', '4/8'],
       ['1/3', '2/6'],
@@ -261,10 +241,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['jessie', 'Divide both by 2, again and again.', <FracSteps key="a" steps={['12/16', '÷2', '6/8', '÷2', '3/4']} />, null, { top: true }],
       ['kai', 'Faster: divide by 4 in one step!', <FracSteps key="b" steps={['12/16', '÷4', '3/4']} />, null, { top: true, left: true }],
     ], { intro: 'Divide by the *greatest* number that divides both.', payoff: <span>12/16 = 3/4</span> }),
-    oops('sm-wo', 'Divide, don’t subtract', [
-      ['bolt', '6/8: take 2 from each. So 4/6!', <Bars key="a" bars={[[8, 6], [6, 4, RED]]} />, 'wrong'],
-      ['pip', 'Subtracting changes the amount. Divide both by 2: *3/4*.', <Bars key="b" bars={[[8, 6], [4, 3, GREEN]]} />, 'right', { left: true }],
-    ], { intro: 'Dividing both by the same number keeps the fraction *equal*.' }),
     truefalse('sm-tf', 'Is it true?', [
       ['4/10 in simplest form is 2/5.', true, 'Divide both by 2.'],
       ['5/7 is in simplest form.', true, 'Only 1 divides 5 and 7.'],
@@ -308,10 +284,6 @@ export const TEACH_3B: Record<string, SlideDef[]> = {
       ['kai', 'Add the tenths: 3/10 + 2/10 = 5/10.', <FracBar key="b" d={10} shade={5} w={20} />, null, { top: true, left: true }],
       ['pip', 'Simplify: 5/10 = *1/2*.', <FracSteps key="c" steps={['5/10', '÷5', '1/2']} />],
     ], { intro: 'Change, add, simplify.', payoff: <span>3/10 + 1/5 = 1/2</span> }),
-    oops('fa-wo', 'Don’t add the denominators', [
-      ['bolt', '1/2 + 1/4 = 2/6. Add the tops and the bottoms!', <Scrawl key="a" note="less than 1/2?">2/6</Scrawl>, 'wrong'],
-      ['pip', '1/2 = 2/4. So 2/4 + 1/4 = *3/4*.', <FracBar key="b" d={4} shade={3} w={18} />, 'right', { left: true }],
-    ], { intro: 'A half and a quarter must be *more than a half*.' }),
     cheat('fa-rem', 'Fractions', [
       [<FracSteps key="a" steps={['1/2', '×3', '3/6']} />, '*Equivalent*: × or ÷ both'],
       [<FracSteps key="b" steps={['6/8', '÷2', '3/4']} />, '*Simplest form*: only 1 divides both'],

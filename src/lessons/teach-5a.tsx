@@ -4,7 +4,7 @@ import { LDiv, Table } from './teach-vis'
 import { FracArea, ShareWholes } from './p5'
 import { Box, Cubes, Fig, Views, cuboidCubes, triSpec, type Cube, type FigSpec } from './p5g'
 import { IsoDraw, isoBox } from './p4b'
-import { Scrawl, Stack, cheat, example, learn, match, oops, quiz, truefalse } from './teach-comic'
+import { Stack, cheat, example, learn, match, quiz, truefalse } from './teach-comic'
 import { BarBox, FracSteps, NumSteps } from './teach-comic-pics'
 
 /**
@@ -33,10 +33,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['bolt', 'Forty thousand: 4 ten thousands.', <Table key="b" head={PLACES} rows={[[2, 0, 4, 0, '', '', '']]} />, null, { top: true, left: true, wide: true }],
       ['pip', 'Nine ones. Zeros fill the rest.', <Table key="c" head={PLACES} rows={[[2, 0, 4, 0, 0, 0, 9]]} />, null, { top: true, wide: true }],
     ], { payoff: <span><b>2 040 009</b></span> }),
-    oops('n-wo', 'Groups of three digits', [
-      ['bolt', 'Two million, forty thousand and nine = 240 009', <Scrawl key="a" note="only 6 digits">240 009</Scrawl>, 'wrong'],
-      ['pip', 'After the millions, *6 more digits*: 2 040 009.', <Eq key="b">2 | 040 | 009</Eq>, 'right', { left: true }],
-    ], { intro: 'Millions, then 3 thousands digits, then 3 ones digits.' }),
     quiz('n-chk', [
       ['Value of the 7 in 6 703 215?', ['7000', '700 000', '70 000'], 1, 'Hundred thousands place.'],
       ['5 000 000 + 30 000 + 8 = ?', ['5 030 008', '5 300 008', '530 008'], 0, 'Zeros fill the empty places.'],
@@ -99,10 +95,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['jessie', '*× and ÷ first*, left to right: 6.', <Eq key="b">20 − 6</Eq>, null, { top: true, left: true }],
       ['pip', '*Then + and −*: 20 − 6 = *14*.', <Eq key="c">= 14</Eq>],
     ], { intro: 'One order, so everyone gets the *same answer*.', payoff: <span>Only + and −? Left to right: 50 − 20 + 5 = 35</span> }),
-    oops('oo-wo', 'Multiply and divide before subtracting', [
-      ['bolt', 'I did 20 − 12 first. It is 4!', <Scrawl key="a" note="− went first">4</Scrawl>, 'wrong'],
-      ['pip', '÷ and × come before −. It is *14*.', <Eq key="b">20 − 6 = 14</Eq>, 'right', { left: true }],
-    ], { intro: '× ÷ beat + −.' }),
     quiz('oo-chk', [
       ['8 + 6 × 5 = ?', ['70', '38', '19'], 1, '6 × 5 first.'],
       ['36 ÷ 4 − 2 × 3 = ?', ['3', '21', '15'], 0, '9 − 6.'],
@@ -149,10 +141,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['jessie', '2 pizzas shared by 3: each gets *2/3*.', <ShareWholes key="b" a={2} b={3} label={false} />, null, { top: true, left: true }],
       ['pip', '5 shared by 4: *1 1/4* each.', <ShareWholes key="c" a={5} b={4} size={3.4} label={false} />, null, { top: true }],
     ], { intro: '*a ÷ b = a/b*. The number being divided goes on top.', payoff: <span>2 ÷ 3 = 2/3 · 5 ÷ 4 = 5/4 = 1 1/4</span> }),
-    oops('fd-wo', 'The divided number goes on top', [
-      ['bolt', '2 ÷ 3 = 3/2', <Scrawl key="a" note="that is more than 1">3/2</Scrawl>, 'wrong'],
-      ['pip', '2 shared by 3: less than 1 each. *2/3*.', <ShareWholes key="b" a={2} b={3} label={false} />, 'right', { left: true }],
-    ], { intro: 'Sharing a small amount by many gives *less than 1*.' }),
     quiz('fd-chk', [
       ['3 ÷ 5 = ?', ['3/5', '5/3', '1 2/3'], 0, 'Divided number on top.'],
       ['7 ÷ 2 = ?', ['2/7', '3 1/2', '3 1/7'], 1, '7/2 as a mixed number.'],
@@ -184,10 +172,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['bolt', 'Rename 1 whole: 4 3/12 = 3 15/12.', <Eq key="b">4 3/12 = 3 15/12</Eq>, null, { top: true, left: true }],
       ['pip', '3 15/12 − 1 8/12 = *2 7/12*.', <Eq key="c">3 15/12 − 1 8/12 = 2 7/12</Eq>],
     ], { payoff: <span>4 1/4 − 1 2/3 = <b>2 7/12</b></span> }),
-    oops('ms-wo', 'Rename a whole, do not swap', [
-      ['bolt', '3/12 − 8/12 is too small. Do 8/12 − 3/12!', <Scrawl key="a" note="swapped the fractions">3 5/12</Scrawl>, 'wrong'],
-      ['pip', 'Rename 1 whole as 12/12: *2 7/12*.', <Eq key="b">3 15/12 − 1 8/12 = 2 7/12</Eq>, 'right', { left: true }],
-    ], { intro: 'Always take the *second* fraction from the first.' }),
     quiz('ms-chk', [
       ['1 3/4 + 2 1/2 = ?', ['4 1/4', '3 4/6', '3 1/4'], 0, '3 + 5/4.'],
       ['5 1/3 − 2 5/6 = ?', ['2 1/2', '3 1/2', '2 2/3'], 0, 'Rename: 4 8/6.'],
@@ -223,10 +207,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['jessie', 'Take *2/3* of it the other way. 6 of 12 parts.', <FracArea key="b" a={[2, 3]} b={[3, 4]} size={15} />, null, { top: true, left: true }],
       ['pip', 'Tops × tops, bottoms × bottoms: *1/2*.', <FracSteps key="c" steps={['6/12', '÷6', '1/2']} />, null, { top: true }],
     ], { intro: 'Multiply the *numerators*. Multiply the *denominators*.', payoff: <span>2/3 × 3/4 = 6/12 = 1/2</span> }),
-    oops('ff-wo', 'Multiply across, do not add', [
-      ['bolt', '2/3 × 3/4 = 5/7', <Scrawl key="a" note="added tops and bottoms">5/7</Scrawl>, 'wrong'],
-      ['pip', 'A fraction *of* a fraction is smaller: *1/2*.', <FracArea key="b" a={[2, 3]} b={[3, 4]} size={15} />, 'right', { left: true }],
-    ], { intro: '5/7 is bigger than 2/3. That cannot be right!' }),
     quiz('ff-chk', [
       ['1/2 × 1/3 = ?', ['1/6', '2/5', '1/5'], 0, '1 × 1 over 2 × 3.'],
       ['3/5 × 5/6 = ?', ['1/2', '8/11', '15/11'], 0, 'Cancel the 5s.'],
@@ -273,10 +253,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['jessie', 'The *height* CD meets the base at *90°*.', fig('b', ACUTE), null, { top: true, left: true }],
       ['pip', 'Obtuse? The height can be *outside*.', fig('c', OBTUSE)],
     ], { intro: 'Height ⊥ base, from the *opposite corner*.', payoff: <span>In a right-angled triangle, the two short sides are base and height.</span> }),
-    oops('bh-wo', 'The height is not the slanting side', [
-      ['bolt', 'The height is AC.', fig('a', ACUTE, 10), 'wrong'],
-      ['pip', 'The height is *CD*: it meets AB at 90°.', fig('b', ACUTE, 10), 'right', { left: true }],
-    ], { intro: 'A slanting side is *longer* than the height.' }),
     truefalse('bh-tf', 'Is it true?', [
       ['The height meets the base at a right angle.', true, 'Height ⊥ base.'],
       ['The height is always inside the triangle.', false, 'In an obtuse-angled triangle it can be outside.'],
@@ -385,10 +361,6 @@ export const TEACH_5A: Record<string, SlideDef[]> = {
       ['jessie', '1 ℓ = 1000 cm³, so *1 ml = 1 cm³*.', <Eq key="b">1 ml = 1 cm³</Eq>, null, { left: true }],
       ['pip', 'Water 15 cm deep: 30 × 20 × 15 = *9 ℓ*.', <Box key="c" l={30} b={20} h={20} labels={['30 cm', '20 cm', '20 cm']} glass water={15} size={10} />, null, { top: true }],
     ], { intro: 'Use the *water’s height*, not the tank’s.', payoff: <span>9000 cm³ = 9000 ml = 9 ℓ</span> }),
-    oops('lq-wo', '1000 cm³ make 1 litre', [
-      ['bolt', '9000 cm³ = 90 ℓ', <Scrawl key="a" note="divided by 100">90 ℓ</Scrawl>, 'wrong'],
-      ['pip', '÷ 1000: *9 ℓ*.', <Eq key="b">9000 ÷ 1000 = 9</Eq>, 'right', { left: true }],
-    ], { intro: 'cm³ to litres: divide by *1000*.' }),
     quiz('lq-chk', [
       ['2500 cm³ = ?', ['2.5 ℓ', '25 ℓ', '250 ℓ'], 0, '÷ 1000.'],
       ['3.2 ℓ = ?', ['3200 cm³', '320 cm³', '32 cm³'], 0, '× 1000.'],
