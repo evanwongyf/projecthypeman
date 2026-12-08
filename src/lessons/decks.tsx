@@ -30,6 +30,7 @@ import { P6_CHAPTERS_A, P6_DECKS_A } from './decks-p6a'
 import { P6_CHAPTERS_B, P6_DECKS_B } from './decks-p6b'
 import { P6_CHAPTERS_C, P6_DECKS_C } from './decks-p6c'
 import { TEACH } from './teach-all'
+import { AV1_CHAPTERS, AV1_DECKS } from './av1'
 import { TeachFrame, teachScene } from './teach'
 import { CardCompare, Conservation, MatchPairs, Quiz, SortBins, SpillCompare, WhichSet } from './comparing'
 
@@ -63,7 +64,7 @@ export type Deck = {
   slides: SlideDef[]
 }
 
-export type Source = 'tb' | 'tlg'
+export type Source = 'tb' | 'tlg' | 'av1'
 
 export type Chapter = {
   id: string
@@ -76,6 +77,8 @@ export type Chapter = {
   book?: string
   pages?: string
   number: number
+  /** Shown instead of "Chapter n", e.g. "Exam". */
+  label?: string
   title: string
   sections: { id: string; name: string; label?: string }[]
 }
@@ -90,8 +93,9 @@ export const LEVELS = [
 ]
 
 export const SOURCES: Record<Source, { name: string; blurb: string }> = {
-  tb: { name: 'TB-based', blurb: 'Follows the textbook page by page: every worked example and Let’s Try, as slides and student practice.' },
-  tlg: { name: 'TLG-based', blurb: 'Lessons built from the Teaching and Learning Guide activities: stories, games and thinking-aloud tasks.' },
+  tb: { name: 'TB', blurb: 'Follows the textbook page by page: every worked example and Let’s Try, as slides and student practice.' },
+  tlg: { name: 'TLG', blurb: 'Lessons built from the Teaching and Learning Guide activities: stories, games and thinking-aloud tasks.' },
+  av1: { name: 'Additional V1', blurb: 'Built from the assessment books: teaching slides that go deep into each idea, with tricks to remember it, then separate practice with every working written one line at a time.' },
 }
 
 export const CHAPTER: Chapter = {
@@ -750,7 +754,7 @@ const tools: Deck[] = [
   tool('tool-memory', 'Memory pairs', 'Team game: match dot cards to numerals.', 'space', ['trophy'], () => <MemoryPairs />, ['C1.3']),
 ]
 
-export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5, ...P2_CHAPTERS_A, ...P2_CHAPTERS_A2, ...P2_CHAPTERS_B, ...P2_CHAPTERS_B2, ...P3_CHAPTERS_A, ...P3_CHAPTERS_A2, ...P3_CHAPTERS_B, ...P3_CHAPTERS_B2, ...P4_CHAPTERS_A, ...P4_CHAPTERS_A2, ...P4_CHAPTERS_B, ...P4_CHAPTERS_B2, ...P5_CHAPTERS_A, ...P5_CHAPTERS_A2, ...P5_CHAPTERS_B, ...P5_CHAPTERS_B2, ...P6_CHAPTERS_A, ...P6_CHAPTERS_B, ...P6_CHAPTERS_C]
+export const CHAPTERS: Chapter[] = [CHAPTER, CHAPTER_2, CHAPTER_3, ...TB_CHAPTERS, ...TB_CHAPTERS_2, ...TB_CHAPTERS_3, ...TB_CHAPTERS_4, ...TB_CHAPTERS_5, ...P2_CHAPTERS_A, ...P2_CHAPTERS_A2, ...P2_CHAPTERS_B, ...P2_CHAPTERS_B2, ...P3_CHAPTERS_A, ...P3_CHAPTERS_A2, ...P3_CHAPTERS_B, ...P3_CHAPTERS_B2, ...P4_CHAPTERS_A, ...P4_CHAPTERS_A2, ...P4_CHAPTERS_B, ...P4_CHAPTERS_B2, ...P5_CHAPTERS_A, ...P5_CHAPTERS_A2, ...P5_CHAPTERS_B, ...P5_CHAPTERS_B2, ...P6_CHAPTERS_A, ...P6_CHAPTERS_B, ...P6_CHAPTERS_C, ...AV1_CHAPTERS]
 
 /**
  * A section deck opens with its title, then the teaching slides for that
@@ -771,7 +775,7 @@ function withTeaching(decks: Deck[]): Deck[] {
   })
 }
 
-export const DECKS: Deck[] = withTeaching([countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2, ...P3_DECKS_A, ...P3_DECKS_A2, ...P3_DECKS_B, ...P3_DECKS_B2, ...P4_DECKS_A, ...P4_DECKS_A2, ...P4_DECKS_B, ...P4_DECKS_B2, ...P5_DECKS_A, ...P5_DECKS_A2, ...P5_DECKS_B, ...P5_DECKS_B2, ...P6_DECKS_A, ...P6_DECKS_B, ...P6_DECKS_C])
+export const DECKS: Deck[] = withTeaching([countDeck, orderDeck, compareDeck, storyDeck, countQuest, compareQuest, ...tools, ...CHAPTER_2_DECKS, ...CHAPTER_3_DECKS, ...TB_DECKS, ...TB_DECKS_2, ...TB_DECKS_3, ...TB_DECKS_4, ...TB_DECKS_5, ...P2_DECKS_A, ...P2_DECKS_A2, ...P2_DECKS_B, ...P2_DECKS_B2, ...P3_DECKS_A, ...P3_DECKS_A2, ...P3_DECKS_B, ...P3_DECKS_B2, ...P4_DECKS_A, ...P4_DECKS_A2, ...P4_DECKS_B, ...P4_DECKS_B2, ...P5_DECKS_A, ...P5_DECKS_A2, ...P5_DECKS_B, ...P5_DECKS_B2, ...P6_DECKS_A, ...P6_DECKS_B, ...P6_DECKS_C]).concat(AV1_DECKS)
 
 export function findDeck(id: string | undefined) {
   return DECKS.find((d) => d.id === id)

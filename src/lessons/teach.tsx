@@ -31,7 +31,7 @@ import { REMARKS } from './teach-remarks'
 
 export type Beat = { say: string; show?: ReactNode; remark?: string }
 /** An explaining slide wears one of three plaques: the idea, the reasoning, or the real world. */
-export type ExplainKind = 'explain' | 'why' | 'real'
+export type ExplainKind = 'explain' | 'why' | 'real' | 'trick'
 export type Way = { name: string; lines: ReactNode[]; show?: ReactNode }
 export type WorkLine = { work: ReactNode; why?: string; show?: ReactNode }
 export type Point = { term?: string; text: string; show?: ReactNode }
@@ -172,6 +172,7 @@ const KIND: Record<string, { label: string; icon: string; who: CastId }> = {
   explain: { label: 'Learn', icon: '★', who: 'pip' },
   why: { label: 'Why it works', icon: '∵', who: 'bolt' },
   real: { label: 'Where we see it', icon: '◎', who: 'jessie' },
+  trick: { label: 'Memory trick', icon: '✦', who: 'ravi' },
   worked: { label: 'Worked example', icon: '✎', who: 'bolt' },
   two: { label: 'Two ways', icon: '⇄', who: 'ravi' },
   watch: { label: 'Watch out', icon: '!', who: 'jessie' },
@@ -555,6 +556,8 @@ export const ex = explainer('explain')
 export const exWhy = explainer('why')
 /** The idea out in the world: where a class would meet it outside the book. */
 export const exReal = explainer('real')
+/** A way to remember it or a quicker technique, where one comes naturally. */
+export const exTrick = explainer('trick')
 
 /** A worked example: [working, why?, picture?] lines, then the answer. */
 export const wk = (id: string, title: string, problem: string, lines: (string | [ReactNode, string?, ReactNode?])[], answer: string, show?: ReactNode, x?: string[] | Extra) =>

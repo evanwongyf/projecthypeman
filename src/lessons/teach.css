@@ -80,6 +80,7 @@
 .tc.is-explain { --tc-accent: #ffd23f; --tc-soft: #fff3b0; }
 .tc.is-why { --tc-accent: #7fe3d4; --tc-soft: #dcfaf4; }
 .tc.is-real { --tc-accent: #7fd3ff; --tc-soft: #dbf1ff; }
+.tc.is-trick { --tc-accent: #9be38a; --tc-soft: #e6f8e2; }
 .tc.is-worked { --tc-accent: #c9a6ff; --tc-soft: #efe4ff; }
 .tc.is-two { --tc-accent: #ffc9e4; --tc-soft: #ffeaf4; }
 .tc.is-watch { --tc-accent: #ff7a7a; --tc-soft: #ffe1e1; }
