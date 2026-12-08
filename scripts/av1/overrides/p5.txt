@@ -1,0 +1,1697 @@
+# P5 corrections and working. One step per line; a reason may follow in brackets.
+
+# ---------------------------------------------------------------- chapter 1
+== c1-q1
+w:
+8 100 000 ÷ 900 = 81 000 ÷ 9 (cross out two zeros from each)
+= 9000
+== c1-q2
+w:
+720 000 ÷ 900 = 7200 ÷ 9 (cross out two zeros from each)
+= 800
+== c1-q3
+w:
+726 158 has 6 digits
+The first digit of a 6-digit number is in the hundred thousands place
+== c1-q4
+w:
+Seventy thousand = 70 000
+Five hundred = 500
+70 000 + 500 = 70 500
+== c1-q5
+w:
+70 000 means the 7 is in the ten thousands place
+1 273 506 = 1 | 273 | 506
+The ten thousands digit of 1 273 506 is 7
+== c1-q6
+w:
+Six hundred and three thousand → 603 | ...
+Twenty-four → ... | 024
+603 024
+== c1-q7
+w:
+Four hundred and six thousand → 406 | ...
+Seventeen → ... | 017
+406 017
+== c1-q8
+w:
+36 009 → tens digit 0 → rounds down to 36 000
+35 899 → 35 900 and 35 940 → 35 900
+36 060 → 36 100
+== c1-q9
+w:
+Badges in each box = 120 ÷ 8
+Badges in 3 boxes = 120 ÷ 8 × 3
+== c1-q10
+w:
+2 + 3 + 5 = 10 (one repeat)
+90 numbers = 90 ÷ 3 = 30 repeats
+30 × 10 = 300
+== c1-q11
+w:
+Hundreds digit is 6 and the next digit is 7
+7 is 5 or more so round up
+48 672 → 48 700
+== c1-q12
+w:
+Six million → 6 | ... | ...
+Two hundred and seventeen thousand → ... | 217 | ...
+Forty-three → ... | ... | 043
+== c1-q15
+w:
+50 = 6 × 8 + 2 (6 boxes and 2 loose)
+6 boxes cost 6 × $2 = $12
+2 loose cost 2 × $0.30 = $0.60
+$12 + $0.60 = $12.60 (7 boxes would cost $14)
+== c1-q17
+w:
+After: Huda = 2 units − 65
+After: Rohan = 1 unit + 65
+Difference = 1 unit − 130 = 130
+1 unit = 130 + 130 = 260
+Huda at first = 2 × 260 = 520
+== c1-q18
+w:
+10 − 4 = 6 friends paid
+6 × $90 = $540 (the 4 missing shares)
+1 share = $540 ÷ 4 = $135
+== c1-q22
+w:
+Each folder costs $3 more than each pen
+5 folders cost 5 × $3 = $15 more than 5 pens
+11 pens cost $59 − $15 = $44
+1 pen costs $44 ÷ 11 = $4
+6 pens cost 6 × $4 = $24
+== c1-q23
+w:
+If all 30 boxes were small: 30 × 6 = 180
+236 − 180 = 56 muffins more
+Each large box holds 10 − 6 = 4 more
+56 ÷ 4 = 14 large boxes
+== c1-q24
+w:
+10-cent coins = 4 × (50-cent and 20-cent coins)
+All the coins = 1 + 4 = 5 parts
+50-cent and 20-cent coins = 150 ÷ 5 = 30
+20-cent coins = (30 + 10) ÷ 2 = 20
+
+# ---------------------------------------------------------------- chapter 2
+== c2-q1
+w:
+5 of the 9 squares are shaded
+Fraction shaded = 5/9
+== c2-q2
+q: What is the missing number in the box? 12/36 = 3/(□)
+w:
+12 ÷ 4 = 3 (numerator divided by 4)
+36 ÷ 4 = 9 (so the denominator is divided by 4 too)
+12/36 = 3/9
+== c2-q3
+w:
+1/8 = 2/16 and 2/16 < 2/15 (same numerator, bigger denominator is smaller)
+2/15 < 1/3 (2/15 < 5/15)
+1/3 < 1/2 < 3/5
+1/8, 2/15, 1/3, 3/5
+== c2-q4
+w:
+Remaining = 1 − 1/4 = 3/4
+Snacks = 1/3 × 3/4 = 1/4
+Left = 3/4 − 1/4 = 1/2
+1/2 of her allowance = $60
+Allowance = 2 × $60 = $120
+== c2-q5
+w:
+1/4 × 2 2/3 = 1/4 × 8/3 = 2/3
+Total = 2 2/3 + 2/3 = 3 1/3
+== c2-q6
+w:
+5/8 − 3/8 = 2/8 (what the $250 bought)
+2/8 of the cost = $250
+1/8 of the cost = $125
+Cost = 8 × $125 = $1000
+== c2-q7
+w:
+2/5 of the number = 40
+1/5 of the number = 20
+The number = 5 × 20 = 100
+1/4 of 100 = 25
+== c2-q8
+w:
+In twentieths: 3/4 = 15/20 and 1/2 = 10/20
+1/5 = 4/20 and 3/10 = 6/20
+4/20 < 6/20 < 10/20 < 15/20
+1/5, 3/10, 1/2, 3/4
+== c2-q9
+w:
+Remaining = 1 − 1/5 = 4/5
+Books = 2/3 × 4/5 = 8/15
+Left = 4/5 − 8/15 = 12/15 − 8/15 = 4/15
+4/15 = $80
+1/15 = $20
+Allowance = 15 × $20 = $300
+== c2-q10
+w:
+Remainder = 1 − 2/3 = 1/3
+Teenagers = 1/4 × 1/3 = 1/12
+Children = 1/3 − 1/12 = 3/12
+Adults − children = 8/12 − 3/12 = 5/12
+5/12 = 25 so 1/12 = 5
+Teenagers and children = 4/12 = 4 × 5 = 20
+== c2-q11
+w:
+3/8 + 1/4
+= 3/8 + 2/8
+= 5/8
+a: 5/8
+== c2-q12
+w:
+7/8 × 10/3 = 70/24
+= 35/12
+= 2 11/12
+== c2-q13
+w:
+2/3 + 1/5
+= 10/15 + 3/15 (common denominator 15)
+= 13/15
+a: 13/15
+== c2-q14
+w:
+Money left = 1 − 2/3 = 1/3
+1/3 of his money = $45
+All his money = 3 × $45 = $135
+a: $135
+== c2-q15
+w:
+Boys = 1 − 3/7 = 4/7
+Boys − girls = 4/7 − 3/7 = 1/7
+1/7 of the children = 140
+Boys = 4 × 140 = 560
+a: 560 boys
+== c2-q18
+w:
+Boys who swim = 3/7 × 7/10 = 3/10 of the class
+3/10 of the class = 18
+1/10 of the class = 6
+Class = 10 × 6 = 60
+More than half are boys so boys > 30
+Least number of boys = 31
+Boys who cannot swim = 31 − 18 = 13
+a: 13
+== c2-q19
+w:
+Remaining = 1 − 1/5 = 4/5
+Marcus = 1/4 × 4/5 = 1/5
+a: 1/5
+== c2-q20
+w:
+Read = 1/5 of the comic + 10 pages
+Left = 4/5 of the comic − 10 pages = 150
+4/5 of the comic = 160
+1/5 of the comic = 160 ÷ 4 = 40
+Whole comic = 5 × 40 = 200
+a: 200 pages
+== c2-q21
+w:
+Before buying: 8 − 2 1/4 = 5 3/4
+At first: 5 3/4 + 3 1/2 = 9 1/4
+a: 9 1/4 kg
+== c2-q22
+w:
+Perimeter = 2 × (5/6 + 1/3)
+= 2 × (5/6 + 2/6)
+= 2 × 7/6
+= 14/6
+= 2 1/3
+a: 2 1/3 m
+== c2-q23
+w:
+Marcus: 3/5 of his beads = 90
+1/5 = 30
+Marcus had 5 × 30 = 150
+Haziq: 1/3 of his beads = 90
+Haziq had 3 × 90 = 270
+Together = 150 + 270 = 420
+a: 420 beads
+== c2-q24
+w:
+Read = 3 × not read
+Read = 3/4 and not read = 1/4
+Second day = 3/4 − 1/4 = 1/2 of the novel
+1/2 of the novel = 50 pages
+Novel = 2 × 50 = 100 pages
+a: 100 pages
+
+# ---------------------------------------------------------------- chapter 3
+== c3-q1
+w:
+3/5 = 6/10 (multiply both by 2)
+6/10 = 0.6
+3 3/5 = 3.6
+== c3-q2
+w:
+7.2 ÷ 9 = 0.8
+0.8 ÷ 100 = 0.008 (digits move 2 places right)
+== c3-q3
+w:
+7.942 → 7 ones, 9 tenths, 4 hundredths, 2 thousandths
+== c3-q4
+w:
+1000 m = 1 km
+38 200 m = 38 200 ÷ 1000 km = 38.2 km
+== c3-q5
+w:
+0.45 = 45/100
+= 9/20 (divide both by 5)
+== c3-q6
+w:
+36 g = 36/1000 kg = 0.036 kg
+19 kg 36 g = 19.036 kg
+== c3-q7
+w:
+32.45 + 18.8 = 32.45 + 18.80
+= 51.25
+== c3-q8
+w:
+3 m ÷ 6 = 0.5 m
+== c3-q9
+w:
+6 kg 45 g = 6.045 kg
+6 1/2 kg = 6.5 kg
+6.045 < 6.3 < 6.5
+== c3-q10
+w:
+String used = 52.4 − 4.4 = 48 m
+Each piece = 48 ÷ 20 = 2.4 m
+== c3-q11
+w:
+648.8 ÷ 4 = 162.2
+162.2 ÷ 10 = 16.22
+== c3-q12
+w:
+7/20 = 35/100 (multiply both by 5)
+2 7/20 = 2.35
+== c3-q13
+w:
+Tenths digit is 4 and the next digit is 8
+8 is 5 or more so round up
+36.482 → 36.5
+a: 36.5
+== c3-q14
+w:
+7.829 = 7 + 0.8 + 0.02 + 0.009
+0.02 + 0.009 = 0.029
+== c3-q15
+w:
+348 ÷ 8 = 43.5
+43.5 ÷ 100 = 0.435
+== c3-q16
+w:
+18.71 and 18.7 have 7 tenths and 18.07 has 0 tenths
+18.71 > 18.70 > 18.07
+== c3-q17
+w:
+6.3 ÷ 3 = 2.1
+2.1 ÷ 100 = 0.021
+== c3-q18
+w:
+5 ÷ 7 = 0.714…
+0.714 → 0.71 (2 decimal places)
+a: 0.71 kg
+== c3-q19
+w:
+1.5 m = 150 cm
+150 cm − 68 cm = 82 cm
+82 cm = 0.82 m
+a: 0.82 m
+== c3-q20
+w:
+1.35 ℓ = 1350 ml
+1350 ml − 560 ml = 790 ml
+790 ml = 0.79 ℓ
+a: 0.79 ℓ
+== c3-q21
+w:
+Tea poured = 15 × 0.4 = 6 ℓ
+Tea left = 12 − 6 = 6 ℓ
+a: 6 ℓ
+== c3-q22
+w:
+Marcus used 1 unit and Haziq used 4 units
+Both had the same amount at first
+Difference left = 4 units − 1 unit = 3 units
+3 units = 9 kg
+1 unit = 3 kg
+Haziq used 4 × 3 = 12 kg
+a: 12 kg
+== c3-q23
+w:
+Monday to Sunday (m): 1400, 1750, 2100, 2450, 2800, 3150, 3500
+Total = 1400 + 1750 + 2100 + 2450 + 2800 + 3150 + 3500
+= 17 150 m
+= 17.15 km
+a: 17.15 km
+== c3-q24
+w:
+3.75 + 16.65 = 20.4 ℓ
+20.4 ℓ = 20 400 ml
+20 400 ÷ 250 = 81.6
+81 cups are filled completely
+a: 81 cups
+
+# ---------------------------------------------------------------- chapter 4
+== c4-q1
+w:
+4 of the 20 parts are shaded
+4/20 = 20/100 = 20%
+== c4-q2
+w:
+25% = 1/4
+1/4 × $2400 = $600
+== c4-q3
+w:
+75/500 × 100% = 15%
+== c4-q4
+w:
+70/350 × 100% = 20%
+== c4-q5
+w:
+36/180 × 100% = 20%
+== c4-q6
+w:
+15 of the 25 parts are shaded
+15/25 = 60/100 = 60%
+== c4-q7
+w:
+84/280 × 100% = 30%
+== c4-q8
+w:
+12 of the 30 tiles are grey
+12/30 × 100% = 40%
+== c4-q9
+w:
+Discount = 20% × $120 = $24
+Price after discount = $120 − $24 = $96
+== c4-q10
+w:
+Not painted = 320 − 128 = 192 cm
+192/320 × 100% = 60%
+== c4-q11
+w:
+14/40 × 100% = 35%
+a: 35%
+== c4-q12
+w:
+Price paid = 100% − 20% = 80%
+80% × $980 = $784
+a: $784
+== c4-q13
+w:
+Children = 100% − 35% = 65%
+65% × 2400 = 1560
+a: 1560 children
+== c4-q14
+w:
+Utilities is a right angle = 1/4 of the total
+Total = 4 × $60 = $240
+Food = 90/240 × 100%
+= 37.5%
+a: 37.5%
+== c4-q15
+w:
+Discount = 25% × $620 = $155
+Price paid = $620 − $155 = $465
+a: $465
+== c4-q16
+w:
+Total sold by 1600 = 160 scones
+75% × 160 = 120 scones
+The graph reaches 120 at 1400
+a: 1400
+== c4-q17
+w:
+Rambutan = 100% − 20% − 35% − 25%
+= 20%
+a: 20%
+== c4-q18
+w:
+Pink at first = 25% × 360 = 90
+Pink in the end = 90 + 90 = 180
+Ribbons in the end = 360 + 90 = 450
+180/450 × 100% = 40%
+a: 40%
+== c4-q19
+w:
+Food = 1/2 = 50%
+Total = 2 × $90 = $180
+Stationery is a right angle = 25%
+Transport = 100% − 50% − 25% − 10% = 15%
+15% × $180 = $27
+a: $27
+== c4-q20
+w:
+GST = 9% × $80 = $7.20
+Price paid = $80 + $7.20 = $87.20
+a: $87.20
+== c4-q21
+w:
+1 ticket = 80% × $15 = $12
+2 tickets = 2 × $12 = $24
+a: $24
+== c4-q22
+w:
+Interest = 4% × $8000 = $320
+After 1 year = $8000 + $320 = $8320
+a: $8320
+== c4-q23
+w:
+Dearer dress = $72 − 10% × $72 = $72 − $7.20 = $64.80
+Cheaper dress = $45 − 15% × $45 = $45 − $6.75 = $38.25
+Total = $64.80 + $38.25 = $103.05
+a: $103.05
+== c4-q24
+w:
+Girls in Robotics Club = 40% × 160 = 64
+Girls in Art Club = 80% × 40 = 32
+Girls = 64 + 32 = 96
+Students = 160 + 40 = 200
+96/200 × 100% = 48%
+
+# ---------------------------------------------------------------- chapter 5
+== c5-q1
+w:
+$10.00 ÷ 4 = $2.50
+== c5-q2
+w:
+16 min = 4 × 4 min
+4 × 8 cards = 32 cards
+== c5-q3
+w:
+1 minute → 80 ÷ 4 = 20 pages
+960 ÷ 20 = 48 min
+== c5-q4
+w:
+18 min = 6 × 3 min
+6 × 6 = 36 bookmarks
+== c5-q5
+w:
+32 min = 8 × 4 min
+8 × 7 = 56 pages
+== c5-q6
+w:
+72 labels = 8 × 9 labels
+8 × 3 min = 24 min
+== c5-q7
+w:
+45 min = 5 × 9 min
+5 × 6 = 30 boats
+== c5-q8
+w:
+9 min = 3 × 3 min
+3 × 45 = 135 pages
+== c5-q9
+w:
+16 min = 4 × 4 min
+4 × 20 = 80 robots
+== c5-q10
+w:
+24 cards = 6 × 4 cards
+6 × 3 min = 18 min
+== c5-q11
+w:
+540 ÷ 9 = 60
+a: 60 pages per minute
+== c5-q12
+w:
+1 litre → 12 km
+30 litres → 30 × 12 = 360 km
+a: 360 km
+== c5-q13
+w:
+180 ÷ 20 = 9
+a: 9 litres
+== c5-q14
+w:
+The graph rises 200 bottles every 2 minutes
+Rate = 100 bottles per minute
+800 ÷ 100 = 8
+a: 8 minutes
+== c5-q15
+w:
+9.15 a.m. to 12.35 p.m. = 3 h 20 min
+First hour = $1.50
+Time left = 2 h 20 min
+2 h 20 min = 4 half hours + 20 min (charged as 5 half hours)
+5 × $1.00 = $5.00
+Total = $1.50 + $5.00 = $6.50
+== c5-q16
+w:
+After the first 1 km: $6.00 − $3.60 = $2.40
+$2.40 ÷ $0.20 = 12 more charges
+12 × 350 m = 4200 m
+1000 m + 4200 m = 5200 m
+a: 5.2 km
+== c5-q17
+w:
+First 40 m³ = 40 × $1.17 = $46.80
+Next 15 m³ = 15 × $1.49 = $22.35
+Total = $46.80 + $22.35 = $69.15
+a: $69.15
+== c5-q18
+w:
+35 pens = 3 boxes + 5 pens (so 4 boxes)
+4 × $8.00 = $32.00
+16 markers = 2 boxes + 4 markers (so 3 boxes)
+3 × $4.20 = $12.60
+$32.00 + $12.60 = $44.60
+a: $44.60
+== c5-q19
+w:
+2 hours = 120 min
+120 min = 12 × 10 min
+12 × 6 = 72 muffins
+a: 72 muffins
+== c5-q20
+w:
+Boxes paid for = $90 ÷ $3.00 = 30
+30 ÷ 4 = 7 remainder 2
+Free boxes = 7
+Total = 30 + 7 = 37
+a: 37 boxes
+== c5-q21
+w:
+Short of $20 for 15 and $10 left after 10
+5 more sketchbooks cost $20 + $10 = $30
+1 sketchbook = $30 ÷ 5 = $6
+== c5-q22
+w:
+12 big waffles = 4 × $8 = $32
+12 mini waffles = 3 × $5 = $15
+For every 12 of each he spent $32 − $15 = $17 more
+$85 ÷ $17 = 5
+He bought 5 × 12 = 60 of each
+Total = 60 + 60 = 120
+a: 120 waffles
+== c5-q23
+w:
+Money = 15 × $150 = $2250
+1 bag = $2250 ÷ 25 = $90
+3 bags = 3 × $90 = $270
+a: $270
+== c5-q24
+w:
+Pei Shan's head start = 20 × $0.80 = $16
+Haziq catches up $1.20 − $0.80 = $0.40 a day
+To be $8 ahead he must gain $16 + $8 = $24
+$24 ÷ $0.40 = 60 days
+a: 60 days
+
+# ---------------------------------------------------------------- chapter 6
+== c6-q1
+w:
+The height TR meets PQ at a right angle
+The base is the side the height is drawn to
+Base = PQ
+== c6-q2
+w:
+MO meets LN at a right angle
+So LN is the base that goes with the height MO
+== c6-q3
+w:
+The height is perpendicular to the base BC
+AD meets BC at a right angle
+Height = AD
+== c6-q4
+w:
+The height meets the base DF at a right angle
+VE ⟂ DF
+Height = VE
+== c6-q5
+w:
+The height is drawn from the opposite corner to the base
+The corner opposite ST is U
+Height = a line from U perpendicular to ST
+== c6-q6
+w:
+The height to QR is drawn from P
+It meets QR extended at S at a right angle
+Height = PS
+== c6-q7
+w:
+Base AE = 12 cm
+Height BC = 5 cm (BC ⟂ AEC)
+Area = 1/2 × 12 × 5 = 30 cm²
+== c6-q8
+w:
+The height to AD is drawn from B
+It meets AD extended at F at a right angle
+Height = FB
+== c6-q9
+w:
+The height to AC is drawn from E
+It meets AC extended at B at a right angle
+Height = BE
+== c6-q10
+w:
+A + C = 1/2 of the rectangle (same base and height as the rectangle)
+B + D = 1/2 of the rectangle
+So A + C = B + D
+150 + 70 = 160 + D
+D = 220 − 160 = 60 cm²
+a: 60 cm²
+== c6-q11
+w:
+Base AC = 21 cm and height AB = 20 cm
+Area = 1/2 × 21 × 20
+= 210 cm²
+a: 210 cm²
+== c6-q12
+w:
+Base DG = 40 ÷ 2 = 20 cm
+Height = BC = 40 cm (the distance from B to the line DC)
+Area of BDG = 1/2 × 20 × 40
+= 400 cm²
+a: 400 cm²
+== c6-q13
+w:
+Rectangle ACDF = 2 squares long and 1 square wide
+Perimeter = 6 sides of a square = 150 cm
+1 side = 150 ÷ 6 = 25 cm
+BE = BG + GE = 25 cm
+BG = 4 units and GE = 1 unit
+5 units = 25 cm
+GE = 1 unit = 5 cm
+a: 5 cm
+== c6-q14
+w:
+1 small triangle = 1/2 × 12 × 8 = 48 cm²
+The folded flap covers 1 more small triangle
+Paper before folding = 4 small triangles
+4 × 48 = 192 cm²
+a: 192 cm²
+== c6-q15
+w:
+EF = 1/4 × 16 = 4 cm
+Triangle ABF = 1/2 × 16 × 4 = 32 cm² (height EF)
+Triangle AFD = 1/2 × 16 × 3 = 24 cm² (height GF)
+Triangle ABD = 1/2 × 16 × 16 = 128 cm²
+Shaded BFD = 128 − 32 − 24 = 72 cm²
+a: 72 cm²
+== c6-q16
+w:
+DE = 18 ÷ 2 = 9 cm
+Triangle ADE = 1/2 × 9 × 18 = 81 cm² = AFD + DEF
+Triangle BDE = 1/2 × 9 × 18 = 81 cm² = BEF + DEF
+AFD + BEF + 2 × DEF = 162 cm²
+2 × DEF = 162 − 108 = 54 cm²
+DEF = 54 ÷ 2 = 27 cm²
+a: 27 cm²
+== c6-q17
+w:
+AG = AB = BE = 1 length and AE = 2 lengths
+Perimeter of AEFG = 2 + 1 + 2 + 1 = 6 lengths = 90 cm
+1 length = 90 ÷ 6 = 15 cm
+AE = 30 cm and AG = 15 cm
+BC = 1/3 × 30 = 10 cm
+Rectangle = 30 × 15 = 450 cm²
+Two triangles = 1/2 × 30 × 10 = 150 cm²
+Figure = 450 + 150 = 600 cm²
+a: 600 cm²
+== c6-q18
+a.a: 12 cm
+a.w:
+Area = 1/2 × BC × AD
+108 = 1/2 × 18 × AD
+AD = 108 × 2 ÷ 18 = 12 cm
+b.a: 54 cm²
+b.w:
+BE = 18 ÷ 2 = 9 cm (E is the midpoint)
+Area of ABE = 1/2 × 9 × 12
+= 54 cm²
+w:
+a: (a) 12 cm (b) 54 cm²
+== c6-q19
+w:
+Each square is 20 cm by 20 cm
+1 triangle = 1/2 of square A
+1/2 × 20 × 20 = 200 cm²
+a: 200 cm²
+== c6-q20
+w:
+Base of each triangle = 2 × 15 = 30 cm
+Height = 12 cm
+1 triangle = 1/2 × 30 × 12 = 180 cm²
+Shaded = 2 × 180 = 360 cm²
+a: 360 cm²
+== c6-q21
+w:
+Card = 24 × 18 = 432 cm²
+Triangle = 1/2 × 24 × 18 = 216 cm²
+Card left = 432 − 216 = 216 cm²
+a: 216 cm²
+== c6-q22
+w:
+1 triangle = 1/2 × 16 × 9 = 72 cm²
+6 triangles = 6 × 72 = 432 cm²
+a: 432 cm²
+== c6-q23
+w:
+Field = 40 × 25 = 1000 m²
+Flower bed = 1/2 × 16 × 25 = 200 m²
+Not used = 1000 − 200 = 800 m²
+a: 800 m²
+== c6-q24
+w:
+180 = 1/2 × 15 × height
+Height = 180 × 2 ÷ 15 = 24 cm
+MR = 15 − 6 = 9 cm
+Area of PMR = 1/2 × 9 × 24 = 108 cm²
+a: 108 cm²
+
+# ---------------------------------------------------------------- chapter 7
+== c7-q1
+w:
+Volume = length × breadth × height
+= 5 × 5 × 12
+= 300 cm³
+== c7-q2
+w:
+Volume = 12 × 5 × 4
+= 240 cm³
+== c7-q3
+w:
+Bottom layer: 5 cubes
+Top layer: 2 cubes
+5 + 2 = 7 cubes = 7 cm³
+== c7-q4
+w:
+Bottom layer: 3 × 2 = 6 cubes
+Middle layer: 3 × 2 = 6 cubes
+Top layer: 3 cubes
+6 + 6 + 3 = 15 cubes
+== c7-q5
+w:
+The solid is 3 cubes long, 3 cubes wide and 3 cubes high
+Smallest cuboid = 3 × 3 × 3 = 27 cubes
+Cubes in the solid = 6 + 3 + 1 = 10
+27 − 10 = 17 cubes to add
+== c7-q6
+w:
+Tank = 8 × 5 × 20 = 800 cm³
+Empty part = 1 − 1/4 = 3/4
+3/4 × 800 = 600 cm³
+== c7-q7
+w:
+Smallest cuboid = 2 × 3 × 2 = 12 cubes
+Cubes in the solid = 6 + 2 = 8
+12 − 8 = 4 cubes to add
+== c7-q8
+w:
+Volume = 9 × 9 × 9
+= 729 cm³
+a: 729 cm³
+== c7-q9
+w:
+Cube = 4 × 4 × 4 = 64 cm³
+Cuboid = 6 × 4 × 3 = 72 cm³
+Solid = 64 + 72 = 136 cm³
+a: 136 cm³
+== c7-q10
+w:
+Length = 16 ÷ 2 = 8 m
+Breadth = 8 − 2 = 6 m
+Volume = 8 × 6 × 16 = 768 m³
+a: 768 m³
+== c7-q11
+q: The solid shown below is made up of nine 1-cm cubes.
+a.q: Find the volume of the solid.
+a.u: cm³
+a.a: 9 cm³
+a.w:
+9 cubes of 1 cm³ each
+9 × 1 cm³ = 9 cm³
+b.q: Find the least number of 1-cm cubes that must be added to the solid to form a cuboid.
+b.a: 3
+b.w:
+Smallest cuboid = 3 × 2 × 2 = 12 cubes
+12 − 9 = 3 cubes to add
+w:
+a: (a) 9 cm³ (b) 3
+== c7-q12
+w:
+Container = 20 × 12 × 9 = 2160 cm³
+3/4 × 2160 = 1620 cm³
+1620 cm³ = 1620 ml
+a: 1620 ml
+== c7-q13
+w:
+Tank = 90 × 30 × 50 = 135 000 cm³
+Water at 5 p.m. = 3/10 × 135 000 = 40 500 cm³
+40 500 cm³ = 40.5 ℓ
+Water at 6 p.m. = 40.5 + 1.2 = 41.7 ℓ
+a: 41.7 ℓ
+== c7-q14
+w:
+Water height at first = 4/5 × 30 = 24 cm
+Height poured out = 24 − 8 = 16 cm
+Water poured out = 50 × 25 × 16
+= 20 000 cm³
+a: 20 000 cm³
+== c7-q15
+w:
+The solid is 4 × 2 × 2 = 16 cubes
+35 − 16 = 19 cubes to add
+a: 19 cubes
+== c7-q16
+w:
+1/9 of the aquarium = 5 beakers
+Whole aquarium = 9 × 5 = 45 beakers
+More beakers = 45 − 5 = 40
+a: 40 beakers
+== c7-q17
+w:
+2/5 of the height = 16 cm
+1/5 of the height = 8 cm
+Height of tank = 5 × 8 = 40 cm
+Water needed = 50 × 30 × (40 − 16)
+= 50 × 30 × 24
+= 36 000 cm³
+= 36 ℓ
+a: 36 ℓ
+== c7-q18
+q: A rectangular tank measures 50 cm by 20 cm by 24 cm.
+a.q: Find the volume of the tank in cm³.
+a.u: cm³
+a.a: 24 000 cm³
+a.w:
+Volume = 50 × 20 × 24
+= 24 000 cm³
+b.q: Ryan fills the tank completely using a cup that holds 400 cm³ of water each time. Find the number of cups of water he needs.
+b.a: 60 cups
+b.w:
+24 000 ÷ 400 = 60
+w:
+a: (a) 24 000 cm³ (b) 60 cups
+== c7-q19
+w:
+Water = 60 × 40 × 30
+= 72 000 cm³
+= 72 ℓ
+Time = 72 ÷ 8 = 9 minutes
+a: 9 minutes
+== c7-q20
+w:
+Syrup height = 1/5 × 50 = 10 cm
+Water height = 45 − 10 = 35 cm
+Water = 30 × 24 × 35
+= 25 200 cm³
+= 25.2 ℓ
+Bottles = 25.2 ÷ 1.2 = 21
+a: 21 bottles
+
+# chapter 8
+== c8-q1
+w:
+Angles at a point add up to 360°
+360° − 90° − 85° − 110° = 75°
+== c8-q2
+w:
+Angles on a straight line add up to 180°
+Angle k = 180° − 32° − 41°
+= 107°
+== c8-q3
+w:
+Angle CBF = angle ABD = 50° (vertically opposite angles)
+x = 50° − 18°
+= 32°
+== c8-q4
+w:
+Angle AOC + angle COB = 180° (angles on a straight line)
+2 units + 1 unit = 3 units
+3 units = 180°
+1 unit = 180° ÷ 3 = 60°
+Angle COB = 60°
+== c8-q5
+w:
+Angles a and d are opposite each other across O
+So angle a = angle d (vertically opposite angles)
+== c8-q6
+w:
+Angles a and c are opposite each other where the lines cross
+So angle a = angle c (vertically opposite angles)
+== c8-q7
+w:
+Angle KNM = 90° (angle of a rectangle)
+a = 90° − 38° − 15°
+= 37°
+== c8-q8
+w:
+Angle PFS = angle QFR = 118° (vertically opposite angles)
+Angle PFT = 118° − 27°
+= 91°
+== c8-q9
+w:
+360° − 140° = 220° (angles at a point)
+220° ÷ 2 = 110°
+a: 110°
+== c8-q10
+w:
+Angle k = 180° − 134° − 21° (angles on a straight line)
+= 25°
+a: 25°
+== c8-q11
+w:
+Angle DEB = 90° − 22°
+= 68°
+x = angle DEB (vertically opposite angles)
+= 68°
+== c8-q12
+w:
+Angles greater than 90° are wider than a right angle
+Compare each angle with the corner of a set square
+Angles a and c are wider than a right angle
+a: a and c
+== c8-q13
+w:
+AD is a straight line
+Angle EOD = 180° − 146° (angles on a straight line)
+= 34°
+== c8-q14
+w:
+Angle DAE = 360° − 248° (angles at a point)
+= 112°
+Angle GAE = 90° (angle of a rectangle)
+Angle DAG = 112° − 90°
+= 22°
+Angle DAB = 90° (angle of a square)
+Angle GAB = 90° − 22°
+= 68°
+a: 68°
+== c8-q15
+w:
+360° ÷ 5 = 72° (angles at a point)
+a: 72°
+== c8-q16
+w:
+Angle COD + angle DOB = 180° − 42° (angles on a straight line)
+= 138°
+2 units + 1 unit = 3 units
+1 unit = 138° ÷ 3
+= 46°
+Angle DOB = 46°
+== c8-q17
+w:
+Angle AOC + angle COB = 180° (angles on a straight line)
+3 units + 1 unit = 4 units
+1 unit = 180° ÷ 4
+= 45°
+Angle AOC = 3 × 45°
+= 135°
+Angle BOD = angle AOC (vertically opposite angles)
+= 135°
+== c8-q18
+w:
+y° = 180° − 125° (angles on a straight line)
+= 55°
+y = 55
+a: 55
+== c8-q19
+w:
+z° = 360° − 95° − 150° (angles at a point)
+= 115°
+z = 115
+a: 115
+== c8-q20
+w:
+a.q: Find angle YOW.
+a.u: °
+a.a: 100°
+a.w:
+Angle YOW = angle XOZ (vertically opposite angles)
+= 100°
+b.q: Find angle YOP and angle POW.
+b.a: Angle YOP = 40°, angle POW = 60°
+b.w:
+Angle YOP + angle POW = 100°
+Angle POW is 20° more than angle YOP
+2 × angle YOP = 100° − 20°
+= 80°
+Angle YOP = 80° ÷ 2
+= 40°
+Angle POW = 40° + 20°
+= 60°
+a: (a) 100° (b) Angle YOP = 40°, angle POW = 60°
+
+# chapter 9
+== c9-q1
+w:
+Angle ADC = 180° − 40° − 65° (angles in a triangle)
+= 75°
+Angle ADB = angle A = 40° (AB = BD)
+Angle BDC = 75° − 40°
+= 35°
+a: 35°
+== c9-q2
+w:
+The height meets the base at a right angle
+QS is perpendicular to PR
+So QS is the height
+a: QS
+== c9-q3
+w:
+Look for a square corner in each triangle
+A and C each have a right angle
+B and D have no right angle
+a: A and C
+== c9-q4
+w:
+X and Z each have a right angle
+W has three different sides
+So W is not isosceles
+A triangle on a square grid cannot be equilateral here
+So X and Z are right-angled triangles
+a: X and Z are right-angled triangles.
+== c9-q5
+w:
+Third angle of (1) = 180° − 90° − 30° = 60°
+Third angle of (2) = 180° − 50° − 75° = 55°
+Third angle of (3) = 180° − 65° − 85° = 30°
+Third angle of (4) = 180° − 25° − 130° = 25°
+Triangle (4) has two equal angles of 25°
+a: Triangle (4)
+== c9-q6
+w:
+Angle ACB = 60° (equilateral triangle)
+Angle ACD = 180° − 60° (angles on a straight line)
+= 120°
+a: 120°
+== c9-q7
+w:
+Angle SPR = angle PRS = 28° (PS = SR)
+Angle PSR = 180° − 28° − 28°
+= 124°
+Angle PSQ = 180° − 124° (angles on a straight line)
+= 56°
+Angle QPS = 180° − 90° − 56°
+= 34°
+a: 34°
+== c9-q8
+w:
+Angle XYZ = angle XZY (XY = XZ)
+Angle XYZ = (180° − 46°) ÷ 2
+= 67°
+a: 67°
+== c9-q9
+w:
+Angle YWZ = angle WZY = 35° (WY = YZ)
+Angle WYZ = 180° − 35° − 35°
+= 110°
+Angle WYX = 180° − 110° (angles on a straight line)
+= 70°
+a: 70°
+== c9-q10
+w:
+Angle CBD = angle D = 38° (BC = CD)
+Angle BCF = 180° − 112° − 38° (angles in triangle BFC)
+= 30°
+Angle BAC = angle BCA = 30° (AB = BC)
+Angle ABC = 180° − 30° − 30°
+= 120°
+a: 120°
+== c9-q11
+w:
+Angle ZXY = 180° − 76° − 39° (angles in a triangle)
+= 65°
+== c9-q12
+w:
+Angle DAC = angle DCA (AD = CD)
+Angle DAC = (180° − 104°) ÷ 2
+= 38°
+Angle BAC = 60° (equilateral triangle)
+Angle BAD = 60° − 38°
+= 22°
+a: 22°
+== c9-q13
+w:
+Angle ADE = 60° and angle BDC = 60° (equilateral triangles)
+Angle ADB = 180° − 60° − 60° (angles on a straight line)
+= 60°
+Angle ABD = 180° − 28° − 60°
+= 92°
+== c9-q14
+w:
+Angle ACB = (180° − 40°) ÷ 2 (AB = AC)
+= 70°
+Angle ACD = 180° − 70° (angles on a straight line)
+= 110°
+Angle CAD = angle CDA (CA = CD)
+Angle CAD = (180° − 110°) ÷ 2
+= 35°
+== c9-q15
+w:
+Angle BDC = 180° − 109° (angles on a straight line)
+= 71°
+Angle DBC = angle BDC = 71° (DC = BC)
+Angle ACB = 180° − 104° (angles on a straight line)
+= 76°
+Angle BAC = 180° − 71° − 76°
+= 33°
+== c9-q16
+w:
+Angle TSP = angle TPS = 25° (PT = TS)
+Angle PTS = 180° − 25° − 25°
+= 130°
+== c9-q17
+w:
+x = 180° − 55° − 72° (angles in a triangle)
+= 53°
+== c9-q18
+w:
+The two base angles are equal (AB = AC)
+y = (180° − 40°) ÷ 2
+= 70°
+== c9-q19
+w:
+Angle BCA = angle BAC (AB = BC)
+Angle BCA = (180° − 42°) ÷ 2
+= 69°
+Angle EDC = 180° − 69° − 30° (angles in triangle DEC)
+= 81°
+== c9-q20
+w:
+Third angle = 180° − 68° − 75° (angles in a triangle)
+= 37°
+a: 37°
+== c9-q21
+w:
+The two base angles are equal (AB = AC)
+Each base angle = (180° − 36°) ÷ 2
+= 72°
+a: 72°
+== c9-q22
+w:
+Third angle = 180° − 90° − 35° (angles in a triangle)
+= 55°
+a: 55°
+== c9-q23
+w:
+Angle ACB = 180° − 62° − 75° (angles in a triangle)
+= 43°
+Angle ACD = 180° − 43° (angles on a straight line)
+= 137°
+== c9-q24
+w:
+Angle BAC = 60° (equilateral triangle)
+Angle CAD = angle CDA (CA = CD)
+Angle CAD = (180° − 120°) ÷ 2
+= 30°
+Angle BAD = 60° + 30°
+= 90°
+
+# chapter 10
+== c10-q1
+w:
+A parallelogram has two pairs of parallel sides
+Its sides need not all be equal and its angles need not be 90°
+Its opposite angles are always equal
+== c10-q2
+w:
+Angles next to each other in a rhombus add up to 180°
+180° − 64° = 116°
+== c10-q3
+w:
+Angle R is opposite angle P
+Angle R = angle P = 75° (opposite angles of a parallelogram)
+== c10-q4
+w:
+AB is parallel to DC
+Angle DAB + angle ADC = 180°
+Angle ADC = 180° − 58°
+= 122°
+== c10-q5
+w:
+Angle BCD = 180° − 96° (angles next to each other)
+= 84°
+The diagonal cuts angle BCD into two equal halves
+m = 84° ÷ 2
+= 42°
+== c10-q6
+w:
+A square and a rhombus both have four equal sides
+A square must have right angles
+A rhombus need not have right angles
+== c10-q7
+w:
+Opposite sides of a parallelogram are equal
+Perimeter = 9 + 5 + 9 + 5
+= 28 cm
+== c10-q8
+w:
+Angle BCD = angle BAD = 56° (opposite angles)
+Angle BDC = angle DBC (BC = CD)
+Angle BDC = (180° − 56°) ÷ 2
+= 62°
+Angle CDE = 180° − 90° − 56° (angles in triangle DEC)
+= 34°
+Angle BDE = 62° − 34°
+= 28°
+== c10-q9
+w:
+Angle BAD = angle DCB = 140° (opposite angles)
+Angle ADB = angle ABD (AB = AD)
+Angle ADB = (180° − 140°) ÷ 2
+= 20°
+== c10-q10
+w:
+DCE is a straight line
+Angle BCD = 180° − 70° (angles on a straight line)
+= 110°
+a: 110°
+== c10-q11
+w:
+Angle CBF = 180° − 148° (angles on a straight line)
+= 32°
+Angle DBC = 32° + 24°
+= 56°
+Angle BDC = 180° − 56° − 60° (angles in triangle BCD)
+= 64°
+Angle ADC = 180° − 60° (angles next to each other)
+= 120°
+Angle BDA = 120° − 64°
+= 56°
+== c10-q12
+w:
+Angle BAE = 90° (angle of a rectangle)
+Angle ABE = 180° − 90° − 62° (angles in triangle ABE)
+= 28°
+== c10-q13
+w:
+WX is parallel to ZY
+Angle WXY + angle XYZ = 180°
+Angle XYZ = 180° − 72°
+= 108°
+== c10-q14
+q: In the figure below, ABCE is a trapezium with AB parallel to EC, and D lies on EC. Angle ABC = 120°, angle BAE = 96° and angle BDC = 84°. Find angle DBC.
+w:
+AB is parallel to EC
+Angle ABC + angle BCE = 180°
+Angle BCE = 180° − 120°
+= 60°
+Angle DBC = 180° − 84° − 60° (angles in triangle BDC)
+= 36°
+== c10-q15
+w:
+Angles next to each other in a parallelogram add up to 180°
+Angle Q = 180° − 108°
+= 72°
+a: 72°
+== c10-q16
+w:
+Angle ADB = angle ABD = 35° (AB = AD)
+Angle BAD = 180° − 35° − 35°
+= 110°
+Angles next to each other in a rhombus add up to 180°
+Angle ADC = 180° − 110°
+= 70°
+a: 70°
+== c10-q17
+w:
+Angle FEH = 40° + 25°
+= 65°
+Angles next to each other in a parallelogram add up to 180°
+Angle EFG = 180° − 65°
+= 115°
+a: 115°
+== c10-q18
+w:
+Angle Z = 1 unit and angle W = 3 units
+1 unit + 3 units = 4 units
+4 units = 180°
+1 unit = 180° ÷ 4
+= 45°
+Angle Z = 45°
+Angle W = 3 × 45°
+= 135°
+a: Angle W = 135°, angle Z = 45°
+== c10-q19
+q: Nadia makes a stall sign in the shape of a rhombus PQRS. Its diagonals PR and QS cross at point O. The diagonal PR cuts the angle at corner P into two equal halves, and angle QPR is 32°. Find the size of the angle at corner S.
+f: 0
+w:
+Angle QPS = 32° + 32°
+= 64°
+Angles next to each other in a rhombus add up to 180°
+Angle PQR = 180° − 64°
+= 116°
+Angle S = angle Q (opposite angles of a rhombus)
+= 116°
+a: 116°
+
+# exam paper 1
+== x1-q1
+w:
+Seven million = 7 000 000
+Forty thousand = 40 000
+Six hundred = 600
+7 000 000 + 40 000 + 600 = 7 040 600
+== x1-q2
+w:
+The 8 is in the hundred thousands place
+Its value is 8 × 100 000 = 800 000
+== x1-q3
+w:
+Brackets first: 6 + 18 = 24
+Then ÷ and × from left to right: 24 ÷ 4 = 6
+6 × 3 = 18
+48 − 18 = 30
+== x1-q4
+w:
+4 wholes = 4 × 6 sixths = 24 sixths
+24 sixths + 5 sixths = 29 sixths
+4 5/6 = 29/6
+== x1-q5
+w:
+3/8 = 3 ÷ 8 = 0.375
+2 3/8 = 2.375
+== x1-q6
+w:
+70 g = 70 ÷ 1000 kg = 0.07 kg
+4 kg 70 g = 4.07 kg
+== x1-q7
+w:
+There are 25 equal squares and 9 are shaded
+9/25 = 36/100
+= 36%
+== x1-q8
+w:
+45 ÷ 3 = 15
+15 × 4 = 60
+== x1-q9
+w:
+The height meets the base BC (extended) at a right angle
+AD is perpendicular to BC
+So AD is the height
+== x1-q10
+w:
+Angles c and e are opposite each other where AB and CD cross
+So angle c = angle e (vertically opposite angles)
+== x1-q11
+w:
+Change all the fractions to twelfths
+2/3 = 8/12
+3/4 = 9/12
+5/6 = 10/12
+7/12, 8/12, 9/12, 10/12
+== x1-q12
+w:
+100% − 35% = 65% were left
+65% of 400 = 65/100 × 400
+= 260
+== x1-q13
+w:
+Angle y = angle XZY (XY = XZ)
+y = (180° − 48°) ÷ 2
+= 66°
+== x1-q14
+w:
+Height of water = 2/5 × 25 = 10 cm
+Volume of water = 30 × 20 × 10
+= 6000 cm³
+= 6 ℓ
+== x1-q15
+w:
+2.15 p.m. to 4.50 p.m. = 2 h 35 min
+First hour = $1.20
+The other 1 h 35 min is 4 half-hours or part of one
+4 × $0.80 = $3.20
+$1.20 + $3.20 = $4.40
+== x1-q16
+w:
+Remainder = 1 − 1/4 = 3/4
+Shoes = 2/3 × 3/4 = 1/2
+Left = 1 − 1/4 − 1/2 = 1/4
+1/4 of his money = $30
+All his money = 4 × $30 = $120
+== x1-q17
+w:
+Angle QRS = 180° − 110° (angles next to each other)
+= 70°
+The diagonal PR cuts angle QRS into two equal halves
+y = 70° ÷ 2
+= 35°
+== x1-q18
+q: 3 pens cost as much as 2 folders. Xin Yi paid $36 for 6 pens and 5 folders. How much does 1 folder cost?
+w:
+3 pens = 2 folders
+6 pens = 4 folders
+6 pens and 5 folders = 4 + 5 = 9 folders
+9 folders = $36
+1 folder = $36 ÷ 9 = $4
+== x1-q19
+w:
+a.w:
+4060 × 3 = 12 180
+12 180 × 100 = 1 218 000
+b.w:
+72 000 ÷ 900 = 720 ÷ 9
+= 80
+== x1-q20
+w:
+15 ÷ 4 = 15/4
+= 3 3/4
+a: 3 3/4 m
+== x1-q21
+w:
+5/6 × 9/10 = 45/60
+= 3/4
+== x1-q22
+w:
+6.3 ÷ 7 = 0.9
+0.9 ÷ 100 = 0.009
+== x1-q23
+w:
+650 ml = 0.65 ℓ
+2.4 − 0.65 = 1.75
+a: 1.75 ℓ
+== x1-q24
+w:
+2.5% of $4000 = 2.5/100 × $4000
+= $100
+$4000 + $100 = $4100
+== x1-q25
+w:
+Area = 1/2 × base × height
+= 1/2 × 20 × 15
+= 150 cm²
+a: 150 cm²
+== x1-q26
+w:
+x = 180° − 38° − 90° − 27° (angles on a straight line)
+= 25°
+== x1-q27
+w:
+AB is parallel to DC
+Angle ABC + angle BCD = 180°
+Angle BCD = 180° − 110°
+= 70°
+== x1-q28
+w:
+The smallest cuboid that holds the solid is 3 cm by 2 cm by 3 cm
+3 × 2 × 3 = 18 cubes
+The solid has 10 cubes
+18 − 10 = 8
+a: 8
+== x1-q29
+w:
+a.w:
+Angle PQR = angle PRQ (PQ = PR)
+Angle PQR = (180° − 60°) ÷ 2
+= 60°
+All three angles are 60°
+So the triangle is equilateral
+b.w:
+No length is given in the question
+So we cannot tell how long QR is
+== x1-q30
+w:
+Area of rectangle = 18 × 10
+= 180 cm²
+Area of triangle ABE = 1/2 × 18 × 10
+= 90 cm²
+Shaded area = 180 − 90
+= 90 cm²
+a: 90 cm²
+
+# exam paper 2
+== x2-q1
+w:
+Fraction left = 1 − 1/4 − 2/5
+= 20/20 − 5/20 − 8/20
+= 7/20
+7/20 of the beads = 42
+1/20 of the beads = 42 ÷ 7 = 6
+20/20 of the beads = 20 × 6 = 120
+a: 120
+== x2-q2
+w:
+2.4 kg = 2400 g
+2400 g ÷ 100 g = 24
+24 × $1.35 = $32.40
+== x2-q3
+w:
+Area of rectangle = 16 × 9
+= 144 cm²
+Area of triangle ABE = 1/2 × 16 × 5
+= 40 cm²
+Area of AECD = 144 − 40
+= 104 cm²
+a: 104 cm²
+== x2-q4
+w:
+9% of $1350 = 9/100 × $1350
+= $121.50
+$1350 + $121.50 = $1471.50
+== x2-q5
+q: Mrs Yeo baked 1000 muffins. She packed them into boxes of 24 and filled as many boxes as she could. How many more muffins does she need to fill one more box?
+w:
+1000 ÷ 24 = 41 remainder 16
+16 muffins are in the box that is not full
+24 − 16 = 8
+a: 8
+== x2-q6
+w:
+a.w:
+2% of $25 000 = 2/100 × $25 000
+= $500
+$25 000 + $500 = $25 500
+b.w:
+Beatrice's interest = $500
+Charlie's interest = 3% of $18 000
+= $540
+$540 − $500 = $40
+Charlie receives $40 more
+== x2-q7
+w:
+a.w:
+9.30 a.m. to 11.50 a.m. = 2 h 20 min
+First hour = $4.00
+The other 1 h 20 min is 3 half-hours or part of one
+3 × $1.50 = $4.50
+$4.00 + $4.50 = $8.50
+b.w:
+$13 − $4 = $9 after the first hour
+$9 ÷ $1.50 = 6 half-hours
+6 half-hours = 3 h
+1 h + 3 h = 4 h
+4 h after 1.15 p.m. is 5.15 p.m.
+== x2-q8
+w:
+After Zara gives $36 the difference grows by $36 + $36
+Difference after = $84 + $36 + $36
+= $156
+Suresh 4 units and Zara 1 unit
+4 units − 1 unit = 3 units
+3 units = $156
+1 unit = $156 ÷ 3 = $52 (Zara after giving)
+Zara at first = $52 + $36
+= $88
+a: $88
+== x2-q9
+w:
+a.w:
+Remainder = 1 − 1/5 = 4/5
+Class = 3/8 × 4/5
+= 3/10
+b.w:
+Fraction sold = 1 − 1/5 − 3/10
+= 10/10 − 2/10 − 3/10
+= 1/2
+$75 ÷ $3 = 25 packs of 4
+25 × 4 = 100 biscuits sold
+1/2 of the biscuits = 100
+All the biscuits = 2 × 100 = 200
+== x2-q10
+w:
+a.w:
+Angle AED = angle ADE = 68° (AD = AE)
+Angle DAE = 180° − 68° − 68°
+= 44°
+b.w:
+Angle ABC = angle ADC = 68° (opposite angles)
+Angle ABE = 68° − 30°
+= 38°
+Angle DAB = 180° − 68° (angles next to each other)
+= 112°
+Angle EAB = 112° − 44°
+= 68°
+Angle AEB = 180° − 68° − 38°
+= 74°
+== x2-q11
+w:
+a.w:
+Water in X = 3/4 × 30 × 20 × 24
+= 10 800 cm³
+Y holds 15 × 15 × 15 = 3375 cm³
+Water left in X = 10 800 − 3375
+= 7425 cm³
+= 7 ℓ 425 ml
+b.w:
+7425 ÷ 600 = 12 remainder 225
+12 bottles can be filled completely
+== x2-q12
+w:
+a.w:
+250 × $40 = $10 000
+b.w:
+$10 000 − $9160 = $840
+Each spoilt cake means $40 + $16 = $56 less
+$840 ÷ $56 = 15
+== x2-q13
+w:
+a.w:
+1 − 2/5 = 3/5
+b.w:
+Muthu had 1 − 3/4 = 1/4 left
+3/5 − 1/4 = 12/20 − 5/20
+= 7/20
+7/20 of the badges = 154
+1/20 = 154 ÷ 7 = 22
+20/20 = 20 × 22 = 440
+c.w:
+Nadia had 3/5 × 440 = 264
+Muthu had 1/4 × 440 = 110
+264 − 110 = 154
+Nadia gives half the difference
+154 ÷ 2 = 77
+== x2-q14
+w:
+a.w:
+Angle DFE is angle DAE after folding
+Angle DAE = 90° (angle of a rectangle)
+Angle DFE = 90°
+b.w:
+Angle ADF = 90° − 30°
+= 60°
+The fold cuts angle ADF into two equal halves
+Angle ADE = 60° ÷ 2
+= 30°
+c.w:
+Angle AED = 180° − 90° − 30°
+= 60°
+Angle FED = angle AED = 60° (folded)
+Angle BEF = 180° − 60° − 60° (angles on a straight line)
+= 60°
+== x2-q15
+w:
+a.w:
+Figure 4 is 6 tiles by 6 tiles
+Shaded tiles = 4 × 5
+= 20
+b.w:
+Figure 15 is 17 tiles by 17 tiles
+The white tiles make a square 15 tiles by 15 tiles
+15 × 15 = 225
+c.w:
+Shaded tiles = 4 × (figure number + 1)
+64 ÷ 4 = 16
+Figure number = 16 − 1 = 15
+Figure 15 is 17 tiles by 17 tiles
+17 × 17 = 289

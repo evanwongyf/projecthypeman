@@ -16,7 +16,8 @@ const SOURCE_KEY = 'hypeman.lessons.source'
 
 function lastSource(): Source {
   try {
-    return localStorage.getItem(SOURCE_KEY) === 'tlg' ? 'tlg' : 'tb'
+    const s = localStorage.getItem(SOURCE_KEY)
+    return s === 'tlg' || s === 'av1' ? s : 'tb'
   } catch {
     return 'tb'
   }
@@ -32,14 +33,14 @@ function rememberSource(s: Source) {
 
 /** "1A · Chapter 1" for the textbook, "Chapter 1" for the guide. */
 export function chapterLabel(c: Chapter) {
-  return `${c.book ? `${c.book} · ` : ''}Chapter ${c.number}`
+  return c.label ?? `${c.book ? `${c.book} · ` : ''}Chapter ${c.number}`
 }
 
 /**
  * Lessons, addressed as a path:
  *   /lessons                              the levels
  *   /lessons/p1                           → the last source used
- *   /lessons/p1/tb                        TB or TLG, with its chapters
+ *   /lessons/p1/tb                        TB, TLG or Additional V1 (av1), with its chapters
  *   /lessons/p1/tb/1a-c1                  a chapter's decks
  *   /lessons/p1/tb/1a-c1/tb1a-c1          a deck, playing
  * Old addresses (/lessons/<deck>) redirect to the deck's new home.
@@ -55,7 +56,7 @@ export function LessonsPage() {
   if (legacy) return <Navigate to={lessonPath(chapterOf(legacy), legacy)} replace />
   if (!LEVELS.some((l) => l.id === level)) return <NotFound />
   if (!source) return <Navigate to={`/lessons/${level}/${lastSource()}`} replace />
-  if (source !== 'tb' && source !== 'tlg') return <NotFound />
+  if (source !== 'tb' && source !== 'tlg' && source !== 'av1') return <NotFound />
   if (!slug) return <SourcePage level={level} source={source} />
   const chapter = CHAPTERS.find((c) => c.level === level && c.source === source && c.slug === slug)
   if (!chapter) return <NotFound />
@@ -94,6 +95,7 @@ function LevelPicker() {
         {LEVELS.map((l) => {
           const tb = CHAPTERS.filter((c) => c.level === l.id && c.source === 'tb')
           const tlg = CHAPTERS.filter((c) => c.level === l.id && c.source === 'tlg')
+          const av1 = CHAPTERS.filter((c) => c.level === l.id && c.source === 'av1' && !c.label)
           return (
             <Link key={l.id} to={`/lessons/${l.id}`} className="panel lx-deckcard block overflow-hidden">
               <div className="lx-cover">
@@ -109,7 +111,7 @@ function LevelPicker() {
               <div className="p-4">
                 <h3 className="font-semibold">{l.name}</h3>
                 <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-soft)' }}>
-                  TB-based: {tb.length} chapters ({[...new Set(tb.map((c) => `TB ${c.book}`))].join(', ')}). TLG-based: {tlg.length} chapters.
+                  TB: {tb.length} chapters ({[...new Set(tb.map((c) => `TB ${c.book}`))].join(', ')}). TLG: {tlg.length} chapters. Additional V1: {av1.length} chapters.
                 </p>
                 <p className="label mt-3" style={{ color: 'var(--accent)' }}>
                   open →
@@ -176,7 +178,7 @@ function LevelHeader({ level, source }: { level: string; source: Source }) {
         <div className="flex flex-wrap items-center gap-3">
           <ArtToggle compact />
           <div className="flex border hairline" role="tablist" aria-label="Material type">
-          {(['tb', 'tlg'] as Source[]).map((s) => (
+          {(['tb', 'tlg', 'av1'] as Source[]).map((s) => (
             <Link
               key={s}
               role="tab"
@@ -210,6 +212,7 @@ function SourcePage({ level, source }: { level: string; source: Source }) {
           {chapters.map((c) => {
             const decks = DECKS.filter((d) => d.chapter === c.id)
             const lead = decks.find((d) => d.kind === 'class') ?? decks[0]
+            if (!lead) return null
             return (
               <Link key={c.id} to={lessonPath(c)} className="panel lx-deckcard block overflow-hidden">
                 <div className="lx-cover">
@@ -283,7 +286,7 @@ function ChapterPage({ chapter }: { chapter: Chapter }) {
         <section className="panel mb-8 p-5">
           <p className="label">
             {chapterLabel(chapter)} · {chapter.title}
-            {chapter.pages ? ` · TB ${chapter.book} ${chapter.pages}` : ''} · {chapter.source === 'tb' ? 'textbook sections' : 'learning outcomes'}
+            {chapter.pages ? ` · TB ${chapter.book} ${chapter.pages}` : ''} · {chapter.source === 'tb' ? 'textbook sections' : chapter.source === 'av1' ? 'teaching and practice' : 'learning outcomes'}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className={`chip ${section === null ? 'chip-assigned' : 'chip-neutral'}`} onClick={() => setSection(null)}>
@@ -298,6 +301,8 @@ function ChapterPage({ chapter }: { chapter: Chapter }) {
         </section>
 
         {chapter.source === 'tb' && <TbSections chapter={chapter} decks={decks} sectionName={sectionName} />}
+
+        {chapter.source === 'av1' && <Av1Groups chapter={chapter} decks={decks} sectionName={sectionName} />}
 
         {chapter.source === 'tlg' && GROUPS.tlg.map((g) => {
           const list = decks.filter((d) => d.kind === g.kind)
@@ -366,6 +371,38 @@ function TbSections({ chapter, decks, sectionName }: { chapter: Chapter; decks: 
   )
 }
 
+/** Additional V1 keeps teaching and practice apart: the theory decks first, then the practice sets. */
+function Av1Groups({ chapter, decks, sectionName }: { chapter: Chapter; decks: Deck[]; sectionName: (id: string) => string }) {
+  const exam = chapter.slug === 'exam'
+  const groups = exam
+    ? chapter.sections.map((s) => ({ key: s.id, title: s.name, body: 'Work through the paper in parts. Each question opens its working one line at a time.', list: decks.filter((d) => d.sections[0] === s.id) }))
+    : [
+        { key: 'learn', title: 'Teaching slides', body: 'Present on the board. Each idea in depth: why it works, a trick to remember it, worked examples one step per line, and mistakes to avoid.', list: decks.filter((d) => d.kind === 'class') },
+        { key: 'practice', title: 'Practice', body: 'Separate from the teaching. Questions follow the book’s sections, with the same numbers in new stories; the working opens one line at a time.', list: decks.filter((d) => d.kind === 'student') },
+      ]
+  return (
+    <>
+      {groups.map((g) =>
+        g.list.length ? (
+          <section key={g.key} className="mb-10">
+            <div className="mb-4">
+              <h2 className="text-lg font-semibold tracking-tight">{g.title}</h2>
+              <p className="mt-1 text-sm" style={{ color: 'var(--ink-soft)' }}>
+                {g.body}
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {g.list.map((d) => (
+                <DeckCard key={d.id} deck={d} chapter={chapter} sectionName={sectionName} />
+              ))}
+            </div>
+          </section>
+        ) : null
+      )}
+    </>
+  )
+}
+
 function DeckCard({ deck, chapter, sectionName }: { deck: Deck; chapter: Chapter; sectionName: (id: string) => string }) {
   const at = lastSlide(deck.id)
   const stars = deck.kind === 'student' ? deckStars(deck) : null
@@ -396,7 +433,7 @@ function DeckCard({ deck, chapter, sectionName }: { deck: Deck; chapter: Chapter
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           {deck.sections.map((s) => (
             <span key={s} className="chip chip-neutral">
-              {chapter.source === 'tb' ? sectionName(s) : s}
+              {chapter.source === 'tlg' ? s : sectionName(s)}
             </span>
           ))}
           {deck.refs.map((r) => (
