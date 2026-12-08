@@ -1,0 +1,249 @@
+# P3 overrides: one working step per line
+
+== c1-q1
+a: Hundreds
+== c1-q10
+a: Seven thousand and eighty-four
+== c1-q19
+b.a: Six thousand, four hundred and nine
+b.w:
+
+== c4-q8
+w:
+1/3 = 4/12
+4/12 + 5/12 = 9/12
+9/12 = 3/4
+== c4-q10
+w:
+2/3 = 8/12
+5/6 = 10/12
+7/12 stays as it is
+Order: 10/12, 8/12, 7/12
+== c4-q11
+w:
+2/3 = 6/9
+6/9 is greater than 5/9
+== c4-q14
+w:
+Change to twelfths: 5/6 = 10/12
+1/3 = 4/12
+3/4 = 9/12
+7/12 stays as it is
+Order of numerators: 4, 7, 9, 10
+== c7-q1
+a: Seconds
+== c8-q9
+a: A square with sides of 6 cm
+== c9-q5
+a: Quarter
+
+== c9-q17
+c.a: ∠QRS and ∠RST
+c.w:
+The angles at R and S open wider than a square corner
+The angle at R is ∠QRS
+The angle at S is ∠RST
+== c9-q21
+a.a: The whiteboard
+b.a: The cupboard
+b.w:
+A half turn from the whiteboard makes it face the opposite way
+== c10-q12
+a.a: AB // EF
+a.w:
+AB and EF both go straight across
+They stay 3 squares apart
+b.a: EF ⊥ CD
+b.w:
+EF goes straight across and CD goes straight up and down
+They cross at a right angle
+== c10-q13
+a: The line through M going 2 squares right and 1 square up each step
+w:
+JK goes 2 squares right and 1 square up for each step
+From M, count 2 right and 1 up again and again
+Counting from the top left corner, M is 2 across and 6 down
+The line passes through 4 across 5 down, 6 across 4 down and 8 across 3 down
+== c10-q14
+a: The line through P going 1 square right and 3 squares up each step
+w:
+UV goes 3 squares right and 1 square down for each step
+Swap the numbers and turn one direction around: 1 square right and 3 squares up
+Counting from the top left corner, P is 3 across and 6 down
+The line passes through 4 across 3 down (on UV)
+It reaches the top edge at 5 across 0 down
+== c10-q15
+a: The line through T going 1 gap left and 1 gap up each step
+w:
+RS goes 1 gap right and 1 gap up for each step
+Perpendicular: 1 gap left and 1 gap up
+Counting from the top left dot, T is 5 across and 3 down
+The line passes through 4 across 2 down and 3 across 1 down (on RS)
+It reaches the top row at 2 across 0 down
+== c10-q16
+a: B, C, A
+w:
+First place one edge of the set square along YZ (B)
+Then slide it until the other edge touches X (C)
+Then draw along the edge (A)
+== c10-q18
+a.a: The line through R going 2 squares right and 1 square up each step
+a.w:
+PQ goes 2 squares right and 1 square up for each step
+Counting from the top left corner, R is 5 across and 4 down
+The line passes through 7 across 3 down and 9 across 2 down
+b.a: The line through R going 1 square left and 2 squares up each step
+c.a: Perpendicular
+== c10-q19
+c.q: Nadia says, "Bay Road is perpendicular to River Road because the two roads cross." Is she correct? Explain.
+c.a: No
+c.w:
+Bay Road slants
+It does not cross River Road at a right angle
+Crossing is not enough: perpendicular lines must meet at a right angle
+== c10-q20
+a.a: C is 2 right and 3 down from B
+a.w:
+From A to D: 2 right and 3 down
+So from B go 2 right and 3 down to mark C
+Check: from D to C is 3 right and 2 up, the same as from A to B
+Counting from the top left dot, C is 6 across and 4 down
+Join B to C and D to C
+b.a: AB // DC and AD // BC
+== c10-q21
+a.a: No
+a.w:
+KL and MN are 3 squares apart at the left
+They are only 1 square apart at the right
+They are not the same distance apart, so they would meet if made longer
+KL and MN are not parallel
+c.w:
+RS goes 1 right and 1 up for each step
+TU goes 1 right and 1 down for each step
+TU crosses RS at a right angle
+
+== c8-q16
+w:
+Cut the figure across into two rectangles
+Bottom: 9 × 5 = 45 cm²
+Top: 4 cm wide and 8 − 5 = 3 cm tall
+Top: 4 × 3 = 12 cm²
+Total = 45 + 12 = 57 cm²
+== x1-q14
+a: The line through C going 4 squares right and 2 squares up each step
+w:
+AB goes 4 squares right and 2 squares up
+From C, go 4 right and 2 up to find the next point
+Join C to that point with a ruler
+== x2-q12
+w:
+4 ℓ = 4000 ml
+4000 ml + 8 ml = 4008 ml
+== x2-q15
+w:
+∠p and ∠s are smaller than a right angle
+∠q, ∠r and ∠t are greater than a right angle
+
+== c3-q18
+w:
+Model: Nadia 1 unit, Xin Yi 4 units
+4 units = 72
+1 unit = 72 ÷ 4 = 18 buttons
+Altogether: 72 + 18 = 90 buttons
+== c3-q19
+b.a: 192 postcards
+b.w:
+Arvind has 2 units more
+2 units = 2 × 96 = 192
+Arvind has 192 more postcards
+== c3-q20
+b.a: $290
+b.w:
+2 pairs of shoes = 2 × $58 = $116
+Total = $174 + $116 = $290
+
+== c5-q10
+w:
+3090¢ = 3000¢ + 90¢
+3000¢ = $30
+90¢ = $0.90
+$30 + $0.90 = $30.90
+== c5-q12
+a: $0.44, $4.04, $4.40
+w:
+$0.44 has 0 dollars, so it is the smallest
+$4.04 and $4.40 both have 4 dollars
+4¢ is less than 40¢, so $4.04 < $4.40
+== c6-q13
+w:
+1 ℓ = 1000 ml
+There are 5 small spaces in 1 ℓ
+Each small space is 1000 ml ÷ 5 = 200 ml
+The water is 3 small marks above the 2 ℓ mark
+2000 ml + 3 × 200 ml = 2600 ml
+== c7-q18
+b.a: 12 noon
+b.w:
+The clock shows 10.50 a.m.
+Hop 1 h: 10.50 a.m. to 11.50 a.m.
+Hop 10 min: 11.50 a.m. to 12 noon
+== c5-q20
+a.a: $9.40
+
+== c8-q15
+w:
+Each rectangle is 7 cm by 2 cm
+The inner bottom side is 7 − 2 = 5 cm
+The left side is 2 + 7 = 9 cm
+Going round: 7 + 2 + 5 + 7 + 2 + 9 = 32
+== c8-q18
+b.a: 13 cm
+b.w:
+Perimeter of the rectangle = 36 cm
+Length + breadth = 36 ÷ 2 = 18 cm
+Length = 18 − 5 = 13 cm
+== c8-q22
+a.a: 87 cm²
+a.w:
+Area of paper = 12 × 8 = 96 cm²
+Area of square = 3 × 3 = 9 cm²
+Area left = 96 − 9 = 87 cm²
+b.w:
+Missing side at the top = 12 − 3 = 9 cm
+Missing side on the right = 8 − 3 = 5 cm
+Perimeter = 12 + 5 + 3 + 3 + 9 + 8 = 40 cm
+== x1-q8
+w:
+The kitchen clock shows 3.20 p.m.
+The clock is 10 min fast
+3.20 p.m. − 10 min = 3.10 p.m.
+== x1-q16
+a: 4079
+w:
+An odd number ends in 7 or 9
+0 cannot be the first digit
+Ending in 9: 4079
+Ending in 7: 4097
+4079 is smaller
+== x2-q16
+a: 6952
+w:
+The number is less than 7000, so the first digit cannot be 9: use 6
+It is even, so it must end in 2
+Put 9 and 5 in the middle, greatest first: 6952
+== x2-q23
+b.w:
+5 caps and 4 bags = 4 caps and 4 bags + 1 cap
+1 cap = $139 − $124 = $15
+1 bag = $31 − $15 = $16
+== x2-q24
+b.w:
+13 × 4 = 52
+There are 64 − 52 = 12 more pupils than that
+Each table of 6 seats 2 more pupils than a table of 4
+12 ÷ 2 = 6
+Check: 6 tables of 6 and 7 tables of 4 give 36 + 28 = 64 pupils
+== x2-q25
+b.w:
+Yu Xuan at first: 24 + 108 = 132
+Check: Jun Kai 4 × 24 + 36 = 132

@@ -178,40 +178,51 @@ export function TableFig({ title, rows }: { title?: string; rows: ReactNode[][] 
 }
 
 /** A bar graph with a value axis. Bars may be vertical (default) or horizontal. */
-export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal, tone = 1, show }: { title?: string; cats: string[]; values: number[]; step: number; max?: number; axis?: string; catAxis?: string; horizontal?: boolean; tone?: number; show?: boolean }) {
-  const top = max ?? Math.ceil(Math.max(...values) / step) * step
+export function BarG({ title, cats, values, values2, legend, step, max, axis, catAxis, horizontal, tone = 1, show }: { title?: string; cats: string[]; values: number[]; values2?: number[]; legend?: [string, string]; step: number; max?: number; axis?: string; catAxis?: string; horizontal?: boolean; tone?: number; show?: boolean }) {
+  const top = max ?? Math.ceil(Math.max(...values, ...(values2 ?? [])) / step) * step
+  const two = !!values2
+  const HATCH = 'url(#avf-hatch)'
+  const hatchDef = two && <defs><pattern id="avf-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff" /><line x1="0" y1="0" x2="0" y2="6" stroke={INK} strokeWidth="1.2" /></pattern></defs>
+  const key = (x0: number, y0: number) => legend && <g>{legend.map((t, i) => <g key={t}><rect x={x0} y={y0 + i * 20} width="13" height="13" fill={i ? HATCH : TONES[tone]} stroke={INK} strokeWidth="1.4" /><text x={x0 + 19} y={y0 + i * 20 + 11} fontSize="12.5" fontWeight="700" fill={INK}>{t}</text></g>)}</g>
   const ticks = Math.round(top / step)
   if (horizontal) {
-    const W = 360
-    const rowH = 34
+    const W = 300
+    const rowH = two ? 52 : 46
     const H = cats.length * rowH
     const x = (v: number) => (v / top) * W
     return (
-      <svg className="avf" viewBox={`-110 ${title ? -40 : -14} ${W + 140} ${H + (title ? 92 : 66)}`} style={{ ...svgStyle, maxWidth: '26em' }}>
+      <svg className="avf" viewBox={`-110 ${title ? -40 : -14} ${W + 140} ${H + (title ? 92 : 66) + (legend ? 46 : 0)}`} style={{ ...svgStyle, maxWidth: '26em' }}>
+        {hatchDef}
         {title && <text x={W / 2} y="-18" textAnchor="middle" fontSize="16" fontWeight="800" fill={INK}>{title}</text>}
         {Array.from({ length: ticks + 1 }, (_, i) => (
           <g key={i}>
             <line x1={x(i * step)} x2={x(i * step)} y1="0" y2={H} stroke="#cfd6e4" strokeWidth="1" />
-            <text x={x(i * step)} y={H + 18} textAnchor="middle" fontSize="12" fontWeight="700" fill={INK}>{i * step}</text>
+            <text x={x(i * step)} y={H + 18} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{i * step}</text>
           </g>
         ))}
         {cats.map((c, i) => (
           <g key={c}>
-            <text x="-8" y={i * rowH + rowH / 2 + 5} textAnchor="end" fontSize="13" fontWeight="700" fill={INK}>{c}</text>
-            <rect x="0" y={i * rowH + 7} width={x(values[i])} height={rowH - 14} fill={TONES[tone]} stroke={INK} strokeWidth="1.8" />
+            <text x="-8" y={i * rowH + rowH / 2 + 5} textAnchor="end" fontSize="14" fontWeight="700" fill={INK}>{c}</text>
+            {two ? <>
+              {values[i] > 0 && <rect x="0" y={i * rowH + 5} width={x(values[i])} height={(rowH - 10) / 2} fill={TONES[tone]} stroke={INK} strokeWidth="1.6" />}
+              {values2![i] > 0 && <rect x="0" y={i * rowH + 5 + (rowH - 10) / 2} width={x(values2![i])} height={(rowH - 10) / 2} fill={HATCH} stroke={INK} strokeWidth="1.6" />}
+            </> : values[i] > 0 && <rect x="0" y={i * rowH + 7} width={x(values[i])} height={rowH - 14} fill={TONES[tone]} stroke={INK} strokeWidth="1.8" />}
           </g>
         ))}
         <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
         {axis && <text x={W / 2} y={H + 40} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{axis}</text>}
+        {catAxis && <text transform={`translate(-96 ${H / 2}) rotate(-90)`} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{catAxis}</text>}
+        {key(W - 70, H + 52)}
       </svg>
     )
   }
   const H = 220
-  const colW = Math.min(70, 380 / cats.length)
+  const colW = Math.min(cats.some((c) => c.length > 8) ? 92 : 76, 400 / cats.length)
   const W = colW * cats.length
   const y = (v: number) => H - (v / top) * H
   return (
-    <svg className="avf" viewBox={`-62 ${title ? -40 : -16} ${W + 80} ${H + (title ? 100 : 76)}`} style={{ ...svgStyle, maxWidth: '24em' }}>
+    <svg className="avf" viewBox={`-62 ${title ? -40 : -16} ${W + 80} ${H + (title ? 100 : 76) + (legend ? 46 : 0)}`} style={{ ...svgStyle, maxWidth: '24em' }}>
+      {hatchDef}
       {title && <text x={W / 2} y="-18" textAnchor="middle" fontSize="16" fontWeight="800" fill={INK}>{title}</text>}
       {Array.from({ length: ticks + 1 }, (_, i) => (
         <g key={i}>
@@ -221,7 +232,10 @@ export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal
       ))}
       {cats.map((c, i) => (
         <g key={c}>
-          <rect x={i * colW + colW * 0.18} y={y(values[i])} width={colW * 0.64} height={H - y(values[i])} fill={TONES[tone]} stroke={INK} strokeWidth="1.8" />
+          {two ? <>
+            {values[i] > 0 && <rect x={i * colW + colW * 0.14} y={y(values[i])} width={colW * 0.36} height={H - y(values[i])} fill={TONES[tone]} stroke={INK} strokeWidth="1.6" />}
+            {values2![i] > 0 && <rect x={i * colW + colW * 0.5} y={y(values2![i])} width={colW * 0.36} height={H - y(values2![i])} fill={HATCH} stroke={INK} strokeWidth="1.6" />}
+          </> : values[i] > 0 && <rect x={i * colW + colW * 0.18} y={y(values[i])} width={colW * 0.64} height={H - y(values[i])} fill={TONES[tone]} stroke={INK} strokeWidth="1.8" />}
           <text x={i * colW + colW / 2} y={H + 18} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{c}</text>
           {show && <text x={i * colW + colW / 2} y={y(values[i]) - 6} textAnchor="middle" fontSize="12.5" fontWeight="800" fill={INK}>{values[i]}</text>}
         </g>
@@ -229,6 +243,7 @@ export function BarG({ title, cats, values, step, max, axis, catAxis, horizontal
       <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
       {axis && <text transform={`translate(-46 ${H / 2}) rotate(-90)`} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{axis}</text>}
       {catAxis && <text x={W / 2} y={H + 42} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{catAxis}</text>}
+      {key(W - 70, H + 56)}
     </svg>
   )
 }
@@ -263,6 +278,7 @@ export function LineG({ title, cats, values, step, max, axis, catAxis, show }: {
       <path d={`M0 0V${H}H${W + 6}`} fill="none" stroke={INK} strokeWidth="2.2" />
       {axis && <text transform={`translate(-46 ${H / 2}) rotate(-90)`} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={INK}>{axis}</text>}
       {catAxis && <text x={W / 2} y={H + 42} textAnchor="middle" fontSize="13" fontWeight="700" fill={INK}>{catAxis}</text>}
+      {key(W - 70, H + 56)}
     </svg>
   )
 }

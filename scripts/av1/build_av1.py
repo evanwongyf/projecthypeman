@@ -215,6 +215,22 @@ def build_working(q):
                 else:
                     cur['w'].append(w.strip())
         for s in subs:
+            # P3 style: the answer is a whole explanation ("48 + 12 = 60. Amira has 60 postcards.")
+            # and the mark lines are the scheme. Explanation sentences become the steps.
+            sents = [x.strip() for x in re.split(r'(?<![ap]\.m)(?<!e\.g)(?<!i\.e)\.\s+', s['a'].rstrip('.')) if x.strip()]
+            sents = [x for x in sents if not re.match(r'^(so )?the answer is\b', x, re.I)]
+            short = [tidy(x) for x in s['w'] if len(x) <= 30 and '=' not in x and not re.search(r'\b(any|accept|correct)\b', x, re.I)]
+            if sents and (len(sents) >= 2 or ('=' in s['a'] and (short or len(s['a']) > 45)) or (short and len(s['a']) > 40)):
+                out = []
+                for x in sents:
+                    for y in chain(x):
+                        out.append(y[:1].upper() + y[1:])
+                if short:
+                    s['a'] = short[-1].rstrip('.')
+                else:
+                    s['a'] = out.pop() if len(out) >= 2 else s['a']
+                s['w'] = [x for x in out if x.rstrip('.') != s['a']]
+                continue
             steps = []
             for l in s['w']:
                 steps += split_steps(l)
@@ -260,7 +276,38 @@ def qclean(s):
     """Drop answer blanks and page headings the PDF text ran into the question."""
     s = re.sub(r'\s+EXAMINATION +End-of-Year.*$', '', s, flags=re.S)
     s = re.sub(r'(\s*(\([a-e]\)\s*)?Ans:)+\s*$', '', s)
+    # section instructions that run on after the last question of a section
+    s = re.sub(r'\s+(Booklet [AB]:[A-Za-z ]*?\s)?Questions \d+[\d ,toand]*carry \d+ marks? each\..*$', '', s, flags=re.S)
+    s = re.sub(r'\s+The number of marks is shown for each question\.?$', '', s)
     return s.strip()
+
+
+def fix_lines(ws):
+    """A step that runs two sentences together ("ends in 3. the number is ...") becomes two steps."""
+    out = []
+    for x in ws:
+        for i, p in enumerate(re.split(r'(?<![ap]\.m)(?<!e\.g)(?<!i\.e)\.\s+(?=[a-z])', x)):
+            p = p.strip()
+            if p and not re.match(r'^(so )?the answer is\b', p, re.I) and not re.fullmatch(r'\[\d\]', p):
+                out.append(ampm(p[:1].upper() + p[1:] if i else p))
+    return out
+
+
+def ampm(x):
+    """'4.35 p.m' lost its last full stop when the sentence was split: put it back."""
+    return x + '.' if re.search(r'\b[ap]\.m$', x) else x
+
+
+def fix_answer(a):
+    """'9000 + 30 + 5. the missing number is 30' -> 'The missing number is 30'; 'The answer is 7650' -> '7650'."""
+    if re.match(r'^\(a\)', a):
+        return a
+    parts = [p.strip() for p in re.split(r'(?<![ap]\.m)(?<!e\.g)(?<!i\.e)\.\s+(?=[a-z])', a) if p.strip()]
+    if len(parts) >= 2:
+        a = parts[-1][:1].upper() + parts[-1][1:]
+    m = re.match(r'^(?:so )?the answer is:?\s+(.*?)\.?$', a, re.I)
+    a = m[1] if m else a
+    return re.sub(r'\b([ap])\.m(?=\s*(\(|$))', r'\1.m.', a)
 
 
 def qrec(q, tag):
@@ -284,8 +331,13 @@ def qrec(q, tag):
         rec['subs'] = subs
     if 'r' in w:
         rec['r'] = w['r']
-    rec['a'] = swap(w.get('a', ''))
-    rec['w'] = [swap(tidy(x)) for x in w.get('w', [])]
+    rec['a'] = fix_answer(swap(w.get('a', '')))
+    rec['w'] = fix_lines([swap(tidy(x)) for x in w.get('w', [])])
+    for s in rec.get('subs', []):
+        s['a'] = fix_answer(s['a'])
+        s['w'] = fix_lines(s['w'])
+    if rec.get('subs') and all(s['a'] for s in rec['subs']):
+        rec['a'] = join_lines([f"({s['l']}) {s['a']}" for s in rec['subs']])
     if figs:
         rec['f'] = len(figs)
     return rec
@@ -381,6 +433,9 @@ def build(level):
     for k, v in ov.items():
         if k in allq:
             apply_override(allq[k], v)
+            q = allq[k]
+            if q.get('subs') and 'a' not in v and any('.' in f for f in v):
+                q['a'] = join_lines([f"({s['l']}) {s['a']}" for s in q['subs']])
         else:
             hit = False
             for c in out['chapters']:
