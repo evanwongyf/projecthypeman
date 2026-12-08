@@ -35,7 +35,7 @@ export const SC_3B2: Scaffolds = {
   'tb3b-c11-lml/lm-match': ['how: Which smaller unit goes with each big unit? Remember the one that uses 100.', 'A kilometre is *1000 m*.', 'A kilogram is *1000 g*.', 'A litre is *1000 ml*.', 'A metre is only *100 cm*.'],
   'tb3b-c11-lml/lm-chk': [
     [['1 ℓ = 1000 ml.', '2 ℓ = 2 × 1000 ml.', '= *2000 ml*.'], ['200 ml uses 100 ml in a litre.', 'Yes! 2 × 1000 = 2000.', '20 ml is far too little.', '2100 ml adds 100 ml.'], 'How many millilitres are in 2 ℓ.'],
-    [['4 ℓ = 4000 ml.', 'Add the 5 ml. Millilitres take three places: 005.', '= *4005 ml*.'], ['45 ml writes 4 and 5 side by side.', '4500 ml is 4 ℓ 500 ml.', 'Yes! 4000 + 5 = 4005.', '4050 ml is 4 ℓ 50 ml.'], 'How many millilitres are in 4 ℓ 5 ml.'],
+    [['4 ℓ = 4000 ml || 1 ℓ = 1000 ml', '4000 ml + 5 ml = *4005 ml* || add the 5 ml'], ['45 ml writes 4 and 5 side by side.', '4500 ml is 4 ℓ 500 ml.', 'Yes! 4000 + 5 = 4005.', '4050 ml is 4 ℓ 50 ml.'], 'How many millilitres are in 4 ℓ 5 ml.'],
     [['1000 ml = 1 ℓ.', '750 ml is left over.', '1750 ml = *1 ℓ 750 ml*.'], ['Yes! 1000 ml + 750 ml.', '17 ℓ 50 ml is 17 050 ml.', '1 ℓ 75 ml is 1075 ml.', '175 ℓ is far too much.'], 'How to write 1750 ml in ℓ and ml.'],
   ],
   'tb3b-c11-word/mw-chk': [

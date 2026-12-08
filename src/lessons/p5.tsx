@@ -114,16 +114,16 @@ const show = (ts: Tok[]) => ts.map((t) => (isOp(t) ? ` ${t} ` : !Number.isNaN(Nu
 /** The working for an expression, one operation per line, each with the rule that says it goes next. */
 export function opSteps(expr: string): { lines: string[]; value: string } {
   let ts = tokens(expr)
-  const lines = [`${show(ts)} || the expression`]
+  const lines: string[] = []
   for (let guard = 0; guard < 40 && ts.length > 1; guard++) {
     const i = nextOp(ts)
     if (i < 1) break
     const inside = ts.slice(0, i).lastIndexOf('(') > ts.slice(0, i).lastIndexOf(')')
     const md = ts[i] === '×' || ts[i] === '÷'
     const rule = inside ? 'brackets first' : md ? (ts.some((t) => t === '+' || t === '−') ? '× and ÷ before + and −' : '× and ÷ from left to right') : '+ and − from left to right'
-    const [a, op, b] = [ts[i - 1], ts[i], ts[i + 1]]
     const next = reduce(ts, i)
-    lines.push(`= ${show(next)} || ${rule}: ${sp(Number(a))} ${op} ${sp(Number(b))} = ${sp(Number(tidy(apply(Number(a), op, Number(b)))))}`)
+    // The whole line every time, so each step shows where it came from.
+    lines.push(`${show(ts)} = ${next.length === 1 ? `*${show(next)}*` : show(next)} || ${rule}`)
     ts = next
   }
   return { lines, value: ts.length === 1 ? sp(Number(ts[0])) : '' }

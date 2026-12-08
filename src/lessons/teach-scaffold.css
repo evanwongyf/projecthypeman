@@ -234,6 +234,10 @@
 .sc-line p { margin: 0; font-size: 1.45em; font-weight: 700; line-height: 1.25; }
 .sc-w { font-weight: 800; }
 .sc-why { margin-left: 0.5em; font-size: 0.82em; font-weight: 600; color: #4a5070; }
+/* The result in a line of working: a solid marker over the whole number and its unit. */
+.sc-w mark { padding: 0.02em 0.22em; border-radius: 0.25em; background: #ffe066; box-shadow: inset 0 -0.12em 0 #f2b705; }
+/* An angle property in the brackets: bold and marked; every other reason stays plain. */
+.sc-why mark, .sc-line p > mark { font-weight: 800; color: var(--ink); background: linear-gradient(#ffe066, #ffe066) no-repeat 0 88% / 100% 0.5em; }
 .sc-line.is-words p { font-weight: 600; font-style: italic; color: #3a3f5c; }
 .sc-line.is-words .sc-num { background: #8a90ad; }
 .sc-main.has-ask .sc-line p { font-size: 1.3em; }

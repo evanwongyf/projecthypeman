@@ -1053,7 +1053,7 @@ export function EvalTool({ letter, exprs, values }: { letter: string; exprs: { s
   const [v, setV] = useState(values[0])
   const sub = (calc: string) => calc.replace(new RegExp(letter, 'g'), String(v))
   return (
-    <Act more={<ActMore at={v} pages={() => taskPages({ task: <>{letter} = {v}. Work out each expression.</>, lines: exprs.flatMap((ex) => { const s = sub(ex.calc); const w = opSteps(s); return [`${ex.show} → ${s.replace(/\*/g, ' × ').replace(/-/g, ' − ').replace(/\+/g, ' + ')} || put ${v} in place of ${letter}`, ...w.lines.slice(1)] }), answer: exprs.map((ex) => sp(r2(evaluate(sub(ex.calc)) ?? NaN))).join(', '), check: [`Brackets first, then × and ÷, then + and − || the same order every time`] })} />} tag="evaluating expressions" scene="paper" prompt={<>Choose the value of {letter}. Put it in place of the letter, then work it out.</>}>
+    <Act more={<ActMore at={v} pages={() => taskPages({ task: <>{letter} = {v}. Work out each expression.</>, lines: exprs.flatMap((ex) => { const s = sub(ex.calc); const w = opSteps(s); return [`${ex.show} → ${s.replace(/\*/g, ' × ').replace(/-/g, ' − ').replace(/\+/g, ' + ')} || put ${v} in place of ${letter}`, ...w.lines] }), answer: exprs.map((ex) => sp(r2(evaluate(sub(ex.calc)) ?? NaN))).join(', '), check: [`Brackets first, then × and ÷, then + and − || the same order every time`] })} />} tag="evaluating expressions" scene="paper" prompt={<>Choose the value of {letter}. Put it in place of the letter, then work it out.</>}>
       <div className="p6-tool">
         <div className="p6-modes">
           {values.map((x) => (
