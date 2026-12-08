@@ -19,13 +19,13 @@ const hand = (c: Pt, deg: number, len: number, wide: number): Pt[] => [at(c, deg
 const fs = (w: number, h: number, u: number) => u / (0.78 * (Math.max(w, h) / 16) * 1.25)
 
 /** A clock face showing h:m. */
-const clock = (h: number, m: number, size = 9, hourHand = true) => {
+const clock = (h: number, m: number, size = 9, hourHand = true, minHand = true) => {
   const c: Pt = [10, 10], s = fs(20, 20, 1.5)
   return G({
     w: 20, h: 20,
     segs: Array.from({ length: 60 }, (_, i) => ({ a: at(c, i * 6, i % 5 ? 9.2 : 8.6), b: at(c, i * 6, 9.8) })),
     texts: Array.from({ length: 12 }, (_, i) => ({ at: at(c, (i + 1) * 30, 7.4), text: String(i + 1), size: s, anchor: 'middle' as const, bold: true })),
-    polys: [{ pts: ring(c, 9.8), fill: '#fff' }, ...(hourHand ? [{ pts: hand(c, ((h % 12) + m / 60) * 30, 4.8, 0.45), fill: DARK }] : []), ...(m >= 0 ? [{ pts: hand(c, m * 6, 7.3, 0.3), fill: DARK }] : []), ...(m < 0 ? [{ pts: ring(c, 0.4, 16), fill: DARK }] : [])],
+    polys: [{ pts: ring(c, 9.8), fill: '#fff' }, ...(hourHand ? [{ pts: hand(c, ((h % 12) + m / 60) * 30, 4.8, 0.45), fill: DARK }] : []), ...(m >= 0 && minHand ? [{ pts: hand(c, m * 6, 7.3, 0.3), fill: DARK }] : []), ...(m < 0 || !minHand ? [{ pts: ring(c, 0.4, 16), fill: DARK }] : [])],
   }, size)
 }
 /** A digital clock reading. */
