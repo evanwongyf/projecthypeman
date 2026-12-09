@@ -4,6 +4,7 @@ import { api } from './api'
 import type { TerminalData } from './types'
 import { nameKey } from './format'
 import { useDesign } from './design-context'
+import { rosterOf } from './roster'
 
 type DataContextValue = {
   data: TerminalData
@@ -74,7 +75,7 @@ export function useClasses() {
 export function useRoster(classId: string | null) {
   const { data } = useData()
   return useMemo(
-    () => data.students.filter((s) => s.classId === classId).sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName))),
-    [data.students, classId]
+    () => rosterOf(data.classes.find((c) => c.id === classId), data.students).sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName))),
+    [data.students, data.classes, classId]
   )
 }

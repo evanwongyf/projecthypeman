@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { MetaItem, PageHeader } from '../components/PageHeader'
+import { PageHeader } from '../components/PageHeader'
+import { Fact, FactRow } from '../components/Facts'
 import { NotFound } from './NotFound'
 import { CHAPTERS, DECKS, LEVELS, SOURCES, chapterOf, findDeck, lessonPath, type Chapter, type Deck, type DeckKind, type Source } from '../lessons/decks'
 import { Player, deckStars, lastSlide } from '../lessons/Player'
@@ -74,14 +75,13 @@ function LevelPicker() {
   return (
     <>
       <PageHeader
-        eyebrow="Teaching assets"
         title="Lessons"
         meta={
-          <>
-            <MetaItem label="levels">{LEVELS.length}</MetaItem>
-            <MetaItem label="decks">{DECKS.filter((d) => d.kind !== 'tool').length}</MetaItem>
-            <MetaItem label="slides">{DECKS.reduce((n, d) => n + d.slides.length, 0)}</MetaItem>
-          </>
+          <FactRow>
+            <Fact label="levels">{LEVELS.length}</Fact>
+            <Fact label="decks">{DECKS.filter((d) => d.kind !== 'tool').length}</Fact>
+            <Fact label="slides">{DECKS.reduce((n, d) => n + d.slides.length, 0)}</Fact>
+          </FactRow>
         }
         actions={
           <div className="flex flex-wrap items-center gap-3">
@@ -93,9 +93,6 @@ function LevelPicker() {
       <AssetBand />
       <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8 xl:grid-cols-3">
         {LEVELS.map((l) => {
-          const tb = CHAPTERS.filter((c) => c.level === l.id && c.source === 'tb')
-          const tlg = CHAPTERS.filter((c) => c.level === l.id && c.source === 'tlg')
-          const av1 = CHAPTERS.filter((c) => c.level === l.id && c.source === 'av1' && !c.label)
           return (
             <Link key={l.id} to={`/lessons/${l.id}`} className="panel lx-deckcard block overflow-hidden">
               <div className="lx-cover">
@@ -110,12 +107,6 @@ function LevelPicker() {
               </div>
               <div className="p-4">
                 <h3 className="font-semibold">{l.name}</h3>
-                <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-soft)' }}>
-                  TB: {tb.length} chapters ({[...new Set(tb.map((c) => `TB ${c.book}`))].join(', ')}). TLG: {tlg.length} chapters. Additional V1: {av1.length} chapters.
-                </p>
-                <p className="label mt-3" style={{ color: 'var(--accent)' }}>
-                  open →
-                </p>
               </div>
             </Link>
           )
@@ -137,8 +128,7 @@ function AssetBand() {
     <section className="panel mx-5 mt-5 p-5 sm:mx-8 sm:mt-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-xl">
-          <p className="label">Assets · {retro ? 'Retro' : 'Cartoon'}</p>
-          <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-soft)' }}>
+          <p className="text-sm" style={{ color: 'var(--ink-soft)' }}>
             {retro
               ? 'Pixel art drawn from text grids, with arcade type. The original look: small, sharp and chunky.'
               : 'The same lessons drawn as smooth vector shapes with a bold outline, typeset in Inter. Clearer on a projector and from the back of a room.'}
@@ -165,14 +155,13 @@ function LevelHeader({ level, source }: { level: string; source: Source }) {
   const decks = DECKS.filter((d) => chapters.some((c) => c.id === d.chapter))
   return (
     <PageHeader
-      eyebrow="Lessons"
       title={l.name}
       meta={
-        <>
-          <MetaItem label="chapters">{chapters.length}</MetaItem>
-          <MetaItem label="decks">{decks.filter((d) => d.kind !== 'tool').length}</MetaItem>
-          <MetaItem label="slides">{decks.reduce((n, d) => n + d.slides.length, 0)}</MetaItem>
-        </>
+        <FactRow>
+          <Fact label="chapters">{chapters.length}</Fact>
+          <Fact label="decks">{decks.filter((d) => d.kind !== 'tool').length}</Fact>
+          <Fact label="slides">{decks.reduce((n, d) => n + d.slides.length, 0)}</Fact>
+        </FactRow>
       }
       actions={
         <div className="flex flex-wrap items-center gap-3">
@@ -205,9 +194,6 @@ function SourcePage({ level, source }: { level: string; source: Source }) {
     <>
       <LevelHeader level={level} source={source} />
       <div className="p-5 sm:p-8">
-        <p className="mb-6 max-w-2xl text-sm" style={{ color: 'var(--ink-soft)' }}>
-          {SOURCES[source].blurb}
-        </p>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {chapters.map((c) => {
             const decks = DECKS.filter((d) => d.chapter === c.id)
@@ -230,17 +216,12 @@ function SourcePage({ level, source }: { level: string; source: Source }) {
                   <h3 className="font-semibold">
                     {chapterLabel(c)}: {c.title}
                   </h3>
-                  <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-soft)' }}>
-                    {c.sections.map((x) => x.name).join(' · ')}
-                  </p>
-                  <div className="mt-3 flex items-center justify-between">
-                    <span className="label">
-                      {c.pages ? `TB ${c.book} ${c.pages} · ` : ''}
-                      {decks.length} decks · {decks.reduce((n, d) => n + d.slides.length, 0)} slides
-                    </span>
-                    <span className="label" style={{ color: 'var(--accent)' }}>
-                      open →
-                    </span>
+                  <div className="mt-3">
+                    <FactRow>
+                      {c.pages && <Fact label={`TB ${c.book}`}>{c.pages}</Fact>}
+                      <Fact label="decks">{decks.length}</Fact>
+                      <Fact label="slides">{decks.reduce((n, d) => n + d.slides.length, 0)}</Fact>
+                    </FactRow>
                   </div>
                 </div>
               </Link>

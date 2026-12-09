@@ -1,6 +1,7 @@
 import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { mutate, nowIso } from './_shared/store.js'
+import { inClass } from './_shared/roster.js'
 
 /**
  * Seat, move, clear or swap one student.
@@ -39,7 +40,7 @@ export default async (req: Request, context: { params: { id: string } }) => {
 
     const student = data.students.find((s) => s.id === body.studentId)
     if (!student) return 'nostudent' as const
-    if (student.classId !== plan.classId) return 'wrongclass' as const
+    if (!inClass(data.classes.find((c) => c.id === plan.classId), student)) return 'wrongclass' as const
 
     const occupant = plan.seats[seat]
     if (occupant === student.id) return 'ok' as const

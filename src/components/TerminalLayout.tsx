@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
+import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconClass, IconHomework, IconDocument, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings } from './Icons'
+import { IconArchive, IconBook, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -14,8 +15,9 @@ const NAV = {
   teaching: [
     { to: '/students', label: 'Students', Icon: IconRoster },
     { to: '/classes', label: 'Classes', Icon: IconClass },
-    { to: '/worksheets', label: 'Worksheets', Icon: IconHomework },
-    { to: '/documents', label: 'Documents', Icon: IconDocument },
+    { to: '/worksheets', label: 'Worksheet Studio', Icon: IconHomework },
+    { to: '/references', label: 'References', Icon: IconScan },
+    { to: '/drive', label: 'Drive', Icon: IconFolder },
     { to: '/lessons', label: 'Lessons', Icon: IconLessons },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
   ],
@@ -45,6 +47,7 @@ function Shell() {
   const { error } = useData()
   const navigate = useNavigate()
   const [signingOut, setSigningOut] = useState(false)
+  const [confirmingOut, setConfirmingOut] = useState(false)
   const { mode, open } = useTabs()
 
   async function signOut() {
@@ -54,7 +57,7 @@ function Shell() {
   }
 
   return (
-    <div className="flex min-h-full flex-1 flex-col lg:flex-row">
+    <div className="flex min-h-full flex-1 flex-col lg:h-screen lg:flex-row lg:overflow-hidden">
       {/* ---- rail ---- */}
       <aside
         className="rail flex shrink-0 flex-col border-b lg:h-screen lg:w-60 lg:border-r lg:border-b-0 lg:sticky lg:top-0"
@@ -67,8 +70,8 @@ function Shell() {
           </div>
           <button
             type="button"
-            className="btn btn-ghost !px-2 lg:!hidden"
-            onClick={signOut}
+            className="btn btn-delete !px-2 lg:!hidden"
+            onClick={() => setConfirmingOut(true)}
             disabled={signingOut}
             aria-label="Sign out"
           >
@@ -76,7 +79,7 @@ function Shell() {
           </button>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:overflow-visible">
+        <nav className="flex gap-1 overflow-x-auto p-3 lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto">
           {NAV[mode].map(({ to, label, Icon, ...rest }) => (
             <NavLink
               key={to}
@@ -112,20 +115,30 @@ function Shell() {
           ))}
         </nav>
 
-        <div className="mt-auto hidden border-t p-5 lg:block hairline">
+        <div className="mt-auto hidden shrink-0 border-t p-5 lg:block hairline">
           <div>
             <p className="truncate text-sm font-medium">{user?.name}</p>
             <p className="label mt-0.5 truncate">{user?.username}</p>
-            <button type="button" className="btn btn-ghost mt-3 w-full" onClick={signOut} disabled={signingOut}>
+            <button type="button" className="btn btn-delete mt-3 w-full justify-center" onClick={() => setConfirmingOut(true)} disabled={signingOut}>
               <IconLogout />
               {signingOut ? 'Signing out' : 'Sign out'}
             </button>
           </div>
         </div>
       </aside>
+      {confirmingOut && (
+        <ConfirmModal
+          title="Sign out?"
+          body="You will need your username and password to sign back in. Anything you have saved stays saved."
+          confirmLabel="Sign out"
+          icon={<IconLogout />}
+          onConfirm={signOut}
+          onClose={() => setConfirmingOut(false)}
+        />
+      )}
 
       {/* ---- content ---- */}
-      <main className="min-w-0 flex-1">
+      <main id="workspace" className="min-w-0 flex-1 lg:overflow-y-auto">
         {error && (
           <div
             className="border-b px-5 py-3 font-mono text-xs sm:px-8"

@@ -221,3 +221,70 @@ export const IconEye = (p: Props) => (
     <circle cx="10" cy="10" r="2.5" />
   </Svg>
 )
+
+/** Numbered list: arranging index numbers. */
+export const IconSort = (p: Props) => (
+  <Svg {...p}>
+    <path d="M8 5h9M8 10h9M8 15h9" />
+    <path d="M3 4l1-1v4M3 9.5h2l-2 2.5h2M3 14h2l-1 1.2 1 .8v1H3" />
+  </Svg>
+)
+
+export const IconWand = (p: Props) => (
+  <Svg {...p}>
+    <path d="M3.5 16.5l9-9" />
+    <path d="M11 6l3 3" />
+    <path d="M14.5 2.5v2M13.5 3.5h2M17 6.5v2M16 7.5h2M8.5 2.5v1.5M7.75 3.25h1.5" />
+  </Svg>
+)
+
+export const IconExpand = (p: Props) => (
+  <Svg {...p}>
+    <path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5" />
+  </Svg>
+)
+
+/** Drive: a folder. */
+export const IconFolder = (p: Props) => (
+  <Svg {...p}>
+    <path d="M2.5 5.5a1 1 0 0 1 1-1h4l1.6 1.8h7.4a1 1 0 0 1 1 1v8.2a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1Z" />
+  </Svg>
+)
+
+/** Drive: a new folder inside this one. */
+export const IconFolderPlus = (p: Props) => (
+  <Svg {...p}>
+    <path d="M2.5 5.5a1 1 0 0 1 1-1h4l1.6 1.8h7.4a1 1 0 0 1 1 1v8.2a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1Z" />
+    <path d="M10 9v5M7.5 11.5h5" />
+  </Svg>
+)
+
+/** Drive: a file. */
+export const IconFile = (p: Props) => (
+  <Svg {...p}>
+    <path d="M5 2.5h6.5L15 6v11.5H5Z" />
+    <path d="M11.5 2.5V6H15" />
+  </Svg>
+)
+
+/** References: a stack of scanned pages. */
+export const IconScan = (p: Props) => (
+  <Svg {...p}>
+    <path d="M3 6.5V3.5h3M17 6.5V3.5h-3M3 13.5v3h3M17 13.5v3h-3" />
+    <path d="M6.5 7.5h7M6.5 10h7M6.5 12.5h4.5" />
+  </Svg>
+)
+
+export const IconUpload = (p: Props) => (
+  <Svg {...p}>
+    <path d="M10 13V3.5M6 7.5l4-4 4 4" />
+    <path d="M3.5 13v3.5h13V13" />
+  </Svg>
+)
+
+export const IconCopy = (p: Props) => (
+  <Svg {...p}>
+    <rect x="6.5" y="6.5" width="10" height="10" rx="1" />
+    <path d="M13.5 6.5v-3h-10v10h3" />
+  </Svg>
+)

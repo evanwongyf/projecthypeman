@@ -129,3 +129,20 @@ export async function writeJsonAt(parts: string[], value: unknown): Promise<void
 export async function deleteKey(parts: string[]): Promise<void> {
   await r2.send(new DeleteObjectCommand({ Bucket: R2_BUCKET, Key: r2Key(...parts) }))
 }
+
+// ---- generic binary objects (Drive files, reference page images) ----
+
+export async function putBlob(parts: string[], bytes: Uint8Array, contentType: string): Promise<void> {
+  await r2.send(new PutObjectCommand({ Bucket: R2_BUCKET, Key: r2Key(...parts), Body: bytes, ContentType: contentType }))
+}
+
+export async function getBlob(parts: string[]): Promise<{ bytes: Uint8Array; contentType: string } | null> {
+  try {
+    const res = await r2.send(new GetObjectCommand({ Bucket: R2_BUCKET, Key: r2Key(...parts) }))
+    return { bytes: await res.Body!.transformToByteArray(), contentType: res.ContentType ?? 'application/octet-stream' }
+  } catch (err: unknown) {
+    const status = (err as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode
+    if ((err instanceof Error && err.name === 'NoSuchKey') || status === 404) return null
+    throw err
+  }
+}

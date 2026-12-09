@@ -14,7 +14,7 @@ export default async (req: Request) => {
   if (!p || !p.worksheet) return
   const now = () => new Date().toISOString()
   const chat = [...(p.chat ?? []), { role: 'user' as const, text: message.slice(0, 4000), at: now() }]
-  await saveProject(u, { ...p, status: 'running', task: 'edit', chat, error: undefined })
+  await saveProject(u, { ...p, status: 'running', task: 'edit', chat, error: undefined, startedAt: now(), finishedAt: undefined })
   try {
     const out = await editWorksheet({ worksheet: p.worksheet as Worksheet, title: p.title, subtitle: p.subtitle, chat: p.chat ?? [], message })
     const latest = (await readProject(u, p.id)) ?? p
@@ -29,10 +29,11 @@ export default async (req: Request) => {
       versions,
       chat: [...chat, { role: 'assistant', text: out.reply, at: now() }],
       updatedAt: now(),
+      finishedAt: now(),
     })
   } catch (err) {
     const latest = (await readProject(u, p.id)) ?? p
     const text = err instanceof Error ? err.message : 'Could not make that change.'
-    await saveProject(u, { ...latest, status: 'done', task: undefined, chat: [...chat, { role: 'assistant', text: `Sorry, that didn't work: ${text}`, at: now() }] })
+    await saveProject(u, { ...latest, status: 'done', task: undefined, finishedAt: now(), chat: [...chat, { role: 'assistant', text: `Sorry, that didn't work: ${text}`, at: now() }] })
   }
 }

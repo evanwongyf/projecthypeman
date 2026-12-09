@@ -129,6 +129,15 @@ export type ClassRoom = {
   school: string
   subject: string
   createdAt: string
+  /**
+   * A subject class made from another class ("same class, new subject"): the
+   * class it was based on, and its own roster. Members keep their home class
+   * (Student.classId); this class's homework, points, seating and sociogram use
+   * memberIds. A class without memberIds is a home class: its roster is every
+   * student whose classId is this class.
+   */
+  baseClassId?: string
+  memberIds?: string[]
 }
 
 export type Student = {
@@ -137,6 +146,8 @@ export type Student = {
   preferredName?: string
   birthday?: string
   classId: string | null
+  /** Index number in the class register, 1 to 42; unique within the class. */
+  indexNo?: number
   hasPhoto?: boolean
   /** Short tags, shown as chips on the profile. */
   ccas: string[]

@@ -2,39 +2,42 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useData } from '../lib/data-context'
 import { displayName, nameKey } from '../lib/format'
-import { formatPoints, pointsTone, totalsByStudent } from '../lib/points'
+import { formatPoints, pointsTone, tallyFor, totalsByStudent } from '../lib/points'
 import type { Behaviour, Student } from '../lib/types'
 import { Avatar } from '../components/Avatar'
 import { Empty } from '../components/Empty'
-import { IconStar } from '../components/Icons'
-import { Fact, FactRow } from '../components/Facts'
-import { PageHeader } from '../components/PageHeader'
+import { IconStar, IconWand } from '../components/Icons'
+import { ClassHeader } from '../components/ClassTabs'
 import { ActivateModal } from '../components/points/ActivateModal'
 import { EffectPicker } from '../components/points/EffectPicker'
 import { Select } from '../components/Select'
+import { rosterOf } from '../lib/roster'
+import { byIndex } from '../lib/index-no'
 
-type Sort = 'name' | 'points'
+type Sort = 'index' | 'name' | 'points'
 
 /** The class points board: tap a student to award, or award the whole class. */
 export function PointsPage() {
   const { classId = '' } = useParams()
   const { data, loading, version } = useData()
 
-  const [sort, setSort] = useState<Sort>('name')
+  const [sort, setSort] = useState<Sort>('index')
   /** Students the picker is aimed at, empty means nothing in flight. */
   const [target, setTarget] = useState<Student[] | null>(null)
   const [picked, setPicked] = useState<Behaviour | null>(null)
   const [toast, setToast] = useState<string | null>(null)
 
   const cls = data.classes.find((c) => c.id === classId)
-  const totals = useMemo(() => totalsByStudent(data.awards), [data.awards])
+  // This class's board only: a student in a subject class has a separate board there.
+  const totals = useMemo(() => totalsByStudent(data.awards.filter((a) => a.classId === classId)), [data.awards, classId])
 
   const roster = useMemo(
     () =>
-      data.students
-        .filter((s) => s.classId === classId)
+      rosterOf(cls, data.students)
         .sort((a, b) =>
-          sort === 'name'
+          sort === 'index'
+            ? byIndex(a, b, (x, y) => nameKey(x.fullName).localeCompare(nameKey(y.fullName)))
+            : sort === 'name'
             ? nameKey(a.fullName).localeCompare(nameKey(b.fullName))
             : (totals.get(b.id) ?? 0) - (totals.get(a.id) ?? 0) ||
               nameKey(a.fullName).localeCompare(nameKey(b.fullName))
@@ -45,6 +48,8 @@ export function PointsPage() {
   if (loading) return <p className="label p-8">loading board…</p>
   if (!cls) return <Navigate to="/classes" replace />
 
+  const award = (students: Student[]) => setTarget(students)
+
   function show(message: string) {
     setToast(message)
     window.setTimeout(() => setToast((t) => (t === message ? null : t)), 4000)
@@ -52,23 +57,15 @@ export function PointsPage() {
 
   return (
     <>
-      <PageHeader
-        back={{ to: `/classes/${cls.id}`, label: cls.name }}
-        title="Points"
-        meta={
-          <FactRow>
-            <Fact label="class">{cls.name}</Fact>
-            {cls.subject && <Fact label="subject">{cls.subject}</Fact>}
-            <Fact label="students">{roster.length}</Fact>
-          </FactRow>
-        }
+      <ClassHeader
+        cls={cls}
         actions={
-          roster.length > 0 && (
-            <button type="button" className="btn btn-primary" onClick={() => setTarget(roster)}>
-              <IconStar />
-              Whole class
-            </button>
-          )
+        roster.length > 0 && (
+          <button type="button" className="btn btn-primary" onClick={() => award(roster)}>
+            <IconStar />
+            Whole class
+          </button>
+        )
         }
       />
 
@@ -87,7 +84,7 @@ export function PointsPage() {
           {roster.length === 0 ? (
             <Empty
               title="no students yet"
-              body="Add students to this class and their point cards appear here."
+              body="Add students to this class and they appear here."
               action={
                 <Link to={`/classes/${cls.id}`} className="btn btn-primary">
                   Back to the class
@@ -98,8 +95,8 @@ export function PointsPage() {
             <>
               {/* Kept left, beside the hint, so it reads as part of the board
                   rather than as a heading for the ledger column next to it. */}
-              <div className="mb-4 flex flex-wrap items-end gap-x-5 gap-y-3">
-                <div>
+              <div className="mb-4 flex flex-wrap items-end justify-end gap-x-5 gap-y-3">
+                <div className="text-right">
                   <span className="label block">sort by</span>
                   <Select
                     className="mt-1.5"
@@ -107,38 +104,59 @@ export function PointsPage() {
                     value={sort}
                     onChange={(v) => setSort(v as Sort)}
                     options={[
+                      { value: 'index', label: 'Index number' },
                       { value: 'name', label: 'Name' },
                       { value: 'points', label: 'Points' },
                     ]}
                   />
                 </div>
-                <p className="label pb-2.5">tap a student to award</p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {roster.map((s) => {
-                  const total = totals.get(s.id) ?? 0
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      className="panel row-hover flex flex-col items-center gap-2 p-4 text-center transition-colors"
-                      onClick={() => setTarget([s])}
-                    >
-                      <Avatar
-                        studentId={s.id}
-                        fullName={s.fullName}
-                        hasPhoto={s.hasPhoto}
-                        version={version}
-                        size="lg2"
-                      />
-                      <span className="w-full truncate text-sm font-medium">{displayName(s)}</span>
-                      <span className="mono text-xl font-bold" style={{ color: pointsTone(total) }}>
-                        {formatPoints(total)}
-                      </span>
-                    </button>
-                  )
-                })}
+              <div className="panel overflow-x-auto">
+                <table className="data-table w-full">
+                  <thead>
+                    <tr>
+                      <th className="w-14">Index</th>
+                      <th>Student</th>
+                      <th className="w-28 !text-center">Earned</th>
+                      <th className="w-28 !text-center">Lost</th>
+                      <th className="w-28 !text-center">Total</th>
+                      <th className="w-28 !text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {roster.map((s) => {
+                      const t = tallyFor(data.awards, s.id)
+                      return (
+                        <tr key={s.id}>
+                          <td className="mono" style={{ color: 'var(--ink-faint)' }}>
+                            {s.indexNo ?? '–'}
+                          </td>
+                          <td>
+                            <Link to={`/students/${s.id}/points`} className="flex items-center gap-3 hover:underline">
+                              <Avatar studentId={s.id} fullName={s.fullName} hasPhoto={s.hasPhoto} version={version} />
+                              <span className="truncate font-medium">{displayName(s)}</span>
+                            </Link>
+                          </td>
+                          <td className="mono text-center" style={{ color: 'var(--collected)' }}>
+                            {formatPoints(t.positive)}
+                          </td>
+                          <td className="mono text-center" style={{ color: 'var(--overdue)' }}>
+                            {formatPoints(t.negative)}
+                          </td>
+                          <td className="mono text-center text-base font-bold" style={{ color: pointsTone(t.total) }}>
+                            {formatPoints(t.total)}
+                          </td>
+                          <td className="text-center">
+                            <button type="button" className="pts-wand" onClick={() => award([s])} aria-label={`Award points to ${displayName(s)}`} title="Award points">
+                              <IconWand className="h-[1.1rem] w-[1.1rem]" />
+                            </button>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
               </div>
             </>
           )}
@@ -161,6 +179,7 @@ export function PointsPage() {
         <ActivateModal
           behaviour={picked}
           students={target}
+          classId={classId}
           onDone={show}
           onClose={() => {
             setPicked(null)

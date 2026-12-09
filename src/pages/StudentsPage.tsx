@@ -9,9 +9,11 @@ import { Avatar } from '../components/Avatar'
 import { ClassFormModal } from '../components/ClassFormModal'
 import { Empty } from '../components/Empty'
 import { IconClass, IconPlus } from '../components/Icons'
-import { MetaItem, PageHeader } from '../components/PageHeader'
+import { PageHeader } from '../components/PageHeader'
+import { Fact, FactRow } from '../components/Facts'
 import { StudentFormModal } from '../components/StudentFormModal'
 import { Select } from '../components/Select'
+import { rosterOf } from '../lib/roster'
 
 type Sort = 'name' | 'outstanding'
 
@@ -59,7 +61,7 @@ export function StudentsPage() {
 
   const groups = classes.map((cls) => ({
     cls,
-    students: sortStudents(data.students.filter((s) => s.classId === cls.id).filter(matches)),
+    students: sortStudents(rosterOf(cls, data.students).filter(matches)),
   }))
 
   const hasAnything = data.students.length > 0 || data.classes.length > 0
@@ -67,15 +69,14 @@ export function StudentsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Student management"
         title="Students"
         meta={
           !loading && (
-            <>
-              <MetaItem label="on roll">{data.students.length}</MetaItem>
-              <MetaItem label="classes">{data.classes.length}</MetaItem>
-              <MetaItem label="unassigned">{data.students.filter((s) => s.classId === null).length}</MetaItem>
-            </>
+            <FactRow>
+              <Fact label="on roll">{data.students.length}</Fact>
+              <Fact label="classes">{data.classes.length}</Fact>
+              <Fact label="unassigned">{data.students.filter((s) => s.classId === null).length}</Fact>
+            </FactRow>
           )
         }
         actions={
@@ -142,14 +143,8 @@ export function StudentsPage() {
                       <Link to={`/classes/${cls.id}`} className="text-base font-semibold tracking-tight hover:underline">
                         {cls.name}
                       </Link>
-                      <span className="label">
-                        {[cls.school, cls.subject].filter(Boolean).join(' · ') || 'no school or subject set'}
-                      </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="mono text-xs" style={{ color: 'var(--ink-faint)' }}>
-                        {students.length} {students.length === 1 ? 'student' : 'students'}
-                      </span>
                       <button
                         type="button"
                         className="btn btn-ghost !px-2"
@@ -160,7 +155,15 @@ export function StudentsPage() {
                       </button>
                     </div>
                   </div>
-                  <StudentList students={students} outstandingBy={outstandingBy} version={version} />
+                  <div className="bookmarks" aria-label="School and subject">
+                    {cls.school && <span className="bookmark bookmark-school">{cls.school}</span>}
+                    {cls.subject && <span className="bookmark bookmark-subject">{cls.subject}</span>}
+                    {!cls.school && !cls.subject && <span className="bookmark bookmark-none">No school or subject</span>}
+                    <span className="bookmark bookmark-count">
+                      {students.length} {students.length === 1 ? 'student' : 'students'}
+                    </span>
+                  </div>
+                  <StudentList students={students} version={version} />
                 </section>
               ))}
 
@@ -168,12 +171,8 @@ export function StudentsPage() {
                 <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <h2 className="text-base font-semibold tracking-tight">Unassigned</h2>
-                    <span className="label">not governed by a class</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="mono text-xs" style={{ color: 'var(--ink-faint)' }}>
-                      {unattached.length} {unattached.length === 1 ? 'student' : 'students'}
-                    </span>
                     <button
                       type="button"
                       className="btn btn-ghost !px-2"
@@ -184,7 +183,13 @@ export function StudentsPage() {
                     </button>
                   </div>
                 </div>
-                <StudentList students={unattached} outstandingBy={outstandingBy} version={version} />
+                <div className="bookmarks">
+                  <span className="bookmark bookmark-none">Not governed by a class</span>
+                  <span className="bookmark bookmark-count">
+                    {unattached.length} {unattached.length === 1 ? 'student' : 'students'}
+                  </span>
+                </div>
+                <StudentList students={unattached} version={version} />
               </section>
             </div>
           </>
@@ -201,11 +206,9 @@ export function StudentsPage() {
 
 function StudentList({
   students,
-  outstandingBy,
   version,
 }: {
   students: Student[]
-  outstandingBy: Map<string, number>
   version: number
 }) {
   if (students.length === 0) {
@@ -219,7 +222,6 @@ function StudentList({
   return (
     <ul className="panel divide-y" style={{ borderColor: 'var(--line)' }}>
       {students.map((s) => {
-        const outstanding = outstandingBy.get(s.id) ?? 0
         const years = age(s.birthday)
         return (
           <li key={s.id} className="row-hover divide-line" style={{ borderColor: 'var(--line-soft)' }}>
@@ -237,16 +239,6 @@ function StudentList({
                 {s.incidents.length > 0 && (
                   <span className="mono text-[10px]" style={{ color: 'var(--ink-faint)' }}>
                     {s.incidents.length} inc
-                  </span>
-                )}
-                {outstanding > 0 ? (
-                  <span className="chip chip-assigned">
-                    <span className="chip-dot" />
-                    {outstanding} out
-                  </span>
-                ) : (
-                  <span className="mono text-[10px]" style={{ color: 'var(--ink-faint)' }}>
-                    clear
                   </span>
                 )}
               </div>

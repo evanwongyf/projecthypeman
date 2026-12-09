@@ -8,7 +8,7 @@ import { HomeworkSummary, PointsSummary } from '../components/profile/Record'
 import { SECTIONS, StudentChrome, type SectionId } from '../components/profile/StudentChrome'
 
 /**
- * One part of a profile, all of it: what the overview's "See all" opens.
+ * A student profile, one tab at a time. /students/:id opens the first tab.
  */
 export function StudentSectionPage() {
   const { studentId = '', section = '' } = useParams()
@@ -17,7 +17,8 @@ export function StudentSectionPage() {
 
   if (loading) return <p className="label p-8">loading profile…</p>
   if (!student) return <Navigate to="/students" replace />
-  if (!SECTIONS.some((s) => s.id === section)) return <Navigate to={`/students/${studentId}`} replace />
+  // No overview page: a profile opens on its first tab.
+  if (!SECTIONS.some((s) => s.id === section)) return <Navigate to={`/students/${studentId}/${SECTIONS[0].id}`} replace />
   const id = section as SectionId
   const cls = student.classId ? data.classes.find((c) => c.id === student.classId) : undefined
 

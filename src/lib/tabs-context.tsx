@@ -100,11 +100,17 @@ export function TabsProvider({ children }: { children: ReactNode }) {
     }
   }, [state])
 
+  /** On wide screens the page scrolls inside <main id="workspace">; on narrow ones the window does. */
+  const scroller = () => {
+    const main = document.getElementById('workspace')
+    return main && main.scrollHeight > main.clientHeight && getComputedStyle(main).overflowY !== 'visible' ? main : null
+  }
+
   const activeOf = (s: TabsState, m: ProfileMode) => s[m].tabs.find((t) => t.id === s[m].activeId) ?? null
 
   const rememberScroll = useCallback(() => {
     const t = activeOf(stateRef.current, modeRef.current)
-    if (t) scroll.current.set(t.id, window.scrollY)
+    if (t) scroll.current.set(t.id, scroller()?.scrollTop ?? window.scrollY)
   }, [])
 
   /** Bring a tab to the front: set it active, switch mode if needed, and show its page. */
@@ -196,7 +202,11 @@ export function TabsProvider({ children }: { children: ReactNode }) {
     if (!activeTab) return
     setMounted((prev) => (prev.has(activeTab.id) ? prev : new Set(prev).add(activeTab.id)))
     const y = scroll.current.get(activeTab.id) ?? 0
-    requestAnimationFrame(() => window.scrollTo(0, y))
+    requestAnimationFrame(() => {
+      const main = scroller()
+      if (main) main.scrollTop = y
+      else window.scrollTo(0, y)
+    })
   }, [activeTab?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const activate = useCallback(

@@ -11,6 +11,7 @@ import { useNow } from '../../lib/useNow'
 import { ConfirmModal } from '../ConfirmModal'
 import { IconEdit, IconTrash } from '../Icons'
 import { PageHeader } from '../PageHeader'
+import { PhotoPicker } from '../PhotoPicker'
 import { StudentFormModal } from '../StudentFormModal'
 
 /** The expanded pages a profile summary links out to, in tab order. */
@@ -38,8 +39,8 @@ function nextBirthday(birthday: string | undefined, now: number) {
 }
 
 /** The header every student page shares: who, the facts, and the tabs. */
-export function StudentChrome({ student, section }: { student: Student; section?: SectionId }) {
-  const { data, reload } = useData()
+export function StudentChrome({ student }: { student: Student; section?: SectionId }) {
+  const { data, reload, version } = useData()
   const navigate = useNavigate()
   const now = useNow()
   const [editing, setEditing] = useState(false)
@@ -48,19 +49,13 @@ export function StudentChrome({ student, section }: { student: Student; section?
   const years = age(student.birthday, now)
   const bday = nextBirthday(student.birthday, now)
   const base = `/students/${student.id}`
-  const sectionLabel = SECTIONS.find((s) => s.id === section)?.label
 
   return (
     <>
       <PageHeader
-        back={
-          section
-            ? { to: base, label: displayName(student) }
-            : cls
-              ? { to: `/classes/${cls.id}`, label: cls.name }
-              : { to: '/students', label: 'All students' }
-        }
-        title={sectionLabel ? `${displayName(student)} · ${sectionLabel}` : displayName(student)}
+        back={cls ? { to: `/classes/${cls.id}`, label: cls.name } : { to: '/students', label: 'All students' }}
+        title={displayName(student)}
+        media={<PhotoPicker compact studentId={student.id} fullName={student.fullName} hasPhoto={student.hasPhoto} version={version} />}
         meta={
           <div className="fact-boxes">
             <div className="fact-col">
@@ -93,9 +88,6 @@ export function StudentChrome({ student, section }: { student: Student; section?
         }
       />
       <nav className="profile-tabs border-b px-5 sm:px-8 hairline" aria-label="Profile sections">
-        <NavLink to={base} end>
-          Overview
-        </NavLink>
         {SECTIONS.map((s) => (
           <NavLink key={s.id} to={`${base}/${s.id}`}>
             {s.label}

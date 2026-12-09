@@ -5,7 +5,8 @@ import { ClassFormModal } from '../components/ClassFormModal'
 import { Empty } from '../components/Empty'
 import { PixelFruit, fruitFor } from '../components/PixelFruit'
 import { IconClass, IconPlus } from '../components/Icons'
-import { MetaItem, PageHeader } from '../components/PageHeader'
+import { PageHeader } from '../components/PageHeader'
+import { rosterOf } from '../lib/roster'
 
 export function ClassesPage() {
   const { data, loading } = useData()
@@ -14,15 +15,13 @@ export function ClassesPage() {
     const ids = data.classes.map((c) => c.id)
     return [...data.classes]
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map((cls) => ({ cls, fruit: fruitFor(cls.id, ids), roster: data.students.filter((s) => s.classId === cls.id).length }))
+      .map((cls) => ({ cls, fruit: fruitFor(cls.id, ids), roster: rosterOf(cls, data.students).length }))
   }, [data])
 
   return (
     <>
       <PageHeader
-        eyebrow="Classes"
         title="Classes"
-        meta={!loading && <MetaItem label="total">{data.classes.length}</MetaItem>}
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
             <IconPlus />

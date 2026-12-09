@@ -172,7 +172,7 @@ function GuardianForm({
           <input className="field" value={name} onChange={(e) => setName(e.target.value)} autoFocus required />
         </Field>
         <Field label="Relationship to the student">
-          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7" role="radiogroup" aria-label="Relationship to the student">
+          <div className="grid grid-cols-4 gap-2" role="radiogroup" aria-label="Relationship to the student">
             {RELATIONS.map((r) => (
               <button
                 key={r}
@@ -180,11 +180,11 @@ function GuardianForm({
                 role="radio"
                 aria-checked={relation === r}
                 aria-pressed={relation === r}
-                className="pick !flex flex-col items-center gap-1 !px-1 !py-2 text-[11px]"
+                className="pick !flex h-full min-w-0 flex-col items-center justify-center gap-1.5 !px-1 !py-2.5 !text-xs"
                 onClick={() => setRelation(r)}
               >
                 <FamilyIcon relation={r} size={28} />
-                {RELATION_LABEL[r]}
+                <span className="w-full truncate text-center">{RELATION_LABEL[r]}</span>
               </button>
             ))}
           </div>

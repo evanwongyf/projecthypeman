@@ -17,11 +17,10 @@ function Sample({ art }: { art: ArtStyle }) {
  * pages rather than in Settings because the choice is about the material, not
  * about the terminal, and because the covers behind it change as you press it.
  */
-export function ArtToggle({ compact }: { compact?: boolean }) {
+export function ArtToggle(_: { compact?: boolean }) {
   const art = useArtStyle()
   return (
     <div className="lx-arttoggle" role="radiogroup" aria-label="Lesson assets">
-      {!compact && <span className="label lx-arttoggle-label">assets</span>}
       <div className="flex border hairline">
         {ART_STYLES.map((s) => (
           <button

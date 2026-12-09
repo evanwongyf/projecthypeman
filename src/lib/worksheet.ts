@@ -1,11 +1,12 @@
 import digitsUrl from '../lessons/lx-digits.woff2?url'
 import minusUrl from '../lessons/lx-minus.woff2?url'
 import qtypesJson from './worksheet-qtypes.json'
+import { renderFigure } from './worksheet-figs'
 
 export type QType = 'mcq' | 'short' | 'long'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
-export type SpecRow = { chapter: string; chapterPart: string; concept: string; type: QType; difficulty: Difficulty }
+export type SpecRow = { chapter: string; chapterPart: string; concept: string; type: QType; difficulty: Difficulty; /** A reference question to write a close variant of. */ uid?: string }
 export type SpecPart = { label: string; type: QType | 'mixed'; count: number; rows: SpecRow[] }
 export type WorksheetSpec = {
   level: string
@@ -14,6 +15,12 @@ export type WorksheetSpec = {
   difficulty: Difficulty | 'mixed'
   parts: SpecPart[]
   notes: string
+  /** Draw diagrams where questions call for them (default on). */
+  diagrams?: boolean
+  /** Print marks and the score box (default on). */
+  marks?: boolean
+  /** Typeface of the printout: the house pixel font, Arial or Calibri. */
+  font?: WorksheetFont
 }
 
 export type Step = { left: string; right: string; why: string }
@@ -29,6 +36,9 @@ export type Question = {
   subparts: Sub[]
   answer: string
   steps: Step[]
+  /** An SVG the question needs, or empty. Older worksheets have none. */
+  diagram?: string
+  diagramSize?: 'none' | 'small' | 'medium' | 'large'
 }
 export type Worksheet = { parts: { label: string; instructions: string; questions: Question[] }[] }
 
@@ -47,8 +57,21 @@ export type WorksheetJob = {
   chat?: ChatMessage[]
   versions?: { at: string; note: string }[]
   error?: string
+  startedAt?: string
+  finishedAt?: string
 }
-export type ProjectEntry = { id: string; projectName: string; title: string; status: string; updatedAt: string }
+export type ProjectEntry = {
+  id: string
+  projectName: string
+  title: string
+  subtitle?: string
+  status: string
+  updatedAt: string
+  createdAt?: string
+  level?: string
+  subject?: string
+  questions?: number
+}
 
 export const LEVELS = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6'] as const
 
@@ -72,9 +95,11 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** [a/b] and [w a/b] become stacked fractions; everything else is escaped text. */
 function fr(s: string): string {
-  return esc(s).replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0').replace(/\[(\d+ )?(\d+)\/(\d+)\]/g, (_, w: string | undefined, a: string, b: string) => {
+  // A fraction keeps the bracket or stop after it on its own line: "(Take π = 22/7)" never breaks before ")".
+  return esc(s).replace(/(\d) : (?=\d)/g, '$1\u00a0:\u00a0').replace(/(\(?)\[(\d+ )?(\d+)\/(\d+)\]([)\].,;:?!%]*)/g, (_, pre: string, w: string | undefined, a: string, b: string, post: string) => {
     const f = `<span class="fr"><span>${a}</span><span>${b}</span></span>`
-    return w ? `<span class="mx">${w.trim()}${f}</span>` : f
+    const body = w ? `${w.trim()}${f}` : f
+    return pre || post || w ? `<span class="mx">${pre}${body}${post}</span>` : f
   })
 }
 
@@ -104,22 +129,153 @@ function stepsHtml(steps: Step[]): string {
 }
 
 
-function questionHtml(q: Question, n: number): string {
+/** The most a diagram may take up on the page, by its size, in mm. */
+const DIAGRAM_BOX = { small: [80, 56], medium: [110, 72], large: [150, 95] } as const
+const SVG_TAGS = new Set(['svg', 'g', 'line', 'polyline', 'polygon', 'rect', 'circle', 'ellipse', 'path', 'text', 'tspan', 'title'])
+const SVG_ATTRS = /^(viewBox|x|y|x1|y1|x2|y2|cx|cy|r|rx|ry|width|height|points|d|fill|stroke|stroke-width|stroke-dasharray|stroke-linecap|stroke-linejoin|fill-opacity|stroke-opacity|opacity|font-size|font-weight|font-style|font-family|text-anchor|dominant-baseline|transform|xmlns)$/
+
+/**
+ * The writer's SVG, cleaned and sized: only drawing elements and plain
+ * attributes survive, and it is scaled to fit its size box without
+ * changing shape, centred under the question.
+ */
+/** A kit figure laid out in mm, so it prints at its own size; '' when it cannot be drawn. */
+function specHtml(spec: unknown, size: string | undefined, maxH = 62): string {
+  const svg = renderFigure(spec, size)
+  const m = /data-w="([\d.]+)" data-h="([\d.]+)"/.exec(svg)
+  if (!svg || !m) return ''
+  const w = Number(m[1])
+  const h = Number(m[2])
+  const k = Math.min(1, 150 / w, maxH / h)
+  return `<div class="diagram">${svg.replace('<svg ', `<svg style="width:${(w * k).toFixed(1)}mm;height:${(h * k).toFixed(1)}mm" `)}</div>`
+}
+
+function diagramHtml(q: Question): string {
+  const src = (q.diagram ?? '').trim()
+  if (!src || q.diagramSize === 'none') return ''
+  // A diagram description: drawn by the figure kit, laid out in mm, so it prints at its own size.
+  if (src.startsWith('{')) {
+    let spec: unknown
+    try {
+      spec = JSON.parse(src)
+    } catch {
+      return ''
+    }
+    // An MCQ gets a third of a page, so its figure is kept short.
+    return specHtml(spec, q.diagramSize, q.type === 'mcq' ? 36 : 62)
+  }
+  if (typeof DOMParser === 'undefined') return ''
+  const doc = new DOMParser().parseFromString(src, 'image/svg+xml')
+  const svg = doc.documentElement
+  if (svg.nodeName !== 'svg' || doc.getElementsByTagName('parsererror').length) return ''
+  const clean = (el: Element) => {
+    for (const child of [...el.children]) {
+      if (!SVG_TAGS.has(child.nodeName)) child.remove()
+      else clean(child)
+    }
+    for (const a of [...el.attributes]) if (!SVG_ATTRS.test(a.name) || /url\(|javascript:/i.test(a.value)) el.removeAttribute(a.name)
+  }
+  clean(svg)
+  let [, , w, h] = (svg.getAttribute('viewBox') ?? '').split(/[\s,]+/).map(Number)
+  if (!(w > 0 && h > 0)) {
+    w = Number(svg.getAttribute('width')) || 300
+    h = Number(svg.getAttribute('height')) || 200
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`)
+  }
+  svg.removeAttribute('width')
+  svg.removeAttribute('height')
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+  const [maxW, maxH] = DIAGRAM_BOX[q.diagramSize && q.diagramSize in DIAGRAM_BOX ? (q.diagramSize as keyof typeof DIAGRAM_BOX) : 'medium']
+  // Big enough that its labels (13-16 units) print at about 10pt or more, never wider than the question or taller than 110mm.
+  const width = Math.min(170, (110 * w) / h, Math.max(Math.min(maxW, (maxH * w) / h), w * 0.24))
+  svg.setAttribute('style', `width:${width.toFixed(1)}mm;height:${((width * h) / w).toFixed(1)}mm`)
+  return `<div class="diagram">${new XMLSerializer().serializeToString(svg)}</div>`
+}
+
+/**
+ * One question as it prints (text, fractions, diagram, options), without its
+ * number, marks or answer lines: for showing a question outside a worksheet,
+ * such as a References card. Style it with the .ref-paper rules in index.css.
+ */
+export function questionPreviewHtml(q: { text: string; options: string[]; diagram?: string; diagramSize?: Question['diagramSize']; number?: string }): string {
+  const opts = q.options.length ? `<div class="opts">${q.options.map((o, i) => `<span><b>(${i + 1})</b> ${fr(o)}</span>`).join('')}</div>` : ''
+  // The figure, whole or split: a column "group" can be placed piece by piece with [FIG 1], [FIG 2]… in the text.
+  let spec: Record<string, unknown> | null = null
+  try {
+    const src = (q.diagram ?? '').trim()
+    if (src.startsWith('{') && q.diagramSize !== 'none') spec = JSON.parse(src)
+  } catch {
+    spec = null
+  }
+  const pieces = spec?.kind === 'group' && spec.direction === 'column' && Array.isArray(spec.items) ? (spec.items as Record<string, unknown>[]) : null
+  const used = new Set<string>()
+  const figAt = (n: string | undefined): string => {
+    used.add(n ?? 'all')
+    if (n && pieces) {
+      const it = pieces[Number(n) - 1]
+      const fig = it && typeof it === 'object' && it.figure && typeof it.figure === 'object' ? it.figure : it
+      return fig ? specHtml(fig, q.diagramSize, 90) : ''
+    }
+    return diagramHtml(q as Question)
+  }
+  const text = q.text.replace(/\r/g, '').replace(/[\ufb00-\ufb06]/g, (c) => c.normalize('NFKC'))
+  const rows = text
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const fig = /^\[FIG(?:URE)?\s*(\d+)?\]$/i.exec(line)
+      if (fig) return figAt(fig[1])
+      const mk = /\s*\[(\d+)\]$/.exec(line)
+      const body = mk ? line.slice(0, mk.index) : line
+      const marks = mk ? `<span class="rq-m">[${mk[1]}]</span>` : ''
+      const part = /^\(([a-z]|[ivx]+)\)\s*/i.exec(body)
+      return part
+        ? `<div class="rq-part"><b>(${esc(part[1])})</b><span>${fr(body.slice(part[0].length))}</span>${marks}</div>`
+        : `<div class="rq-p"><span>${fr(body)}</span>${marks}</div>`
+    })
+  // Text with no marker (older reads): the figure goes after the first paragraph, as most books print it.
+  if (!used.size && spec !== null) rows.splice(Math.min(1, rows.length), 0, figAt(undefined))
+  else if (!used.size && (q.diagram ?? '').trim()) rows.push(diagramHtml(q as Question))
+  const num = q.number ? `<span class="rq-n">${esc(q.number.replace(/\(.*$/, ''))}.</span>` : ''
+  return `<div class="rq">${num}<div class="rq-body">${rows.join('')}${opts}</div></div>`
+}
+
+/** The worksheet's own number font, for previews in the app. */
+export const DIGITS_FONT_URL = digitsUrl
+
+/** The stem of a question with parts: the parts are printed below it, so any copy of them in the text is cut off. */
+function stemOf(q: Question): string {
+  const first = q.subparts[0]
+  if (!first) return q.text
+  const flat = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim()
+  const head = flat(first.text).slice(0, 12)
+  let at = q.text.indexOf(`(${first.label})`)
+  while (at >= 0) {
+    if (flat(q.text.slice(at + first.label.length + 2)).startsWith(head)) return q.text.slice(0, at).trim()
+    at = q.text.indexOf(`(${first.label})`, at + 1)
+  }
+  return q.text
+}
+
+function questionHtml(q: Question, n: number, marks: boolean): string {
   const opts =
     q.type === 'mcq' && q.options.length
       ? `<div class="opts">${q.options.map((o, i) => `<span><b>(${i + 1})</b> ${fr(o)}</span>`).join('')}</div>`
       : ''
-  const subs = q.subparts.map((s) => `<div class="part"><b>(${esc(s.label)})</b> ${fr(s.text)} <span class="pm">[${s.marks}]</span></div>`).join('')
-  const lines = Math.min(16, Math.max(q.type === 'mcq' ? 2 : 3, q.workingLines || 0, q.subparts.length * 4 + 2 * (q.subparts.length ? 1 : 0), q.type === 'long' ? 7 : 0))
+  const subs = q.subparts.map((s) => `<div class="part"><b>(${esc(s.label)})</b> ${fr(s.text)} ${marks ? `<span class="pm">[${s.marks}]</span>` : ''}</div>`).join('')
+  const lines = q.type === 'mcq' ? Math.min(3, Math.max(2, q.workingLines || 0)) : Math.min(16, Math.max(3, q.workingLines || 0, q.subparts.length * 4 + 2 * (q.subparts.length ? 1 : 0), q.type === 'long' ? 7 : 0))
   const ans =
     q.type === 'mcq'
       ? '<span class="ansline">ANS: ( &nbsp;&nbsp;&nbsp; )</span>'
       : q.subparts.length
         ? q.subparts.map((s) => `<span class="ansline"><b>(${esc(s.label)})</b> ANS: __________</span>`).join('')
         : '<span class="ansline">ANS: ______________</span>'
-  return `<div class="q">
-  <div class="qhead"><span class="qn">${String(n).padStart(2, '0')}</span><span class="marks">[${q.marks}]</span></div>
-  <div class="qtext">${fr(q.text)}${opts}${subs}</div>
+  // Share of an A4 page: three MCQs to a page, half a page for a one-part question, a whole page for two or more parts.
+  const slot = q.type === 'mcq' ? '0.3333' : q.subparts.length >= 2 ? '1' : '0.5'
+  return `<div class="q" data-slot="${slot}">
+  <div class="qhead"><span class="qn">${String(n).padStart(2, '0')}</span>${marks ? `<span class="marks">[${q.marks}]</span>` : ''}</div>
+  <div class="qtext">${q.type === 'mcq' ? `${diagramHtml(q).replace('class="diagram"', 'class="diagram side"')}${fr(stemOf(q))}` : `${fr(stemOf(q))}${diagramHtml(q)}`}${opts}${subs}</div>
   <div class="work" style="height:${(lines * 1.65).toFixed(2)}em"></div>
   <div class="ansrow">${ans}</div>
 </div>`
@@ -128,19 +284,20 @@ function questionHtml(q: Question, n: number): string {
 function keyHtml(q: Question, n: number): string {
   const body = q.subparts.length
     ? q.subparts.map((s) => `<div class="kh">(${esc(s.label)})</div>${stepsHtml(s.steps)}<div class="kans"><b>ANS</b> (${esc(s.label)}) ${fr(s.answer)}</div>`).join('')
-    : `${stepsHtml(q.steps)}<div class="kans"><b>ANS</b> ${q.type === 'mcq' && q.correctOption >= 0 ? `(${q.correctOption + 1}) ` : ''}${fr(q.answer)}</div>`
-  return `<div class="k"><div class="khead"><span class="qn">${String(n).padStart(2, '0')}</span><span class="kq">${fr(q.text)}</span><span class="kc">${esc(q.concept)}</span></div>${body}</div>`
+    : `${stepsHtml(q.steps)}<div class="kans"><b>ANS</b> ${fr(q.answer)}${q.type === 'mcq' && q.correctOption >= 0 ? `<span class="kopt">Option ${q.correctOption + 1}</span>` : ''}</div>`
+  return `<div class="k"><div class="khead"><span class="qn">${String(n).padStart(2, '0')}</span><span class="kq">${fr(stemOf(q))}</span><span class="kc">${esc(q.concept)}</span></div>${body}</div>`
 }
 
 /** The whole printable document: worksheet pages, then the answer key from a new page. */
-export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string): string {
+export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: { marks?: boolean; font?: WorksheetFont } = {}): string {
+  const showMarks = opts.marks !== false
   const total = ws.parts.reduce((n, p) => n + p.questions.reduce((m, q) => m + q.marks, 0), 0)
   let n = 0
   const parts = ws.parts
     .map((p) => {
-      const qs = p.questions.map((q) => questionHtml(q, ++n)).join('')
+      const qs = p.questions.map((q) => questionHtml(q, ++n, showMarks)).join('')
       const marks = p.questions.reduce((m, q) => m + q.marks, 0)
-      return `<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span> ${fr(p.instructions)} <em>${marks} mark${marks === 1 ? '' : 's'}</em></h2>${qs}`
+      return `<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span> ${fr(p.instructions)}${showMarks ? ` <em>${marks} mark${marks === 1 ? '' : 's'}</em>` : ''}</h2>${qs}`
     })
     .join('')
   n = 0
@@ -149,10 +306,10 @@ export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     `<header class="top"><div class="title"><span class="px">${esc(tag)}</span><span class="tt">${esc(title || 'WORKSHEET')}</span></div><div class="sub">${esc(sub)}</div></header>`
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title || 'Worksheet')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap">
-<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}</style></head><body>
+<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}</style>${fontCss(opts.font)}</head><body>
 <div class="flow" data-label="${esc((title || 'Worksheet').toUpperCase())}">
 ${head(subtitle || 'WORKSHEET')}
-<div class="who"><span class="name">NAME <i></i></span><span>CLASS <i class="s"></i></span><span>DATE <i class="s"></i></span><span class="score">SCORE <i class="s"></i>/ ${total}</span></div>
+<div class="who${showMarks ? '' : ' nomarks'}"><span class="name">NAME <i></i></span><span class="cls">CLASS <i></i></span><span class="date">DATE <i></i></span>${showMarks ? `<span class="score"><b>SCORE</b><span class="out"><i></i>/ ${total}</span></span>` : ''}</div>
 <div class="tip">▶ Show your working clearly, one step per line. Give fractions in their simplest form.</div>
 ${parts}
 <div class="end">★ GAME OVER · CHECK YOUR ANSWERS ★</div>
@@ -167,12 +324,110 @@ ${keys}
 </body></html>`
 }
 
+export type WorksheetFont = 'pixel' | 'arial' | 'calibri'
+export const WORKSHEET_FONTS: { id: WorksheetFont; label: string }[] = [
+  { id: 'pixel', label: 'Pixel' },
+  { id: 'arial', label: 'Arial' },
+  { id: 'calibri', label: 'Calibri' },
+]
+
+/**
+ * Arial or Calibri replace every face on the page, diagram labels included. The
+ * pixel display face is drawn tiny (8px) because it is so wide, so those badges
+ * grow back to a normal size in a plain font.
+ */
+function fontCss(font?: WorksheetFont): string {
+  if (!font || font === 'pixel') return ''
+  const face = font === 'calibri' ? "Calibri, Carlito, 'Segoe UI', Arial, sans-serif" : "Arial, 'Helvetica Neue', Helvetica, sans-serif"
+  return `<style>
+body, .px, .qn, .sec span, .end, .kh, .title .tt, .kans b, .diagram svg, .diagram svg text { font-family: ${face} !important; }
+body { font-weight: 400; letter-spacing: 0; ${font === 'calibri' ? 'font-size: 12.5pt;' : ''} }
+.title .px, .title .tt { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+.qn, .sec span, .kh, .kans b { font-size: 10pt; font-weight: 700; }
+.end { font-size: 10.5pt; font-weight: 700; }
+.foot, .sub, .who { letter-spacing: 0.04em; }
+</style>`
+}
+
 /**
  * Flows each part (worksheet, then answer key) onto fixed A4 pages, so the
  * preview shows exactly what prints, and numbers the pages of each part from 1.
  * A section heading never sits alone at the foot of a page.
  */
 const PAGINATE = `(function () {
+  // A block taller than a whole page: give up working space first, then scale it down, so nothing is cut off.
+  function squeeze(el, body) {
+    var work = el.querySelector('.work');
+    if (work) {
+      var over = body.scrollHeight - body.clientHeight;
+      work.style.height = Math.max(30, work.offsetHeight - over) + 'px';
+    }
+    if (body.scrollHeight > body.clientHeight + 1) el.style.zoom = String(Math.max(0.5, (body.clientHeight - 4) / el.offsetHeight));
+  }
+  // On screen, pages shrink to fit a narrow window or preview; print is always true A4.
+  function fit() {
+    var first = document.querySelector('.page');
+    if (!first) return;
+    var z = Math.min(1, (document.documentElement.clientWidth - 24) / first.offsetWidth);
+    document.documentElement.style.setProperty('--fit', String(z));
+  }
+  var FLOOR = 40;
+  function workOf(el) { return el.querySelector ? el.querySelector('.work') : null; }
+  function over(body) { return body.scrollHeight > body.clientHeight + 1; }
+  // Questions fill set shares of a page (data-slot): pack them by share, then give each its share of the height as working space.
+  function slotted(flow, newPage, body) {
+    var used = 0;
+    var bodies = [body];
+    var closed = [];
+    [].slice.call(flow.children).forEach(function (el) {
+      var slot = parseFloat(el.getAttribute('data-slot') || '0');
+      var work = workOf(el);
+      if (work) work.style.height = FLOOR + 'px';
+      var hasQ = !!body.querySelector('.q');
+      if (slot && hasQ && used + slot > 1.01) {
+        var last = body.lastElementChild;
+        var carry = [];
+        if (last && last.classList.contains('sec')) { body.removeChild(last); carry.push(last); }
+        closed.push(body); body = newPage(); bodies.push(body); used = 0;
+        carry.forEach(function (c) { body.appendChild(c); });
+      }
+      body.appendChild(el);
+      if (over(body) && body.querySelector('.q') !== el && slot) {
+        // Too tall for what is left of this page, even with the least working space: next page.
+        body.removeChild(el);
+        var last2 = body.lastElementChild;
+        var carry2 = [];
+        if (last2 && last2.classList.contains('sec')) { body.removeChild(last2); carry2.push(last2); }
+        closed.push(body); body = newPage(); bodies.push(body); used = 0;
+        carry2.forEach(function (c) { body.appendChild(c); });
+        body.appendChild(el);
+      }
+      used += slot;
+      if (over(body) && body.children.length === 1) squeeze(el, body);
+    });
+    bodies.forEach(function (b) {
+      var qs = [].slice.call(b.querySelectorAll('.q[data-slot]'));
+      if (!qs.length) return;
+      var S = 0, content = 0;
+      qs.forEach(function (q) { S += parseFloat(q.getAttribute('data-slot')); });
+      // Height left for questions = their present height + the empty space below.
+      var last = b.lastElementChild;
+      var spare = b.clientHeight - (last.offsetTop + last.offsetHeight - b.offsetTop);
+      qs.forEach(function (q) { content += q.offsetHeight; });
+      var room = content + Math.max(0, spare);
+      var want = qs.map(function (q) {
+        var w = workOf(q);
+        // A full page, or one closed because the next question did not fit, is filled; the last page keeps true shares.
+        var share = room * parseFloat(q.getAttribute('data-slot')) / (closed.indexOf(b) >= 0 ? S : Math.max(1, S));
+        return w ? Math.max(FLOOR, share - (q.offsetHeight - w.offsetHeight)) : 0;
+      });
+      // Never past the page: scale the extra working space down to what is free.
+      var extra = 0;
+      want.forEach(function (w) { if (w) extra += w - FLOOR; });
+      var k = extra > 0 ? Math.min(1, Math.max(0, spare - 2) / extra) : 1;
+      qs.forEach(function (q, i) { var w = workOf(q); if (w) w.style.height = (FLOOR + (want[i] - FLOOR) * k) + 'px'; });
+    });
+  }
   function paginate() {
     var out = document.getElementById('pages');
     [].slice.call(document.querySelectorAll('.flow')).forEach(function (flow) {
@@ -192,9 +447,24 @@ const PAGINATE = `(function () {
         return b;
       }
       var body = newPage();
-      [].slice.call(flow.children).forEach(function (el) {
+      if (!key) {
+        slotted(flow, newPage, body);
+      } else [].slice.call(flow.children).forEach(function (el) {
         body.appendChild(el);
-        if (body.scrollHeight <= body.clientHeight + 1 || body.children.length === 1) return;
+        if (body.scrollHeight <= body.clientHeight + 1) return;
+        if (body.children.length === 1) { squeeze(el, body); return; }
+        // Nearly fits: trade some working space (never below 12mm) rather than leave a half-empty page.
+        var work = el.querySelector('.work');
+        if (work) {
+          var was = work.style.height;
+          var over = body.scrollHeight - body.clientHeight;
+          var floor = 45;
+          if (work.offsetHeight - over >= floor) {
+            work.style.height = (work.offsetHeight - over) + 'px';
+            if (body.scrollHeight <= body.clientHeight + 1) return;
+          }
+          work.style.height = was;
+        }
         body.removeChild(el);
         var carry = [el];
         var last = body.lastElementChild;
@@ -204,6 +474,7 @@ const PAGINATE = `(function () {
         }
         body = newPage();
         carry.forEach(function (c) { body.appendChild(c); });
+        if (body.scrollHeight > body.clientHeight + 1) squeeze(el, body);
       });
       pages.forEach(function (p, i) {
         var foot = p.querySelector('.foot');
@@ -217,6 +488,8 @@ const PAGINATE = `(function () {
       flow.parentNode.removeChild(flow);
     });
     document.documentElement.setAttribute('data-paged', '1');
+    fit();
+    window.addEventListener('resize', fit);
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(paginate, paginate);
 })();`
@@ -236,7 +509,7 @@ body { font-family: 'Lx Digits', 'Pixelify Sans', monospace; font-size: 12pt; fo
 .foot { position: absolute; left: 13mm; right: 13mm; bottom: 8mm; display: flex; justify-content: space-between; gap: 6mm; border-top: 2px solid #000; padding-top: 1.4mm; font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; }
 .foot span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .foot span:last-child { white-space: nowrap; }
-@media screen { body { background: #e9e9e9; padding: 8mm 0; } .page { margin: 0 auto 8mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); } }
+@media screen { body { background: #e9e9e9; padding: 8mm 0; } #pages { zoom: var(--fit, 1); } .page { margin: 0 auto 8mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); } }
 @media print { body { background: #fff; padding: 0; } }
 .px, .qn, .sec span, .end, .kh { font-family: 'Lx Minus', 'Press Start 2P', monospace; }
 .top { border: 3px solid #000; box-shadow: 4px 4px 0 #000; break-inside: avoid; }
@@ -244,23 +517,37 @@ body { font-family: 'Lx Digits', 'Pixelify Sans', monospace; font-size: 12pt; fo
 .title .px { background: #000; color: #fff; font-size: 16px; padding: 3.2mm 3.5mm; display: flex; align-items: center; white-space: nowrap; }
 .title .tt { font-family: 'Press Start 2P', monospace; font-size: 16px; padding: 3mm 4mm; display: flex; align-items: center; line-height: 1.5; text-transform: uppercase; }
 .sub { border-top: 3px solid #000; padding: 1.4mm 3.5mm; font-size: 10.5pt; letter-spacing: 0.1em; font-weight: 700; text-transform: uppercase; }
-.who { display: flex; gap: 5mm; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.08em; align-items: flex-end; margin-top: 1mm; }
-.who span { display: flex; align-items: flex-end; gap: 2mm; flex: none; }
-.who span.name { flex: 1; }
-.who i { flex: 1; border-bottom: 1.5px solid #000; height: 1.1em; }
-.who i.s { flex: 0 0 22mm; }
-.who .score { flex: 0 0 auto; border: 2px solid #000; padding: 1.2mm 2mm; }
+.who { display: grid; grid-template-columns: 1fr 1fr 46mm; grid-template-areas: "name name score" "cls date score"; gap: 3.2mm 6mm; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.08em; align-items: end; margin-top: 1mm; }
+.who.nomarks { grid-template-columns: 1fr 1fr; grid-template-areas: "name name" "cls date"; }
+.who > span { display: flex; align-items: flex-end; gap: 2mm; min-width: 0; }
+.who .name { grid-area: name; }
+.who .cls { grid-area: cls; }
+.who .date { grid-area: date; }
+.who i { flex: 1; min-width: 0; border-bottom: 1.5px solid #000; height: 1.1em; }
+.who .score { grid-area: score; align-self: stretch; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2mm; border: 2px solid #000; padding: 1.6mm 2.4mm 2mm; }
+.who .score b { font-weight: 700; }
+.who .score .out { display: flex; align-items: flex-end; gap: 1.5mm; white-space: nowrap; font-size: 12pt; }
 .tip { border: 2px dashed #000; padding: 1.6mm 3mm; font-size: 10.5pt; }
 .sec { margin: 2mm 0 0; font-size: 11pt; font-weight: 600; display: flex; align-items: center; gap: 3mm; break-after: avoid; }
 .sec span { background: #000; color: #fff; font-size: 8px; padding: 1.6mm 2.5mm; font-weight: 400; white-space: nowrap; }
 .sec em { margin-left: auto; font-style: normal; font-size: 10pt; white-space: nowrap; }
 .q { border: 2.5px solid #000; padding: 2.4mm 3mm 2.6mm; display: flex; flex-direction: column; box-shadow: 3px 3px 0 #000; break-inside: avoid; }
-.qhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.3mm; }
+.qhead { display: flex; justify-content: space-between; align-items: center; gap: 3mm; margin-bottom: 1.3mm; }
+.marks, .pm, .sec em { flex-shrink: 0; }
 .qn { background: #000; color: #fff; font-size: 8px; padding: 1.2mm 1.8mm; }
 .marks, .pm { font-size: 10pt; font-weight: 700; }
 .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 6mm; margin-top: 1.6mm; padding-left: 2mm; }
 .part { margin-top: 1.2mm; padding-left: 2mm; }
-.work { min-height: 8mm; margin-top: 1.6mm; }
+.qtext, .kq, .part { overflow-wrap: anywhere; min-width: 0; }
+.opts > span { min-width: 0; overflow-wrap: anywhere; }
+.diagram { display: flex; justify-content: center; margin: 2.4mm 0 1.2mm; break-inside: avoid; }
+.diagram svg { display: block; max-width: 100%; overflow: visible; }
+.diagram svg text { font-family: 'Lx Digits', 'Pixelify Sans', monospace; }
+.work { min-height: 8mm; margin-top: 1.6mm; clear: both; }
+/* An MCQ's figure sits to the right of its text and options, so three MCQs fit on a page. */
+.diagram.side { float: right; max-width: 46%; margin: 0 0 2mm 4mm; }
+.diagram.side svg { max-width: 100%; height: auto !important; }
+.qtext::after { content: ''; display: block; clear: both; }
 .ansrow { display: flex; justify-content: flex-end; gap: 6mm; font-weight: 700; font-size: 11pt; margin-top: 1.6mm; }
 .fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: 0.86em; line-height: 1.05; margin: 0 0.12em; }
 .fr > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 0.15em; }
@@ -283,6 +570,7 @@ table.eq td.r { white-space: nowrap; width: 1%; }
 .why::before, table.eq td.w:not(:empty)::before { content: '← '; }
 .key .fr { font-size: 0.8em; line-height: 0.98; }
 .kans { display: inline-block; margin: 1mm 0 0 4mm; border: 2px solid #000; padding: 0.6mm 2.5mm; font-weight: 700; font-size: 11pt; }
+.kans .kopt { margin-left: 2.5mm; padding-left: 2.5mm; border-left: 1.5px solid #000; font-size: 9pt; font-weight: 600; }
 .kans b { font-family: 'Press Start 2P', monospace; font-size: 8px; font-weight: 400; background: #000; color: #fff; padding: 0.8mm 1.4mm; margin-right: 1.5mm; vertical-align: middle; }
 `
 

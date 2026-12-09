@@ -13,6 +13,7 @@ import { NativeSelect } from '../NativeSelect'
 import { Avatar } from '../Avatar'
 import { IconCheck } from '../Icons'
 import type { DocAudience } from '../../lib/documents/types'
+import { rosterOf } from '../../lib/roster'
 
 export function DocSubject({
   audience,
@@ -35,9 +36,9 @@ export function DocSubject({
   // Students of the chosen class, or everyone when no class is chosen, so a
   // document about an unassigned student is still reachable.
   const pool = useMemo(() => {
-    const list = classId ? data.students.filter((s) => s.classId === classId) : data.students
+    const list = classId ? rosterOf(data.classes.find((c) => c.id === classId), data.students) : data.students
     return [...list].sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName)))
-  }, [data.students, classId])
+  }, [data.students, data.classes, classId])
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase()

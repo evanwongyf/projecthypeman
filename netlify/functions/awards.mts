@@ -2,6 +2,7 @@ import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { mutate, newId, nowIso } from './_shared/store.js'
 import type { Award } from './_shared/types.js'
+import { inClass } from './_shared/roster.js'
 
 /**
  * Activate an effect: writes one ledger entry per student, so a whole-class
@@ -11,7 +12,7 @@ export default async (req: Request) => {
   const guard = await requireSession(req)
   if ('response' in guard) return guard.response
 
-  const body = (await req.json()) as { studentIds?: string[]; behaviourId?: string; points?: number }
+  const body = (await req.json()) as { studentIds?: string[]; behaviourId?: string; points?: number; classId?: string }
 
   const studentIds = Array.isArray(body.studentIds) ? [...new Set(body.studentIds.filter((s) => typeof s === 'string'))] : []
   if (studentIds.length === 0) return Response.json({ error: 'Pick at least one student.' }, { status: 400 })
@@ -32,8 +33,12 @@ export default async (req: Request) => {
 
     // Every student in one activation must share a class, since points belong
     // to a class board.
-    const classId = students[0].classId
-    if (!classId || students.some((s) => s.classId !== classId)) return { error: 'class' as const }
+    // The board is named by the page (a subject class has students from several home classes);
+    // older callers leave it out and the students' shared home class is used.
+    const board = body.classId ? data.classes.find((c) => c.id === body.classId) : undefined
+    const classId = board ? board.id : students[0].classId
+    if (!classId) return { error: 'class' as const }
+    if (board ? !students.every((s) => inClass(board, s)) : students.some((s) => s.classId !== classId)) return { error: 'class' as const }
 
     const createdAt = nowIso()
     // The sign lives here and nowhere else: the catalogue only stores magnitude.
