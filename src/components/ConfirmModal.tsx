@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { IconTrash } from './Icons'
 import { Modal } from './Modal'
 
@@ -6,12 +6,15 @@ export function ConfirmModal({
   title,
   body,
   confirmLabel,
+  icon,
   onConfirm,
   onClose,
 }: {
   title: string
   body: string
   confirmLabel: string
+  /** The confirm button's icon; a bin unless given. */
+  icon?: ReactNode
   onConfirm: () => Promise<void>
   onClose: () => void
 }) {
@@ -46,7 +49,7 @@ export function ConfirmModal({
             onClick={go}
             disabled={busy}
           >
-            <IconTrash />
+            {icon ?? <IconTrash />}
             {busy ? 'Working…' : confirmLabel}
           </button>
         </>

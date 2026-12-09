@@ -15,6 +15,7 @@ import type { Homework, Student, TerminalData } from '../types'
 import { layoutDocument, type DocLayout } from './layout'
 import type { Metrics } from './fonts'
 import type { BuildContext, DocField, DocTemplate, DocValues, PrefillContext } from './types'
+import { inClass } from '../roster'
 
 export type PhotoMap = Record<string, { src: string; ratio: number }>
 
@@ -222,7 +223,7 @@ export function relationshipRows(ctx: PrefillContext, student: Student | null): 
 export function rosterOf(ctx: PrefillContext): Student[] {
   if (!ctx.classRoom) return []
   return ctx.data.students
-    .filter((s) => s.classId === ctx.classRoom!.id)
+    .filter((s) => inClass(ctx.classRoom, s))
     .sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName)))
 }
 

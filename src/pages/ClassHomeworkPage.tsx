@@ -2,13 +2,13 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useData } from '../lib/data-context'
 import { formatDate } from '../lib/format'
-import { isOverdue, tally } from '../lib/status'
+import { tally } from '../lib/status'
 import { useNow } from '../lib/useNow'
 import { Empty } from '../components/Empty'
-import { Fact, FactRow } from '../components/Facts'
 import { HomeworkFormModal } from '../components/HomeworkFormModal'
 import { IconHomework, IconPlus } from '../components/Icons'
-import { PageHeader } from '../components/PageHeader'
+import { ClassHeader } from '../components/ClassTabs'
+import { rosterOf } from '../lib/roster'
 
 /** Every homework set for one class, with how much has come in. */
 export function ClassHomeworkPage() {
@@ -19,7 +19,7 @@ export function ClassHomeworkPage() {
   const navigate = useNavigate()
 
   const cls = data.classes.find((c) => c.id === classId)
-  const ids = useMemo(() => data.students.filter((s) => s.classId === classId).map((s) => s.id), [data.students, classId])
+  const ids = useMemo(() => rosterOf(cls, data.students).map((s) => s.id), [data.students, cls])
   const homework = useMemo(
     () =>
       data.homework
@@ -31,32 +31,16 @@ export function ClassHomeworkPage() {
   if (loading) return <p className="label p-8">loading homework…</p>
   if (!cls) return <Navigate to="/classes" replace />
 
-  const outstanding = homework.reduce((n, hw) => n + tally(hw, ids, now).outstanding, 0)
-  const overdue = homework.filter((hw) => isOverdue(hw, now) && tally(hw, ids, now).outstanding > 0).length
 
   return (
     <>
-      <PageHeader
-        back={{ to: `/classes/${cls.id}`, label: cls.name }}
-        title="Homework"
-        meta={
-          <FactRow>
-            <Fact label="class">{cls.name}</Fact>
-            {cls.subject && <Fact label="subject">{cls.subject}</Fact>}
-            <Fact label="set">{homework.length}</Fact>
-            <Fact label="outstanding" tone={outstanding ? 'var(--assigned)' : undefined}>
-              {outstanding}
-            </Fact>
-            <Fact label="overdue" tone={overdue ? 'var(--overdue)' : undefined}>
-              {overdue}
-            </Fact>
-          </FactRow>
-        }
+      <ClassHeader
+        cls={cls}
         actions={
-          <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
-            <IconHomework />
-            Set homework
-          </button>
+        <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+          <IconHomework />
+          Set homework
+        </button>
         }
       />
 

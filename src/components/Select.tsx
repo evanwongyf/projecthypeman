@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
 export type SelectOption = { value: string; label: string }
 
@@ -43,6 +43,17 @@ export function Select({
     }
     document.addEventListener('mousedown', onDown)
     return () => document.removeEventListener('mousedown', onDown)
+  }, [open])
+
+  // A menu wider than the room to its right opens leftwards, its right edge on the trigger's, so it never pushes the page sideways.
+  const [flip, setFlip] = useState(false)
+  useLayoutEffect(() => {
+    if (!open) return setFlip(false)
+    const menu = listRef.current
+    const root = rootRef.current
+    if (!menu || !root) return
+    const left = root.getBoundingClientRect().left
+    setFlip(left + menu.offsetWidth > document.documentElement.clientWidth - 8)
   }, [open])
 
   useEffect(() => {
@@ -135,7 +146,7 @@ export function Select({
       </button>
 
       {open && (
-        <ul ref={listRef} id={listId} role="listbox" className="select-menu" aria-label={ariaLabel}>
+        <ul ref={listRef} id={listId} role="listbox" className="select-menu" aria-label={ariaLabel} style={flip ? { left: 'auto', right: 0 } : undefined}>
           {options.map((o, i) => (
             <li
               key={o.value}

@@ -17,11 +17,14 @@ const QUICK = [1, 2, 3, 5, 10]
 export function ActivateModal({
   behaviour,
   students,
+  classId,
   onClose,
   onDone,
 }: {
   behaviour: Behaviour
   students: Student[]
+  /** The board the points go on. */
+  classId?: string
   onClose: () => void
   onDone: (summary: string) => void
 }) {
@@ -45,6 +48,7 @@ export function ActivateModal({
     try {
       await api.activate({
         studentIds: students.map((s) => s.id),
+        classId,
         behaviourId: behaviour.id,
         points: magnitude,
       })

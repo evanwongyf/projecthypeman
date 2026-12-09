@@ -1,13 +1,14 @@
 import { Suspense, lazy } from 'react'
-import { Route } from 'react-router-dom'
+import { Navigate, Route } from 'react-router-dom'
 import { StudentsPage } from './pages/StudentsPage'
-import { StudentProfilePage } from './pages/StudentProfilePage'
 import { StudentSectionPage } from './pages/StudentSectionPage'
 import { ClassesPage } from './pages/ClassesPage'
 import { ClassDetailPage } from './pages/ClassDetailPage'
 import { ClassHomeworkPage } from './pages/ClassHomeworkPage'
 import { PointsPage } from './pages/PointsPage'
-import { WorksheetBuilderPage } from './pages/WorksheetBuilderPage'
+import { WorksheetStudioPage } from './pages/WorksheetStudioPage'
+import { DrivePage } from './pages/DrivePage'
+import { ReferencesPage } from './pages/ReferencesPage'
 import { SeatingPage } from './pages/SeatingPage'
 import { SociogramPage } from './pages/SociogramPage'
 import { HomeworkPage } from './pages/HomeworkPage'
@@ -36,7 +37,7 @@ export const pageRoutes = (
   <>
     <Route path="/" element={null} />
     <Route path="/students" element={<StudentsPage />} />
-    <Route path="/students/:studentId" element={<StudentProfilePage />} />
+    <Route path="/students/:studentId" element={<StudentSectionPage />} />
     <Route path="/students/:studentId/:section" element={<StudentSectionPage />} />
     <Route path="/classes" element={<ClassesPage />} />
     <Route path="/classes/:classId" element={<ClassDetailPage />} />
@@ -45,7 +46,12 @@ export const pageRoutes = (
     <Route path="/classes/:classId/seating" element={<SeatingPage />} />
     <Route path="/classes/:classId/seating/:planId" element={<SeatingPage />} />
     <Route path="/classes/:classId/sociogram" element={<SociogramPage />} />
-    <Route path="/worksheets" element={<WorksheetBuilderPage />} />
+    <Route path="/worksheets" element={<Navigate to="/worksheets/generator" replace />} />
+    <Route path="/worksheets/:section" element={<WorksheetStudioPage />} />
+    <Route path="/worksheets/:section/:projectId" element={<WorksheetStudioPage />} />
+    <Route path="/drive" element={<DrivePage />} />
+    <Route path="/drive/:folderId" element={<DrivePage />} />
+    <Route path="/references" element={<ReferencesPage />} />
     <Route path="/documents" element={<DocumentsPage />} />
     <Route path="/documents/:documentId" element={<DocumentLabPage />} />
     <Route

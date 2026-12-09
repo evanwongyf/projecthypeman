@@ -5,6 +5,7 @@ import { todayIso } from '../lib/format'
 import type { Homework } from '../lib/types'
 import { Field } from './Field'
 import { Modal } from './Modal'
+import { rosterOf } from '../lib/roster'
 
 export function HomeworkFormModal({
   classId,
@@ -19,7 +20,7 @@ export function HomeworkFormModal({
   const { data, reload } = useData()
   const { classes, students } = data
   const cls = classes.find((c) => c.id === classId)
-  const rosterSize = students.filter((s) => s.classId === classId).length
+  const rosterSize = rosterOf(cls, students).length
 
   const [title, setTitle] = useState(homework?.title ?? '')
   const [description, setDescription] = useState(homework?.description ?? '')

@@ -2,6 +2,7 @@ import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { mutate, newId, nowIso } from './_shared/store.js'
 import type { Student } from './_shared/types.js'
+import { checkIndexNo } from './_shared/index-no.js'
 
 export default async (req: Request) => {
   const guard = await requireSession(req)
@@ -12,6 +13,7 @@ export default async (req: Request) => {
     preferredName?: string
     birthday?: string
     classId?: string | null
+    indexNo?: number | null
   }
 
   // Full name is the only mandatory field.
@@ -24,6 +26,7 @@ export default async (req: Request) => {
     preferredName: body.preferredName?.trim() || undefined,
     birthday: body.birthday?.trim() || undefined,
     classId: body.classId ?? null,
+    indexNo: body.classId && body.indexNo != null ? body.indexNo : undefined,
     ccas: [],
     interests: [],
     characteristics: [],
@@ -35,13 +38,15 @@ export default async (req: Request) => {
     createdAt: nowIso(),
   }
 
-  const ok = await mutate(guard.session.username, (data) => {
-    if (student.classId && !data.classes.some((c) => c.id === student.classId)) return false
+  const result = await mutate(guard.session.username, (data) => {
+    if (student.classId && !data.classes.some((c) => c.id === student.classId)) return 'Class not found.'
+    const clash = checkIndexNo(data.students, student.classId, student.indexNo, student.id)
+    if (clash) return clash
     data.students.push(student)
-    return true
+    return null
   })
 
-  if (!ok) return Response.json({ error: 'Class not found.' }, { status: 404 })
+  if (result) return Response.json({ error: result }, { status: result === 'Class not found.' ? 404 : 409 })
   return Response.json(student, { status: 201 })
 }
 

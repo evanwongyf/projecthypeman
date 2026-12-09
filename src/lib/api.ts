@@ -60,13 +60,17 @@ function json(method: string, body: unknown): RequestInit {
 export const api = {
   data: () => send<TerminalData>('/api/data'),
 
-  createClass: (body: { name: string; school: string; subject: string }) =>
+  createClass: (body: { name: string; school: string; subject: string; baseClassId?: string; memberIds?: string[] }) =>
     send<ClassRoom>('/api/classes', json('POST', body)),
-  updateClass: (id: string, body: Partial<Pick<ClassRoom, 'name' | 'school' | 'subject'>>) =>
+  updateClass: (id: string, body: Partial<Pick<ClassRoom, 'name' | 'school' | 'subject' | 'memberIds'>>) =>
     send<ClassRoom>(`/api/classes/${id}`, json('PATCH', body)),
   deleteClass: (id: string) => send<{ ok: true }>(`/api/classes/${id}`, { method: 'DELETE' }),
 
-  createStudent: (body: { fullName: string; preferredName?: string; birthday?: string; classId: string | null }) =>
+  /** Saves a class register in one go: studentId -> index number, or null for none. */
+  setIndexNumbers: (classId: string, numbers: Record<string, number | null>) =>
+    send<{ ok: true }>(`/api/classes/${classId}/index-numbers`, json('PUT', { numbers })),
+
+  createStudent: (body: { fullName: string; preferredName?: string; birthday?: string; classId: string | null; indexNo?: number | null }) =>
     send<Student>('/api/students', json('POST', body)),
   updateStudent: (
     id: string,
@@ -75,6 +79,7 @@ export const api = {
       preferredName: string
       birthday: string
       classId: string | null
+      indexNo: number | null
       ccas: string[]
       interests: string[]
       characteristics: string[]
@@ -166,7 +171,7 @@ export const api = {
   deleteBehaviour: (id: string) => send<{ ok: true }>(`/api/behaviours/${id}`, { method: 'DELETE' }),
 
   /** Activate an effect against one or more students in the same class. */
-  activate: (body: { studentIds: string[]; behaviourId: string; points: number }) =>
+  activate: (body: { studentIds: string[]; behaviourId: string; points: number; classId?: string }) =>
     send<{ awards: Award[] }>('/api/awards', json('POST', body)),
   undoAward: (id: string) => send<{ ok: true }>(`/api/awards/${id}`, { method: 'DELETE' }),
 

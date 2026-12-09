@@ -8,7 +8,10 @@ export function PageHeader({
   meta,
   back,
   actions,
+  media,
 }: {
+  /** A picture to the left of the title and meta, e.g. a student's photo. */
+  media?: ReactNode
   eyebrow?: string
   title: string
   meta?: ReactNode
@@ -27,10 +30,13 @@ export function PageHeader({
         </Link>
       )}
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
-          {eyebrow && <p className="label mb-2">{eyebrow}</p>}
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-          {meta && <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2 text-sm">{meta}</div>}
+        <div className="flex min-w-0 items-start gap-5">
+          {media}
+          <div className="min-w-0">
+            {eyebrow && <p className="label mb-2">{eyebrow}</p>}
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+            {meta && <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2 text-sm">{meta}</div>}
+          </div>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>

@@ -1,0 +1,21 @@
+/** PSLE Mathematics topics and, for each, the concepts questions are filed under. Shared by the extractor and the References page. */
+export const PSLE_TOPICS: Record<string, string[]> = {
+  'Whole Numbers': ['Place value', 'Rounding and estimation', 'Four operations', 'Order of operations', 'Factors and multiples', 'Word problems'],
+  Fractions: ['Fraction of a quantity', 'Four operations', 'Remainder concept', 'Fraction of a set', 'Equivalent and comparing', 'Word problems'],
+  Decimals: ['Place value and rounding', 'Four operations', 'Conversion of units', 'Word problems'],
+  Percentage: ['Percentage of a quantity', 'Percentage change', 'Discount, GST and interest', 'Word problems'],
+  Ratio: ['Simplest form', 'Changing ratios', 'Constant total / constant part', 'Ratio and fractions', 'Word problems'],
+  Rate: ['Rate', 'Speed, distance and time', 'Charges and tariffs'],
+  Average: ['Average of a set', 'Changing averages', 'Word problems'],
+  Algebra: ['Algebraic expressions', 'Substitution', 'Simplifying', 'Solving equations', 'Word problems'],
+  Measurement: ['Length, mass and volume', 'Time', 'Money', 'Conversion of units'],
+  'Area and Perimeter': ['Rectangles and squares', 'Area of triangle', 'Composite figures', 'Shaded area', 'Word problems'],
+  Circles: ['Circumference', 'Area', 'Semicircles and quadrants', 'Composite figures'],
+  Volume: ['Cubes and cuboids', 'Liquid volume and rate of filling', 'Rising water level', 'Unit cubes'],
+  Angles: ['Angles on a line and at a point', 'Vertically opposite angles', 'Measuring and drawing angles', 'Angles in a triangle', 'Angles in quadrilaterals'],
+  Geometry: ['Properties of triangles', 'Special quadrilaterals', 'Drawing figures', 'Folded figures', 'Perpendicular and parallel lines'],
+  'Symmetry and Nets': ['Line symmetry', 'Nets of solids', 'Solid figures', 'Tessellation'],
+  'Data Analysis': ['Tables', 'Bar graphs', 'Line graphs', 'Pie charts', 'Average from data'],
+  Patterns: ['Number patterns', 'Figure patterns', 'Repeating patterns'],
+  'Problem Solving': ['Before and after', 'Equal stage / transfer', 'Excess and shortage', 'Guess and check', 'Supposition', 'Gap and difference', 'Working backwards', 'Model drawing'],
+}

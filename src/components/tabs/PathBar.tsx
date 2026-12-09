@@ -30,9 +30,8 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
     }
     case 'classes':
       out.push({ label: 'Classes', to: to(1) })
+      // A class's own tabs (homework, seating…) are shown by the class page itself, so the path stops at the class.
       if (b) out.push({ label: data.classes.find((x) => x.id === b)?.name ?? 'Class', to: to(2) })
-      if (c) out.push({ label: humanise(c), to: to(3) })
-      if (d) out.push({ label: 'Plan', to: to(4) })
       break
     case 'homework': {
       // Homework lives under its class now: Classes / 2E / Homework / Fractions.
@@ -41,11 +40,22 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
       if (cls) {
         out.push({ label: 'Classes', to: '/classes' })
         out.push({ label: cls.name, to: `/classes/${cls.id}` })
-        out.push({ label: 'Homework', to: `/classes/${cls.id}/homework` })
       } else out.push({ label: 'Homework', to: to(1) })
       if (b) out.push({ label: hw?.title ?? 'Homework', to: to(2) })
       break
     }
+    case 'drive':
+      out.push({ label: 'Drive', to: '/drive' })
+      if (b) out.push({ label: 'Folder', to: to(2) })
+      break
+    case 'references':
+      out.push({ label: 'References', to: '/references' })
+      break
+    case 'worksheets':
+      out.push({ label: 'Worksheet Studio', to: '/worksheets' })
+      if (b) out.push({ label: b === 'library' ? 'Library' : 'Generator', to: to(2) })
+      if (c) out.push({ label: 'Project', to: to(3) })
+      break
     case 'documents':
       out.push({ label: 'Documents', to: to(1) })
       if (b) out.push({ label: 'Document', to: to(2) })
@@ -70,7 +80,8 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
     default:
       if (a) out.push({ label: humanise(a), to: to(1) })
   }
-  return out
+  // Never two steps to the same place: keep the later, more specific name.
+  return out.filter((c, i) => !out.slice(i + 1).some((x) => x.to === c.to))
 }
 
 /** The path of the page in front, under the tab strip. The current page is last, bold and highlighted. */
@@ -84,7 +95,7 @@ export function PathBar() {
       {crumbs.map((c, i) => {
         const last = i === crumbs.length - 1
         return (
-          <Fragment key={c.to}>
+          <Fragment key={i}>
             {i > 0 && (
               <span className="pathbar-sep" aria-hidden>
                 /

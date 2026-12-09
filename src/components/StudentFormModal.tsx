@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { api } from '../lib/api'
 import { useData } from '../lib/data-context'
 import type { Student } from '../lib/types'
 import { Field } from './Field'
 import { Modal } from './Modal'
 import { Select } from './Select'
+import { MAX_INDEX, indexClash } from '../lib/index-no'
 
 export function StudentFormModal({
   student,
@@ -23,6 +24,16 @@ export function StudentFormModal({
   const [preferredName, setPreferredName] = useState(student?.preferredName ?? '')
   const [birthday, setBirthday] = useState(student?.birthday ?? '')
   const [classId, setClassId] = useState<string>(student ? (student.classId ?? '') : (defaultClassId ?? ''))
+  // The number only means something in the class it was given in.
+  const [indexNo, setIndexNo] = useState(student?.indexNo ? String(student.indexNo) : '')
+  const sameClass = !student || (student.classId ?? '') === classId
+  const num = indexNo.trim() ? Number(indexNo) : null
+  const clash = useMemo(() => (classId ? indexClash(data.students, classId, num, student?.id) : null), [data.students, classId, num, student?.id])
+  const taken = useMemo(
+    () => new Set(data.students.filter((s) => s.classId === classId && s.id !== student?.id && s.indexNo).map((s) => s.indexNo!)),
+    [data.students, classId, student?.id]
+  )
+  const free = useMemo(() => Array.from({ length: MAX_INDEX }, (_, i) => i + 1).find((n) => !taken.has(n)) ?? null, [taken])
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -30,6 +41,10 @@ export function StudentFormModal({
     e.preventDefault()
     if (!fullName.trim()) {
       setError('A full name is required.')
+      return
+    }
+    if (clash) {
+      setError(clash)
       return
     }
     setBusy(true)
@@ -40,6 +55,8 @@ export function StudentFormModal({
         preferredName: preferredName.trim(),
         birthday: birthday.trim(),
         classId: classId || null,
+        // Moving class without a new number drops the old one on the server.
+        ...(classId && (num !== null || sameClass) ? { indexNo: num } : {}),
       }
       if (student) await api.updateStudent(student.id, body)
       else await api.createStudent(body)
@@ -61,7 +78,7 @@ export function StudentFormModal({
           <button type="button" className="btn btn-ghost" onClick={onClose}>
             Cancel
           </button>
-          <button type="submit" form="student-form" className="btn btn-primary" disabled={busy}>
+          <button type="submit" form="student-form" className="btn btn-primary" disabled={busy || !!clash}>
             {busy ? 'Saving…' : student ? 'Save' : 'Add student'}
           </button>
         </>
@@ -98,7 +115,36 @@ export function StudentFormModal({
           />
         </Field>
 
-        {error && (
+        {classId && (
+          <Field label="Index number" hint={`optional · 1 to ${MAX_INDEX}${free ? ` · next free: ${free}` : ' · class is full'}`}>
+            <input
+              className="field mono"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={MAX_INDEX}
+              value={indexNo}
+              onChange={(e) => {
+                setIndexNo(e.target.value)
+                setError(null)
+              }}
+              aria-invalid={!!clash}
+              style={clash ? { borderColor: 'var(--overdue)' } : undefined}
+            />
+            {clash && (
+              <p className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xs" style={{ color: 'var(--overdue)' }}>
+                ⚠ {clash}
+                {free && (
+                  <button type="button" className="underline" onClick={() => setIndexNo(String(free))}>
+                    Use {free}
+                  </button>
+                )}
+              </p>
+            )}
+          </Field>
+        )}
+
+        {error && error !== clash && (
           <p className="font-mono text-xs" style={{ color: 'var(--overdue)' }}>
             {error}
           </p>

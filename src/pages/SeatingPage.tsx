@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useData } from '../lib/data-context'
@@ -9,10 +9,11 @@ import { Avatar } from '../components/Avatar'
 import { ConfirmModal } from '../components/ConfirmModal'
 import { Empty } from '../components/Empty'
 import { Field } from '../components/Field'
-import { IconEdit, IconPlus, IconTrash } from '../components/Icons'
+import { IconClose, IconEdit, IconExpand, IconPlus, IconTrash } from '../components/Icons'
 import { Modal } from '../components/Modal'
-import { MetaItem, PageHeader } from '../components/PageHeader'
+import { ClassHeader } from '../components/ClassTabs'
 import { SeatPicker } from '../components/seating/SeatPicker'
+import { rosterOf } from '../lib/roster'
 
 export function SeatingPage() {
   const { classId = '', planId } = useParams()
@@ -25,6 +26,25 @@ export function SeatingPage() {
   const [creating, setCreating] = useState(false)
   const [renaming, setRenaming] = useState<SeatingPlan | null>(null)
   const [deleting, setDeleting] = useState<SeatingPlan | null>(null)
+  /** The seating grid alone, filling the screen. */
+  const [full, setFull] = useState(false)
+  const stage = useRef<HTMLDivElement>(null)
+
+  // Full screen uses the browser's own when it can; Esc or the exit button leaves it.
+  useEffect(() => {
+    if (!full) return
+    const el = stage.current
+    if (el && document.fullscreenEnabled && !document.fullscreenElement) el.requestFullscreen().catch(() => {})
+    const onChange = () => !document.fullscreenElement && setFull(false)
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false)
+    document.addEventListener('fullscreenchange', onChange)
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange)
+      window.removeEventListener('keydown', onKey)
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    }
+  }, [full])
 
   const cls = data.classes.find((c) => c.id === classId)
 
@@ -40,10 +60,8 @@ export function SeatingPage() {
 
   const roster = useMemo(
     () =>
-      data.students
-        .filter((s) => s.classId === classId)
-        .sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName))),
-    [data.students, classId]
+      rosterOf(cls, data.students).sort((a, b) => nameKey(a.fullName).localeCompare(nameKey(b.fullName))),
+    [data.students, cls]
   )
 
   // A bare /seating lands on a plan rather than an empty screen.
@@ -78,42 +96,19 @@ export function SeatingPage() {
 
   return (
     <>
-      <PageHeader
-        back={{ to: `/classes/${cls.id}`, label: cls.name }}
-        eyebrow={[cls.school, cls.subject].filter(Boolean).join(' · ') || 'seating'}
-        title="Seating"
-        meta={
-          plan && (
-            <>
-              <MetaItem label="grid">
-                <span className="mono">
-                  {plan.rows} × {plan.cols}
-                </span>
-              </MetaItem>
-              <MetaItem label="seated">
-                <span className="mono">
-                  {Object.keys(plan.seats).length}/{roster.length}
-                </span>
-              </MetaItem>
-              {conflicts.length > 0 && (
-                <span className="chip chip-overdue">
-                  <span className="chip-dot" />
-                  {conflicts.length} conflict {conflicts.length === 1 ? 'pair' : 'pairs'} adjacent
-                </span>
-              )}
-            </>
-          )
-        }
+      <ClassHeader
+        cls={cls}
         actions={
-          <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
-            <IconPlus />
-            New plan
-          </button>
+        <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
+          <IconPlus />
+          New plan
+        </button>
         }
       />
 
       {plans.length > 0 && (
-        <div className="flex gap-1 overflow-x-auto border-b px-5 py-2 sm:px-8 hairline">
+        <div className="flex items-center gap-3 border-b px-5 py-2 sm:px-8 hairline">
+          <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {plans.map((p) => (
             <Link
               key={p.id}
@@ -129,6 +124,20 @@ export function SeatingPage() {
               {p.name}
             </Link>
           ))}
+          </div>
+          {plan && (
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button type="button" className="btn btn-ghost !px-2" onClick={() => setFull(true)} aria-label="Full screen" title="Full screen">
+                <IconExpand className="h-3.5 w-3.5" />
+              </button>
+              <button type="button" className="btn btn-ghost !px-2" onClick={() => setRenaming(plan)} aria-label="Rename or resize this plan" title="Rename or resize">
+                <IconEdit className="h-3.5 w-3.5" />
+              </button>
+              <button type="button" className="btn btn-delete !px-2" onClick={() => setDeleting(plan)} aria-label="Delete this plan" title="Delete plan">
+                <IconTrash className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -155,34 +164,22 @@ export function SeatingPage() {
           />
         ) : (
           <>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg font-semibold tracking-tight">{plan.name}</h2>
-                <button
-                  type="button"
-                  className="btn btn-ghost !px-2"
-                  onClick={() => setRenaming(plan)}
-                  aria-label="Rename or resize this plan"
-                >
-                  <IconEdit className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-delete !px-2"
-                  onClick={() => setDeleting(plan)}
-                  aria-label="Delete this plan"
-                >
-                  <IconTrash className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <p className="label">tap a seat to fill it</p>
-            </div>
-
             {/* Seats stay desk-sized rather than stretching to the window, so
                 a 7 x 7 room still reads as a room. Narrow screens scroll
                 sideways instead of shrinking names into illegibility. */}
-            <div className="overflow-x-auto pb-2">
-              <div className="mx-auto w-fit">
+            <div ref={stage} className={full ? 'seat-full' : 'overflow-x-auto pb-2'}>
+              {full && (
+                <div className="seat-full-bar">
+                  <span className="text-lg font-semibold tracking-tight">
+                    {cls.name} · {plan.name}
+                  </span>
+                  <button type="button" className="btn" onClick={() => setFull(false)}>
+                    <IconClose className="h-3.5 w-3.5" />
+                    Exit full screen
+                  </button>
+                </div>
+              )}
+              <div className={full ? 'seat-full-room' : 'mx-auto w-fit'}>
                 <p className="label mb-2 text-center">front of class</p>
                 <div
                   className="mb-3 h-px w-full"
@@ -191,7 +188,15 @@ export function SeatingPage() {
                 />
                 <div
                   className="grid gap-2"
-                  style={{ gridTemplateColumns: `repeat(${plan.cols}, minmax(74px, 104px))` }}
+                  style={
+                    full
+                      ? ({
+                          // Each seat as big as the screen allows, the whole room in view with no scrolling.
+                          '--seat': `min(calc((100vw - 4rem - ${plan.cols - 1} * 0.5rem) / ${plan.cols}), calc((100vh - 10rem - ${plan.rows - 1} * 0.5rem) / ${plan.rows} * 4 / 3))`,
+                          gridTemplateColumns: `repeat(${plan.cols}, var(--seat))`,
+                        } as React.CSSProperties)
+                      : { gridTemplateColumns: `repeat(${plan.cols}, minmax(74px, 104px))` }
+                  }
                 >
                   {Array.from({ length: plan.rows }).flatMap((_, row) =>
                     Array.from({ length: plan.cols }).map((__, col) => {

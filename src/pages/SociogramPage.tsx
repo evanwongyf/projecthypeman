@@ -9,8 +9,7 @@ import { POSITIVE, TIE_STYLE, classTies, insights, layout, pairKey, partners, ty
 import type { RelationshipKind, Student } from '../lib/types'
 import { Field, FieldGroup } from '../components/Field'
 import { IconPlus } from '../components/Icons'
-import { Fact, FactRow } from '../components/Facts'
-import { PageHeader } from '../components/PageHeader'
+import { ClassHeader } from '../components/ClassTabs'
 import { Modal } from '../components/Modal'
 import { Select } from '../components/Select'
 import { LinkEntryList, LinkEntryModal } from '../components/LinkEntries'
@@ -121,21 +120,13 @@ export function SociogramPage() {
 
   return (
     <>
-      <PageHeader
-        back={{ to: `/classes/${cls.id}`, label: cls.name }}
-        title="Sociogram"
-        meta={
-          <FactRow>
-            <Fact label="class">{cls.name}</Fact>
-            {cls.subject && <Fact label="subject">{cls.subject}</Fact>}
-            <Fact label="students">{roster.length}</Fact>
-          </FactRow>
-        }
+      <ClassHeader
+        cls={cls}
         actions={
-          <button type="button" className="btn btn-primary" onClick={() => setAdding({ from: selectedStudent?.id })} disabled={roster.length < 2}>
-            <IconPlus />
-            Add relationship
-          </button>
+        <button type="button" className="btn btn-primary" onClick={() => setAdding({ from: selectedStudent?.id })} disabled={roster.length < 2}>
+          <IconPlus />
+          Add relationship
+        </button>
         }
       />
 
@@ -200,7 +191,8 @@ export function SociogramPage() {
             </div>
 
             <div className="grid gap-6 xl:grid-cols-[1fr_22rem]">
-              <div className="panel overflow-hidden">
+              {/* Capped so the whole map fits on screen; the width keeps its shape for dragging. */}
+              <div className="panel mx-auto w-full overflow-hidden" style={{ maxWidth: 'min(100%, 46rem, 92vh)' }}>
                 <svg
                   ref={svg}
                   viewBox={`0 0 ${W} ${H}`}

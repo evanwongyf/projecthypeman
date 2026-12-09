@@ -1,6 +1,7 @@
 import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { mutate, newId, nowIso } from './_shared/store.js'
+import { inClass } from './_shared/roster.js'
 import type { Homework } from './_shared/types.js'
 
 export default async (req: Request) => {
@@ -31,9 +32,10 @@ export default async (req: Request) => {
   }
 
   const ok = await mutate(guard.session.username, (data) => {
-    if (!data.classes.some((c) => c.id === classId)) return false
+    const cls = data.classes.find((c) => c.id === classId)
+    if (!cls) return false
     // Everyone in the class starts out assigned.
-    for (const s of data.students) if (s.classId === classId) hw.submissions[s.id] = 'assigned'
+    for (const s of data.students) if (inClass(cls, s)) hw.submissions[s.id] = 'assigned'
     data.homework.push(hw)
     return true
   })

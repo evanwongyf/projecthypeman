@@ -3,6 +3,7 @@ import { requireSession } from './_shared/auth.js'
 import { search } from './_shared/onemap.js'
 import { deletePhoto, mutate } from './_shared/store.js'
 import type { Address } from './_shared/types.js'
+import { checkIndexNo } from './_shared/index-no.js'
 
 export default async (req: Request, context: { params: { id: string } }) => {
   const guard = await requireSession(req)
@@ -29,6 +30,8 @@ export default async (req: Request, context: { params: { id: string } }) => {
           if (sid === id) delete plan.seats[seat]
         }
       }
+      // And from every subject class they were in.
+      for (const c of data.classes) if (c.memberIds) c.memberIds = c.memberIds.filter((sid) => sid !== id)
       // And from anyone who recorded a relationship with them.
       for (const other of data.students) {
         other.relationships = other.relationships.filter((r) => r.otherStudentId !== id)
@@ -45,6 +48,8 @@ export default async (req: Request, context: { params: { id: string } }) => {
     preferredName?: string
     birthday?: string
     classId?: string | null
+    /** null clears it. */
+    indexNo?: number | null
     ccas?: string[]
     interests?: string[]
     characteristics?: string[]
@@ -120,7 +125,15 @@ export default async (req: Request, context: { params: { id: string } }) => {
           }
         }
       }
+      // A new class has its own register: the old number goes unless a new one is given.
+      if (body.classId !== student.classId && body.indexNo === undefined) delete student.indexNo
       student.classId = body.classId
+    }
+    if (body.indexNo !== undefined) {
+      const clash = checkIndexNo(data.students, student.classId, body.indexNo ?? undefined, id)
+      if (clash) return { error: 'index' as const, message: clash }
+      if (body.indexNo == null || !student.classId) delete student.indexNo
+      else student.indexNo = body.indexNo
     }
     return { student }
   })
@@ -128,6 +141,7 @@ export default async (req: Request, context: { params: { id: string } }) => {
   if ('error' in result) {
     if (result.error === 'notfound') return Response.json({ error: 'Student not found.' }, { status: 404 })
     if (result.error === 'class') return Response.json({ error: 'Class not found.' }, { status: 404 })
+    if (result.error === 'index') return Response.json({ error: result.message }, { status: 409 })
     return Response.json({ error: 'A full name is required.' }, { status: 400 })
   }
   return Response.json(geocodeError ? { ...result.student, geocodeError } : result.student)
