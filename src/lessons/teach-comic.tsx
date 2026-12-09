@@ -718,17 +718,21 @@ export const example = (id: string, title: string, problem: string, ps: P[], o: 
 export const cheat = (id: string, title: string, cards: [ReactNode, string][], say: string, room?: Room) =>
   slide(id, title, () => <Cheat title={title} cards={cards.map(([pic, text]) => ({ pic, text }))} say={say} room={room} />)
 
+/** What each question slide was built from, so tools can read the questions back. */
+export const SOURCE = new WeakMap<SlideDef, { kind: 'quiz' | 'tf' | 'match'; id: string; data: unknown }>()
+const source = (def: SlideDef, kind: 'quiz' | 'tf' | 'match', id: string, data: unknown) => (SOURCE.set(def, { kind, id, data }), def)
+
 /** Tap-to-answer questions: [question, choices, right index, hint, picture?]. */
 export const quiz = (id: string, qs: [string, string[], number, string, ReactNode?][], room?: Room) =>
-  slide(id, 'Your turn', () => <Quiz id={id} room={room} qs={qs.map(([q, choices, right, hint, pic]) => ({ q, choices, right, hint, pic }))} />)
+  source(slide(id, 'Your turn', () => <Quiz id={id} room={room} qs={qs.map(([q, choices, right, hint, pic]) => ({ q, choices, right, hint, pic }))} />), 'quiz', id, qs)
 
 /** True or false: [statement, answer, why, picture?]. */
 export const truefalse = (id: string, title: string, items: [string, boolean, string, ReactNode?][], room?: Room) =>
-  slide(id, title, () => <TrueFalse id={id} title={title} room={room} items={items.map(([text, answer, why, pic]) => ({ text, answer, why, pic }))} />)
+  source(slide(id, title, () => <TrueFalse id={id} title={title} room={room} items={items.map(([text, answer, why, pic]) => ({ text, answer, why, pic }))} />), 'tf', id, items)
 
 /** Matching: pairs as [left, right]; order shuffles the right column (order[i] = which pair sits at row i). */
 export const match = (id: string, title: string, pairs: [ReactNode, ReactNode][], order: number[], intro?: string, hint?: string, room?: Room) => {
   const right = order.map((p) => pairs[p][1])
   const at = pairs.map((_, p) => order.indexOf(p))
-  return slide(id, title, () => <Match id={id} title={title} intro={intro} hint={hint} room={room} left={pairs.map((p) => p[0])} right={right} pairs={at} />)
+  return source(slide(id, title, () => <Match id={id} title={title} intro={intro} hint={hint} room={room} left={pairs.map((p) => p[0])} right={right} pairs={at} />), 'match', id, { pairs, intro, hint })
 }
