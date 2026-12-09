@@ -7,6 +7,7 @@ import { Select } from '../components/Select'
 import { formatStamp } from '../lib/format'
 import {
   CHAPTERS,
+  qtypes,
   type ProjectEntry,
   LEVELS,
   TYPE_LABEL,
@@ -25,7 +26,7 @@ type Mode = WorksheetSpec['mode']
 const MODES: [Mode, string, string][] = [
   ['topic', 'One topic', 'A full worksheet on one chapter'],
   ['mixed', 'Several topics', 'Questions spread across chapters'],
-  ['custom', 'Question by question', 'Pick chapter, concept and type for each question'],
+  ['custom', 'Question by question', 'Pick chapter, question type and format for each question'],
 ]
 const DIFFS: (Difficulty | 'mixed')[] = ['easy', 'medium', 'hard', 'mixed']
 const TYPES: (QType | 'mixed')[] = ['mcq', 'short', 'long', 'mixed']
@@ -59,7 +60,7 @@ export function WorksheetBuilderPage() {
   useEffect(() => {
     setTopic(CHAPTERS[level][0])
     setTopics([])
-    setParts((ps) => ps.map((p) => ({ ...p, rows: p.rows.map((r) => ({ ...r, chapter: CHAPTERS[level][0] })) })))
+    setParts((ps) => ps.map((p) => ({ ...p, rows: p.rows.map((r) => ({ ...r, chapter: CHAPTERS[level][0], chapterPart: '' })) })))
   }, [level])
   useEffect(() => {
     loadProjects()
@@ -183,7 +184,12 @@ export function WorksheetBuilderPage() {
     if (!w) return setError('Allow pop-ups for this site to open the worksheet.')
     w.document.write(html)
     w.document.close()
-    if (print) w.addEventListener('load', () => w.document.fonts.ready.then(() => setTimeout(() => w.print(), 300)))
+    // The page splits itself onto A4 sheets once its fonts load; print after that.
+    if (print) {
+      let tries = 0
+      const go = () => (w.document.documentElement.dataset.paged || ++tries > 80 ? setTimeout(() => w.print(), 200) : setTimeout(go, 150))
+      go()
+    }
   }
 
   const busy = job?.status === 'pending' || job?.status === 'running'
@@ -340,9 +346,9 @@ export function WorksheetBuilderPage() {
                         <tr>
                           <th>#</th>
                           <th>Chapter</th>
-                          <th>Chapter part</th>
-                          <th>Concept tested</th>
-                          <th>Type</th>
+                          <th>Question type</th>
+                          <th>Extra detail</th>
+                          <th>Format</th>
                           <th>Difficulty</th>
                           <th />
                         </tr>
@@ -352,13 +358,23 @@ export function WorksheetBuilderPage() {
                           <tr key={k}>
                             <td className="mono">{k + 1}</td>
                             <td className="min-w-[11rem]">
-                              <Select ariaLabel="Chapter" value={r.chapter} onChange={(v) => updateRow(i, k, { chapter: v })} options={chapters.map((c) => ({ value: c, label: c }))} />
+                              <Select ariaLabel="Chapter" value={r.chapter} onChange={(v) => updateRow(i, k, { chapter: v, chapterPart: '' })} options={chapters.map((c) => ({ value: c, label: c }))} />
+                            </td>
+                            <td className="min-w-[13rem] max-w-[18rem]">
+                              <Select
+                                ariaLabel="Question type"
+                                value={r.chapterPart}
+                                onChange={(v) => updateRow(i, k, { chapterPart: v })}
+                                options={[{ value: '', label: 'Any type' }, ...qtypes(level, r.chapter).map((t) => ({ value: t.name, label: t.name }))]}
+                              />
+                              {r.chapterPart && (
+                                <p className="mt-1 whitespace-normal text-[11px] leading-snug" style={{ color: 'var(--ink-faint)' }}>
+                                  {qtypes(level, r.chapter).find((t) => t.name === r.chapterPart)?.description}
+                                </p>
+                              )}
                             </td>
                             <td>
-                              <input className="field min-w-[8rem]" value={r.chapterPart} onChange={(e) => updateRow(i, k, { chapterPart: e.target.value })} placeholder="e.g. Whole ÷ fraction" />
-                            </td>
-                            <td>
-                              <input className="field min-w-[9rem]" value={r.concept} onChange={(e) => updateRow(i, k, { concept: e.target.value })} placeholder="e.g. how many in" />
+                              <input className="field min-w-[9rem]" value={r.concept} onChange={(e) => updateRow(i, k, { concept: e.target.value })} placeholder="optional detail" />
                             </td>
                             <td>
                               <Select fit ariaLabel="Type" value={r.type} onChange={(v) => updateRow(i, k, { type: v as QType })} options={(['mcq', 'short', 'long'] as QType[]).map((t) => ({ value: t, label: TYPE_LABEL[t] }))} />

@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { z } from 'zod'
+import refsJson from './worksheet-refs.json' with { type: 'json' }
 
 /** What the teacher asked for. Parts carry either a count (topic / mixed modes) or one row per question (custom mode). */
 export const SpecSchema = z.object({
@@ -82,20 +83,45 @@ Answer key
 - "why" is a short reason a child understands (e.g. "flip the divisor and multiply"), or empty when the step is obvious. No full stops at the end of steps.
 - Solve every question yourself and check the answer before writing it. The final answer must match the working.`
 
+type Ref = { s: string; m: number; q: string; c?: string[]; subs?: { l: string; q: string; a: string }[]; a: string; w: string[]; f: number }
+const REFS = refsJson as Record<string, Record<string, Record<string, Ref[]>>>
+
+/** Up to two book questions of the chosen question type, those without a diagram first. */
+function references(level: string, chapter: string, qtype: string): string[] {
+  const all = REFS[level]?.[chapter]?.[qtype] ?? []
+  const pick = [...all.filter((r) => !r.f), ...all.filter((r) => r.f)].slice(0, 2)
+  return pick.map((r) => {
+    const opts = r.c?.length ? ` Options: ${r.c.join(' | ')}.` : ''
+    const subs = r.subs?.length ? ` ${r.subs.map((s) => `(${s.l}) ${s.q}`).join(' ')}` : ''
+    return `     reference${r.f ? ' (the book drew a diagram for this one)' : ''}: ${r.q}${subs}${opts} Answer: ${r.a}. Working: ${r.w.join(' / ')}`
+  })
+}
+
 function describe(spec: WorksheetSpec): string {
   const lines = [`Level: ${spec.level}`, `Overall difficulty: ${spec.difficulty}`]
   if (spec.mode !== 'custom') lines.push(`Topics: ${spec.topics.join('; ')}${spec.mode === 'mixed' ? ' (spread questions across these topics)' : ''}`)
   lines.push('', 'Parts, in order:')
+  let anyRefs = false
   for (const p of spec.parts) {
     if (spec.mode === 'custom') {
       lines.push(`- ${p.label}: ${p.rows.length} questions, one per row:`)
-      p.rows.forEach((r, i) =>
-        lines.push(`  ${i + 1}. chapter "${r.chapter}"${r.chapterPart ? `, part "${r.chapterPart}"` : ''}${r.concept ? `, concept "${r.concept}"` : ''}, type ${r.type}, ${r.difficulty}`)
-      )
+      p.rows.forEach((r, i) => {
+        lines.push(`  ${i + 1}. chapter "${r.chapter}"${r.chapterPart ? `, question type "${r.chapterPart}"` : ''}${r.concept ? `, concept "${r.concept}"` : ''}, format ${r.type}, ${r.difficulty}`)
+        if (r.chapterPart) {
+          const refs = references(spec.level, r.chapter, r.chapterPart)
+          if (refs.length) anyRefs = true
+          lines.push(...refs)
+        }
+      })
     } else {
       lines.push(`- ${p.label}: exactly ${p.count} questions, type ${p.type === 'mixed' ? 'a mix of mcq, short and long' : p.type}`)
     }
   }
+  if (anyRefs)
+    lines.push(
+      '',
+      'The references are questions of the chosen type from the assessment book. Write a new question that tests the same idea in the same way, with the same structure and number of steps, at the row\'s difficulty and format. Change the names, the context and the numbers; never copy a reference. If a reference needed a diagram, give the same information in words instead.'
+    )
   if (spec.notes.trim()) lines.push('', `Teacher's notes: ${spec.notes.trim()}`)
   lines.push('', 'Return the parts with the same labels and exactly the requested number of questions in each.')
   return lines.join('\n')
