@@ -1,5 +1,6 @@
 import digitsUrl from '../lessons/lx-digits.woff2?url'
 import minusUrl from '../lessons/lx-minus.woff2?url'
+import qtypesJson from './worksheet-qtypes.json'
 
 export type QType = 'mcq' | 'short' | 'long'
 export type Difficulty = 'easy' | 'medium' | 'hard'
@@ -60,7 +61,12 @@ export const CHAPTERS: Record<(typeof LEVELS)[number], string[]> = {
   P6: ['Fractions: Division', 'Percentage', 'Ratio', 'Algebra', 'Area and Circumference of Circle', 'Volume of Cube and Cuboid', 'Special Quadrilaterals', 'Average'],
 }
 
-export const TYPE_LABEL: Record<QType | 'mixed', string> = { mcq: 'Multiple choice', short: 'Short answer', long: 'Long answer', mixed: 'Mixed' }
+/** Question types per chapter, sorted from the assessment books (scripts/av1/categorise.mjs). */
+export type QTypeInfo = { name: string; description: string; count: number }
+const QTYPES = qtypesJson as Record<string, Record<string, QTypeInfo[]>>
+export const qtypes = (level: string, chapter: string): QTypeInfo[] => QTYPES[level]?.[chapter] ?? []
+
+export const TYPE_LABEL:Record<QType | 'mixed', string> = { mcq: 'Multiple choice', short: 'Short answer', long: 'Long answer', mixed: 'Mixed' }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -144,31 +150,94 @@ export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title || 'Worksheet')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap">
 <style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}</style></head><body>
-<main class="sheet">
+<div class="flow" data-label="${esc((title || 'Worksheet').toUpperCase())}">
 ${head(subtitle || 'WORKSHEET')}
-<div class="who"><span>NAME <i></i></span><span>CLASS <i class="s"></i></span><span>DATE <i class="s"></i></span><span class="score">SCORE <i class="s"></i>/ ${total}</span></div>
+<div class="who"><span class="name">NAME <i></i></span><span>CLASS <i class="s"></i></span><span>DATE <i class="s"></i></span><span class="score">SCORE <i class="s"></i>/ ${total}</span></div>
 <div class="tip">▶ Show your working clearly, one step per line. Give fractions in their simplest form.</div>
 ${parts}
 <div class="end">★ GAME OVER · CHECK YOUR ANSWERS ★</div>
-</main>
-<main class="sheet key">
+</div>
+<div class="flow key" data-label="${esc((title || 'Worksheet').toUpperCase())}">
 ${head('ANSWER KEY · STEP BY STEP')}
 <div class="tip">One step per line. Each "=" sits under the one above it. Notes on the right say why.</div>
 ${keys}
-</main>
+</div>
+<div id="pages"></div>
+<script>${PAGINATE}</script>
 </body></html>`
 }
+
+/**
+ * Flows each part (worksheet, then answer key) onto fixed A4 pages, so the
+ * preview shows exactly what prints, and numbers the pages of each part from 1.
+ * A section heading never sits alone at the foot of a page.
+ */
+const PAGINATE = `(function () {
+  function paginate() {
+    var out = document.getElementById('pages');
+    [].slice.call(document.querySelectorAll('.flow')).forEach(function (flow) {
+      var key = flow.classList.contains('key');
+      var pages = [];
+      function newPage() {
+        var p = document.createElement('section');
+        p.className = 'page' + (key ? ' key' : '');
+        var b = document.createElement('div');
+        b.className = 'body';
+        var f = document.createElement('div');
+        f.className = 'foot';
+        p.appendChild(b);
+        p.appendChild(f);
+        out.appendChild(p);
+        pages.push(p);
+        return b;
+      }
+      var body = newPage();
+      [].slice.call(flow.children).forEach(function (el) {
+        body.appendChild(el);
+        if (body.scrollHeight <= body.clientHeight + 1 || body.children.length === 1) return;
+        body.removeChild(el);
+        var carry = [el];
+        var last = body.lastElementChild;
+        if (last && last.classList.contains('sec') && body.children.length > 1) {
+          body.removeChild(last);
+          carry.unshift(last);
+        }
+        body = newPage();
+        carry.forEach(function (c) { body.appendChild(c); });
+      });
+      pages.forEach(function (p, i) {
+        var foot = p.querySelector('.foot');
+        var a = document.createElement('span');
+        a.textContent = flow.getAttribute('data-label');
+        var b = document.createElement('span');
+        b.textContent = (key ? 'ANSWER KEY · ' : '') + 'PAGE ' + (i + 1) + ' OF ' + pages.length;
+        foot.appendChild(a);
+        foot.appendChild(b);
+      });
+      flow.parentNode.removeChild(flow);
+    });
+    document.documentElement.setAttribute('data-paged', '1');
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(paginate, paginate);
+})();`
 
 const CSS = `
 @font-face { font-family: 'Lx Digits'; src: url('DIGITS_URL') format('woff2'); font-weight: 400 700; }
 @font-face { font-family: 'Lx Minus'; src: url('MINUS_URL') format('woff2'); font-weight: 400 700; }
-@page { size: A4; margin: 12mm 13mm 12mm; }
+@page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: #fff; color: #000; }
 body { font-family: 'Lx Digits', 'Pixelify Sans', monospace; font-size: 12pt; font-weight: 500; line-height: 1.38; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.sheet { max-width: 179mm; margin: 0 auto; display: flex; flex-direction: column; gap: 3.4mm; }
-@media screen { body { background: #e9e9e9; padding: 8mm 0; } .sheet { background: #fff; padding: 12mm 13mm; max-width: 210mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); margin-bottom: 8mm; } }
-.key { break-before: page; }
+.flow { width: 184mm; margin: 0 auto; display: flex; flex-direction: column; gap: 3.4mm; }
+.page { width: 210mm; height: 297mm; padding: 12mm 13mm 0; position: relative; background: #fff; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.page .body { height: 268mm; display: flex; flex-direction: column; gap: 3.4mm; }
+.page .body > * { flex-shrink: 0; }
+.foot { position: absolute; left: 13mm; right: 13mm; bottom: 8mm; display: flex; justify-content: space-between; gap: 6mm; border-top: 2px solid #000; padding-top: 1.4mm; font-size: 9pt; font-weight: 700; letter-spacing: 0.08em; }
+.foot span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.foot span:last-child { white-space: nowrap; }
+@media screen { body { background: #e9e9e9; padding: 8mm 0; } .page { margin: 0 auto 8mm; box-shadow: 0 2px 10px rgba(0,0,0,.15); } }
+@media print { body { background: #fff; padding: 0; } }
 .px, .qn, .sec span, .end, .kh { font-family: 'Lx Minus', 'Press Start 2P', monospace; }
 .top { border: 3px solid #000; box-shadow: 4px 4px 0 #000; break-inside: avoid; }
 .title { display: flex; align-items: stretch; }
@@ -176,7 +245,8 @@ body { font-family: 'Lx Digits', 'Pixelify Sans', monospace; font-size: 12pt; fo
 .title .tt { font-family: 'Press Start 2P', monospace; font-size: 16px; padding: 3mm 4mm; display: flex; align-items: center; line-height: 1.5; text-transform: uppercase; }
 .sub { border-top: 3px solid #000; padding: 1.4mm 3.5mm; font-size: 10.5pt; letter-spacing: 0.1em; font-weight: 700; text-transform: uppercase; }
 .who { display: flex; gap: 5mm; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.08em; align-items: flex-end; margin-top: 1mm; }
-.who span { display: flex; align-items: flex-end; gap: 2mm; flex: 1; }
+.who span { display: flex; align-items: flex-end; gap: 2mm; flex: none; }
+.who span.name { flex: 1; }
 .who i { flex: 1; border-bottom: 1.5px solid #000; height: 1.1em; }
 .who i.s { flex: 0 0 22mm; }
 .who .score { flex: 0 0 auto; border: 2px solid #000; padding: 1.2mm 2mm; }

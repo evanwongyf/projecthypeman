@@ -1,0 +1,2724 @@
+{
+ "P1": {
+  "Numbers up to 20": [
+   {
+    "name": "Counting objects",
+    "description": "Count a set of objects and say or write how many there are.",
+    "count": 2
+   },
+   {
+    "name": "Numerals and number words",
+    "description": "Match or write numbers 0 to 20 as numerals and in words.",
+    "count": 2
+   },
+   {
+    "name": "Ten frames and tens and ones",
+    "description": "Show or read a number from ten frames or as tens and ones.",
+    "count": 5
+   },
+   {
+    "name": "Comparing sets of objects",
+    "description": "Compare two sets and say which has more, fewer or the same, and by how many.",
+    "count": 3
+   },
+   {
+    "name": "Greater and smaller numbers",
+    "description": "Pick or circle the greater or smaller number, or decide who is correct.",
+    "count": 3
+   },
+   {
+    "name": "Number tracks and order",
+    "description": "Fill in missing numbers on a number track or arrange numbers from greatest to smallest or the reverse.",
+    "count": 3
+   },
+   {
+    "name": "Multi-part number problems",
+    "description": "Answer several linked parts using counting, comparing, ordering and tens and ones in one situation.",
+    "count": 4
+   }
+  ],
+  "Number Bonds": [
+   {
+    "name": "Count parts to find whole",
+    "description": "Pupil combines two groups or parts shown in a picture or number bond to find the whole.",
+    "count": 2
+   },
+   {
+    "name": "Find the missing part",
+    "description": "Pupil uses a number bond or picture to find the missing part when the whole and one part are given.",
+    "count": 7
+   },
+   {
+    "name": "Number bonds for 10",
+    "description": "Pupil finds or identifies pairs of numbers that make 10, including using a ten frame.",
+    "count": 4
+   },
+   {
+    "name": "Ten and some more",
+    "description": "Pupil uses ten frames to show a number from 11 to 19 as 10 and some more.",
+    "count": 1
+   },
+   {
+    "name": "Number bond and number sentence",
+    "description": "Pupil uses a number bond to complete or choose an addition or subtraction sentence.",
+    "count": 3
+   },
+   {
+    "name": "Word problems: find the whole",
+    "description": "Pupil reads a story, adds two amounts and writes a number sentence to find the total.",
+    "count": 1
+   },
+   {
+    "name": "Word problems: find a part",
+    "description": "Pupil reads a story, subtracts to find the missing part or amount, and writes a number sentence.",
+    "count": 4
+   }
+  ],
+  "Addition and Subtraction within 20": [
+   {
+    "name": "Match picture to sentence",
+    "description": "Pupil picks or writes the addition or subtraction sentence that matches a picture or number track.",
+    "count": 4
+   },
+   {
+    "name": "Add within 20",
+    "description": "Pupil adds two numbers, using counting on or making 10, to find the sum.",
+    "count": 3
+   },
+   {
+    "name": "Subtract within 20",
+    "description": "Pupil subtracts by taking away or counting back to find the difference.",
+    "count": 2
+   },
+   {
+    "name": "Compare: how many fewer",
+    "description": "Pupil subtracts to find how many more or fewer one group has than another.",
+    "count": 1
+   },
+   {
+    "name": "Missing numbers and signs",
+    "description": "Pupil finds the missing number or the missing + or − sign in a number sentence.",
+    "count": 4
+   },
+   {
+    "name": "Families of facts",
+    "description": "Pupil uses a number bond to write or identify related addition and subtraction facts.",
+    "count": 2
+   },
+   {
+    "name": "Add three numbers",
+    "description": "Pupil adds three numbers by grouping two that make 10 first.",
+    "count": 2
+   },
+   {
+    "name": "Word problems",
+    "description": "Pupil reads a story, writes a number sentence and solves it to find the answer.",
+    "count": 4
+   }
+  ],
+  "Ordinal Numbers and Position": [
+   {
+    "name": "Ordinal words and symbols",
+    "description": "Pupil matches, writes or orders ordinal words and symbols such as 3rd and eighth, or tells ordinals from cardinals.",
+    "count": 4
+   },
+   {
+    "name": "Position from the left",
+    "description": "Pupil counts from the left to find who or what is in a given position, or colours or circles it.",
+    "count": 3
+   },
+   {
+    "name": "Position from the right",
+    "description": "Pupil counts from the right to find or mark the item in a given position.",
+    "count": 2
+   },
+   {
+    "name": "Left and right positions",
+    "description": "Pupil uses both left and right counting to answer several parts about one row or to fill in blanks.",
+    "count": 3
+   },
+   {
+    "name": "Queue: first, last, front, behind",
+    "description": "Pupil names the person at a place in a queue, or who is just in front of or behind someone.",
+    "count": 3
+   },
+   {
+    "name": "Between positions",
+    "description": "Pupil finds the number on a card that lies between two given positions, and the end card.",
+    "count": 1
+   },
+   {
+    "name": "Find position from the other side",
+    "description": "Pupil uses the total and one position to work out the position counted from the other side.",
+    "count": 1
+   },
+   {
+    "name": "How many in the row?",
+    "description": "Pupil works out the total number in a row or queue from given left and right positions.",
+    "count": 3
+   },
+   {
+    "name": "Counting people or things in a row",
+    "description": "Pupil solves a word problem by subtracting to find how many are on one side of or between given positions.",
+    "count": 2
+   }
+  ],
+  "Numbers up to 100": [
+   {
+    "name": "Counting tens and ones",
+    "description": "Count groups of tens and loose ones in boxes, blocks or beads to find how many there are.",
+    "count": 3
+   },
+   {
+    "name": "Numbers in words and digits",
+    "description": "Match a number written in words to its numeral, or write a number in words or digits.",
+    "count": 2
+   },
+   {
+    "name": "Tens and ones place value",
+    "description": "Say what a digit stands for, or change between tens and ones and a number.",
+    "count": 2
+   },
+   {
+    "name": "10 ones make 1 ten",
+    "description": "Regroup ones into tens, or use 10 tens making 100, to find a number.",
+    "count": 2
+   },
+   {
+    "name": "Comparing and ordering numbers",
+    "description": "Find the greatest or smallest number, or put numbers in order.",
+    "count": 3
+   },
+   {
+    "name": "1 more, 1 less, 10 more, 10 less",
+    "description": "Find the number that is 1 or 10 more or less than a given number.",
+    "count": 2
+   },
+   {
+    "name": "Number patterns",
+    "description": "Find missing numbers in a pattern, number line or number chart by counting on or back.",
+    "count": 4
+   },
+   {
+    "name": "Multi-part word problems",
+    "description": "Use place value, comparing and patterns to answer several linked questions in a real-life or number card situation.",
+    "count": 4
+   }
+  ],
+  "Addition and Subtraction within 100": [
+   {
+    "name": "Adding with blocks",
+    "description": "Read a number from blocks and add ones or tens to it.",
+    "count": 2
+   },
+   {
+    "name": "Adding and subtracting in columns",
+    "description": "Add or subtract two numbers by setting them out in columns, including renaming.",
+    "count": 5
+   },
+   {
+    "name": "Adding and subtracting ones",
+    "description": "Add or subtract a one-digit number from a two-digit number in your head.",
+    "count": 2
+   },
+   {
+    "name": "Adding and subtracting tens",
+    "description": "Add or subtract a multiple of ten from a two-digit number in your head.",
+    "count": 3
+   },
+   {
+    "name": "Checking subtraction with addition",
+    "description": "Use an addition sentence to check whether a subtraction answer is correct.",
+    "count": 2
+   },
+   {
+    "name": "Number sentence reasoning",
+    "description": "Choose signs, pick number pairs or judge statements to make true number sentences.",
+    "count": 3
+   },
+   {
+    "name": "Add or take away stories",
+    "description": "Solve one-step word problems about adding more or taking away.",
+    "count": 3
+   },
+   {
+    "name": "Compare and find start",
+    "description": "Solve word problems about how many more or the starting amount.",
+    "count": 2
+   }
+  ],
+  "Multiplication and Division": [
+   {
+    "name": "Identify equal groups",
+    "description": "Look at a picture and say how many groups there are and how many are in each group, or spot the group that is not equal.",
+    "count": 4
+   },
+   {
+    "name": "Adding equal groups",
+    "description": "Rewrite a repeated addition as groups of a number or match it to a multiplication such as 3 × 10.",
+    "count": 3
+   },
+   {
+    "name": "Multiplication sentence from picture",
+    "description": "Write or choose the multiplication sentence that matches a picture, or draw equal groups to complete one.",
+    "count": 3
+   },
+   {
+    "name": "Skip counting and jumps",
+    "description": "Use equal jumps on a number line to count groups and complete a multiplication sentence.",
+    "count": 1
+   },
+   {
+    "name": "Multiplication word problems",
+    "description": "Read a story about equal groups and find the total using a multiplication sentence.",
+    "count": 3
+   },
+   {
+    "name": "Sharing equally",
+    "description": "Share a number of objects equally among groups and find how many each group gets.",
+    "count": 4
+   },
+   {
+    "name": "Putting into equal groups",
+    "description": "Put objects into groups of a given size and find how many groups can be made.",
+    "count": 2
+   },
+   {
+    "name": "Equal groups: how many more",
+    "description": "Find how many more items are needed to make equal groups and the new total.",
+    "count": 1
+   },
+   {
+    "name": "Mixed division and multiplication stories",
+    "description": "Solve a story that first groups objects into equal groups and then uses multiplication to find a total.",
+    "count": 1
+   }
+  ],
+  "Money": [
+   {
+    "name": "Recognising coins and notes",
+    "description": "Identify the value of a coin or pick out which item is a note.",
+    "count": 2
+   },
+   {
+    "name": "Counting coins to cents",
+    "description": "Add up a group of mixed coins to find the total in cents.",
+    "count": 2
+   },
+   {
+    "name": "Counting coins of one kind",
+    "description": "Find the total of coins that are all the same value by counting in steps.",
+    "count": 1
+   },
+   {
+    "name": "Counting notes to dollars",
+    "description": "Add up a group of notes, or notes and coins, to find the total in dollars and write it in numbers or words.",
+    "count": 4
+   },
+   {
+    "name": "Dollars and cents equivalents",
+    "description": "Use the fact that 100 cents make 1 dollar to complete or choose the matching amount.",
+    "count": 1
+   },
+   {
+    "name": "Changing money",
+    "description": "Work out how many coins or notes of one kind are needed to make or swap for a given amount.",
+    "count": 6
+   },
+   {
+    "name": "Fewest notes and coins",
+    "description": "Choose the smallest number of notes or coins that make an amount.",
+    "count": 2
+   },
+   {
+    "name": "Comparing amounts of money",
+    "description": "Find which amount is greatest or who has more money.",
+    "count": 2
+   },
+   {
+    "name": "Money difference word problems",
+    "description": "Count the money shown, then find how much more is needed or how much more one person has, and write a number sentence.",
+    "count": 2
+   }
+  ],
+  "Length": [
+   {
+    "name": "Compare longer, taller, shortest",
+    "description": "Look at pictured objects or a table and say which is longer, shorter, taller, longest or shortest.",
+    "count": 6
+   },
+   {
+    "name": "Centimetre and unit squares",
+    "description": "Know what cm means and use unit squares to find a length of 1 cm each.",
+    "count": 2
+   },
+   {
+    "name": "Measure from 0 on ruler",
+    "description": "Read the length of an object that starts at 0 on a ruler.",
+    "count": 3
+   },
+   {
+    "name": "Measure not starting at 0",
+    "description": "Find the length of an object on a ruler by subtracting where it starts from where it ends, or estimate to the nearest cm.",
+    "count": 3
+   },
+   {
+    "name": "Order lengths in cm",
+    "description": "Arrange strips or objects in order from shortest to longest using their lengths.",
+    "count": 1
+   },
+   {
+    "name": "Draw a line in cm",
+    "description": "Use a ruler to draw a line of a given length.",
+    "count": 1
+   },
+   {
+    "name": "How much longer or shorter",
+    "description": "Find the difference between two lengths shown in pictures.",
+    "count": 3
+   },
+   {
+    "name": "Length word problems",
+    "description": "Solve a story problem about lengths and write a number sentence.",
+    "count": 3
+   }
+  ],
+  "Time": [
+   {
+    "name": "Reading clock times",
+    "description": "Pupil reads an analogue clock or hand positions and tells the time, including o'clock, half past and minutes in 5s.",
+    "count": 7
+   },
+   {
+    "name": "Drawing clock hands",
+    "description": "Pupil draws the hour or minute hand to show a given time.",
+    "count": 2
+   },
+   {
+    "name": "Digital time and am/pm",
+    "description": "Pupil reads digital times, writes them in words, or chooses am or pm for a time of day.",
+    "count": 3
+   },
+   {
+    "name": "Hour or half hour later",
+    "description": "Pupil finds the time 1 hour or half an hour later or earlier than a given time.",
+    "count": 3
+   },
+   {
+    "name": "How long: h and min",
+    "description": "Pupil chooses h or min for a duration, converts half an hour to minutes, or reads how long something takes.",
+    "count": 3
+   },
+   {
+    "name": "Time word problems",
+    "description": "Pupil solves multi-step problems on start times, end times and durations, giving a time or length of time.",
+    "count": 4
+   }
+  ],
+  "2D Shapes": [
+   {
+    "name": "Name the shape",
+    "description": "Look at a shape and say its name, such as square, rectangle, triangle, circle, half circle or quarter circle.",
+    "count": 4
+   },
+   {
+    "name": "Sides and corners",
+    "description": "Count or use the sides and corners of a shape, or tell straight sides from curved sides.",
+    "count": 3
+   },
+   {
+    "name": "Count shapes in a picture",
+    "description": "Find and count one kind of shape in a picture or a figure made of shapes.",
+    "count": 5
+   },
+   {
+    "name": "Putting and cutting shapes",
+    "description": "Say what shape is made when shapes are put together or cut apart, or draw a line to split a shape.",
+    "count": 4
+   },
+   {
+    "name": "Copy a figure on a grid",
+    "description": "Copy a figure onto a dot grid or square grid by counting dots or squares.",
+    "count": 2
+   },
+   {
+    "name": "Shape word problems",
+    "description": "Use counting, adding or subtracting with shapes to solve a short story problem.",
+    "count": 4
+   }
+  ],
+  "Picture Graphs": [
+   {
+    "name": "Counting and reading keys",
+    "description": "Count the pictures or use the key to say how many each picture stands for.",
+    "count": 2
+   },
+   {
+    "name": "Most and fewest",
+    "description": "Look at the picture graph and say which group has the most or the fewest.",
+    "count": 3
+   },
+   {
+    "name": "How many more or fewer",
+    "description": "Compare two groups in the graph and find how many more or how many fewer.",
+    "count": 2
+   },
+   {
+    "name": "Same number",
+    "description": "Find which groups have the same number, or how many more are needed to make them the same.",
+    "count": 2
+   },
+   {
+    "name": "How many altogether",
+    "description": "Add the groups in the picture graph to find the total.",
+    "count": 2
+   },
+   {
+    "name": "Putting in order",
+    "description": "Arrange the groups in order from the most to the fewest or the fewest to the most.",
+    "count": 2
+   },
+   {
+    "name": "Which two make the number",
+    "description": "Find the two groups in the graph that add up to a given number.",
+    "count": 1
+   },
+   {
+    "name": "Finishing a picture graph",
+    "description": "Draw pictures to complete the graph from the given information, then use it to answer questions.",
+    "count": 2
+   },
+   {
+    "name": "Mixed picture graph questions",
+    "description": "Answer two linked questions about one picture graph, such as reading, comparing and adding.",
+    "count": 2
+   },
+   {
+    "name": "Picture graph word problems",
+    "description": "Solve a problem from the graph and write a number sentence to show your working.",
+    "count": 4
+   }
+  ]
+ },
+ "P2": {
+  "Numbers up to 1000": [
+   {
+    "name": "Place value and digit value",
+    "description": "Find how many cubes there are or name the value or place of a digit in a 3-digit number.",
+    "count": 3
+   },
+   {
+    "name": "Numbers in words and numerals",
+    "description": "Change a number between words and numerals.",
+    "count": 4
+   },
+   {
+    "name": "Expanded form and renaming",
+    "description": "Fill in the missing part when a number is written as hundreds, tens and ones.",
+    "count": 3
+   },
+   {
+    "name": "Comparing and ordering numbers",
+    "description": "Find the greatest number or arrange numbers from smallest to greatest.",
+    "count": 2
+   },
+   {
+    "name": "10 or 100 more or less",
+    "description": "Find the number that is 10 or 100 more or less than a given number.",
+    "count": 2
+   },
+   {
+    "name": "Odd and even numbers",
+    "description": "Pick out or count odd and even numbers.",
+    "count": 3
+   },
+   {
+    "name": "Forming numbers with digit cards",
+    "description": "Use digit cards to make the smallest or greatest odd or even 3-digit number.",
+    "count": 2
+   },
+   {
+    "name": "Number patterns",
+    "description": "Find the missing numbers in a number pattern.",
+    "count": 2
+   },
+   {
+    "name": "Word problems with 3-digit numbers",
+    "description": "Solve a story problem with 3-digit numbers in two parts.",
+    "count": 4
+   }
+  ],
+  "Addition and Subtraction": [
+   {
+    "name": "Column addition and subtraction",
+    "description": "Add or subtract 3-digit numbers, renaming where needed, to find the answer.",
+    "count": 5
+   },
+   {
+    "name": "Adding and subtracting mentally",
+    "description": "Add or subtract a hundred, ten, one or a small number, or find a difference, working in your head.",
+    "count": 5
+   },
+   {
+    "name": "Number bonds and sums",
+    "description": "Use number bonds and sums to find a total, a matching sum, or a subtraction sentence from given numbers.",
+    "count": 4
+   },
+   {
+    "name": "Missing numbers and digits",
+    "description": "Find the missing number or digit in an addition or subtraction by using the opposite operation.",
+    "count": 4
+   },
+   {
+    "name": "One-step word problems",
+    "description": "Read a short story and add or subtract once to find the whole or the amount that is more or fewer.",
+    "count": 2
+   },
+   {
+    "name": "Two-step word problems",
+    "description": "Solve a story problem in two or more steps, using part-whole or more-than/fewer-than ideas.",
+    "count": 5
+   }
+  ],
+  "Multiplication and Division": [
+   {
+    "name": "Equal groups and repeated addition",
+    "description": "Use a picture or repeated addition to find or write the total of equal groups.",
+    "count": 4
+   },
+   {
+    "name": "Times tables facts",
+    "description": "Recall multiplication and division facts and find the missing number in a number pattern.",
+    "count": 4
+   },
+   {
+    "name": "Using facts you know",
+    "description": "Compare or link multiplication facts to work out a related fact.",
+    "count": 2
+   },
+   {
+    "name": "Missing numbers and related facts",
+    "description": "Fill in the missing number, symbol or sentence using related multiplication and division facts.",
+    "count": 5
+   },
+   {
+    "name": "Sharing and grouping division",
+    "description": "Divide a total by sharing equally or by making groups, using a picture or a short problem.",
+    "count": 5
+   },
+   {
+    "name": "Multiply or divide word problems",
+    "description": "Read a short story and decide whether to multiply or divide, then solve each part.",
+    "count": 1
+   },
+   {
+    "name": "Two-step word problems",
+    "description": "Solve a problem that needs two steps combining multiplication or division with another operation.",
+    "count": 4
+   }
+  ],
+  "Fractions": [
+   {
+    "name": "Spotting equal parts",
+    "description": "Pupils decide which figure is divided into equal parts or shows a given unit fraction shaded.",
+    "count": 2
+   },
+   {
+    "name": "Name the fraction shaded",
+    "description": "Pupils write the fraction of an equally divided figure that is shaded or not shaded.",
+    "count": 2
+   },
+   {
+    "name": "Shade a fraction",
+    "description": "Pupils shade or count squares so that a given fraction of a figure is shaded.",
+    "count": 2
+   },
+   {
+    "name": "Compare unit fractions",
+    "description": "Pupils compare fractions with numerator 1 to find which is greater or smaller.",
+    "count": 3
+   },
+   {
+    "name": "Compare like fractions",
+    "description": "Pupils compare fractions with the same denominator to find the greatest or the one in a given range.",
+    "count": 2
+   },
+   {
+    "name": "Order fractions",
+    "description": "Pupils arrange a set of fractions from smallest to greatest or greatest to smallest.",
+    "count": 2
+   },
+   {
+    "name": "Add and subtract like fractions",
+    "description": "Pupils add or subtract fractions with the same denominator.",
+    "count": 3
+   },
+   {
+    "name": "Find the missing fraction",
+    "description": "Pupils find the missing fraction in an addition or subtraction sentence or to make 1 whole.",
+    "count": 3
+   },
+   {
+    "name": "Altogether and left over",
+    "description": "Pupils add fractions of a whole and subtract from 1 to find the fraction left.",
+    "count": 3
+   },
+   {
+    "name": "More than and difference",
+    "description": "Pupils solve multi-step word problems that find how much more or less one fraction is than another and a total.",
+    "count": 3
+   }
+  ],
+  "Money": [
+   {
+    "name": "Counting notes and coins",
+    "description": "Find the total value of a group of notes and coins shown, or choose coins that make a given amount.",
+    "count": 5
+   },
+   {
+    "name": "Reading and writing money",
+    "description": "Write an amount in numerals or in words.",
+    "count": 2
+   },
+   {
+    "name": "Dollars and cents conversion",
+    "description": "Change an amount between dollars and cents.",
+    "count": 4
+   },
+   {
+    "name": "Comparing and ordering amounts",
+    "description": "Compare amounts of money to find the greatest, cheapest or most expensive, or arrange them in order.",
+    "count": 5
+   },
+   {
+    "name": "Total, change and money left",
+    "description": "Add or subtract amounts to find a total, the change, or the money left or at first.",
+    "count": 3
+   },
+   {
+    "name": "More than and less than",
+    "description": "Use a given difference in price to find the cost of another item and the total.",
+    "count": 1
+   },
+   {
+    "name": "Multiplying and dividing money",
+    "description": "Multiply or divide amounts of money to find the cost of several items, the cost of one, or how many can be bought.",
+    "count": 3
+   },
+   {
+    "name": "Word problems in cents",
+    "description": "Solve word problems where the prices are in cents or the answer is found using a given total spent.",
+    "count": 2
+   }
+  ],
+  "Length": [
+   {
+    "name": "Choosing cm or m",
+    "description": "Pick the sensible unit or estimate the length of a real object in cm or m.",
+    "count": 4
+   },
+   {
+    "name": "Measuring with equal units",
+    "description": "Find a length by counting equal units such as cubes or paper clips placed end to end.",
+    "count": 2
+   },
+   {
+    "name": "Reading a ruler",
+    "description": "Read the length of an object from a ruler, including objects that do not start at 0, or draw a line of a given length.",
+    "count": 3
+   },
+   {
+    "name": "Comparing and ordering lengths",
+    "description": "Compare lengths from a table or picture to find the longest or tallest, or arrange lengths in order.",
+    "count": 3
+   },
+   {
+    "name": "Finding the difference in length",
+    "description": "Find how much longer or shorter one object is than another, from a ruler picture or a table.",
+    "count": 3
+   },
+   {
+    "name": "More than and less than",
+    "description": "Solve word problems that give one length and how much more or less another is.",
+    "count": 2
+   },
+   {
+    "name": "Parts and wholes",
+    "description": "Add or subtract lengths to find a total, a missing part, or the length left over.",
+    "count": 5
+   },
+   {
+    "name": "Equal lengths word problems",
+    "description": "Use multiplication or division to solve problems about equal pieces or repeated equal lengths.",
+    "count": 3
+   }
+  ],
+  "Mass": [
+   {
+    "name": "Choosing kg or g",
+    "description": "Pick the sensible unit or estimate the mass of an everyday object in kilograms or grams.",
+    "count": 2
+   },
+   {
+    "name": "Reading a weighing scale",
+    "description": "Read the mass shown by the pointer on a weighing scale in kg or g.",
+    "count": 4
+   },
+   {
+    "name": "Scale with two things",
+    "description": "Use the total mass shown on a scale to find the mass of one object, given a weight or identical items.",
+    "count": 2
+   },
+   {
+    "name": "Comparing on a balance",
+    "description": "Look at a balance and say which object is heavier, lighter or as heavy.",
+    "count": 2
+   },
+   {
+    "name": "Balance with weights",
+    "description": "Use weights or equal things on a level balance to find the mass of an object.",
+    "count": 3
+   },
+   {
+    "name": "Comparing and ordering masses",
+    "description": "Compare masses given in a table, numbers or statements and arrange them from lightest to heaviest or the reverse.",
+    "count": 5
+   },
+   {
+    "name": "Heavier or lighter than problems",
+    "description": "Add or subtract to find a mass or difference when one thing is heavier or lighter than another.",
+    "count": 5
+   },
+   {
+    "name": "Equal masses word problems",
+    "description": "Multiply or divide to find a total or number of equal groups, then subtract to find what is left.",
+    "count": 2
+   }
+  ],
+  "Volume of Liquid": [
+   {
+    "name": "Choosing the unit",
+    "description": "Pupil picks the right unit, such as litres, to measure an amount of water.",
+    "count": 1
+   },
+   {
+    "name": "Reading a measuring beaker",
+    "description": "Pupil reads the water level on a beaker scale and states the volume in litres.",
+    "count": 2
+   },
+   {
+    "name": "Comparing and ordering volumes",
+    "description": "Pupil compares water in containers, cups or a table and picks the most, least or puts them in order.",
+    "count": 5
+   },
+   {
+    "name": "Counting cups and bottles",
+    "description": "Pupil uses cups or 1-litre bottles as units to find or compare how much a container holds.",
+    "count": 3
+   },
+   {
+    "name": "Adding and subtracting litres",
+    "description": "Pupil adds or subtracts volumes in one or two steps, including reading a beaker first.",
+    "count": 7
+   },
+   {
+    "name": "Multiplying volume problems",
+    "description": "Pupil multiplies to find a total volume or number of cups from equal groups.",
+    "count": 2
+   },
+   {
+    "name": "Dividing volume problems",
+    "description": "Pupil shares a volume equally or finds how many equal parts fit in a larger volume.",
+    "count": 2
+   },
+   {
+    "name": "Mixed operation word problems",
+    "description": "Pupil combines multiplying, dividing, adding or subtracting across several steps to solve a volume story.",
+    "count": 3
+   }
+  ],
+  "Time": [
+   {
+    "name": "Read time on clock",
+    "description": "Read an analogue or digital clock and give the time to the minute, or say how many minutes past the hour.",
+    "count": 5
+   },
+   {
+    "name": "Draw clock hands",
+    "description": "Draw the hour and minute hands on a clock face to show a given time.",
+    "count": 1
+   },
+   {
+    "name": "a.m. or p.m.",
+    "description": "Choose whether a time or daily activity happens in the a.m. or the p.m.",
+    "count": 2
+   },
+   {
+    "name": "Convert hours and minutes",
+    "description": "Change between minutes and hours and minutes, and compare lengths of time.",
+    "count": 5
+   },
+   {
+    "name": "How long? Find duration",
+    "description": "Find how much time has passed between a start time and an end time.",
+    "count": 4
+   },
+   {
+    "name": "Find end or start time",
+    "description": "Add or subtract a length of time to find the end time or the start time.",
+    "count": 3
+   },
+   {
+    "name": "Time word problems",
+    "description": "Solve multi-step word problems that combine durations, start and end times, and conversions between minutes and hours.",
+    "count": 5
+   }
+  ],
+  "2D and 3D Shapes": [
+   {
+    "name": "Name 2D shapes",
+    "description": "Pupil names a flat shape or picks out shapes such as half circles or shapes with only straight lines or curves.",
+    "count": 4
+   },
+   {
+    "name": "Shapes that make a figure",
+    "description": "Pupil looks at a picture built from shapes and finds or counts the shapes used.",
+    "count": 5
+   },
+   {
+    "name": "Complete a shape pattern",
+    "description": "Pupil finds the missing or next shape in a short repeating pattern of flat shapes, or draws it.",
+    "count": 3
+   },
+   {
+    "name": "Spot the wrong shape",
+    "description": "Pupil finds the shape that breaks a pattern and says what it should look like.",
+    "count": 1
+   },
+   {
+    "name": "Long patterns: counting on",
+    "description": "Pupil extends a repeating pattern to find a far-away shape or counts how many of one shape there are.",
+    "count": 2
+   },
+   {
+    "name": "Name and match 3D shapes",
+    "description": "Pupil names a solid or matches a solid to an everyday object.",
+    "count": 3
+   },
+   {
+    "name": "Faces, rolling and stacking",
+    "description": "Pupil uses flat and curved faces of solids to say how many faces there are or whether a solid rolls or stacks.",
+    "count": 4
+   },
+   {
+    "name": "3D patterns and solid problems",
+    "description": "Pupil solves multi-step problems using patterns or counts of solids and their faces.",
+    "count": 3
+   }
+  ],
+  "Picture Graphs": [
+   {
+    "name": "Using the key",
+    "description": "Use what each picture stands for to change between number of pictures and the total they stand for.",
+    "count": 4
+   },
+   {
+    "name": "Reading one row",
+    "description": "Read a picture graph to find how many one item stands for, or which item has a given number.",
+    "count": 4
+   },
+   {
+    "name": "Most, least and same",
+    "description": "Compare the rows of a picture graph to find the greatest, the smallest or rows with equal values.",
+    "count": 5
+   },
+   {
+    "name": "How many more or fewer",
+    "description": "Find the difference between two rows of a picture graph.",
+    "count": 3
+   },
+   {
+    "name": "Altogether from a graph",
+    "description": "Add the values of the rows in a picture graph to find the total.",
+    "count": 2
+   },
+   {
+    "name": "Twice as many",
+    "description": "Find the row that is double another row in a picture graph.",
+    "count": 2
+   },
+   {
+    "name": "Drawing or finishing a graph",
+    "description": "Use a table or a given total to work out and draw the missing pictures in a picture graph.",
+    "count": 2
+   },
+   {
+    "name": "Multi-part graph problems",
+    "description": "Answer a two-part word problem by reading the picture graph and using more than one step.",
+    "count": 3
+   }
+  ]
+ },
+ "P3": {
+  "Numbers to 10 000": [
+   {
+    "name": "Place and value of digits",
+    "description": "Name the place of a digit or give its value in a 4-digit number.",
+    "count": 2
+   },
+   {
+    "name": "Discs, expanded form, renaming",
+    "description": "Read place-value discs or rewrite a number using thousands, hundreds, tens and ones.",
+    "count": 4
+   },
+   {
+    "name": "Numbers in words and numerals",
+    "description": "Change a number from words to numerals or from numerals to words.",
+    "count": 3
+   },
+   {
+    "name": "Comparing and ordering numbers",
+    "description": "Compare 4-digit numbers to find the greatest or smallest, or put them in order.",
+    "count": 2
+   },
+   {
+    "name": "More than and less than",
+    "description": "Find the number that is 100 or 1000 more or less than a number, or the difference on a number line.",
+    "count": 3
+   },
+   {
+    "name": "Forming numbers with digit cards",
+    "description": "Use all the digit cards once each to make the greatest or smallest number that fits a condition.",
+    "count": 2
+   },
+   {
+    "name": "Number patterns",
+    "description": "Find the rule of a number pattern and fill in the missing numbers.",
+    "count": 2
+   },
+   {
+    "name": "Word problems: more and fewer",
+    "description": "Solve real-life problems using more than, fewer than, how many more, and ordering the results.",
+    "count": 3
+   },
+   {
+    "name": "Who am I? number riddles",
+    "description": "Use clues about the digits to find a 4-digit number and write it in words.",
+    "count": 1
+   }
+  ],
+  "Addition and Subtraction": [
+   {
+    "name": "4-digit add and subtract",
+    "description": "Add or subtract 4-digit numbers, including regrouping and subtracting from thousands, to find a sum, difference or total.",
+    "count": 6
+   },
+   {
+    "name": "Mental 2-digit calculations",
+    "description": "Add or subtract two 2-digit numbers in your head.",
+    "count": 2
+   },
+   {
+    "name": "Find the missing number",
+    "description": "Work out the unknown number in an addition or subtraction sentence, or the number a pupil started with.",
+    "count": 3
+   },
+   {
+    "name": "Missing digits",
+    "description": "Find the digit or digits hidden in a column addition or subtraction.",
+    "count": 2
+   },
+   {
+    "name": "One-step word problems",
+    "description": "Add or subtract once to find a total, a difference, or a smaller amount in a short story.",
+    "count": 3
+   },
+   {
+    "name": "Two-step comparison problems",
+    "description": "Use a more-than or fewer-than comparison to find one amount, then add or subtract again to answer.",
+    "count": 2
+   },
+   {
+    "name": "Two-step part-whole problems",
+    "description": "Take away or find parts in two steps, then work out what is left or the difference.",
+    "count": 4
+   }
+  ],
+  "Multiplication and Division": [
+   {
+    "name": "Times tables facts",
+    "description": "Recall or complete a multiplication or division fact from the tables of 6, 7, 8 and 9, including equal groups and related facts.",
+    "count": 5
+   },
+   {
+    "name": "Multiply and divide by tens",
+    "description": "Multiply or divide a number by using place value with tens and hundreds.",
+    "count": 2
+   },
+   {
+    "name": "Multiply multi-digit numbers",
+    "description": "Multiply a 2-digit or 3-digit number by a 1-digit number.",
+    "count": 1
+   },
+   {
+    "name": "Long division",
+    "description": "Divide a 2-digit or 3-digit number by a 1-digit number, giving the quotient and remainder where needed.",
+    "count": 3
+   },
+   {
+    "name": "Times as many problems",
+    "description": "Use multiplication or a unit model to solve a word problem comparing two amounts using times as many.",
+    "count": 4
+   },
+   {
+    "name": "Remainder word problems",
+    "description": "Divide in a story problem and decide what to do with the remainder to find the number of boxes or bags.",
+    "count": 2
+   },
+   {
+    "name": "Two-step word problems",
+    "description": "Solve a story problem that needs two or more multiplication, division, addition or subtraction steps.",
+    "count": 4
+   }
+  ],
+  "Fractions": [
+   {
+    "name": "Fractions from diagrams",
+    "description": "Read a bar, figure or number line and give the fraction shown or the parts still to be shaded.",
+    "count": 4
+   },
+   {
+    "name": "Equivalent fractions and missing numbers",
+    "description": "Find an equivalent fraction or fill in the missing numerator or denominator.",
+    "count": 3
+   },
+   {
+    "name": "Simplest form",
+    "description": "Write a fraction in its simplest form.",
+    "count": 1
+   },
+   {
+    "name": "Comparing two or more fractions",
+    "description": "Decide which fraction is greater, smaller or greater than one half, and explain why.",
+    "count": 4
+   },
+   {
+    "name": "Ordering fractions",
+    "description": "Arrange three or four fractions in order from smallest to greatest or the reverse.",
+    "count": 2
+   },
+   {
+    "name": "Add and subtract related fractions",
+    "description": "Add or subtract fractions where one denominator is a multiple of the other, including finding a missing fraction.",
+    "count": 3
+   },
+   {
+    "name": "Part of a whole word problems",
+    "description": "Add fractions of a whole in a story and find the fraction sold, used or left.",
+    "count": 3
+   },
+   {
+    "name": "Compare and find how much more",
+    "description": "Use a story to order fractions and find how much more one amount is than another.",
+    "count": 2
+   }
+  ],
+  "Money": [
+   {
+    "name": "Cents and dollars conversion",
+    "description": "Change between dollars and cents or write an amount in decimal notation.",
+    "count": 4
+   },
+   {
+    "name": "Counting notes and coins",
+    "description": "Find the total value of the notes and coins shown.",
+    "count": 2
+   },
+   {
+    "name": "Comparing and ordering amounts",
+    "description": "Compare amounts of money to find the greatest or put them in order.",
+    "count": 2
+   },
+   {
+    "name": "Adding and subtracting money",
+    "description": "Add or subtract amounts of money, including making $1 and finding a difference.",
+    "count": 3
+   },
+   {
+    "name": "Total cost and change",
+    "description": "Find the total cost of items or the change from a note, or work backwards to a price.",
+    "count": 3
+   },
+   {
+    "name": "Comparing costs",
+    "description": "Use more than or less than to find a cost or how much more is needed.",
+    "count": 3
+   },
+   {
+    "name": "Price list problems",
+    "description": "Read a price list to find the cost of items and the change.",
+    "count": 1
+   },
+   {
+    "name": "Spending and money left",
+    "description": "Work out money spent, money left or money at first in a multi-step problem.",
+    "count": 3
+   }
+  ],
+  "Length, Mass and Volume": [
+   {
+    "name": "Converting between units",
+    "description": "Change a measure from one unit form to another, such as km and m to m or ml to ℓ and ml.",
+    "count": 5
+   },
+   {
+    "name": "Reading scales and rulers",
+    "description": "Read a length, volume or mass directly from a ruler, beaker or scale.",
+    "count": 4
+   },
+   {
+    "name": "Comparing measures",
+    "description": "Compare measures given in mixed units to find which is the longest.",
+    "count": 1
+   },
+   {
+    "name": "Add or subtract measures",
+    "description": "Add or subtract measures in a short word problem to find a distance, amount left or mass.",
+    "count": 3
+   },
+   {
+    "name": "Read the scale, then calculate",
+    "description": "Read a value from a diagram, then add, subtract or divide to answer the question.",
+    "count": 4
+   },
+   {
+    "name": "Equal groups of measures",
+    "description": "Multiply a measure by the number of equal parts, then give the total or the amount left.",
+    "count": 2
+   },
+   {
+    "name": "Multi-step measure problems",
+    "description": "Use totals, differences and routes over two linked parts to solve a longer word problem.",
+    "count": 3
+   }
+  ],
+  "Time": [
+   {
+    "name": "Choosing the right unit",
+    "description": "Pick the best unit of time (seconds, minutes or hours) to measure a given activity.",
+    "count": 1
+   },
+   {
+    "name": "Changing between time units",
+    "description": "Convert between hours, minutes and seconds, such as minutes to seconds or seconds to minutes and seconds.",
+    "count": 4
+   },
+   {
+    "name": "Reading clock times a.m./p.m.",
+    "description": "Read the time shown on a clock face and write it with a.m. or p.m.",
+    "count": 1
+   },
+   {
+    "name": "12-hour and 24-hour times",
+    "description": "Change a time from the 12-hour clock to the 24-hour clock or the other way round.",
+    "count": 4
+   },
+   {
+    "name": "Finding the finishing time",
+    "description": "Add a given duration to a starting time to find the time something ends.",
+    "count": 2
+   },
+   {
+    "name": "Finding the duration",
+    "description": "Work out how long something lasted from its start and end times, including across 12 noon or midnight.",
+    "count": 3
+   },
+   {
+    "name": "Finding the starting time",
+    "description": "Count back a duration from the finishing time to find when something started.",
+    "count": 1
+   },
+   {
+    "name": "Two-step time problems",
+    "description": "Combine durations, compare them or find start and end times over several steps in a word problem.",
+    "count": 4
+   },
+   {
+    "name": "Fast or slow clock problems",
+    "description": "Use how many minutes a clock is fast to switch between the clock time and the actual time.",
+    "count": 1
+   }
+  ],
+  "Area and Perimeter": [
+   {
+    "name": "Counting squares for area",
+    "description": "Pupil counts whole and half squares in a shaded figure on a grid to find its area.",
+    "count": 3
+   },
+   {
+    "name": "Choosing area units",
+    "description": "Pupil picks the best unit (cm, m, cm² or m²) for measuring a given object or surface.",
+    "count": 2
+   },
+   {
+    "name": "Perimeter on a grid",
+    "description": "Pupil finds the perimeter of a shaded figure by counting the unit lengths around its edge.",
+    "count": 1
+   },
+   {
+    "name": "Area or perimeter of rectangle or square",
+    "description": "Pupil uses the side lengths of a rectangle or square to find its area or perimeter.",
+    "count": 3
+   },
+   {
+    "name": "Finding a missing side",
+    "description": "Pupil uses a given area or perimeter to find a missing side, then may find another measure.",
+    "count": 3
+   },
+   {
+    "name": "Perimeter or area of joined shapes",
+    "description": "Pupil finds the area or perimeter of a figure made from two rectangles or squares, working out hidden sides.",
+    "count": 4
+   },
+   {
+    "name": "Same area or perimeter shapes",
+    "description": "Pupil finds or draws shapes that match a given area or perimeter, or compares shapes with equal measures.",
+    "count": 2
+   },
+   {
+    "name": "Area and perimeter word problems",
+    "description": "Pupil solves a real-life problem by choosing and combining area and perimeter steps, including shapes with parts removed.",
+    "count": 4
+   }
+  ],
+  "Angles": [
+   {
+    "name": "Identify and name angles",
+    "description": "Pick out which figure shows an angle or name a marked angle using three letters.",
+    "count": 3
+   },
+   {
+    "name": "Compare angles with right angle",
+    "description": "Decide which marked angles are greater than, smaller than or equal to a right angle.",
+    "count": 4
+   },
+   {
+    "name": "Draw angles on a grid",
+    "description": "Use a ruler on a square grid to draw an arm that makes a right angle or a larger angle.",
+    "count": 1
+   },
+   {
+    "name": "Counting angles in a shape",
+    "description": "Count the angles inside a figure and say how many are right angles or greater than a right angle, sometimes also naming them.",
+    "count": 5
+   },
+   {
+    "name": "Angles made by clock hands",
+    "description": "Tell whether the angle between the two clock hands is a right angle or compare it with one.",
+    "count": 2
+   },
+   {
+    "name": "Turns and facing directions",
+    "description": "Relate quarter and half turns to right angles and work out what a person or robot faces after turning.",
+    "count": 3
+   },
+   {
+    "name": "Clock hand turning problems",
+    "description": "Find where the minute hand points or what time it is after it turns through right angles clockwise.",
+    "count": 3
+   }
+  ],
+  "Perpendicular and Parallel Lines": [
+   {
+    "name": "Parallel and perpendicular facts",
+    "description": "Pupil recalls the meaning of parallel or perpendicular lines, or the number of right angles where perpendicular lines cross.",
+    "count": 2
+   },
+   {
+    "name": "Spot lines in letters",
+    "description": "Pupil finds letters on a grid that have parallel lines, perpendicular lines, or both.",
+    "count": 2
+   },
+   {
+    "name": "Find parallel or perpendicular lines",
+    "description": "Pupil picks or names the line or pair of lines that is parallel or perpendicular on a square grid.",
+    "count": 4
+   },
+   {
+    "name": "Lines in shapes",
+    "description": "Pupil counts or names parallel and perpendicular sides in a figure drawn on a grid, or checks statements about it.",
+    "count": 3
+   },
+   {
+    "name": "Use // and ⊥ symbols",
+    "description": "Pupil writes the symbols for parallel and perpendicular to show how lines are related.",
+    "count": 1
+   },
+   {
+    "name": "Draw lines on a grid",
+    "description": "Pupil draws a parallel or perpendicular line through a given point on a square or dot grid.",
+    "count": 6
+   },
+   {
+    "name": "Set square steps",
+    "description": "Pupil puts in order the steps for drawing a perpendicular line with a set square.",
+    "count": 1
+   },
+   {
+    "name": "Maps and reasoning problems",
+    "description": "Pupil uses parallel and perpendicular lines in a map or real situation and explains whether a statement is correct.",
+    "count": 2
+   }
+  ],
+  "Bar Graphs": [
+   {
+    "name": "Read a value or scale",
+    "description": "Read a bar's value or the scale from a bar graph, including bars that end halfway between two lines.",
+    "count": 4
+   },
+   {
+    "name": "Most, least and order",
+    "description": "Find the greatest or smallest bar, or put the bars in order.",
+    "count": 3
+   },
+   {
+    "name": "Find the difference or total",
+    "description": "Compare bars to find how many more or fewer, or add the bars to find a total.",
+    "count": 4
+   },
+   {
+    "name": "Times as many",
+    "description": "Find which bar is a given number of times as many as another bar.",
+    "count": 1
+   },
+   {
+    "name": "Complete a table or graph",
+    "description": "Use given information to fill in a table or draw a missing bar on the graph.",
+    "count": 3
+   },
+   {
+    "name": "Double bar graphs",
+    "description": "Read a graph with two bars in each group and compare the two bars.",
+    "count": 2
+   },
+   {
+    "name": "Money from a graph",
+    "description": "Read bars and multiply or add prices to find how much money was collected.",
+    "count": 2
+   },
+   {
+    "name": "Multi-step graph problems",
+    "description": "Read a graph and use several steps, including extra or given-away items, to solve a longer problem.",
+    "count": 2
+   }
+  ]
+ },
+ "P4": {
+  "Numbers up to 100 000": [
+   {
+    "name": "Digit and place value",
+    "description": "Find the value of a digit in a number, or find which number has a digit standing for a given value.",
+    "count": 3
+   },
+   {
+    "name": "Expanded form and words",
+    "description": "Write a number in numerals, in words or in expanded form, or fill in a missing part of the expanded form.",
+    "count": 4
+   },
+   {
+    "name": "Compare, order, more than",
+    "description": "Arrange numbers in order or find a number that is 1000 more than a given number.",
+    "count": 3
+   },
+   {
+    "name": "Number pattern rules",
+    "description": "Find a missing number or a number far along in a number pattern by using the rule.",
+    "count": 2
+   },
+   {
+    "name": "Figure and repeating patterns",
+    "description": "Use a pattern of figures or a repeating pattern to find a figure, a colour or a count far along.",
+    "count": 2
+   },
+   {
+    "name": "Numbers from digit cards",
+    "description": "Use all or some of the given digits to form the smallest, greatest, even, odd or nearest number.",
+    "count": 2
+   },
+   {
+    "name": "Rounding a number",
+    "description": "Round a number to the nearest ten, hundred or thousand.",
+    "count": 3
+   },
+   {
+    "name": "Working back from rounding",
+    "description": "Find the numbers, or the smallest or greatest number, that give a stated answer when rounded.",
+    "count": 3
+   },
+   {
+    "name": "Big number word problems",
+    "description": "Solve a word problem with large numbers and round the answer.",
+    "count": 1
+   }
+  ],
+  "Factors and Multiples": [
+   {
+    "name": "Factors and factor pairs",
+    "description": "Find, list or check the factors of a number, including its factor pairs.",
+    "count": 5
+   },
+   {
+    "name": "Multiples of a number",
+    "description": "Find or identify multiples of a number, including the nth multiple.",
+    "count": 4
+   },
+   {
+    "name": "Common factors",
+    "description": "Find the common factors of two numbers or pick a number that is a factor of both.",
+    "count": 2
+   },
+   {
+    "name": "Common multiples",
+    "description": "Find common multiples of two numbers, such as the first or the next one after a given number.",
+    "count": 4
+   },
+   {
+    "name": "Number puzzles with clues",
+    "description": "Use clues about factors, multiples and a number range to find a mystery number.",
+    "count": 2
+   },
+   {
+    "name": "True, false or not possible",
+    "description": "Decide whether statements about factors and multiples are true, false or cannot be told.",
+    "count": 1
+   },
+   {
+    "name": "Common multiple word problems",
+    "description": "Use common multiples to solve a real-life problem about packing, grouping or buying.",
+    "count": 3
+   },
+   {
+    "name": "Common factor word problems",
+    "description": "Use common factors to share or pack items equally with none left over.",
+    "count": 1
+   },
+   {
+    "name": "Same number, shared two ways",
+    "description": "Find an unknown number that is shared in two ways, each leaving a remainder, then find the total.",
+    "count": 1
+   }
+  ],
+  "Four Operations: Multiplication and Division": [
+   {
+    "name": "Multiplying whole numbers",
+    "description": "Multiply a 3- or 4-digit number by a 1-digit or 2-digit number.",
+    "count": 3
+   },
+   {
+    "name": "Division and checking",
+    "description": "Divide a whole number, find a remainder, or use quotient and remainder to find the original number.",
+    "count": 3
+   },
+   {
+    "name": "Remainder problems",
+    "description": "Divide and decide what to do with the remainder to answer a real-life question.",
+    "count": 1
+   },
+   {
+    "name": "Two-step word problems",
+    "description": "Use multiplication, division, addition or subtraction in two steps to solve a story problem.",
+    "count": 5
+   },
+   {
+    "name": "Units and times as many",
+    "description": "Draw a unit model to solve problems with times as many, a difference, a total or an extra amount.",
+    "count": 4
+   },
+   {
+    "name": "Before and after: units",
+    "description": "Find the amounts when one or both quantities change and the relationship between them changes.",
+    "count": 4
+   },
+   {
+    "name": "Excess and shortage",
+    "description": "Compare two ways of sharing items, with some left over and some short, to find the number of people and items.",
+    "count": 1
+   },
+   {
+    "name": "Prices: guess and check",
+    "description": "Use total cost and number of items to find how many of each, or find the cheapest way to buy.",
+    "count": 2
+   }
+  ],
+  "Mixed Numbers and Improper Fractions": [
+   {
+    "name": "Equivalent and simplest fractions",
+    "description": "Pupil finds equivalent fractions, simplifies a fraction, or identifies which fraction is in simplest form.",
+    "count": 4
+   },
+   {
+    "name": "Reading fractions from diagrams",
+    "description": "Pupil uses a figure or number line to name the fraction or mixed number shown.",
+    "count": 3
+   },
+   {
+    "name": "Improper fractions and mixed numbers",
+    "description": "Pupil converts between improper fractions and mixed numbers, including counting parts in wholes.",
+    "count": 3
+   },
+   {
+    "name": "Comparing and ordering fractions",
+    "description": "Pupil compares fractions and mixed numbers, orders them, or compares them with a half.",
+    "count": 2
+   },
+   {
+    "name": "Add and subtract fractions",
+    "description": "Pupil adds or subtracts fractions, mixed numbers or whole numbers with fractions and gives the answer in simplest form.",
+    "count": 4
+   },
+   {
+    "name": "Fraction word problems: more or less",
+    "description": "Pupil uses addition and subtraction of fractions to solve a short problem involving 'more than' or 'less than'.",
+    "count": 4
+   },
+   {
+    "name": "Multi-step fraction word problems",
+    "description": "Pupil solves a longer problem about fraction left or the amount at first, or decides if statements are true, false or not possible to tell.",
+    "count": 4
+   }
+  ],
+  "Fraction of a Set": [
+   {
+    "name": "Fraction of a set",
+    "description": "Pupils write the fraction of a set that has a given feature, simplifying the answer when asked.",
+    "count": 2
+   },
+   {
+    "name": "Fraction of a number",
+    "description": "Pupils find a fraction of a given whole number or amount, including finding what is left after taking away parts.",
+    "count": 4
+   },
+   {
+    "name": "Shade more to reach fraction",
+    "description": "Pupils work out how many more items must be shaded so that a given fraction of the set is shaded.",
+    "count": 1
+   },
+   {
+    "name": "Find the whole from a part",
+    "description": "Pupils use a given part of a set and its fraction to find the whole, including from a table or from the remainder.",
+    "count": 5
+   },
+   {
+    "name": "Compare two parts",
+    "description": "Pupils use units to find how many more one part is than another, or use a given difference to find the whole or a part.",
+    "count": 3
+   },
+   {
+    "name": "Two fractions of one whole",
+    "description": "Pupils use two fractions of the same set to find the whole, the rest, or a difference between the parts.",
+    "count": 1
+   },
+   {
+    "name": "Fraction plus fixed amount",
+    "description": "Pupils combine a fraction of the whole with a fixed number and an amount left to find the whole or a part.",
+    "count": 4
+   },
+   {
+    "name": "Equal numbers left",
+    "description": "Pupils solve a problem where two groups lose different fractions and end up with equal numbers left.",
+    "count": 1
+   }
+  ],
+  "Decimals up to 3 Decimal Places": [
+   {
+    "name": "Place value and digit value",
+    "description": "Identify which digit has a given place value or state the value of a digit in a decimal.",
+    "count": 3
+   },
+   {
+    "name": "Writing decimals from parts",
+    "description": "Write a decimal from its parts, such as ones, tenths and thousandths, or from a number of thousandths.",
+    "count": 2
+   },
+   {
+    "name": "Reading decimals on number lines",
+    "description": "Read the decimal shown by an arrow on a number line with equal divisions.",
+    "count": 2
+   },
+   {
+    "name": "Comparing and ordering decimals",
+    "description": "Find the greatest decimal or arrange decimals (and fractions) in order.",
+    "count": 3
+   },
+   {
+    "name": "Converting fractions and decimals",
+    "description": "Change a decimal to a fraction in simplest form or a fraction or mixed number to a decimal.",
+    "count": 5
+   },
+   {
+    "name": "Rounding decimals",
+    "description": "Round a decimal to the nearest whole number or to 1 decimal place.",
+    "count": 3
+   },
+   {
+    "name": "Numbers that round to a value",
+    "description": "Find the possible, smallest or greatest numbers that round to a given value.",
+    "count": 3
+   },
+   {
+    "name": "Multi-part decimal problems",
+    "description": "Answer several linked parts using place value, rounding, conversion, comparison or a number line in one context.",
+    "count": 3
+   }
+  ],
+  "Four Operations on Decimals": [
+   {
+    "name": "Add and subtract decimals",
+    "description": "Add or subtract decimals, including ones written in tenths or hundredths, and give the answer as a decimal.",
+    "count": 5
+   },
+   {
+    "name": "Multiply decimal by whole number",
+    "description": "Multiply a decimal by a 1-digit whole number.",
+    "count": 2
+   },
+   {
+    "name": "Divide decimal by whole number",
+    "description": "Divide a decimal by a 1-digit number, or find the missing number in a division.",
+    "count": 3
+   },
+   {
+    "name": "Whole number division, decimal answer",
+    "description": "Divide a whole number by a whole number to get a decimal answer, rounding when asked.",
+    "count": 2
+   },
+   {
+    "name": "Money and measurement word problems",
+    "description": "Solve a one-step or two-step word problem about money or length using the four operations on decimals.",
+    "count": 5
+   },
+   {
+    "name": "Times as long problems",
+    "description": "Use units to solve a problem where one amount is a number of times another.",
+    "count": 1
+   },
+   {
+    "name": "Two kinds of items",
+    "description": "Find the cost of each kind of item when two kinds are bought together and one costs more than the other.",
+    "count": 2
+   },
+   {
+    "name": "Items taken away, before and after",
+    "description": "Work out an amount from a situation where items are taken away or money is spent and then compared.",
+    "count": 3
+   },
+   {
+    "name": "Buying in packs",
+    "description": "Compare prices of single items and packs, then find the least cost for a given number of items.",
+    "count": 1
+   }
+  ],
+  "Area and Perimeter": [
+   {
+    "name": "Side of a square",
+    "description": "Find the side of a square when given its area or its perimeter.",
+    "count": 2
+   },
+   {
+    "name": "Missing side of rectangle",
+    "description": "Find the length or breadth of a rectangle from its area or its perimeter.",
+    "count": 2
+   },
+   {
+    "name": "Area to perimeter and back",
+    "description": "Use the given area or perimeter of a rectangle to find the other measure.",
+    "count": 2
+   },
+   {
+    "name": "Draw rectangle from area",
+    "description": "Draw a rectangle on a grid with a given area and suggest other possible sizes.",
+    "count": 1
+   },
+   {
+    "name": "Same perimeter, new shape",
+    "description": "Use the equal perimeter of two shapes, or a wire bent into a new shape, to find a side or area.",
+    "count": 2
+   },
+   {
+    "name": "Composite figures",
+    "description": "Find the area, perimeter or a missing side of a figure made from squares and rectangles.",
+    "count": 4
+   },
+   {
+    "name": "Identical squares or rectangles",
+    "description": "Use the given area or perimeter of a figure made of identical shapes to find a side, perimeter or area.",
+    "count": 5
+   },
+   {
+    "name": "Borders and cut-out pieces",
+    "description": "Find the area and perimeter of a shape after a border is added or pieces are cut away.",
+    "count": 2
+   },
+   {
+    "name": "Folding paper",
+    "description": "Work out the side or perimeter of a paper square from the size of the shape left after folding.",
+    "count": 1
+   }
+  ],
+  "Angles": [
+   {
+    "name": "Naming and comparing angles",
+    "description": "Name a marked angle or compare angles and lines with a right angle (smaller, greater, perpendicular).",
+    "count": 7
+   },
+   {
+    "name": "Reading a protractor",
+    "description": "Measure an angle or read its size from a protractor shown, using the correct scale.",
+    "count": 5
+   },
+   {
+    "name": "Drawing an angle",
+    "description": "Draw and label an angle of a given size using a protractor and ruler.",
+    "count": 1
+   },
+   {
+    "name": "Missing angle in rectangle or square",
+    "description": "Use the 90° corner of a rectangle or square to find an unknown angle by subtraction.",
+    "count": 3
+   },
+   {
+    "name": "Equal parts and times as big",
+    "description": "Find an angle when two parts of a right angle are equal or one is a multiple of the other.",
+    "count": 2
+   },
+   {
+    "name": "Two shapes at one corner",
+    "description": "Find an angle where two shapes meet at a point by adding or subtracting angles.",
+    "count": 2
+   },
+   {
+    "name": "Folded paper angles",
+    "description": "Use the equal angles made by a fold in a rectangular sheet to find unknown angles.",
+    "count": 1
+   },
+   {
+    "name": "Compass turns",
+    "description": "Work out the direction faced after a turn, or the starting direction, on the 8-point compass.",
+    "count": 2
+   }
+  ],
+  "Rectangle and Square": [
+   {
+    "name": "Properties of rectangles and squares",
+    "description": "Use the properties of sides, angles or parallel lines to identify a figure or say which side is parallel.",
+    "count": 2
+   },
+   {
+    "name": "True, false or not possible",
+    "description": "Decide whether statements about a figure are true, false or not possible to tell.",
+    "count": 1
+   },
+   {
+    "name": "Finding unknown sides",
+    "description": "Use the equal sides of squares and rectangles, including perimeter, to find a missing length.",
+    "count": 2
+   },
+   {
+    "name": "Squares and rectangles fitted together",
+    "description": "Find lengths or perimeters in a figure made of squares and rectangles joined together.",
+    "count": 4
+   },
+   {
+    "name": "Unknown angles in a rectangle",
+    "description": "Use the right angle at a corner of a rectangle or square to find an unknown angle.",
+    "count": 4
+   },
+   {
+    "name": "Angles with ratio or square corner",
+    "description": "Find angles using a relationship between parts of a right angle or where a square meets a rectangle.",
+    "count": 3
+   },
+   {
+    "name": "Drawing on a square grid",
+    "description": "Complete or draw a rectangle or tilted square on a grid by copying moves between points.",
+    "count": 3
+   },
+   {
+    "name": "Folding paper problems",
+    "description": "Work out angles or sides of a square or rectangle after it is folded.",
+    "count": 2
+   }
+  ],
+  "Line Symmetry": [
+   {
+    "name": "Spot the symmetric figure",
+    "description": "Pick the figure that is symmetric or the shape or letter that has no line of symmetry.",
+    "count": 3
+   },
+   {
+    "name": "Is the dashed line symmetry?",
+    "description": "Decide which dashed line is, or is not, a correct line of symmetry of a figure.",
+    "count": 3
+   },
+   {
+    "name": "Counting lines of symmetry",
+    "description": "Find how many lines of symmetry a figure has, or draw its line of symmetry.",
+    "count": 2
+   },
+   {
+    "name": "Shade squares for symmetry",
+    "description": "Shade extra squares on a grid so the given line becomes a line of symmetry.",
+    "count": 3
+   },
+   {
+    "name": "Complete the symmetric figure",
+    "description": "Draw the missing half of a figure on a grid using a vertical or slanted line of symmetry.",
+    "count": 3
+   },
+   {
+    "name": "Perimeter using symmetry",
+    "description": "Use symmetry to find missing lengths and then work out the perimeter of a figure.",
+    "count": 2
+   },
+   {
+    "name": "Symmetry shading word problems",
+    "description": "Complete a symmetric figure by shading, then answer a follow-up about the count, fraction or lines of symmetry.",
+    "count": 4
+   }
+  ],
+  "Nets": [
+   {
+    "name": "Naming solids",
+    "description": "Identify or name a solid such as a prism or cylinder from its picture.",
+    "count": 2
+   },
+   {
+    "name": "Spotting cube nets",
+    "description": "Decide which figures are or are not nets of a cube.",
+    "count": 3
+   },
+   {
+    "name": "Completing or fixing cube nets",
+    "description": "Add a square or remove extra squares so the figure becomes a net of a cube.",
+    "count": 4
+   },
+   {
+    "name": "Opposite faces of a cube",
+    "description": "Use a cube net to find which faces are opposite, at the top, or next to a given face.",
+    "count": 3
+   },
+   {
+    "name": "Nets of a cuboid",
+    "description": "Choose or complete the net of a cuboid and work out which faces match up.",
+    "count": 2
+   },
+   {
+    "name": "Nets of prisms and pyramids",
+    "description": "Pick, correct or draw nets and drawings of prisms and pyramids, including finding the extra face.",
+    "count": 4
+   },
+   {
+    "name": "Which solid does the net make",
+    "description": "Name the solid formed by a net and describe it, such as its number of faces.",
+    "count": 3
+   }
+  ],
+  "Tables, Line Graphs and Pie Charts": [
+   {
+    "name": "Reading and using tables",
+    "description": "Read values from a table and add, compare or multiply them, including prices and 'or more' counts.",
+    "count": 4
+   },
+   {
+    "name": "Missing numbers in tables",
+    "description": "Use totals, differences or fractions to find the missing number or numbers in a table.",
+    "count": 3
+   },
+   {
+    "name": "True, false or not possible",
+    "description": "Decide whether each statement about a table is true, false or not possible to tell.",
+    "count": 1
+   },
+   {
+    "name": "Bar graph questions",
+    "description": "Read a bar graph to find, compare or total values, or to find a missing bar.",
+    "count": 3
+   },
+   {
+    "name": "Line graph questions",
+    "description": "Read a line graph to find values, multiples, increases and decreases, and use them to work out amounts such as money.",
+    "count": 4
+   },
+   {
+    "name": "Graphs of amount left",
+    "description": "Use a line graph of the amount left over time to find how much was used or what fraction remains.",
+    "count": 2
+   },
+   {
+    "name": "Pie chart fractions and amounts",
+    "description": "Match data to a pie chart, find a missing fraction, or find a part or the total from a pie chart.",
+    "count": 3
+   },
+   {
+    "name": "Graph and pie chart together",
+    "description": "Combine information from a bar graph and a pie chart to solve a multi-step problem.",
+    "count": 1
+   }
+  ]
+ },
+ "P5": {
+  "Numbers to 10 Million and Order of Operations": [
+   {
+    "name": "Place value of digits",
+    "description": "Name the place or the value of a digit in a large number.",
+    "count": 2
+   },
+   {
+    "name": "Words to numerals",
+    "description": "Write a number given in words as a numeral.",
+    "count": 4
+   },
+   {
+    "name": "Rounding numbers",
+    "description": "Round a number to a given place, or find a number that gives a stated rounded value.",
+    "count": 2
+   },
+   {
+    "name": "Find the value",
+    "description": "Work out the value of a calculation using order of operations or division with zeros.",
+    "count": 4
+   },
+   {
+    "name": "Number sentences and patterns",
+    "description": "Choose the correct expression for a situation or use a repeating pattern to find a total.",
+    "count": 2
+   },
+   {
+    "name": "Simple multi-step word problems",
+    "description": "Solve a real-life problem with several steps using the four operations.",
+    "count": 4
+   },
+   {
+    "name": "Units and model problems",
+    "description": "Use units or bar models to compare quantities and find the unknown amount.",
+    "count": 4
+   },
+   {
+    "name": "Assumption and best-buy problems",
+    "description": "Use an assumption or the cheapest grouping to find how many of each item or the least cost.",
+    "count": 2
+   }
+  ],
+  "Fractions: Four Operations": [
+   {
+    "name": "Fractions and equivalence",
+    "description": "Name the fraction shown or find the missing number in an equivalent fraction.",
+    "count": 2
+   },
+   {
+    "name": "Ordering fractions",
+    "description": "Arrange unlike fractions from smallest to greatest by comparing them.",
+    "count": 2
+   },
+   {
+    "name": "Add or multiply fractions",
+    "description": "Add unlike fractions or multiply fractions and give the answer in simplest form.",
+    "count": 3
+   },
+   {
+    "name": "Mixed number word problems",
+    "description": "Use mixed numbers with addition, subtraction, multiplication or perimeter to solve a short problem.",
+    "count": 3
+   },
+   {
+    "name": "Fraction of a remainder",
+    "description": "Find a fraction or amount by taking a fraction of what is left after part is used.",
+    "count": 3
+   },
+   {
+    "name": "Find the whole amount",
+    "description": "Use a known fraction or part to work out the whole amount or another fraction of it.",
+    "count": 5
+   },
+   {
+    "name": "Whole from amount left",
+    "description": "Take a fraction saved and a fraction of the remainder spent, then use the amount left to find the whole.",
+    "count": 2
+   },
+   {
+    "name": "Difference between fraction parts",
+    "description": "Use the difference between two fraction parts to find units, then find a total or part.",
+    "count": 4
+   }
+  ],
+  "Decimals and Conversion of Units": [
+   {
+    "name": "Place value and rounding",
+    "description": "Identify the place value of a digit, write a number in expanded form, or round a decimal to a given number of decimal places.",
+    "count": 3
+   },
+   {
+    "name": "Fractions and decimals",
+    "description": "Convert a fraction or mixed number to a decimal, or a decimal to a fraction in simplest form.",
+    "count": 3
+   },
+   {
+    "name": "Multiply or divide by powers of 10",
+    "description": "Divide a decimal or whole number by 10, 100, 1000 or their multiples and give the answer as a decimal.",
+    "count": 4
+   },
+   {
+    "name": "Converting units to decimals",
+    "description": "Rewrite a measurement in metres, grams or other units as a decimal in a bigger unit such as km or kg.",
+    "count": 2
+   },
+   {
+    "name": "Ordering decimal quantities",
+    "description": "Compare decimals or measurements written in different forms and arrange them in order.",
+    "count": 2
+   },
+   {
+    "name": "Add or share decimal amounts",
+    "description": "Add decimal measurements or share an amount equally to find one part, possibly rounding the answer.",
+    "count": 3
+   },
+   {
+    "name": "Subtract with mixed units",
+    "description": "Convert measurements to the same unit, subtract, and give the answer as a decimal.",
+    "count": 2
+   },
+   {
+    "name": "Two-step decimal word problems",
+    "description": "Use two or more steps with decimals and units to find a missing amount, a total or a number of items.",
+    "count": 4
+   },
+   {
+    "name": "Model comparison problems",
+    "description": "Use units and a model to compare quantities and find an unknown amount.",
+    "count": 1
+   }
+  ],
+  "Percentage": [
+   {
+    "name": "Shaded part as percentage",
+    "description": "Count the shaded parts in a grid or figure and write them as a percentage of all the equal parts.",
+    "count": 3
+   },
+   {
+    "name": "One quantity as percentage",
+    "description": "Write one amount as a percentage of a total amount, sometimes after finding the part that is left over.",
+    "count": 6
+   },
+   {
+    "name": "Percentage of a quantity",
+    "description": "Find a given percentage of an amount, or the amount for the remaining percentage.",
+    "count": 2
+   },
+   {
+    "name": "Discount and selling price",
+    "description": "Work out the discount or the price paid after a percentage discount is taken off.",
+    "count": 5
+   },
+   {
+    "name": "GST and interest",
+    "description": "Find the GST or yearly interest as a percentage and add it to get the total amount.",
+    "count": 2
+   },
+   {
+    "name": "Percentages from charts and graphs",
+    "description": "Read a pie chart, table or line graph and use percentages to find an amount, percentage or time.",
+    "count": 4
+   },
+   {
+    "name": "Multi-step percentage problems",
+    "description": "Combine several percentage steps, such as changes to a total or two groups, to find a final percentage.",
+    "count": 2
+   }
+  ],
+  "Rate": [
+   {
+    "name": "Finding the unit rate",
+    "description": "Divide a total amount by a number of units to find the rate per one unit.",
+    "count": 3
+   },
+   {
+    "name": "Scaling up to a longer time",
+    "description": "Use a given rate to find how much is made or done in a longer time, using multiples of the given time.",
+    "count": 7
+   },
+   {
+    "name": "Finding the time needed",
+    "description": "Use a given rate to work out how long it takes to produce a larger amount.",
+    "count": 4
+   },
+   {
+    "name": "Rate per unit, find total",
+    "description": "Multiply the amount for one unit by the number of units to find the total.",
+    "count": 1
+   },
+   {
+    "name": "Charges from tables and tariffs",
+    "description": "Read a table or charging rule and work out the cost or distance with tiered or part-unit charges.",
+    "count": 3
+   },
+   {
+    "name": "Buying in boxes or offers",
+    "description": "Work out the cost or number of items when things are sold in sets or with free items.",
+    "count": 2
+   },
+   {
+    "name": "Unitary method price problems",
+    "description": "Find the price of one item from the information given, then use it to answer the question.",
+    "count": 3
+   },
+   {
+    "name": "Comparing two saving rates",
+    "description": "Use two different daily rates and a head start to find when a given difference is reached.",
+    "count": 1
+   }
+  ],
+  "Area of Triangle": [
+   {
+    "name": "Identify base or height",
+    "description": "Pick the line segment that is the base or the height of a triangle from a figure.",
+    "count": 8
+   },
+   {
+    "name": "Area of a given triangle",
+    "description": "Find the area of a triangle using the base and height given or read from the figure.",
+    "count": 5
+   },
+   {
+    "name": "Base or height from area",
+    "description": "Use the area of a triangle to find a missing base or height, then use it to find a related area.",
+    "count": 2
+   },
+   {
+    "name": "Triangles in a rectangle or square",
+    "description": "Use the sides of a rectangle or square to find the area of triangles inside it, including equal-area comparisons.",
+    "count": 4
+   },
+   {
+    "name": "Shaded part by subtracting",
+    "description": "Find a shaded or leftover area by taking triangle areas away from a larger shape.",
+    "count": 3
+   },
+   {
+    "name": "Composite figures",
+    "description": "Find the area of a figure made up of a rectangle and triangles by working out the lengths first.",
+    "count": 1
+   },
+   {
+    "name": "Triangle area word problems",
+    "description": "Solve a real-life problem that needs the area of one or more triangles.",
+    "count": 1
+   }
+  ],
+  "Volume of Cube and Cuboid": [
+   {
+    "name": "Counting unit cubes",
+    "description": "Count the unit cubes in a solid made of layers to find its volume or number of cubes.",
+    "count": 3
+   },
+   {
+    "name": "Volume of a cuboid",
+    "description": "Multiply length, breadth and height to find the volume of a given cuboid.",
+    "count": 2
+   },
+   {
+    "name": "Volume of a cube",
+    "description": "Find the volume of a cube from the length of its side.",
+    "count": 1
+   },
+   {
+    "name": "Cuboid with missing sides",
+    "description": "Work out unknown length or breadth from clues, then find the volume of the cuboid.",
+    "count": 1
+   },
+   {
+    "name": "Solids made of cuboids",
+    "description": "Find the volume of a solid formed by joining a cube and a cuboid.",
+    "count": 1
+   },
+   {
+    "name": "Making a cuboid from cubes",
+    "description": "Find how many more unit cubes must be added to a solid to form a cuboid or reach a given volume.",
+    "count": 3
+   },
+   {
+    "name": "Part-filled tank volume",
+    "description": "Use a fraction of a tank's capacity or water height to find the water in it or still needed to fill it.",
+    "count": 3
+   },
+   {
+    "name": "Water added or poured out",
+    "description": "Find the total volume of water in a tank after water is added or taken out, using litres and cm³.",
+    "count": 2
+   },
+   {
+    "name": "Filling with cups and taps",
+    "description": "Use the tank's volume to find how many cups, beakers or bottles, or how much time, is needed to fill it.",
+    "count": 4
+   }
+  ],
+  "Angles on Lines and at a Point": [
+   {
+    "name": "Kinds of angles",
+    "description": "Compare angles with a right angle to say which are greater than 90°.",
+    "count": 1
+   },
+   {
+    "name": "Angles on a straight line",
+    "description": "Use the fact that angles on a straight line add up to 180° to find a missing angle.",
+    "count": 3
+   },
+   {
+    "name": "Angles at a point",
+    "description": "Use the fact that angles at a point add up to 360° to find a missing or equal angle.",
+    "count": 3
+   },
+   {
+    "name": "Vertically opposite angles",
+    "description": "Identify which angles are equal where two straight lines cross.",
+    "count": 2
+   },
+   {
+    "name": "Angles in squares and rectangles",
+    "description": "Use the 90° angle of a square or rectangle to find an unknown angle.",
+    "count": 2
+   },
+   {
+    "name": "Using two angle facts",
+    "description": "Combine vertically opposite angles with subtraction to find an angle in a figure.",
+    "count": 3
+   },
+   {
+    "name": "Angles using units",
+    "description": "Use units or a multiple relationship between angles to find an unknown angle.",
+    "count": 3
+   },
+   {
+    "name": "Angle word problems",
+    "description": "Solve angle problems set in real-life situations, including multi-part problems.",
+    "count": 3
+   }
+  ],
+  "Properties of Triangles": [
+   {
+    "name": "Identify triangle parts and kinds",
+    "description": "Pupil picks out the height of a triangle or recognises right-angled or isosceles triangles from a figure or description.",
+    "count": 4
+   },
+   {
+    "name": "Find the third angle",
+    "description": "Pupil uses the angle sum of 180° to find the missing angle of a triangle from the two given angles.",
+    "count": 4
+   },
+   {
+    "name": "Isosceles triangle: find an angle",
+    "description": "Pupil uses equal sides or equal base angles in an isosceles triangle to find the top angle or a base angle.",
+    "count": 3
+   },
+   {
+    "name": "Triangle and a straight line",
+    "description": "Pupil combines the angle sum of a triangle with angles on a straight line to find an exterior angle.",
+    "count": 3
+   },
+   {
+    "name": "Equilateral triangle angle problems",
+    "description": "Pupil uses the 60° angles of equilateral triangles together with other angle facts to find an unknown angle.",
+    "count": 3
+   },
+   {
+    "name": "Isosceles triangle with a line",
+    "description": "Pupil finds an angle in a figure with an isosceles triangle and a point or line on a side, using base angles and straight-line angles.",
+    "count": 5
+   },
+   {
+    "name": "Multi-step angle figures",
+    "description": "Pupil chains several angle facts across two or more triangles in one figure to find a required angle.",
+    "count": 2
+   }
+  ],
+  "Parallelogram, Rhombus and Trapezium": [
+   {
+    "name": "Properties of four-sided shapes",
+    "description": "Choose the true statement about a shape or use equal opposite sides to find a perimeter.",
+    "count": 3
+   },
+   {
+    "name": "Angles of parallelograms and rhombuses",
+    "description": "Use opposite angles or angles next to each other to find a missing angle.",
+    "count": 2
+   },
+   {
+    "name": "Angles of a trapezium",
+    "description": "Use the parallel sides to find a missing angle in a trapezium.",
+    "count": 3
+   },
+   {
+    "name": "Rhombus diagonal angles",
+    "description": "Use a diagonal and equal sides of a rhombus to find an angle.",
+    "count": 3
+   },
+   {
+    "name": "Straight lines and triangles inside shapes",
+    "description": "Use angles on a straight line or angles in a triangle to find an unknown angle in a figure.",
+    "count": 3
+   },
+   {
+    "name": "Shape angle word problems",
+    "description": "Read a real-life story about a parallelogram, rhombus or diagonal and find the missing angle.",
+    "count": 4
+   },
+   {
+    "name": "Angles in units",
+    "description": "Use a ratio of angles shown as units to find the sizes of two angles.",
+    "count": 1
+   }
+  ]
+ },
+ "P6": {
+  "Fractions: Division": [
+   {
+    "name": "Fraction basics",
+    "description": "Convert a mixed number to an improper fraction or multiply two fractions and give the answer in simplest form.",
+    "count": 2
+   },
+   {
+    "name": "Fraction division calculations",
+    "description": "Work out a division involving fractions and whole numbers using the reciprocal rule.",
+    "count": 4
+   },
+   {
+    "name": "One-step division problems",
+    "description": "Share an amount equally or find how many equal portions fit into it, using one fraction division.",
+    "count": 3
+   },
+   {
+    "name": "Mixed operations problems",
+    "description": "Use several operations on fractions of a quantity, such as adding, subtracting and dividing, to answer a story question.",
+    "count": 4
+   },
+   {
+    "name": "Find the whole",
+    "description": "Use the known value of a fraction of a quantity to work out the whole amount.",
+    "count": 3
+   },
+   {
+    "name": "Fraction of remainder: money",
+    "description": "Work out how much money someone had at first when they spend fractions of what remains.",
+    "count": 2
+   },
+   {
+    "name": "Equal quantities: units",
+    "description": "Compare quantities that are equal or related in size by using units to find a fraction or total.",
+    "count": 3
+   },
+   {
+    "name": "Two groups, different fractions",
+    "description": "Find a total or fraction when two groups change by different fractions and the results are compared.",
+    "count": 6
+   },
+   {
+    "name": "Multi-part word problems",
+    "description": "Answer a longer problem in parts, using the result of part (a) to solve part (b).",
+    "count": 2
+   }
+  ],
+  "Percentage": [
+   {
+    "name": "Finding a percentage part",
+    "description": "Work out a part as a percentage of a whole, or find a percentage of a quantity.",
+    "count": 2
+   },
+   {
+    "name": "Finding the whole",
+    "description": "Use a given percentage and its value to find the whole amount.",
+    "count": 2
+   },
+   {
+    "name": "Percentage increase or decrease",
+    "description": "Find the percentage change when a quantity goes from an old value to a new value.",
+    "count": 3
+   },
+   {
+    "name": "Finding the original value",
+    "description": "Work backwards from a value after an increase or decrease to find the original value.",
+    "count": 2
+   },
+   {
+    "name": "Percentage from graphs and charts",
+    "description": "Read data from a graph or chart, then find a percentage, a percentage change or a total.",
+    "count": 5
+   },
+   {
+    "name": "Discount and GST problems",
+    "description": "Solve money problems with discounts, GST or extra amounts off to find a price or a discount.",
+    "count": 7
+   },
+   {
+    "name": "Successive percentage changes",
+    "description": "Apply one percentage change after another and compare with the starting amount.",
+    "count": 3
+   },
+   {
+    "name": "Bar model percentage word problems",
+    "description": "Use units or a bar model with percentages, fractions and ratios to solve multi-step word problems.",
+    "count": 6
+   }
+  ],
+  "Ratio": [
+   {
+    "name": "Ratio in simplest form",
+    "description": "Write the ratio of two or three quantities, from given numbers or a table, in simplest form.",
+    "count": 4
+   },
+   {
+    "name": "Ratio and fraction",
+    "description": "Convert between fractions of a whole and ratios to compare parts of a group.",
+    "count": 3
+   },
+   {
+    "name": "Finding quantities using units",
+    "description": "Use units with a given ratio and a known difference, total or measurement to find a quantity.",
+    "count": 6
+   },
+   {
+    "name": "Before and after: units",
+    "description": "Compare ratios before and after a change, using whichever quantity stays the same to find the unknown.",
+    "count": 8
+   },
+   {
+    "name": "Linked ratios, common term",
+    "description": "Combine two linked ratios or fractions with a shared quantity into one three-part or two-part ratio.",
+    "count": 3
+   },
+   {
+    "name": "Multiples and whole numbers",
+    "description": "Use ratios and fractions to decide which whole-number values are possible, then answer the question.",
+    "count": 4
+   },
+   {
+    "name": "Multi-part ratio problems",
+    "description": "Solve a longer ratio problem with several changes by answering each part in turn.",
+    "count": 2
+   }
+  ],
+  "Algebra": [
+   {
+    "name": "Write simple expressions",
+    "description": "Write an algebraic expression for a simple situation with one operation.",
+    "count": 2
+   },
+   {
+    "name": "Expressions from word situations",
+    "description": "Write an expression in simplest form for a situation that needs two or more steps.",
+    "count": 9
+   },
+   {
+    "name": "Simplify like terms",
+    "description": "Add and subtract like terms to write an expression in its simplest form.",
+    "count": 3
+   },
+   {
+    "name": "Evaluate by substitution",
+    "description": "Replace the letter with a given number and work out the value of the expression.",
+    "count": 2
+   },
+   {
+    "name": "Patterns and true or false",
+    "description": "Use an expression to find a pattern term or decide whether statements about expressions are true.",
+    "count": 2
+   },
+   {
+    "name": "Solve equations",
+    "description": "Solve an equation to find the value of the unknown, including from tables and figures.",
+    "count": 3
+   },
+   {
+    "name": "Form and solve equations",
+    "description": "Form an equation from a short story or choose the correct one, then solve it.",
+    "count": 3
+   },
+   {
+    "name": "Multi-step algebra word problems",
+    "description": "Use expressions and equations over several steps to solve a longer real-life problem.",
+    "count": 6
+   }
+  ],
+  "Area and Circumference of Circle": [
+   {
+    "name": "Radius and diameter",
+    "description": "Use the relationship between the radius and diameter of a circle to find one from the other.",
+    "count": 1
+   },
+   {
+    "name": "Circumference of a circle",
+    "description": "Find the circumference of a circle, or the cost of fencing around it, from its radius or diameter.",
+    "count": 2
+   },
+   {
+    "name": "Wheel turns and distance",
+    "description": "Use the circumference of a wheel to find the number of turns or the distance travelled.",
+    "count": 3
+   },
+   {
+    "name": "Area of a circle",
+    "description": "Find the area of a whole circle or a fraction of a circle from its radius or diameter.",
+    "count": 3
+   },
+   {
+    "name": "Semicircle and quarter circle perimeter",
+    "description": "Find the perimeter of a semicircle or a quarter circle by adding the curved part and the straight edges.",
+    "count": 2
+   },
+   {
+    "name": "Perimeter of composite figures",
+    "description": "Find the perimeter of a figure made from circle parts joined with squares, rectangles or other circle parts.",
+    "count": 6
+   },
+   {
+    "name": "Area of composite figures",
+    "description": "Find the area of a figure made by joining circle parts with squares, rectangles or other circle parts.",
+    "count": 6
+   },
+   {
+    "name": "Shaded area by subtraction",
+    "description": "Find the shaded area by taking away circle parts from a square, rectangle or triangle figure.",
+    "count": 5
+   },
+   {
+    "name": "Multi-step circle problems",
+    "description": "Use ratio, perimeter and area together over several steps to solve a longer problem about a circle figure.",
+    "count": 2
+   }
+  ],
+  "Volume of Cube and Cuboid": [
+   {
+    "name": "Volume of cuboid or cube",
+    "description": "Use length, breadth and height to find the volume of a solid cuboid, cube or what is left of one.",
+    "count": 3
+   },
+   {
+    "name": "Volume of water in tank",
+    "description": "Find the volume of water in a rectangular tank from the water height or a fraction of the tank height.",
+    "count": 2
+   },
+   {
+    "name": "Litres, millilitres and cm³",
+    "description": "Compare or convert volumes between ℓ, ml and cm³ to answer the question.",
+    "count": 2
+   },
+   {
+    "name": "Square and cube roots",
+    "description": "Find a side length or face area of a square or cube from its area or volume using square or cube roots.",
+    "count": 3
+   },
+   {
+    "name": "Finding a missing dimension",
+    "description": "Work out the height, side or volume of a cuboid when the volume or face areas are given.",
+    "count": 5
+   },
+   {
+    "name": "Counting unit cubes",
+    "description": "Count or compare 1-cm cubes that fill, make up or are cut from boxes and larger cubes.",
+    "count": 4
+   },
+   {
+    "name": "Submerged object and water level",
+    "description": "Use the volume of a submerged object to find the rise or new height of the water level.",
+    "count": 3
+   },
+   {
+    "name": "Pouring water between tanks",
+    "description": "Find water volumes or heights after water is poured, added or shared between tanks.",
+    "count": 5
+   },
+   {
+    "name": "Multi-step container problems",
+    "description": "Combine ratio, rate of flow, joined cuboids and capacity to solve a longer word problem.",
+    "count": 3
+   }
+  ],
+  "Special Quadrilaterals": [
+   {
+    "name": "Properties of special quadrilaterals",
+    "description": "Decide which statements about the sides and angles of a quadrilateral are true, false or not always true.",
+    "count": 3
+   },
+   {
+    "name": "Parallelogram and trapezium angles",
+    "description": "Find an unknown angle using angles between parallel sides or the angle sum of a four-sided figure.",
+    "count": 4
+   },
+   {
+    "name": "Square and rectangle with triangle",
+    "description": "Find an unknown angle in a square or rectangle joined to a triangle or a straight line.",
+    "count": 4
+   },
+   {
+    "name": "Rhombus with isosceles triangle",
+    "description": "Find an unknown angle in a rhombus using equal sides, opposite angles and isosceles triangles.",
+    "count": 4
+   },
+   {
+    "name": "Trapezium with isosceles triangle",
+    "description": "Find an unknown angle in a trapezium by combining parallel-line angles with an isosceles triangle.",
+    "count": 3
+   },
+   {
+    "name": "Two shapes joined together",
+    "description": "Find an unknown angle in a figure made of two special shapes using angles at a point or opposite angles.",
+    "count": 5
+   },
+   {
+    "name": "Multi-step composite figure problems",
+    "description": "Work through several linked steps to find more than one angle in a composite figure and explain the result.",
+    "count": 7
+   }
+  ],
+  "Average": [
+   {
+    "name": "Find the average",
+    "description": "Add up the values or use the given total, then divide by the number of items to find the average.",
+    "count": 5
+   },
+   {
+    "name": "Average from a graph",
+    "description": "Read values from a bar graph or line graph and use them to find an average or a number needed for a target average.",
+    "count": 3
+   },
+   {
+    "name": "Find total from average",
+    "description": "Multiply the average by the number of items to find the total amount.",
+    "count": 2
+   },
+   {
+    "name": "Find a missing number",
+    "description": "Use the average to find the total, then subtract the known numbers to find the missing one.",
+    "count": 2
+   },
+   {
+    "name": "Combining or splitting groups",
+    "description": "Use totals from the averages of different groups to find the average of the whole group or the value of a part.",
+    "count": 4
+   },
+   {
+    "name": "Average after a change",
+    "description": "Find the new total or average when someone joins, a score is added or a value is corrected.",
+    "count": 5
+   },
+   {
+    "name": "Unequal values with differences",
+    "description": "Use the average and the given differences between values to find one of the values.",
+    "count": 4
+   },
+   {
+    "name": "Average with conditions",
+    "description": "Use the average together with given conditions to find a possible or lowest value, or decide whether a statement is true.",
+    "count": 5
+   }
+  ]
+ }
+}
