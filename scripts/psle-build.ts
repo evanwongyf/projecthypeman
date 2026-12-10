@@ -115,6 +115,26 @@ for (const q of out) {
   if (q.workingDiagram) q.workingDiagram = strokeRaw(q.workingDiagram)
 }
 
+// The printed figures, cut from the scans (traced to SVG where it is line art) by hand-checked boxes.
+const figs: Record<string, NonNullable<PsleQuestion['figs']>> = JSON.parse(await readFile('src/data/psle-figs.json', 'utf8'))
+// Text that repeated what a figure now shows, or pointed at a figure that is not cut out on its own.
+const textFix: Record<string, [string, string][]> = {
+  'PSLE-CEM9DA': [['Statement | True | False | Not possible to tell\n7 pupils did not read any storybooks.\nThere were 80 pupils in the group.\nThe number of pupils who read 3 storybooks was equal to the number of pupils who read 4 storybooks.', '[FIGURE]']],
+  'PSLE-UV6VXU': [['Name of club: Art, Chess, Dance, Guitar\nLabel: ____, ____, ____, ____ [2]', '[FIG 3] [2]']],
+  'PSLE-CHUDG4': [[' ([FIG 1]).', '.'], ['[FIG 2]', '[FIGURE]']],
+  'PSLE-B4TTHZ': [['\n(The four nets are shown on the scan.)', '']],
+  'PSLE-GW3RUU': [['\n(Solids A, B and C are shown on the scan.)', '']],
+  'PSLE-GH65UQ': [['Statement | True | False | Not possible to tell\nABD is an equilateral triangle | | |\nABCE is a parallelogram | | |\nBD is perpendicular to DC | | |\n[2]', '[FIGURE] [2]']],
+}
+for (const q of out) {
+  const f = figs[q.uid]
+  if (f) q.figs = f
+  for (const [from, to] of textFix[q.uid] ?? []) {
+    if (!q.text.includes(from)) problems.push(`${q.uid}: text fix does not match`)
+    q.text = q.text.replace(from, to)
+  }
+}
+
 const order = { '1A': 0, '1B': 1, '2': 2 }
 out.sort((a, b) => b.year - a.year || order[a.paper] - order[b.paper] || Number(a.number) - Number(b.number))
 

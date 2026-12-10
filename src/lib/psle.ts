@@ -20,9 +20,14 @@ export type PsleQuestion = {
   figure: string
   diagram: string
   diagramSize: 'none' | 'small' | 'medium' | 'large'
+  /** The printed figure(s) cut from the scan, in print size (mm). Picture options come after the question's own figure. */
+  figs?: PsleFig[]
   /** Page numbers in the printed booklet, from 1. */
   pages: number[]
 }
+
+/** A figure image under public/psle/fig. `at` puts it at that [FIGURE] marker (1 = first) instead of the default spread. */
+export type PsleFig = { src: string; w: number; h: number; at?: number }
 
 export const PAPER_LABEL: Record<PsleQuestion['paper'], string> = { '1A': 'Paper 1 Booklet A', '1B': 'Paper 1 Booklet B', '2': 'Paper 2' }
 
