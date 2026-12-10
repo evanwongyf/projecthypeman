@@ -2104,3 +2104,10 @@ textarea.field {
 .section-tabs > button:hover { opacity: 1; }
 .section-tabs > button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--ink); border-bottom-color: var(--accent); opacity: 1; }
 .ref-working { font-size: 14px; box-shadow: none; border-width: 1px; border-style: dashed; }
+
+/* PSLE archive: a figure's code beside its scan */
+.fig-code-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.fig-code-pair figure { margin: 0; background: #fff; border: 1px solid var(--line, #ddd); padding: 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; min-width: 0; }
+.fig-code-pair figcaption { align-self: flex-start; font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+.fig-code-src { display: block; width: 100%; height: 14rem; margin-top: 0.5rem; font-size: 11px; line-height: 1.35; padding: 0.5rem; border: 1px solid var(--line, #ddd); background: var(--paper, #fafafa); color: var(--ink); resize: vertical; white-space: pre; }
+@media (max-width: 640px) { .fig-code-pair { grid-template-columns: 1fr; } }
