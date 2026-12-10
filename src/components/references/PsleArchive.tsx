@@ -153,9 +153,12 @@ export function PsleArchive({ copied, onCopy }: { copied: string | null; onCopy:
   )
 }
 
+/** Drawn figures that hold real pictures (cones, a bicycle, cupcakes, plants, map icons): these show the scan instead. */
+const PICTURE_FIGS = new Set(['PSLE-9T5DJJ', 'PSLE-C5MQ88', 'PSLE-4WKDMD', 'PSLE-76AEWB', 'PSLE-EXSBDJ'])
+
 function ArchiveCard({ q, copied, onCopy, onScan, onUse }: { q: PsleQuestion; copied: boolean; onCopy: () => void; onScan: (page: number) => void; onUse: () => void }) {
   const [open, setOpen] = useState(false)
-  const html = useMemo(() => questionPreviewHtml({ ...q, number: q.number }), [q])
+  const html = useMemo(() => questionPreviewHtml({ ...q, number: q.number, figs: q.diagram && !PICTURE_FIGS.has(q.uid) ? undefined : q.figs }), [q])
   const working = useMemo(() => (q.working || q.workingDiagram ? questionPreviewHtml({ text: q.working + (q.workingDiagram ? '\n[FIGURE]' : ''), options: [], diagram: q.workingDiagram, diagramSize: q.workingDiagramSize }) : ''), [q])
   return (
     <li className={`panel ref-q${copied ? ' is-copied' : ''}`}>
