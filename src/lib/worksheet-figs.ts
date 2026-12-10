@@ -83,6 +83,8 @@ class Placer {
   segs: [P, P][] = []
   boxes: Box[] = []
   out: string[] = []
+  /** Labels that could only go somewhere touching a line or another label. */
+  bad = 0
   line(a: P, b: P) {
     this.segs.push([a, b])
   }
@@ -120,9 +122,12 @@ class Placer {
       }
     }
     if (!best) return null
+    if (bestC > 0) this.bad++
     this.boxes.push(best)
+    // A white halo knocks lines out behind the text, as books do, so a label
+    // that has to sit near a line still reads cleanly.
     this.out.push(
-      `<text x="${f(best.x + best.w / 2)}" y="${f(best.y + best.h / 2)}" font-size="${f(size)}" font-weight="${o.weight ?? 600}" text-anchor="middle" dominant-baseline="central">${esc(s)}</text>`
+      `<text x="${f(best.x + best.w / 2)}" y="${f(best.y + best.h / 2)}" font-size="${f(size)}" font-weight="${o.weight ?? 600}" text-anchor="middle" dominant-baseline="central" stroke="#fff" stroke-width="${f(size * 0.22)}" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`
     )
     return best
   }
@@ -171,11 +176,27 @@ type Size = keyof typeof BOX
 // Geometry: named points, polygons, segments, marks, angles, lengths, circles
 // ---------------------------------------------------------------------------
 
+/**
+ * A geometry figure, drawn bigger when its labels cannot all find a clear
+ * spot: the text stays the same size, so the shape grows around it.
+ */
 function geometry(d: Record<string, unknown>, size: Size): string {
+  // Growing helps only where labels are short of room, not in a narrow
+  // corner, so keep a bigger size only when it really clears labels.
+  let best = geometryAt(d, size, 1)
+  for (const grow of [1.2, 1.4]) {
+    if (!best.bad) break
+    const next = geometryAt(d, size, grow)
+    if (next.bad < best.bad) best = next
+  }
+  return best.svg
+}
+
+function geometryAt(d: Record<string, unknown>, size: Size, grow: number): { svg: string; bad: number } {
   const raw = (d.points && typeof d.points === 'object' ? d.points : {}) as Record<string, unknown>
   const names = Object.keys(raw).filter((n) => Array.isArray(raw[n]) && (raw[n] as unknown[]).length >= 2).slice(0, 200)
   const circles = arr<Record<string, unknown>>(d.circles)
-  if (names.length < 2 && !circles.length) return ''
+  if (names.length < 2 && !circles.length) return { svg: '', bad: 0 }
   // Points come y-up (as in maths); the page is y-down.
   const src: Record<string, P> = {}
   for (const n of names) src[n] = [num((raw[n] as unknown[])[0]), -num((raw[n] as unknown[])[1])]
@@ -190,7 +211,7 @@ function geometry(d: Record<string, unknown>, size: Size): string {
   const gw = Math.max(...xs) - Math.min(...xs) || 1
   const gh = Math.max(...ys) - Math.min(...ys) || 1
   const [bw, bh] = BOX[size]
-  const k = Math.min(bw / gw, bh / gh)
+  const k = Math.min(bw / gw, bh / gh) * grow
   const x0 = Math.min(...xs)
   const y0 = Math.min(...ys)
   const P: Record<string, P> = {}
@@ -290,6 +311,23 @@ function geometry(d: Record<string, unknown>, size: Size): string {
   }
   // angle arcs: the arc first (an obstacle), labels placed later along the bisector
   const angleLabels: { at: P; mid: number; r: number; half: number; text: string }[] = []
+  // Angles that meet at one point alternate between a near and a far arc, in
+  // order around the point, so neighbours never run together into one arc.
+  const level = new Map<Record<string, unknown>, number>()
+  {
+    const groups = new Map<string, { a: Record<string, unknown>; dir: number }[]>()
+    for (const a of arr<Record<string, unknown>>(d.angles)) {
+      const t = tri(str(a.angle))
+      if (!t) continue
+      const key = `${Math.round(t[1][0] / 1.5)},${Math.round(t[1][1] / 1.5)}`
+      const mid = Math.atan2(t[0][1] - t[1][1] + t[2][1] - t[1][1], t[0][0] - t[1][0] + t[2][0] - t[1][0])
+      groups.set(key, [...(groups.get(key) ?? []), { a, dir: mid }])
+    }
+    for (const g of groups.values()) {
+      g.sort((x, y) => x.dir - y.dir)
+      g.forEach((e, i) => level.set(e.a, g.length > 2 && g.length % 2 === 1 && i === g.length - 1 ? 2 : i % 2))
+    }
+  }
   for (const a of arr<Record<string, unknown>>(d.angles)) {
     const t = tri(str(a.angle))
     if (!t) continue
@@ -300,7 +338,7 @@ function geometry(d: Record<string, unknown>, size: Size): string {
     while (dlt <= -Math.PI) dlt += 2 * Math.PI
     while (dlt > Math.PI) dlt -= 2 * Math.PI
     if (a.reflex) dlt = dlt > 0 ? dlt - 2 * Math.PI : dlt + 2 * Math.PI
-    const r = Math.max(2.6, Math.min(5.5, 0.32 * Math.min(len(sub(A, O)), len(sub(B, O)))))
+    const r = Math.max(2.6, Math.min(5.5, 0.32 * Math.min(len(sub(A, O)), len(sub(B, O))))) + (level.get(a) ?? 0) * 1.5
     const p0: P = [O[0] + r * Math.cos(ta), O[1] + r * Math.sin(ta)]
     const p1: P = [O[0] + r * Math.cos(ta + dlt), O[1] + r * Math.sin(ta + dlt)]
     shapes.push(PATH(`M ${f(p0[0])} ${f(p0[1])} A ${f(r)} ${f(r)} 0 ${Math.abs(dlt) > Math.PI ? 1 : 0} ${dlt > 0 ? 1 : 0} ${f(p1[0])} ${f(p1[1])}`, 'none', SW * 0.85))
@@ -315,7 +353,19 @@ function geometry(d: Record<string, unknown>, size: Size): string {
   // dots on points
   for (const n of arr<string>(d.dots)) if (at(str(n))) shapes.push(`<circle cx="${f(at(str(n))[0])}" cy="${f(at(str(n))[1])}" r="0.7" fill="#000"/>`)
 
-  // Labels, most constrained first: angles, then lengths, then point names, then free text.
+  // Point names first, so every letter sits at its own corner: in the widest
+  // open gap between the lines that meet there, never pushed off elsewhere.
+  const hide = new Set(arr<string>(d.hide).map(str))
+  // labels: { P: 'n' } puts a point's name on that side (n, s, e, w, ne, nw, se, sw).
+  const COMPASS: Record<string, P> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0], ne: [0.71, -0.71], nw: [-0.71, -0.71], se: [0.71, 0.71], sw: [-0.71, 0.71] }
+  const want = (d.labels && typeof d.labels === 'object' ? d.labels : {}) as Record<string, unknown>
+  for (const n of names) {
+    if (hide.has(n)) continue
+    const p = P[n]
+    pl.text(cornerSpots(p, pl.segs, COMPASS[str(want[n])] ?? (len(sub(p, centre)) > 0.01 ? unit(sub(p, centre)) : ([0, -1] as P))), n, { weight: 700 })
+  }
+
+  // Then angles, then lengths, then free text.
   for (const a of angleLabels) {
     const w = textW(a.text) + 0.6
     const rho = Math.hypot(w / 2, FS * 0.55)
@@ -357,23 +407,55 @@ function geometry(d: Record<string, unknown>, size: Size): string {
         for (const sl of [0, 0.18, -0.18, 0.34, -0.34]) spots.push(add(add(mid, mul(u, sl * L2)), mul(nrm, side * (need + dd))))
     pl.text(spots, text)
   }
-  const hide = new Set(arr<string>(d.hide).map(str))
-  // labels: { P: 'n' } puts a point's name on that side (n, s, e, w, ne, nw, se, sw).
-  const COMPASS: Record<string, P> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0], ne: [0.71, -0.71], nw: [-0.71, -0.71], se: [0.71, 0.71], sw: [-0.71, 0.71] }
-  const want = (d.labels && typeof d.labels === 'object' ? d.labels : {}) as Record<string, unknown>
-  for (const n of names) {
-    if (hide.has(n)) continue
-    const p = P[n]
-    const away = COMPASS[str(want[n])] ?? (len(sub(p, centre)) > 0.01 ? unit(sub(p, centre)) : ([0, -1] as P))
-    pl.text(ring(p, away, [2.6, 3.4, 4.4, 5.6]), n, { weight: 700 })
-  }
   for (const t of arr<Record<string, unknown>>(d.texts)) {
     const at0 = arr<number>(t.at)
     if (at0.length < 2 || !str(t.text)) continue
     const p: P = [(num(at0[0]) - x0) * k, (-num(at0[1]) - y0) * k]
     pl.text([p, ...ring(p, [0, -1], [2, 3.5, 5])], str(t.text))
   }
-  return finish(shapes, pl)
+  return { svg: finish(shapes, pl), bad: pl.bad }
+}
+
+/**
+ * Spots for a point's name: around the point, inside the widest gap between
+ * the lines that leave it (the open corner), nearest first. `fallback` is the
+ * direction to use when nothing meets there.
+ */
+function cornerSpots(p: P, segs: [P, P][], fallback: P): P[] {
+  const dirs: number[] = []
+  const near = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.15
+  for (const [a, b] of segs) {
+    if (near(a, p)) dirs.push(Math.atan2(b[1] - p[1], b[0] - p[0]))
+    else if (near(b, p)) dirs.push(Math.atan2(a[1] - p[1], a[0] - p[0]))
+    else {
+      // p on the middle of a segment: both ways count
+      const ab = sub(b, a)
+      const t = dot(sub(p, a), ab) / (dot(ab, ab) || 1)
+      if (t > 0.02 && t < 0.98 && len(sub(add(a, mul(ab, t)), p)) < 0.15) {
+        dirs.push(Math.atan2(ab[1], ab[0]), Math.atan2(-ab[1], -ab[0]))
+      }
+    }
+  }
+  const radii = [2.5, 3.1, 3.8, 4.7]
+  if (!dirs.length) return ring(p, fallback, radii)
+  dirs.sort((x, y) => x - y)
+  // gaps between neighbouring directions, widest first
+  const gaps = dirs.map((d0, i) => {
+    const d1 = i + 1 < dirs.length ? dirs[i + 1] : dirs[0] + 2 * Math.PI
+    return { from: d0, width: d1 - d0 }
+  }).sort((x, y) => y.width - x.width)
+  const out: P[] = []
+  for (const g of gaps.slice(0, 2)) {
+    if (g.width < 0.35) continue
+    const mid = g.from + g.width / 2
+    const spread = g.width / 2 - 0.15
+    for (const r of radii)
+      for (const off of [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75]) {
+        const a = mid + off * spread
+        out.push([p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)])
+      }
+  }
+  return out.length ? out : ring(p, fallback, radii)
 }
 
 // ---------------------------------------------------------------------------
@@ -701,8 +783,42 @@ const cellParts = (cell: string) =>
     const fw = Math.max(textW(m[2]), textW(m[3])) * 0.9 + 0.6
     return { whole, n: m[2], d: m[3], fw, w: (whole ? textW(whole) + 0.4 : 0) + fw }
   })
-const cellW = (cell: string) => cellParts(cell).reduce((s, p) => s + p.w, 0)
-function cellSvg(cell: string, cx: number, cy: number, weight: number): string {
+const cellW = (cell: string) => (/ink\s*bl[oa][bt]|covered/i.test(cell) ? 8 : cellParts(cell).reduce((s, p) => s + p.w, 0))
+/** An ink blot: what a PSLE table shows over the numbers it hides. */
+const BLOT_RE = /ink\s*bl[oa][bt]|covered|^\s*\(?\s*blot\s*\)?\s*$/i
+function blotSvg(cx: number, cy: number, w: number, h: number): string {
+  // A rounded splat that stays inside its cell: a lumpy body drawn as a smooth
+  // closed curve, plus a few round drops.
+  const rx = Math.min(w * 0.36, h * 0.62)
+  const ry = h * 0.36
+  const n = 14
+  const pts: P[] = []
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * 2 * Math.PI
+    const k = 0.82 + 0.12 * Math.sin(i * 2.3) + (i % 4 === 1 ? 0.16 : 0)
+    pts.push([cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)])
+  }
+  // Catmull-Rom through the points, as cubic Beziers
+  let d = `M ${f(pts[0][0])} ${f(pts[0][1])}`
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n]
+    const c1: P = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
+    const c2: P = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
+    d += ` C ${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`
+  }
+  const drops = [
+    [1.18, -0.7, 0.09],
+    [-1.2, 0.62, 0.08],
+    [0.45, 1.0, 0.065],
+    [-0.62, -0.98, 0.06],
+  ]
+    .map(([dx, dy, rr]) => `<circle cx="${f(cx + dx * rx)}" cy="${f(cy + dy * ry)}" r="${f(rr * rx * 2)}" fill="#111"/>`)
+    .join('')
+  return `<path d="${d} Z" fill="#111"/>${drops}`
+}
+
+function cellSvg(cell: string, cx: number, cy: number, weight: number, w = 14, h = 7): string {
+  if (BLOT_RE.test(cell)) return blotSvg(cx, cy, w, h)
   const parts = cellParts(cell)
   if (parts.every((p) => !('n' in p))) return `<text x="${f(cx)}" y="${f(cy)}" font-size="${FS}" font-weight="${weight}" text-anchor="middle" dominant-baseline="central">${esc(cell)}</text>`
   let x = cx - parts.reduce((s, p) => s + p.w, 0) / 2
@@ -732,7 +848,7 @@ function table(d: Record<string, unknown>): string {
   const W = colW.reduce((s, v) => s + v, 0)
   const pl = new Placer()
   const shapes: string[] = [`<rect x="0" y="0" width="${f(W)}" height="${f(rhs[0])}" fill="#e9e9e9"/>`]
-  rows.forEach((r, ri) => r.forEach((cell, ci) => pl.out.push(cellSvg(cell, xs[ci] + colW[ci] / 2, ys[ri] + rhs[ri] / 2, ri ? 600 : 700))))
+  rows.forEach((r, ri) => r.forEach((cell, ci) => pl.out.push(cellSvg(cell, xs[ci] + colW[ci] / 2, ys[ri] + rhs[ri] / 2, ri ? 600 : 700, colW[ci], rhs[ri]))))
   for (let i = 0; i <= rows.length; i++) shapes.push(L([0, i < rows.length ? ys[i] : H], [W, i < rows.length ? ys[i] : H]))
   for (let c = 0; c <= cols; c++) {
     const x = c === cols ? W : xs[c]
