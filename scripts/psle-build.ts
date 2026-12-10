@@ -126,9 +126,13 @@ const textFix: Record<string, [string, string][]> = {
   'PSLE-GW3RUU': [['\n(Solids A, B and C are shown on the scan.)', '']],
   'PSLE-GH65UQ': [['Statement | True | False | Not possible to tell\nABD is an equilateral triangle | | |\nABCE is a parallelogram | | |\nBD is perpendicular to DC | | |\n[2]', '[FIGURE] [2]']],
 }
+// Drawn figures checked against the scans: a corrected spec replaces the drawing, null drops a drawing that
+// differs from the print (the scan shows instead). The dropped specs are kept in kit-wrong.json for redrawing.
+const kitFix: Record<string, unknown> = JSON.parse(await readFile('scripts/psle-figs/kit-fixes.json', 'utf8'))
 for (const q of out) {
   const f = figs[q.uid]
   if (f) q.figs = f
+  if (q.uid in kitFix) q.diagram = kitFix[q.uid] === null ? '' : JSON.stringify(kitFix[q.uid])
   for (const [from, to] of textFix[q.uid] ?? []) {
     if (!q.text.includes(from)) problems.push(`${q.uid}: text fix does not match`)
     q.text = q.text.replace(from, to)

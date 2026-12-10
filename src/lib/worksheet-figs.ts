@@ -334,8 +334,23 @@ function geometry(d: Record<string, unknown>, size: Size): string {
     let nrm = perp(u)
     if (dot(nrm, sub(mid, centre)) < 0) nrm = mul(nrm, -1)
     const w = textW(text) + 0.6
-    const need = Math.abs(nrm[0]) * (w / 2) + Math.abs(nrm[1]) * FS * 0.55 + 0.9
+    let need = Math.abs(nrm[0]) * (w / 2) + Math.abs(nrm[1]) * FS * 0.55 + 0.9
     const L2 = len(sub(p[1], p[0])) / 2
+    if (m.dim) {
+      // A measurement line beside the side, arrowheads at both ends, the label beyond it.
+      const side = m.inside ? -1 : 1
+      const off = mul(nrm, side * num(m.offset, 2.4))
+      const a = add(p[0], off)
+      const b = add(p[1], off)
+      shapes.push(L(a, b, false, SW * 0.7))
+      for (const [tip, dir] of [[a, u], [b, mul(u, -1)]] as [P, P][]) {
+        const base = add(tip, mul(dir, 1.6))
+        const q = perp(dir)
+        shapes.push(PG([tip, add(base, mul(q, 0.55)), sub(base, mul(q, 0.55))], '#000', false, 0.01))
+      }
+      pl.line(a, b)
+      need += num(m.offset, 2.4)
+    }
     const spots: P[] = []
     for (const side of m.inside ? [-1, 1] : [1, -1])
       for (const dd of [0, 1, 2.2, 3.6])
@@ -343,10 +358,13 @@ function geometry(d: Record<string, unknown>, size: Size): string {
     pl.text(spots, text)
   }
   const hide = new Set(arr<string>(d.hide).map(str))
+  // labels: { P: 'n' } puts a point's name on that side (n, s, e, w, ne, nw, se, sw).
+  const COMPASS: Record<string, P> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0], ne: [0.71, -0.71], nw: [-0.71, -0.71], se: [0.71, 0.71], sw: [-0.71, 0.71] }
+  const want = (d.labels && typeof d.labels === 'object' ? d.labels : {}) as Record<string, unknown>
   for (const n of names) {
     if (hide.has(n)) continue
     const p = P[n]
-    const away = len(sub(p, centre)) > 0.01 ? unit(sub(p, centre)) : ([0, -1] as P)
+    const away = COMPASS[str(want[n])] ?? (len(sub(p, centre)) > 0.01 ? unit(sub(p, centre)) : ([0, -1] as P))
     pl.text(ring(p, away, [2.6, 3.4, 4.4, 5.6]), n, { weight: 700 })
   }
   for (const t of arr<Record<string, unknown>>(d.texts)) {
