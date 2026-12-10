@@ -51,6 +51,9 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
     case 'references':
       out.push({ label: 'References', to: '/references' })
       break
+    case 'additionals':
+      out.push({ label: 'Additionals', to: '/additionals' })
+      break
     case 'worksheets':
       out.push({ label: 'Worksheet Studio', to: '/worksheets' })
       if (b) out.push({ label: b === 'library' ? 'Library' : 'Generator', to: to(2) })

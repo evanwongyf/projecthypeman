@@ -2214,3 +2214,21 @@ body {
 .tss-tools { display: flex; align-items: center; gap: 0.7rem; margin: 0.35rem 0 0 calc(7mm + 0.5rem); font-size: 0.78rem; color: #555; }
 .tss-tools .ref-uid { font-size: 0.72rem; padding: 0.05rem 0.4rem; }
 .tss-blocks > * + .e-box, .tss-blocks > .e-box + *, .tss-blocks > .e-img + *, .tss-blocks > * + .e-img { margin-top: 0.7rem; }
+
+/* Mission Central: good-deed cards with pixel art. */
+.mission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+.mission-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; }
+.mission-head { display: flex; gap: 0.85rem; align-items: center; }
+.mission-art { width: 72px; height: 72px; flex-shrink: 0; image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; background: #fff; }
+.mission-name { font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-top: 0.3rem; }
+.mission-desc { font-size: 0.92rem; line-height: 1.45; }
+.mission-ideas, .mission-check { display: grid; gap: 0.25rem; font-size: 0.88rem; line-height: 1.4; }
+.mission-ideas li { padding-left: 1rem; position: relative; }
+.mission-ideas li::before { content: ''; position: absolute; left: 0.2rem; top: 0.55em; width: 5px; height: 5px; background: var(--ink); }
+.mission-check li { padding-left: 1.4rem; position: relative; }
+.mission-check li::before { content: ''; position: absolute; left: 0; top: 0.2em; width: 0.85rem; height: 0.85rem; border: 1.5px solid var(--ink); border-radius: 3px; }
+.mission-tier { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.mission-badge { font-family: var(--font-mono, monospace); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.5rem; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; }
+.mission-badge.t1 { color: #1f8a4c; background: #e7f7ee; }
+.mission-badge.t2 { color: #b26a00; background: #fff3dc; }
+.mission-badge.t3 { color: #b3261e; background: #fde8e6; }

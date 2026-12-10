@@ -9,6 +9,7 @@ import { PointsPage } from './pages/PointsPage'
 import { WorksheetStudioPage } from './pages/WorksheetStudioPage'
 import { DrivePage } from './pages/DrivePage'
 import { ReferencesPage } from './pages/ReferencesPage'
+import { AdditionalsPage } from './pages/AdditionalsPage'
 import { SeatingPage } from './pages/SeatingPage'
 import { SociogramPage } from './pages/SociogramPage'
 import { HomeworkPage } from './pages/HomeworkPage'
@@ -53,6 +54,7 @@ export const pageRoutes = (
     <Route path="/drive" element={<DrivePage />} />
     <Route path="/drive/:folderId" element={<DrivePage />} />
     <Route path="/references" element={<ReferencesPage />} />
+    <Route path="/additionals" element={<AdditionalsPage />} />
     <Route path="/documents" element={<DocumentsPage />} />
     <Route path="/documents/:documentId" element={<DocumentLabPage />} />
     <Route

@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconUsers } from './Icons'
+import { IconArchive, IconBook, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -19,6 +19,7 @@ const NAV = {
     { to: '/classes', label: 'Classes', Icon: IconClass },
     { to: '/worksheets', label: 'Worksheet Studio', Icon: IconHomework },
     { to: '/references', label: 'References', Icon: IconScan },
+    { to: '/additionals', label: 'Additionals', Icon: IconStar },
     { to: '/drive', label: 'Drive', Icon: IconFolder },
     { to: '/lessons', label: 'Lessons', Icon: IconLessons },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
