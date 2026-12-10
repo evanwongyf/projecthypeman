@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing test</title></head>
+<body style="font:16px system-ui;padding:20px">
+<p><b>Plain page, no app code.</b> Type in both boxes.</p>
+<p><input id="a" placeholder="plain text box" style="font-size:16px;padding:8px;width:100%"></p>
+<p><input type="email" placeholder="plain email box" style="font-size:16px;padding:8px;width:100%"></p>
+<pre id="o" style="font-size:12px;white-space:pre-wrap"></pre>
+<script>
+var o=document.getElementById('o');o.textContent=navigator.userAgent+'\n';
+['keydown','beforeinput','input'].forEach(function(t){addEventListener(t,function(e){o.textContent+=t+' '+(e.key||e.inputType||'')+' -> '+JSON.stringify(e.target.value)+'\n'},true)})
+</script></body></html>

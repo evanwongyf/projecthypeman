@@ -62,6 +62,47 @@
         document.head.appendChild(link)
       })()
     </script>
+    <script>
+      /* Typing diagnostics for real devices: add ?debug to any address. */
+      (function () {
+        if (!/[?&]debug(&|=|$)/.test(location.search) && sessionStorage.getItem('hm-debug') !== '1') return
+        sessionStorage.setItem('hm-debug', '1')
+        var box, lines = []
+        function log(m) {
+          lines.push(new Date().toISOString().slice(17, 23) + ' ' + m)
+          if (lines.length > 40) lines.shift()
+          if (!box && document.body) {
+            box = document.createElement('pre')
+            box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;margin:0;padding:6px 8px;font:11px/1.35 ui-monospace,monospace;background:rgba(0,0,0,.85);color:#7CFC9A;z-index:2147483647;pointer-events:none;white-space:pre-wrap'
+            document.body.appendChild(box)
+          }
+          if (box) box.textContent = lines.join(String.fromCharCode(10))
+        }
+        function desc(t) {
+          if (!t || !t.tagName) return String(t)
+          return t.tagName.toLowerCase() + (t.type ? '[' + t.type + ']' : '') + (t.name ? '#' + t.name : '')
+        }
+        function val(t) { return t && 'value' in t ? JSON.stringify(String(t.value).replace(/./g, function (c, i) { return t.type === 'password' ? '*' : c })) : '' }
+        log('UA ' + navigator.userAgent)
+        log('touch=' + navigator.maxTouchPoints + ' vw=' + innerWidth + 'x' + innerHeight + ' dpr=' + devicePixelRatio)
+        ;['focusin', 'focusout', 'keydown', 'beforeinput', 'input', 'change', 'compositionstart', 'compositionend', 'touchend'].forEach(function (type) {
+          window.addEventListener(type, function (e) {
+            var t = e.target
+            if (type === 'touchend' && !(t && /INPUT|TEXTAREA|LABEL/.test(t.tagName))) return
+            var extra = type === 'keydown' ? ' key=' + e.key : type === 'beforeinput' || type === 'input' ? ' ' + e.inputType + ' data=' + JSON.stringify(e.data) : ''
+            log(type + ' ' + desc(t) + extra + (e.defaultPrevented ? ' PREVENTED' : '') + ' val=' + val(t))
+            if (type === 'input') setTimeout(function () { log('  +60ms val=' + val(t) + ' active=' + desc(document.activeElement)) }, 60)
+          }, true)
+          window.addEventListener(type, function (e) {
+            if (e.defaultPrevented && type !== 'touchend') log('  ' + type + ' was PREVENTED by a page handler')
+          }, false)
+        })
+        window.addEventListener('error', function (e) { log('ERROR ' + e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno) })
+        window.addEventListener('unhandledrejection', function (e) { log('REJECT ' + (e.reason && e.reason.message || e.reason)) })
+        var ce = console.error
+        console.error = function () { log('console.error ' + [].slice.call(arguments).join(' ').slice(0, 200)); return ce.apply(console, arguments) }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
