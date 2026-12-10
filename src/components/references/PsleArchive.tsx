@@ -17,7 +17,7 @@ const TOPIC_ORDER = Object.keys(PSLE_TOPICS)
  * and concept. Shared by every teacher; each question has a UID the
  * generator can anchor to.
  */
-export function PsleArchive({ copied, onCopy }: { copied: string | null; onCopy: (uid: string) => void }) {
+export function PsleArchive({ copied, onCopy, initialQuery = '' }: { copied: string | null; onCopy: (uid: string) => void; initialQuery?: string }) {
   const navigate = useNavigate()
   const [all, setAll] = useState<PsleQuestion[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -26,7 +26,7 @@ export function PsleArchive({ copied, onCopy }: { copied: string | null; onCopy:
   const [topic, setTopic] = useState('all')
   const [concept, setConcept] = useState('all')
   const [by, setBy] = useState<'topic' | 'paper'>('topic')
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(initialQuery)
   const [limit, setLimit] = useState(PAGE)
   const [scan, setScan] = useState<{ q: PsleQuestion; page: number } | null>(null)
 

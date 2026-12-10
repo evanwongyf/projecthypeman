@@ -14,8 +14,18 @@ import { CHAPTERS, qtypes, questionPreviewHtml } from '../lib/worksheet'
 import { NativeSelect } from '../components/NativeSelect'
 import { PsleArchive } from '../components/references/PsleArchive'
 import { SearchField } from '../components/SearchField'
+import { AllReferences } from '../components/references/AllReferences'
+import { TssArchive } from '../components/references/TssArchive'
 
 const REF_PAGE = 60
+
+type Section = 'all' | 'mine' | 'psle' | 'tss'
+const SECTIONS: [Section, string][] = [
+  ['all', 'All'],
+  ['mine', 'Uploaded'],
+  ['psle', 'PSLE'],
+  ['tss', 'TSS'],
+]
 
 /**
  * References: photos and screenshots of worksheet pages go in; Claude reads
@@ -37,10 +47,16 @@ export function ReferencesPage() {
   const [page, setPage] = useState<{ upload: RefUpload; n: number } | null>(null)
   const [dropUpload, setDropUpload] = useState<RefUpload | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
-  // Two sections: the teacher's own uploads, and the PSLE past-year archive everyone shares.
+  // All references together, the teacher's own uploads, the PSLE archive and the TSS English books.
   const [params, setParams] = useSearchParams()
-  const section = params.get('section') === 'psle' ? 'psle' : 'mine'
-  const goSection = (s: 'mine' | 'psle') => setParams(s === 'psle' ? { section: 'psle' } : {}, { replace: true })
+  const raw = params.get('section')
+  const section: Section = raw === 'mine' || raw === 'psle' || raw === 'tss' ? raw : 'all'
+  const lookFor = params.get('q') ?? ''
+  const goSection = (s: Section, q = '') => setParams({ ...(s === 'all' ? {} : { section: s }), ...(q ? { q } : {}) }, { replace: true })
+  // Opened from All with a UID: search for it.
+  useEffect(() => {
+    if (section === 'mine' && lookFor) setQ(lookFor)
+  }, [section, lookFor])
 
   const reload = useCallback(async () => {
     try {
@@ -122,16 +138,19 @@ export function ReferencesPage() {
 
       <div className="space-y-5 p-5 sm:p-8">
         <nav className="section-tabs" aria-label="Reference sections">
-          <button type="button" className={section === 'mine' ? 'on' : ''} onClick={() => goSection('mine')} aria-current={section === 'mine' ? 'page' : undefined}>
-            My references
-          </button>
-          <button type="button" className={section === 'psle' ? 'on' : ''} onClick={() => goSection('psle')} aria-current={section === 'psle' ? 'page' : undefined}>
-            PSLE past-year archive
-          </button>
+          {SECTIONS.map(([id, name]) => (
+            <button key={id} type="button" className={section === id ? 'on' : ''} onClick={() => goSection(id)} aria-current={section === id ? 'page' : undefined}>
+              {name}
+            </button>
+          ))}
         </nav>
 
-        {section === 'psle' ? (
-          <PsleArchive copied={copied} onCopy={copy} />
+        {section === 'all' ? (
+          <AllReferences mine={all} onOpen={(tab, uid) => goSection(tab, uid)} />
+        ) : section === 'tss' ? (
+          <TssArchive key={lookFor} copied={copied} onCopy={copy} initialQuery={lookFor} />
+        ) : section === 'psle' ? (
+          <PsleArchive key={lookFor} copied={copied} onCopy={copy} initialQuery={lookFor} />
         ) : (
         <>
         {/* filters */}

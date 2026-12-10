@@ -25,6 +25,10 @@ export const SpecSchema = z.object({
           uid: z.string().max(20).optional(),
         })
       ),
+      /** English: the TSS chapter this section comes from. */
+      chapter: z.string().max(80).optional(),
+      /** English: a TSS section id or question UID to model the section on. */
+      ref: z.string().max(40).optional(),
     })
   ),
   notes: z.string(),
@@ -34,6 +38,8 @@ export const SpecSchema = z.object({
   marks: z.boolean().optional(),
   /** Typeface of the printout; only the renderer uses it. */
   font: z.enum(['pixel', 'arial', 'calibri']).optional(),
+  /** Maths (default) or English from the TSS books. */
+  subject: z.enum(['maths', 'english']).optional(),
 })
 export type WorksheetSpec = z.infer<typeof SpecSchema>
 
@@ -62,13 +68,28 @@ const Question = z.object({
   subparts: z.array(Sub).describe('Parts (a), (b) for long questions; otherwise empty.'),
   answer: z.string().describe('Only the final answer with units, never working or corrections. If there are subparts, summarise as "(a) ... (b) ...".'),
   steps: z.array(Step).describe('Worked solution. Empty when the question has subparts (each subpart has its own steps).'),
+  explanation: z.string().optional().describe('English worksheets: why the answer is right. Leave out for maths.'),
+})
+const EBlock = z.object({
+  t: z.enum(['p', 'box', 'notice', 'table', 'img']),
+  title: z.string().optional(),
+  text: z.string().optional(),
+  items: z.array(z.string()).optional(),
+  rows: z.array(z.array(z.string())).optional(),
+  src: z.string().optional(),
+  w: z.number().optional(),
+  h: z.number().optional(),
+  alt: z.string().optional(),
 })
 export const WorksheetSchema = z.object({
+  /** English worksheets keep their passages through an edit. */
+  subject: z.enum(['english']).optional(),
   parts: z.array(
     z.object({
       label: z.string(),
       instructions: z.string(),
       questions: z.array(Question),
+      stimulus: z.array(EBlock).optional().describe('English: the passage, word box, notice or table the questions share. Keep it unless asked to change it.'),
     })
   ),
 })

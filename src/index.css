@@ -2202,3 +2202,15 @@ body {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
+
+/* ---------- TSS English references ---------- */
+.tss-paper { font-size: 14.5px; line-height: 1.55; }
+.tss-paper ol { list-style: none; padding: 0; margin: 0; }
+.tss-q { padding-top: 0.55rem; border-top: 1px dashed #bbb; }
+.tss-q:first-child { border-top: 0; padding-top: 0; }
+.tss-q.is-copied { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tss-ans { margin: 0.45rem 0 0 calc(7mm + 0.5rem); padding: 0.5rem 0.7rem; border-left: 3px solid #1a7f37; background: #f1f8f3; font-size: 0.93em; }
+.tss-why { margin-top: 0.3rem; white-space: pre-line; color: #333; font-size: 0.95em; }
+.tss-tools { display: flex; align-items: center; gap: 0.7rem; margin: 0.35rem 0 0 calc(7mm + 0.5rem); font-size: 0.78rem; color: #555; }
+.tss-tools .ref-uid { font-size: 0.72rem; padding: 0.05rem 0.4rem; }
+.tss-blocks > * + .e-box, .tss-blocks > .e-box + *, .tss-blocks > .e-img + *, .tss-blocks > * + .e-img { margin-top: 0.7rem; }

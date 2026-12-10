@@ -20,6 +20,8 @@ import {
   type WorksheetSpec,
 } from '../../lib/worksheet'
 import { CookingModal } from './CookingModal'
+import { EnglishSections, type EnPart } from './EnglishSections'
+import { isTssUid, loadTss, type TssSection } from '../../lib/tss'
 
 type Level = (typeof LEVELS)[number]
 type Mode = WorksheetSpec['mode']
@@ -72,6 +74,25 @@ export function Generator({
   const [diagrams, setDiagrams] = useState(true)
   const [marks, setMarks] = useState(true)
   const [font, setFont] = useState<WorksheetFont>('pixel')
+  // English worksheets are written section by section from the TSS books.
+  const [subject, setSubject] = useState<'maths' | 'english'>('maths')
+  const [tss, setTss] = useState<TssSection[]>([])
+  const [enParts, setEnParts] = useState<EnPart[]>([])
+  useEffect(() => {
+    if (subject === 'english' && !tss.length) loadTss().then(setTss, () => {})
+  }, [subject, tss.length])
+  // A level's first sections when English opens (or the level changes) with none chosen yet.
+  useEffect(() => {
+    if (subject !== 'english' || !tss.length) return
+    setEnParts((ps) => {
+      const fits = ps.filter((p) => tss.some((s) => s.level === level && s.chapter === p.chapter))
+      if (fits.length) return fits
+      const first = tss.filter((s) => s.level === level && s.source === 'practice' && s.questions.length)
+      const pick = (c: string) => first.find((s) => s.chapter === c)
+      const chs = [...new Set(first.map((s) => s.chapter))].slice(0, 2)
+      return chs.map((c, i) => ({ label: `Section ${String.fromCharCode(65 + i)}`, chapter: c, ref: '', count: pick(c)?.questions.length ?? 5 }))
+    })
+  }, [subject, tss, level])
 
   /** The worksheet being cooked, shown in the kitchen until it is closed. */
   const [job, setJob] = useState<WorksheetJob | null>(null)
@@ -108,7 +129,25 @@ export function Generator({
   const [params, setParams] = useSearchParams()
   const wantUid = params.get('uid')
   useEffect(() => {
-    if (!wantUid || !refBank.size) return
+    if (!wantUid || !isTssUid(wantUid.trim().toUpperCase())) return
+    const uid = wantUid.trim().toUpperCase()
+    loadTss().then((all) => {
+      setTss(all)
+      const sec = all.find((s) => s.questions.some((q) => q.uid === uid))
+      if (!sec) return
+      const next = new URLSearchParams(params)
+      next.delete('uid')
+      setParams(next, { replace: true })
+      setSubject('english')
+      setLevel(sec.level as Level)
+      // The section the question is in, as a new worksheet section modelled on it.
+      const whole = sec.questions[0]?.uid === uid
+      window.setTimeout(() => setEnParts((ps) => [...ps.filter((p) => p.ref), { label: `Section ${String.fromCharCode(65 + ps.filter((p) => p.ref).length)}`, chapter: sec.chapter, ref: whole ? sec.id : uid, count: sec.questions.length }]), 0)
+    }, () => {})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantUid])
+  useEffect(() => {
+    if (!wantUid || !refBank.size || isTssUid(wantUid.trim().toUpperCase())) return
     const ref = refBank.get(normUid(wantUid))
     const next = new URLSearchParams(params)
     next.delete('uid')
@@ -149,12 +188,27 @@ export function Generator({
       setParts((ps) => ps.map((p) => ({ ...p, rows: p.rows.length ? p.rows : Array.from({ length: Math.max(1, Math.min(p.count, 10)) }, () => ({ ...blankRow(chapters[0]), type: p.type === 'mixed' ? 'short' : p.type })) })))
   }
 
-  const total = mode === 'custom' ? parts.reduce((n, p) => n + p.rows.length, 0) : parts.reduce((n, p) => n + p.count, 0)
-  const ready = total > 0 && total <= 40 && (mode !== 'mixed' || topics.length >= 2)
+  const english = subject === 'english'
+  const total = english ? enParts.reduce((n, p) => n + p.count, 0) : mode === 'custom' ? parts.reduce((n, p) => n + p.rows.length, 0) : parts.reduce((n, p) => n + p.count, 0)
+  const ready = english ? total > 0 && total <= 80 && enParts.every((p) => p.chapter) : total > 0 && total <= 40 && (mode !== 'mixed' || topics.length >= 2)
   const busy = job?.status === 'pending' || job?.status === 'running'
 
   const spec: WorksheetSpec = useMemo(
-    () => ({
+    () =>
+      english
+        ? {
+            level,
+            mode: 'topic' as const,
+            topics: [...new Set(enParts.map((p) => p.chapter))],
+            difficulty,
+            parts: enParts.map((p) => ({ label: p.label, type: 'mixed' as const, count: p.count, rows: [], chapter: p.chapter, ref: p.ref || undefined })),
+            notes,
+            diagrams: false,
+            marks,
+            font,
+            subject: 'english' as const,
+          }
+        : {
       level,
       mode,
       topics: mode === 'topic' ? [topic] : mode === 'mixed' ? topics : [],
@@ -164,13 +218,13 @@ export function Generator({
       diagrams,
       marks,
       font,
-    }),
-    [level, mode, topic, topics, difficulty, parts, notes, diagrams, marks, font]
+          },
+    [english, enParts, level, mode, topic, topics, difficulty, parts, notes, diagrams, marks, font]
   )
 
   useEffect(() => {
-    onSummary({ level, mode: MODES.find((m) => m[0] === mode)![1], parts: parts.length, total, ready, busy })
-  }, [level, mode, parts.length, total, ready, busy, onSummary])
+    onSummary({ level: english ? `${level} English` : level, mode: english ? 'English sections' : MODES.find((m) => m[0] === mode)![1], parts: english ? enParts.length : parts.length, total, ready, busy })
+  }, [english, enParts.length, level, mode, parts.length, total, ready, busy, onSummary])
 
   const updatePart = (i: number, patch: Partial<SpecPart>) => setParts((ps) => ps.map((p, j) => (j === i ? { ...p, ...patch } : p)))
   const updateRow = (i: number, r: number, patch: Partial<SpecRow>) =>
@@ -201,7 +255,7 @@ export function Generator({
     const id = crypto.randomUUID()
     setLocalStart(Date.now())
     setDoneAt(null)
-    const t = title.trim() || (mode === 'topic' ? topic : 'Worksheet')
+    const t = title.trim() || (english ? `${level} English` : mode === 'topic' ? topic : 'Worksheet')
     const name = projectName.trim() || t
     setJob({ id, status: 'pending', task: 'generate', projectName: name, title: t, subtitle })
     const res = await fetch('/.netlify/functions/worksheet-generate-background', {
@@ -252,6 +306,17 @@ export function Generator({
               </Field>
             </div>
             <div>
+              <p className="label mb-1.5">subject</p>
+              <div className="seg">
+                <button type="button" className={!english ? 'on' : ''} onClick={() => setSubject('maths')}>
+                  Maths
+                </button>
+                <button type="button" className={english ? 'on' : ''} onClick={() => setSubject('english')}>
+                  English
+                </button>
+              </div>
+            </div>
+            <div>
               <p className="label mb-1.5">level</p>
               <div className="seg">
                 {LEVELS.map((l) => (
@@ -262,7 +327,7 @@ export function Generator({
               </div>
             </div>
             <div className="flex flex-wrap gap-x-8 gap-y-4">
-              <div>
+              {!english && <div>
                 <p className="label mb-1.5">diagrams</p>
                 <div className="seg">
                   <button type="button" className={diagrams ? 'on' : ''} onClick={() => setDiagrams(true)}>
@@ -272,7 +337,7 @@ export function Generator({
                     Off
                   </button>
                 </div>
-              </div>
+              </div>}
               <div>
                 <p className="label mb-1.5">marks</p>
                 <div className="seg">
@@ -300,8 +365,23 @@ export function Generator({
             </p>
           </section>
 
+          {english && (
+            <>
+              <section className="panel space-y-3 p-5">
+                <p className="label mb-1.5">difficulty</p>
+                <div className="seg">
+                  {DIFFS.map((d) => (
+                    <button key={d} type="button" className={difficulty === d ? 'on' : ''} onClick={() => setDifficulty(d)}>
+                      {d[0].toUpperCase() + d.slice(1)}
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <EnglishSections level={level} tss={tss} parts={enParts} onChange={setEnParts} />
+            </>
+          )}
           {/* mode + topics */}
-          <section className="panel space-y-4 p-5">
+          {!english && <section className="panel space-y-4 p-5">
             <h2 className="label">what to cover</h2>
             <div className="grid gap-2 sm:grid-cols-3">
               {MODES.map(([m, label, hint]) => (
@@ -352,10 +432,10 @@ export function Generator({
                 </div>
               </div>
             )}
-          </section>
+          </section>}
 
           {/* parts */}
-          <section className="panel space-y-4 p-5">
+          {!english && <section className="panel space-y-4 p-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="label">parts · {parts.length}</h2>
               <button
@@ -476,7 +556,7 @@ export function Generator({
               </div>
             ))}
             {total > 40 && <p className="text-xs" style={{ color: 'var(--overdue)' }}>Keep it to 40 questions or fewer.</p>}
-          </section>
+          </section>}
 
           <section className="panel space-y-2 p-5">
             <Field label="Notes for the writer" hint="optional">

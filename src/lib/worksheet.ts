@@ -2,12 +2,13 @@ import digitsUrl from '../lessons/lx-digits.woff2?url'
 import minusUrl from '../lessons/lx-minus.woff2?url'
 import qtypesJson from './worksheet-qtypes.json'
 import { renderFigure } from './worksheet-figs'
+import { blockHtml, englishCss, inline, optionsHtml, questionTextHtml, type EBlock } from './english'
 
 export type QType = 'mcq' | 'short' | 'long'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
 export type SpecRow = { chapter: string; chapterPart: string; concept: string; type: QType; difficulty: Difficulty; /** A reference question to write a close variant of. */ uid?: string }
-export type SpecPart = { label: string; type: QType | 'mixed'; count: number; rows: SpecRow[] }
+export type SpecPart = { label: string; type: QType | 'mixed'; count: number; rows: SpecRow[]; /** English: the book chapter. */ chapter?: string; /** English: the TSS section (or a question UID in it) to model the section on. */ ref?: string }
 export type WorksheetSpec = {
   level: string
   mode: 'topic' | 'mixed' | 'custom'
@@ -21,6 +22,8 @@ export type WorksheetSpec = {
   marks?: boolean
   /** Typeface of the printout: the house pixel font, Arial or Calibri. */
   font?: WorksheetFont
+  /** Maths (the default) or English, written from the TSS books. */
+  subject?: 'maths' | 'english'
 }
 
 export type Step = { left: string; right: string; why: string }
@@ -39,8 +42,10 @@ export type Question = {
   /** An SVG the question needs, or empty. Older worksheets have none. */
   diagram?: string
   diagramSize?: 'none' | 'small' | 'medium' | 'large'
+  /** English: why the answer is right, for the answer key. */
+  explanation?: string
 }
-export type Worksheet = { parts: { label: string; instructions: string; questions: Question[] }[] }
+export type Worksheet = { subject?: 'english'; parts: { label: string; instructions: string; questions: Question[]; /** English: the passage, word box, notice or table the questions share. */ stimulus?: EBlock[] }[] }
 
 export type ChatMessage = { role: 'user' | 'assistant'; text: string; at: string }
 export type WorksheetJob = {
@@ -359,6 +364,7 @@ function keyHtml(q: Question, n: number): string {
 
 /** The whole printable document: worksheet pages, then the answer key from a new page. */
 export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: { marks?: boolean; font?: WorksheetFont } = {}): string {
+  if (ws.subject === 'english' || ws.parts.some((p) => p.stimulus?.length)) return englishWorksheetHtml(ws, title, subtitle, tag.replace(/MATHS/, 'ENGLISH'), opts)
   const showMarks = opts.marks !== false
   const total = ws.parts.reduce((n, p) => n + p.questions.reduce((m, q) => m + q.marks, 0), 0)
   let n = 0
@@ -516,7 +522,7 @@ const PAGINATE = `(function () {
         return b;
       }
       var body = newPage();
-      if (!key) {
+      if (!key && !flow.hasAttribute('data-plain')) {
         slotted(flow, newPage, body);
       } else [].slice.call(flow.children).forEach(function (el) {
         body.appendChild(el);
@@ -643,3 +649,102 @@ table.eq td.r { white-space: nowrap; width: 1%; }
 .kans b { font-family: 'Press Start 2P', monospace; font-size: 8px; font-weight: 400; background: #000; color: #fff; padding: 0.8mm 1.4mm; margin-right: 1.5mm; vertical-align: middle; }
 `
 
+
+/* ---------- English worksheets ---------- */
+
+/** Is every question in this part a blank or underlined word inside its passage? */
+function passageLayout(p: Worksheet['parts'][number]): 'cloze' | 'editing' | null {
+  const text = (p.stimulus ?? []).map((b) => ('text' in b ? b.text : '')).join('\n')
+  const n = p.questions.length
+  if (!n) return null
+  const nums = Array.from({ length: n }, (_, i) => String(i + 1))
+  if (nums.every((k) => new RegExp(`\\[\\[.+?\\]\\]\\s*\\(${k}\\)`).test(text))) return 'editing'
+  if (nums.every((k) => new RegExp(`\\(${k}\\)\\s*_{3,}`).test(text))) return 'cloze'
+  return null
+}
+
+/** How many ruled lines an open question gets. */
+function linesFor(q: Question): number {
+  if (q.type === 'mcq') return 0
+  const want = q.workingLines || (q.type === 'long' ? 3 : 2)
+  return Math.max(1, Math.min(30, want))
+}
+
+function englishQuestionHtml(q: Question, n: number, marks: boolean, num: (k: string) => string): string {
+  const mcq = q.type === 'mcq' && q.options.length > 0
+  // A write-in line already in the text (synthesis: "Although ______") is the answer space.
+  const inlineLine = /_{4,}/.test(q.text)
+  const rules = mcq || inlineLine ? (inlineLine && q.type === 'long' ? 1 : 0) : linesFor(q)
+  return `<div class="e-q eq-${mcq ? 'mcq' : 'open'}"><span class="n">${n}.</span><div class="b">${questionTextHtml(q.text, num)}${mcq ? optionsHtml(q.options, num) : ''}${Array.from({ length: rules }, () => '<div class="e-rule"></div>').join('')}</div><span class="m">${mcq ? '<span class="br">(&nbsp;&nbsp;&nbsp;&nbsp;)</span> ' : ''}${marks ? `[${q.marks}]` : ''}</span></div>`
+}
+
+/** Long answer spaces (a composition) are split into rows so they can run on over pages. */
+function englishQuestionRows(q: Question, n: number, marks: boolean, num: (k: string) => string): string[] {
+  const lines = linesFor(q)
+  if (q.type === 'mcq' || lines <= 12 || /_{4,}/.test(q.text)) return [englishQuestionHtml(q, n, marks, num)]
+  const head = englishQuestionHtml({ ...q, workingLines: 6 }, n, marks, num)
+  const rest: string[] = []
+  for (let i = 6; i < lines; i += 6) rest.push(`<div class="e-cont">${Array.from({ length: Math.min(6, lines - i) }, () => '<div class="e-rule"></div>').join('')}</div>`)
+  return [head, ...rest]
+}
+
+function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: { marks?: boolean; font?: WorksheetFont }): string {
+  const showMarks = opts.marks !== false
+  const total = ws.parts.reduce((n, p) => n + p.questions.reduce((m, q) => m + q.marks, 0), 0)
+  let n = 0
+  const rows: string[] = []
+  const keys: string[] = []
+  for (const p of ws.parts) {
+    const start = n + 1
+    const num = (k: string) => String(start + Number(k) - 1)
+    const marks = p.questions.reduce((m, q) => m + q.marks, 0)
+    const head = `<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span> ${inline(p.instructions.replace(/\((\d{1,2})\)/g, (m, k: string) => (Number(k) >= 1 && Number(k) <= p.questions.length ? `(${num(k)})` : m)), num)}${showMarks ? ` <em>${marks} mark${marks === 1 ? '' : 's'}</em>` : ''}</h2>`
+    rows.push(head)
+    for (const b of p.stimulus ?? []) rows.push(...blockHtml(b, num))
+    const layout = passageLayout(p)
+    if (layout === 'cloze') {
+      rows.push(`<div class="e-grid">${p.questions.map(() => `<span><b>(${++n})</b><i></i></span>`).join('')}</div>`)
+    } else if (layout === 'editing') {
+      rows.push(`<div class="e-edit">${p.questions.map(() => `<span><b>(${++n})</b><i></i></span>`).join('')}</div>`)
+    } else {
+      for (const q of p.questions) rows.push(...englishQuestionRows(q, ++n, showMarks, num))
+    }
+    let k = start
+    keys.push(`<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span></h2>`)
+    for (const q of p.questions) {
+      const opt = q.type === 'mcq' && q.correctOption >= 0 && !q.answer.trim().startsWith(`(${q.correctOption + 1})`) ? `(${q.correctOption + 1}) ` : ''
+      keys.push(`<div class="ek"><span class="qn">${String(k++).padStart(2, '0')}</span><div><div class="ea">${opt}${inline(q.answer, num)}</div>${q.explanation ? `<div class="ex">${inline(q.explanation, num)}</div>` : ''}</div></div>`)
+    }
+  }
+  const head = (sub: string) =>
+    `<header class="top"><div class="title"><span class="px">${esc(tag)}</span><span class="tt">${esc(title || 'WORKSHEET')}</span></div><div class="sub">${esc(sub)}</div></header>`
+  return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title || 'Worksheet')}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap">
+<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}${englishCss()}${EN_CSS}</style>${fontCss(opts.font === 'calibri' ? 'calibri' : 'arial')}</head><body>
+<div class="flow en" data-plain data-label="${esc((title || 'Worksheet').toUpperCase())}">
+${head(subtitle || 'ENGLISH WORKSHEET')}
+<div class="who${showMarks ? '' : ' nomarks'}"><span class="name">NAME <i></i></span><span class="cls">CLASS <i></i></span><span class="date">DATE <i></i></span>${showMarks ? `<span class="score"><b>SCORE</b><span class="out"><i></i>/ ${total}</span></span>` : ''}</div>
+${rows.join('\n')}
+<div class="end">★ THE END · CHECK YOUR WORK ★</div>
+</div>
+<div class="flow key en" data-label="${esc((title || 'Worksheet').toUpperCase())}">
+${head('ANSWER KEY')}
+${keys.join('\n')}
+</div>
+<div id="pages"></div>
+<script>${PAGINATE}</script>
+</body></html>`
+}
+
+const EN_CSS = `
+.en { font-weight: 400; font-size: 12.5pt; line-height: 1.5; }
+.en .flow, .page .body { gap: 2.6mm; }
+.en .e-q { grid-template-columns: 8mm 1fr auto; }
+.en .e-q .b { min-width: 0; }
+.en .e-cont { padding-left: 10mm; }
+.en .e-grid, .en .e-edit { margin-top: 1mm; }
+.ek { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: start; border-bottom: 1px solid #000; padding: 1.2mm 0 1.6mm; break-inside: avoid; font-size: 11pt; }
+.ek .qn { margin-top: 0.6mm; }
+.ek .ea { font-weight: 700; }
+.ek .ex { font-size: 10pt; margin-top: 0.4mm; white-space: pre-line; }
+`
