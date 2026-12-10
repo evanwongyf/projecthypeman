@@ -79,7 +79,7 @@ function DesignTab() {
         {/* Presets set every axis at once; the pickers below then tune any of them. */}
         <Picker
           legend="Presets"
-          options={PRESETS.map((p) => ({ id: p.id, label: p.label, hint: p.hint }))}
+          options={PRESETS.map((p) => ({ id: p.id, label: p.label }))}
           value={activePreset ?? ''}
           onChange={(id) => {
             const preset = PRESETS.find((p) => p.id === id)
@@ -90,14 +90,14 @@ function DesignTab() {
 
         <Picker
           legend="Mode"
-          options={MODES}
+          options={MODES.map(({ hint: _, ...o }) => o)}
           value={design.mode}
           onChange={(mode) => set({ mode: mode as typeof design.mode })}
         />
 
         <Picker
           legend="Palette"
-          options={THEMES}
+          options={THEMES.map(({ hint: _, ...o }) => o)}
           value={design.theme}
           onChange={(theme) => set({ theme })}
           columns="wide"
