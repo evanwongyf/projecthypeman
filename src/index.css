@@ -2245,3 +2245,13 @@ body {
 .dilemma-choices li { display: flex; gap: 0.5rem; align-items: flex-start; }
 .dilemma-choices b { flex-shrink: 0; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 4px; font-size: 0.75rem; }
 .dilemma-notes { border-top: 1px dashed var(--hairline, #ccc); padding-top: 0.6rem; }
+
+/* Printables (Additionals) */
+.print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.print-card { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.a4-preview { width: 100%; overflow: hidden; border: 1px solid var(--hairline, #ddd); background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.print-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; }
+.service-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.service-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.75rem; text-align: left; cursor: pointer; }
+.service-item .mission-art { width: 48px; height: 48px; }
+.service-item.on { outline: 2px solid var(--accent, #e4572e); outline-offset: -2px; }

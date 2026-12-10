@@ -3,13 +3,19 @@ import { Fact, FactRow } from '../components/Facts'
 import { PageHeader } from '../components/PageHeader'
 import { MissionCentral } from '../components/additionals/MissionCentral'
 import { DilemmaCards } from '../components/additionals/DilemmaCards'
+import { GratitudeJar } from '../components/additionals/GratitudeJar'
+import { ServiceProjects } from '../components/additionals/ServiceProjects'
+import { ValuesPosters } from '../components/additionals/ValuesPosters'
 import { dilemmas } from '../lib/dilemmas'
 import { missions } from '../lib/missions'
 
-type Section = 'missions' | 'dilemmas'
+type Section = 'missions' | 'dilemmas' | 'service' | 'gratitude' | 'posters'
 const SECTIONS: [Section, string][] = [
   ['missions', 'Mission Central'],
   ['dilemmas', 'Dilemma Cards'],
+  ['service', 'Service Projects'],
+  ['gratitude', 'Gratitude Jar'],
+  ['posters', 'Values Posters'],
 ]
 
 /** Additionals: other teaching materials beyond worksheets and references. */
@@ -36,7 +42,7 @@ export function AdditionalsPage() {
             </button>
           ))}
         </nav>
-        {section === 'missions' ? <MissionCentral /> : <DilemmaCards />}
+        {section === 'missions' ? <MissionCentral /> : section === 'dilemmas' ? <DilemmaCards /> : section === 'service' ? <ServiceProjects /> : section === 'gratitude' ? <GratitudeJar /> : <ValuesPosters />}
       </div>
     </div>
   )
