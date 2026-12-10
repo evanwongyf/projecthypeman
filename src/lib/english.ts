@@ -22,7 +22,7 @@ export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /** Inline marks; `num` renumbers blanks (a worksheet numbers questions across sections). */
 export function inline(text: string, num: (n: string) => string = (n) => n): string {
   let s = esc(text)
-  s = s.replace(/\[\[(.+?)\]\]\s*\((\d{1,3})\)/g, (_, w, n) => `<span class="e-ul"><u>${w}</u><sup>(${num(n)})</sup></span>`)
+  s = s.replace(/\[\[?([^[\]\n]+?)\]\]?\s*\((\d{1,3})\)/g, (_, w, n) => `<span class="e-ul"><u>${w}</u><sup>(${num(n)})</sup></span>`)
   s = s.replace(/\((\d{1,3})\)\s*_{3,}/g, (_, n) => `<span class="e-blank"><b>(${num(n)})</b><i></i></span>`)
   s = s.replace(/_{4,}/g, '<span class="e-line"></span>')
   s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')

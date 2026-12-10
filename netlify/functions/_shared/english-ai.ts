@@ -27,6 +27,9 @@ Marks in the text (the printer depends on them)
 - A numbered blank inside a passage: "(3) ________" with the question's number in this section, counting from 1. Every question of a cloze section is one numbered blank, in order; its "text" is the sentence that holds the blank.
 - An editing passage: each error is an underlined word written "[[wrnog]](3)" in the passage, numbered from 1 in order; its "text" is the sentence that holds it, its answer the correct word.
 - A blank inside a single sentence: "______" (six or more underscores). Synthesis questions: the sentence(s) to combine on one line, then on the next line the given word(s) with the blank, e.g. "Although ______".
+- A word a question asks about inside a passage (vocabulary in context, meaning of a word): mark it "[[floated]](3)" in the passage, numbered like the blanks. That question's "text" is just "[[floated]]" (or a short question around it), with no number after it.
+- Options are the bare words or phrases, never numbered: "drifted", not "(1) drifted". The printer numbers them.
+- Instructions never state the marks; the printer adds the section total.
 - Bold with **word**. Quote words from a passage with single quotes.
 
 Questions
@@ -128,9 +131,11 @@ async function writePart(prompt: string): Promise<EPartT> {
 /** An English worksheet: each part is one section written in parallel from its TSS model. */
 export async function generateEnglish(spec: WorksheetSpec): Promise<Worksheet> {
   const seed = Math.floor(Math.random() * 1000)
+  const kinds: string[] = []
   const jobs = spec.parts.map((p, i) => {
     const model = modelSection(spec.level, p.chapter, p.ref, seed + i * 7)
     if (!model) throw new Error(`No TSS section to model ${p.label} on.`)
+    kinds[i] = p.chapter || model.section.chapter
     const count = Math.max(1, Math.min(40, p.count || model.section.questions.length))
     return writePart(partPrompt(spec, p, model, count))
   })
@@ -141,6 +146,7 @@ export async function generateEnglish(spec: WorksheetSpec): Promise<Worksheet> {
       const r = done[i]
       return {
         label: p.label,
+        title: kinds[i],
         instructions: r.instructions,
         stimulus: r.stimulus.map((b) =>
           b.t === 'box' ? { t: 'box' as const, items: b.items, title: b.title || undefined } : b.t === 'table' ? { t: 'table' as const, rows: b.rows, title: b.title || undefined } : { t: b.t, text: b.text, title: b.title || undefined }

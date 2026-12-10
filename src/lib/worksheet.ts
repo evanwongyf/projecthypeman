@@ -45,7 +45,7 @@ export type Question = {
   /** English: why the answer is right, for the answer key. */
   explanation?: string
 }
-export type Worksheet = { subject?: 'english'; parts: { label: string; instructions: string; questions: Question[]; /** English: the passage, word box, notice or table the questions share. */ stimulus?: EBlock[] }[] }
+export type Worksheet = { subject?: 'english'; parts: { label: string; /** English: the kind of section, e.g. Grammar Cloze. */ title?: string; instructions: string; questions: Question[]; /** English: the passage, word box, notice or table the questions share. */ stimulus?: EBlock[] }[] }
 
 export type ChatMessage = { role: 'user' | 'assistant'; text: string; at: string }
 export type WorksheetJob = {
@@ -543,7 +543,7 @@ const PAGINATE = `(function () {
         body.removeChild(el);
         var carry = [el];
         var last = body.lastElementChild;
-        if (last && last.classList.contains('sec') && body.children.length > 1) {
+        if (last && (last.classList.contains('sec') || last.classList.contains('e-head')) && body.children.length > 1) {
           body.removeChild(last);
           carry.unshift(last);
         }
@@ -658,7 +658,7 @@ function passageLayout(p: Worksheet['parts'][number]): 'cloze' | 'editing' | nul
   const n = p.questions.length
   if (!n) return null
   const nums = Array.from({ length: n }, (_, i) => String(i + 1))
-  if (nums.every((k) => new RegExp(`\\[\\[.+?\\]\\]\\s*\\(${k}\\)`).test(text))) return 'editing'
+  if (!p.questions.some((q) => q.type === 'mcq') && nums.every((k) => new RegExp(`\\[\\[.+?\\]\\]\\s*\\(${k}\\)`).test(text))) return 'editing'
   if (nums.every((k) => new RegExp(`\\(${k}\\)\\s*_{3,}`).test(text))) return 'cloze'
   return null
 }
@@ -670,12 +670,25 @@ function linesFor(q: Question): number {
   return Math.max(1, Math.min(30, want))
 }
 
-function englishQuestionHtml(q: Question, n: number, marks: boolean, num: (k: string) => string): string {
+/** Options as written by the model can carry their own "(1)"; the printer numbers them. */
+const bareOption = (o: string) => o.replace(/^\s*(\(\s*[1-4A-Da-d]\s*\)|[1-4A-Da-d][.)])\s+/, '')
+
+/** The word a question asks about ("[[floated]](1)", "'floated' (1)") in bold and underlined, with no number after it. */
+function askedWordHtml(text: string, num: (k: string) => string): string {
+  const marked = text
+    .replace(/\[\[(.+?)\]\](\s*\(\d{1,3}\))?/g, '\u0001$1\u0002')
+    .replace(/(^|[\s(])['‘"“]([^'’"”\n]{1,40})['’"”]\s*\(\d{1,3}\)/g, '$1\u0001$2\u0002')
+  return questionTextHtml(marked, num).replace(/\u0001/g, '<b class="e-ask">').replace(/\u0002/g, '</b>')
+}
+
+/** One English question. MCQ: options, then the answer bracket under them on the right. Marks show only on open questions worth more than 1. */
+function englishQuestionHtml(q: Question, n: number, marks: boolean, num: (k: string) => string, textless = false): string {
   const mcq = q.type === 'mcq' && q.options.length > 0
   // A write-in line already in the text (synthesis: "Although ______") is the answer space.
   const inlineLine = /_{4,}/.test(q.text)
   const rules = mcq || inlineLine ? (inlineLine && q.type === 'long' ? 1 : 0) : linesFor(q)
-  return `<div class="e-q eq-${mcq ? 'mcq' : 'open'}"><span class="n">${n}.</span><div class="b">${questionTextHtml(q.text, num)}${mcq ? optionsHtml(q.options, num) : ''}${Array.from({ length: rules }, () => '<div class="e-rule"></div>').join('')}</div><span class="m">${mcq ? '<span class="br">(&nbsp;&nbsp;&nbsp;&nbsp;)</span> ' : ''}${marks ? `[${q.marks}]` : ''}</span></div>`
+  const body = `${textless ? '' : askedWordHtml(q.text, num)}${mcq ? optionsHtml(q.options.map(bareOption), num) + '<div class="e-br">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>' : ''}${Array.from({ length: rules }, () => '<div class="e-rule"></div>').join('')}`
+  return `<div class="e-q eq-${mcq ? 'mcq' : 'open'}${textless ? ' e-tl' : ''}"><span class="n">${n}.</span><div class="b">${body}</div><span class="m">${marks && !mcq && q.marks > 1 ? `[${q.marks}]` : ''}</span></div>`
 }
 
 /** Long answer spaces (a composition) are split into rows so they can run on over pages. */
@@ -698,12 +711,20 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     const start = n + 1
     const num = (k: string) => String(start + Number(k) - 1)
     const marks = p.questions.reduce((m, q) => m + q.marks, 0)
-    const head = `<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span> ${inline(p.instructions.replace(/\((\d{1,2})\)/g, (m, k: string) => (Number(k) >= 1 && Number(k) <= p.questions.length ? `(${num(k)})` : m)), num)}${showMarks ? ` <em>${marks} mark${marks === 1 ? '' : 's'}</em>` : ''}</h2>`
-    rows.push(head)
-    for (const b of p.stimulus ?? []) rows.push(...blockHtml(b, num))
+    const ins = p.instructions
+      .replace(/\s*\(\s*\d+\s*marks?\s*\)\s*\.?\s*$/i, '')
+      .replace(/\((\d{1,2})\)/g, (m, k: string) => (Number(k) >= 1 && Number(k) <= p.questions.length ? `(${num(k)})` : m))
+    const kind = p.title && p.title.toLowerCase() !== p.label.toLowerCase() ? p.title : ''
+    // Section name with its kind beside it; the instructions below end with the section's marks.
+    rows.push(`<div class="e-head"><h2 class="sec"><span>${esc(p.label.toUpperCase())}</span>${kind ? ` <b class="e-kind">${esc(kind)}</b>` : ''}</h2><p class="e-ins">${inline(ins, num)}${showMarks ? ` <b>(${marks} mark${marks === 1 ? '' : 's'})</b>` : ''}</p></div>`)
     const layout = passageLayout(p)
+    for (const b of p.stimulus ?? []) rows.push(...blockHtml(b, num).map((r) => (layout === 'editing' ? r : r.replace(/class="e-ul"/g, 'class="e-ul e-ask"'))))
     if (layout === 'cloze') {
-      rows.push(`<div class="e-grid">${p.questions.map(() => `<span><b>(${++n})</b><i></i></span>`).join('')}</div>`)
+      // The blanks in the passage are the answer spaces; an MCQ cloze lists each blank's options.
+      for (const q of p.questions) {
+        n++
+        if (q.type === 'mcq' && q.options.length) rows.push(englishQuestionHtml(q, n, showMarks, num, true))
+      }
     } else if (layout === 'editing') {
       rows.push(`<div class="e-edit">${p.questions.map(() => `<span><b>(${++n})</b><i></i></span>`).join('')}</div>`)
     } else {
@@ -743,6 +764,14 @@ const EN_CSS = `
 .en .e-q .b { min-width: 0; }
 .en .e-cont { padding-left: 10mm; }
 .en .e-grid, .en .e-edit { margin-top: 1mm; }
+.e-head { break-inside: avoid; break-after: avoid; margin-top: 2mm; }
+.e-head .sec { margin: 0; }
+.e-kind { font-size: 12pt; font-weight: 700; }
+.e-ins b { white-space: nowrap; }
+.e-ins { margin: 1.4mm 0 0; font-size: 11.5pt; font-weight: 600; line-height: 1.4; }
+.e-ask, .e-ask u { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.e-tl .e-opts { margin-top: 0; }
+.e-br { text-align: right; font-weight: 700; margin-top: 0.6mm; white-space: pre; }
 .ek { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: start; border-bottom: 1px solid #000; padding: 1.2mm 0 1.6mm; break-inside: avoid; font-size: 11pt; }
 .ek .qn { margin-top: 0.6mm; }
 .ek .ea { font-weight: 700; }

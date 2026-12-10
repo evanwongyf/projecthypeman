@@ -89,6 +89,7 @@ export const WorksheetSchema = z.object({
       label: z.string(),
       instructions: z.string(),
       questions: z.array(Question),
+      title: z.string().optional().describe('English: the kind of section, e.g. Grammar Cloze. Keep it.'),
       stimulus: z.array(EBlock).optional().describe('English: the passage, word box, notice or table the questions share. Keep it unless asked to change it.'),
     })
   ),
