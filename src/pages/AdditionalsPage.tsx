@@ -2,10 +2,15 @@ import { useSearchParams } from 'react-router-dom'
 import { Fact, FactRow } from '../components/Facts'
 import { PageHeader } from '../components/PageHeader'
 import { MissionCentral } from '../components/additionals/MissionCentral'
+import { DilemmaCards } from '../components/additionals/DilemmaCards'
+import { dilemmas } from '../lib/dilemmas'
 import { missions } from '../lib/missions'
 
-type Section = 'missions'
-const SECTIONS: [Section, string][] = [['missions', 'Mission Central']]
+type Section = 'missions' | 'dilemmas'
+const SECTIONS: [Section, string][] = [
+  ['missions', 'Mission Central'],
+  ['dilemmas', 'Dilemma Cards'],
+]
 
 /** Additionals: other teaching materials beyond worksheets and references. */
 export function AdditionalsPage() {
@@ -18,6 +23,7 @@ export function AdditionalsPage() {
         meta={
           <FactRow>
             <Fact label="missions">{missions().length}</Fact>
+            <Fact label="dilemmas">{dilemmas().length}</Fact>
             <Fact label="levels">6</Fact>
           </FactRow>
         }
@@ -30,7 +36,7 @@ export function AdditionalsPage() {
             </button>
           ))}
         </nav>
-        {section === 'missions' && <MissionCentral />}
+        {section === 'missions' ? <MissionCentral /> : <DilemmaCards />}
       </div>
     </div>
   )

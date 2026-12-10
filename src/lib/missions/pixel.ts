@@ -619,6 +619,15 @@ const BADGES: string[][] = [
   ['....k', '...kk', 'k.kk.', 'kkk..', '.k...'],
 ]
 
+/** Question-mark badges, for dilemma cards: never used on a mission, so the two sets never share a picture. */
+const QBADGES: string[][] = [
+  ['.kkk.', 'k..wk', '..wk.', '.....', '..k..'],
+  ['kkkk.', '...wk', '.kwk.', '.....', '.k...'],
+  ['.kkk.', 'kw.wk', '..kw.', '..k..', '..w..'],
+  ['.kkkk', 'k...w', '..kw.', '.....', '..k..'],
+  ['kkk..', '..wk.', '.kk..', '.....', '.k...'],
+]
+
 /** a: main, b: second, d: accent, k: outline, bg/bg2: background pair. */
 const PALETTES = [
   { a: '#ff6b6b', b: '#ffd166', d: '#06d6a0', k: '#2b2d42', bg: '#fff1e6', bg2: '#ffe0cc' },
@@ -640,11 +649,11 @@ const PATTERNS = ['plain', 'dots', 'stripes', 'checks', 'sparkle'] as const
 export const ART_COMBOS = PALETTES.length * PATTERNS.length * BADGES.length
 
 /** The SVG for card `i` (0-based across all cards) showing `motif`. */
-export function pixelArt(motif: string, i: number): string {
+export function pixelArt(motif: string, i: number, set: 'mission' | 'dilemma' = 'mission'): string {
   const sprite = SPRITES[motif] ?? SPRITES.star
   const pal = PALETTES[i % PALETTES.length]
   const pattern = PATTERNS[Math.floor(i / PALETTES.length) % PATTERNS.length]
-  const badge = BADGES[Math.floor(i / (PALETTES.length * PATTERNS.length)) % BADGES.length]
+  const badge = (set === 'dilemma' ? QBADGES : BADGES)[Math.floor(i / (PALETTES.length * PATTERNS.length)) % BADGES.length]
   const flip = Math.floor(i / ART_COMBOS) % 2 === 1
   const px: string[] = []
   const rect = (x: number, y: number, c: string) => px.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`)
