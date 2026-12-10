@@ -32,7 +32,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Settings" title="Settings" />
+      <PageHeader title="Settings" />
 
       <div className="border-b px-5 sm:px-8 hairline">
         <div role="tablist" className="-mb-px flex gap-1 overflow-x-auto">
