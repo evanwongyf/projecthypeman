@@ -3,6 +3,7 @@ import { PROFILE_MODES } from '../../lib/profile-context'
 import { useTabs } from '../../lib/tabs-context'
 import { IconCheck } from '../Icons'
 import { ModeMedal } from './ModeMedal'
+import { useAuth } from '../../lib/auth-context'
 
 /**
  * The mode badge under the wordmark, as a dropdown. Picking a mode brings
@@ -10,6 +11,9 @@ import { ModeMedal } from './ModeMedal'
  */
 export function ModeSwitcher() {
   const { mode, switchMode, state } = useTabs()
+  const { user } = useAuth()
+  // Only the modes this account may use; with just one there is nothing to switch.
+  const modes = PROFILE_MODES.filter((m) => !user?.permissions || user.permissions.modes[m.id])
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
 
@@ -32,20 +36,22 @@ export function ModeSwitcher() {
       <button
         type="button"
         className="mode-switch inline-flex items-center gap-1.5"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => modes.length > 1 && setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
         title="Switch mode"
       >
         <ModeMedal mode={mode} />
-        <svg viewBox="0 0 10 6" className="select-caret" data-open={open} aria-hidden="true">
+        {modes.length > 1 && (
+          <svg viewBox="0 0 10 6" className="select-caret" data-open={open} aria-hidden="true">
           <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.4" />
         </svg>
+        )}
       </button>
 
       {open && (
         <ul role="menu" className="select-menu !w-64 !whitespace-normal">
-          {PROFILE_MODES.map((m) => {
+          {modes.map((m) => {
             const tabs = state[m.id].tabs.length
             return (
               <li key={m.id} role="none">

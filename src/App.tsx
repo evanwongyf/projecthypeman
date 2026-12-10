@@ -6,6 +6,7 @@ import { ProtectedRoute } from './components/ProtectedRoute'
 import { TerminalLayout } from './components/TerminalLayout'
 import { Login } from './pages/Login'
 import { Signup } from './pages/Signup'
+import { InvitePage } from './pages/InvitePage'
 
 /**
  * Login and sign-up stand alone. Everything else lives in the terminal, which
@@ -19,6 +20,7 @@ export default function App() {
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/invite" element={<InvitePage />} />
             <Route element={<ProtectedRoute />}>
               <Route path="*" element={<TerminalLayout />} />
             </Route>

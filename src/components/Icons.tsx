@@ -288,3 +288,13 @@ export const IconCopy = (p: Props) => (
     <path d="M13.5 6.5v-3h-10v10h3" />
   </Svg>
 )
+
+export const IconUsers = (p: Props) => (
+  <Svg {...p}>
+    <circle cx="7" cy="6.5" r="2.5" />
+    <path d="M2.5 16c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" />
+    <circle cx="13.5" cy="5.5" r="2" />
+    <path d="M12.5 10.2c.4-.1.7-.2 1-.2 2.2 0 4 1.4 4 3.8" />
+    <path d="M15.5 14.5l1 1 2-2.5" />
+  </Svg>
+)

@@ -1,12 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { api } from './api'
+import type { Permissions } from './permissions'
 
 export type Session = {
   username: string
   email: string
   name: string
   role: 'admin' | 'user'
+  /** What this account may open; the admin has everything. */
+  permissions: Permissions
 }
 
 type AuthContextValue = {

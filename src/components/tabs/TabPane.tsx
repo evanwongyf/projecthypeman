@@ -3,6 +3,8 @@ import { Routes } from 'react-router-dom'
 import { applyValue, clearDraftFields, fieldKey, getDraft, isDraftable, setDraftField, valueOf, type Field } from '../../lib/drafts'
 import { TabVisibleContext, type Tab } from '../../lib/tabs-context'
 import { pageRoutes } from '../../routes'
+import { useAuth } from '../../lib/auth-context'
+import { canUse, moduleForPath } from '../../lib/permissions'
 
 /**
  * One tab's page. It renders the routes against the tab's own address, stays
@@ -79,11 +81,29 @@ export function TabPane({ tab, visible, onDraftChange }: { tab: Tab; visible: bo
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab.id])
 
+  // A page this account can't open (a link, an old tab) says so instead of loading.
+  const { user } = useAuth()
+  const module = moduleForPath(tab.path)
+  const allowed = tab.path.startsWith('/admin') ? user?.role === 'admin' : !module || !user?.permissions || canUse(user.permissions, module)
+
   return (
     <div ref={ref} hidden={!visible} data-tab={tab.id}>
       <TabVisibleContext.Provider value={visible}>
-        <Routes location={tab.path}>{pageRoutes}</Routes>
+        {allowed ? <Routes location={tab.path}>{pageRoutes}</Routes> : <NoAccess />}
       </TabVisibleContext.Provider>
+    </div>
+  )
+}
+
+function NoAccess() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center p-8">
+      <div className="panel max-w-sm p-6 text-center">
+        <p className="label">not switched on</p>
+        <p className="mt-2 text-sm" style={{ color: 'var(--ink-soft)' }}>
+          Your account doesn’t have this part of Hypeman yet. Ask the admin to turn it on for you.
+        </p>
+      </div>
     </div>
   )
 }

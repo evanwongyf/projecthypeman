@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
  */
 export type ChefState = 'cooking' | 'done' | 'error'
 
-const PAL: Record<string, string> = {
+export const PAL: Record<string, string> = {
   K: '#1a1714', // outline
   W: '#ffffff', // whites
   w: '#ece6da', // counter
@@ -31,7 +31,7 @@ const PAL: Record<string, string> = {
 }
 
 /** One sprite: each letter is a pixel of that colour, '.' is clear. Runs merge into one rect. */
-function Px({ map, x = 0, y = 0, pal = PAL }: { map: string[]; x?: number; y?: number; pal?: Record<string, string> }) {
+export function Px({ map, x = 0, y = 0, pal = PAL }: { map: string[]; x?: number; y?: number; pal?: Record<string, string> }) {
   const out: ReactNode[] = []
   map.forEach((row, j) => {
     let i = 0
@@ -46,7 +46,7 @@ function Px({ map, x = 0, y = 0, pal = PAL }: { map: string[]; x?: number; y?: n
   return <>{out}</>
 }
 
-const HAT = [
+export const HAT = [
   '....KKKKKKK.....',
   '...KWWWWWWWK....',
   '..KWWWWWWWWWK...',
@@ -55,9 +55,9 @@ const HAT = [
   '...KKKKKKKKK....',
 ]
 const FACE_COOK = ['...KSSSSSSSK....', '...KSKSSSKSK....', '...KSSSSSSSK....', '...KSSSKSSSK....', '....KSSSSSK.....']
-const FACE_HAPPY = ['...KSSSSSSSK....', '...KSKSSSKSK....', '...KRKSSSKRK....', '...KSSKKKSSK....', '....KSSSSSK.....']
+export const FACE_HAPPY = ['...KSSSSSSSK....', '...KSKSSSKSK....', '...KRKSSSKRK....', '...KSSKKKSSK....', '....KSSSSSK.....']
 const FACE_SAD = ['...KSSSSSSSK....', '...KSKSSSKSK....', '...KSSSSSSSK....', '...KSSKKKSSK....', '....KSKSSKSK....']
-const BODY = [
+export const BODY = [
   '...KKWWWWWKK....',
   '..KWWWWKWWWWK...',
   '..KWWWWWWWWWK...',
@@ -101,7 +101,7 @@ const PAPER = [
 ]
 const TOMATO = ['.N.', 'RRR', 'RRR']
 const CARROT = ['N', 'F', 'F', 'F']
-const STAR = ['.Y.', 'YYY', '.Y.']
+export const STAR = ['.Y.', 'YYY', '.Y.']
 
 /** Chef origin and pot position in the 66 × 44 scene. */
 const CX = 12

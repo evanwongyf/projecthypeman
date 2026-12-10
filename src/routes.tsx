@@ -19,6 +19,7 @@ import { DocumentLabPage } from './pages/DocumentLabPage'
 import { NotFound } from './pages/NotFound'
 import { RunningPage } from './pages/RunningPage'
 import { RaceLabPage } from './pages/RaceLabPage'
+import { UsersPage } from './pages/UsersPage'
 
 // Lessons carry their own pixel art, stage styles and activities, so they load on demand.
 const LessonsPage = lazy(() => import('./pages/LessonsPage').then((m) => ({ default: m.LessonsPage })))
@@ -83,6 +84,7 @@ export const pageRoutes = (
       }
     />
     <Route path="/settings" element={<SettingsPage />} />
+    <Route path="/admin/users" element={<UsersPage />} />
     <Route path="*" element={<NotFound />} />
   </>
 )
