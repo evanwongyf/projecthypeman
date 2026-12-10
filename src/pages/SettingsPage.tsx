@@ -79,7 +79,6 @@ function DesignTab() {
         {/* Presets set every axis at once; the pickers below then tune any of them. */}
         <Picker
           legend="Presets"
-          hint="A whole look in one click. Everything below stays editable afterwards."
           options={PRESETS.map((p) => ({ id: p.id, label: p.label, hint: p.hint }))}
           value={activePreset ?? ''}
           onChange={(id) => {
@@ -98,7 +97,6 @@ function DesignTab() {
 
         <Picker
           legend="Palette"
-          hint="Each palette ships a light and a dark face, the left half of every swatch is light, the right is dark."
           options={THEMES}
           value={design.theme}
           onChange={(theme) => set({ theme })}
@@ -108,7 +106,6 @@ function DesignTab() {
 
         <Picker
           legend="Accent"
-          hint="Overrides the palette's own accent. Used for the primary action on each page."
           options={ACCENTS}
           value={design.accent}
           onChange={(accent) => set({ accent })}
