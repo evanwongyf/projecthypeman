@@ -1,15 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings } from './Icons'
+import { IconArchive, IconBook, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconUsers } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
 import { PathBar } from './tabs/PathBar'
 import { TabPane } from './tabs/TabPane'
+import { PROFILE_MODES } from '../lib/profile-context'
+import { canUse, moduleForPath } from '../lib/permissions'
 
 const NAV = {
   teaching: [
@@ -33,6 +35,9 @@ const NAV = {
   ],
 }
 
+/** User management sits in every mode's rail, for the admin account only. */
+const USERS_LINK = { to: '/admin/users', label: 'Users', Icon: IconUsers }
+
 /** The terminal: rail on the left, tabs and their pages on the right. */
 export function TerminalLayout() {
   return (
@@ -48,7 +53,23 @@ function Shell() {
   const navigate = useNavigate()
   const [signingOut, setSigningOut] = useState(false)
   const [confirmingOut, setConfirmingOut] = useState(false)
-  const { mode, open } = useTabs()
+  const { mode, open, switchMode } = useTabs()
+  const isAdmin = user?.role === 'admin'
+  const perms = user?.permissions
+
+  // Only the modules this account may use; the admin also gets user management.
+  const nav = NAV[mode].filter(({ to }) => {
+    const m = moduleForPath(to)
+    return !m || !perms || canUse(perms, m)
+  })
+  if (isAdmin) nav.splice(nav.length - 1, 0, USERS_LINK)
+
+  // A mode switched off for this account moves it to one it has.
+  useEffect(() => {
+    if (!perms || perms.modes[mode]) return
+    const next = PROFILE_MODES.find((m) => perms.modes[m.id])
+    if (next) switchMode(next.id)
+  }, [perms, mode, switchMode])
 
   async function signOut() {
     setSigningOut(true)
@@ -80,11 +101,11 @@ function Shell() {
         </div>
 
         <nav className="flex gap-1 overflow-x-auto p-3 lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto">
-          {NAV[mode].map(({ to, label, Icon, ...rest }) => (
+          {nav.map(({ to, label, Icon, ...rest }) => (
             <NavLink
               key={to}
               to={to}
-              end={'end' in rest ? rest.end : undefined}
+              end={'end' in rest ? Boolean(rest.end) : undefined}
               // Ctrl/Cmd-click or middle-click opens the page in a new tab, as in a browser.
               onClick={(e) => {
                 if (e.ctrlKey || e.metaKey) {

@@ -1,6 +1,8 @@
 import { SignJWT, jwtVerify } from 'jose'
 import { parseCookies, serializeCookie } from './cookies.js'
 import { configError } from './config.js'
+import { getUserByUsername, permissionsOf } from './users.js'
+import { canUse, moduleForApi } from '../../../src/lib/permissions.js'
 
 export const SESSION_COOKIE = 'session'
 
@@ -60,5 +62,27 @@ export async function requireSession(req: Request): Promise<{ session: SessionPa
 
   const session = await getSession(req)
   if (!session) return { response: Response.json({ error: 'Unauthorized' }, { status: 401 }) }
+  if (session.role === 'admin') return { session }
+
+  // Other accounts are checked against their record on every request, so a
+  // permission switched off or an account disabled takes effect at once, not
+  // when the 30-day cookie runs out.
+  const user = await getUserByUsername(session.username)
+  if (!user) return { response: Response.json({ error: 'Unauthorized' }, { status: 401 }) }
+  if (user.disabled) return { response: Response.json({ error: 'This account has been disabled.' }, { status: 403 }) }
+  const module = moduleForApi(new URL(req.url).pathname)
+  if (module && !canUse(permissionsOf(user), module)) {
+    return { response: Response.json({ error: 'Your account does not have access to this part of Hypeman.' }, { status: 403 }) }
+  }
+  return { session }
+}
+
+/** Guard for the user-management routes: the admin account only. */
+export async function requireAdmin(req: Request): Promise<{ session: SessionPayload } | { response: Response }> {
+  const bad = configError()
+  if (bad) return { response: bad }
+  const session = await getSession(req)
+  if (!session) return { response: Response.json({ error: 'Unauthorized' }, { status: 401 }) }
+  if (session.role !== 'admin') return { response: Response.json({ error: 'Only the admin can manage users.' }, { status: 403 }) }
   return { session }
 }

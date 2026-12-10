@@ -74,6 +74,9 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
     case 'personal':
       parts.slice(1).forEach((p, i) => out.push({ label: humanise(p), to: to(i + 2) }))
       break
+    case 'admin':
+      out.push({ label: 'Users', to: '/admin/users' })
+      break
     case 'settings':
       out.push({ label: 'Settings', to: to(1) })
       break

@@ -1,4 +1,5 @@
 import type { DocProject, DocSummary, DocValues } from './documents/types'
+import type { Permissions } from './permissions'
 import type {
   Award,
   Behaviour,
@@ -202,9 +203,59 @@ export const api = {
 
   login: (email: string, password: string) => send<{ ok: true }>('/api/auth/login', json('POST', { email, password })),
   logout: () => send<{ ok: true }>('/api/auth/logout', { method: 'POST' }),
+
+  // ---- user management (admin) ----
+  adminUsers: () => send<{ users: AdminUser[]; invites: Invite[] }>('/api/admin/users'),
+  createInvites: (body: { kind: 'single'; name: string; username: string; email: string; permissions: Permissions } | { kind: 'bulk'; count: number; permissions: Permissions }) =>
+    send<{ invites: Invite[] }>('/api/admin/invites', json('POST', body)),
+  updateInvite: (code: string, body: { action: 'revoke' } | { permissions: Permissions }) =>
+    send<{ invite: Invite }>(`/api/admin/invites/${encodeURIComponent(code)}`, json('PATCH', body)),
+  updateUser: (username: string, body: { permissions?: Permissions; disabled?: boolean }) =>
+    send<{ user: AdminUser }>(`/api/admin/users/${encodeURIComponent(username)}`, json('PATCH', body)),
+
+  // ---- the invitation page (no sign-in) ----
+  verifyInvite: (code: string) => send<{ ok: true; invite: InviteView }>('/api/invite/verify', json('POST', { code })),
+  registerInvite: (body: { code: string; name?: string; username?: string; email?: string; password: string }) =>
+    send<{ ok: true; name: string; username: string }>('/api/invite/register', json('POST', body)),
 }
 
 /** Cache-busting photo URL, bumped whenever a student record changes. */
 export function photoUrl(studentId: string, version: string | number = ''): string {
   return `/api/students/${studentId}/photo${version ? `?v=${version}` : ''}`
 }
+
+/** An account as the admin screen sees it. */
+export type AdminUser = {
+  id: number
+  username: string
+  email: string
+  name: string
+  role: 'admin' | 'user'
+  disabled?: boolean
+  createdAt: string
+  permissions: Permissions
+  inviteCode?: string
+}
+
+export type InviteEvent = { at: string; type: 'created' | 'opened' | 'registered' | 'revoked' | 'permissions'; note?: string }
+
+/** An invitation code and what has happened to it. */
+export type Invite = {
+  code: string
+  kind: 'single' | 'bulk'
+  name?: string
+  username?: string
+  email?: string
+  batch?: string
+  permissions: Permissions
+  status: 'pending' | 'opened' | 'registered' | 'revoked'
+  createdAt: string
+  createdBy: string
+  openedAt?: string
+  registeredAt?: string
+  registeredUsername?: string
+  events: InviteEvent[]
+}
+
+/** What the invitation page learns from a code. */
+export type InviteView = { kind: 'single'; name: string; username: string; email: string } | { kind: 'bulk' }
