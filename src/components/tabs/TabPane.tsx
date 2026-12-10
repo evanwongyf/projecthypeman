@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import { Routes } from 'react-router-dom'
 import { applyValue, clearDraftFields, fieldKey, getDraft, isDraftable, setDraftField, valueOf, type Field } from '../../lib/drafts'
 import { TabVisibleContext, type Tab } from '../../lib/tabs-context'
@@ -11,7 +11,8 @@ import { canUse, moduleForPath } from '../../lib/permissions'
  * mounted while hidden, and keeps a draft of anything typed into it so a
  * reload doesn't lose it.
  */
-export function TabPane({ tab, visible, onDraftChange }: { tab: Tab; visible: boolean; onDraftChange: () => void }) {
+/* Memoised: a keystroke's draft update re-renders the tab strip, not every open page. */
+export const TabPane = memo(function TabPane({ tab, visible, onDraftChange }: { tab: Tab; visible: boolean; onDraftChange: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const path = useRef(tab.path)
   path.current = tab.path
@@ -93,7 +94,7 @@ export function TabPane({ tab, visible, onDraftChange }: { tab: Tab; visible: bo
       </TabVisibleContext.Provider>
     </div>
   )
-}
+})
 
 function NoAccess() {
   return (

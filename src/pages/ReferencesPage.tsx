@@ -13,6 +13,9 @@ import { formatStamp } from '../lib/format'
 import { CHAPTERS, qtypes, questionPreviewHtml } from '../lib/worksheet'
 import { NativeSelect } from '../components/NativeSelect'
 import { PsleArchive } from '../components/references/PsleArchive'
+import { SearchField } from '../components/SearchField'
+
+const REF_PAGE = 60
 
 /**
  * References: photos and screenshots of worksheet pages go in; Claude reads
@@ -29,6 +32,8 @@ export function ReferencesPage() {
   const [level, setLevel] = useState('all')
   const [topic, setTopic] = useState('all')
   const [q, setQ] = useState('')
+  // Long lists draw in pages, so a phone or iPad isn't redrawing hundreds of questions at once.
+  const [limit, setLimit] = useState(REF_PAGE)
   const [page, setPage] = useState<{ upload: RefUpload; n: number } | null>(null)
   const [dropUpload, setDropUpload] = useState<RefUpload | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
@@ -68,17 +73,20 @@ export function ReferencesPage() {
       .sort(compareRefs)
   }, [inScope, topic, q])
 
+  // A new search or filter starts from the top again.
+  useEffect(() => setLimit(REF_PAGE), [inScope, topic, q])
+
   // Grouped for reading: subject · level · topic, then question type inside.
   const groups = useMemo(() => {
     const out: { key: string; title: string; items: RefQuestion[] }[] = []
-    for (const x of shown) {
+    for (const x of shown.slice(0, limit)) {
       const key = `${x.subject}|${x.level}|${x.topic}`
       const last = out[out.length - 1]
       if (last?.key === key) last.items.push(x)
       else out.push({ key, title: `${x.subject} · ${x.level} · ${x.topic}`, items: [x] })
     }
     return out
-  }, [shown])
+  }, [shown, limit])
 
   const uploadsById = useMemo(() => new Map((data?.uploads ?? []).map((u) => [u.id, u])), [data])
 
@@ -134,7 +142,7 @@ export function ReferencesPage() {
                 <circle cx="8.5" cy="8.5" r="5.5" />
                 <path d="M13 13l4.5 4.5" />
               </svg>
-              <input className="field" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions, UIDs, sources…" aria-label="Search references" />
+              <SearchField className="field" value={q} onChange={setQ} placeholder="Search questions, UIDs, sources…" aria-label="Search references" />
             </label>
             <NativeSelect className="field !w-auto min-w-[12rem]" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Topic">
               <option value="all">All topics</option>
@@ -321,6 +329,13 @@ export function ReferencesPage() {
                 </ul>
               </section>
             ))}
+            {shown.length > limit && (
+              <div className="text-center">
+                <button type="button" className="btn" onClick={() => setLimit((l) => l + REF_PAGE)}>
+                  Show {Math.min(REF_PAGE, shown.length - limit)} more · {shown.length - limit} left
+                </button>
+              </div>
+            )}
             {shown.length === 0 && (
               <div className="panel px-4 py-8 text-center text-sm" style={{ color: 'var(--ink-faint)' }}>
                 Nothing matches. Try another subject, level, topic or search.

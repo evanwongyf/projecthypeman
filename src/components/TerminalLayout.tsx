@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
@@ -180,7 +180,7 @@ function Workspace() {
   const { state, mode, activeTab, mounted } = useTabs()
   // Bumped when a draft changes, so the tab strip's unsaved dots stay current.
   const [, setTick] = useState(0)
-  const bump = () => setTick((n) => n + 1)
+  const bump = useCallback(() => setTick((n) => n + 1), [])
 
   return (
     <>

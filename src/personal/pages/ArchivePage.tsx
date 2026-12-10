@@ -8,6 +8,7 @@ import type { ArchiveNode } from '../lib/archive/topics'
 import { GuideView } from '../components/archive/GuideView'
 import { ReferencesWalkthrough } from '../components/archive/ReferencesWalkthrough'
 import { ReadTick } from '../components/archive/MarkRead'
+import { SearchField } from '../../components/SearchField'
 
 // Serves every archive address: the shelf of topics, any collection inside it however
 // deep, and the guides at the ends.
@@ -92,10 +93,9 @@ function CollectionView({ trail }: { trail: ArchiveNode[] }) {
 
       <label className="block max-w-xl">
         <span className="sr-only">Search {node ? node.title : 'the archive'}</span>
-        <input
-          type="search"
+        <SearchField
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={setQuery}
           placeholder={node ? `Search ${node.title.toLowerCase()}…` : 'Search the archive… try “feynman” or “dyslexia”'}
           className="input-field w-full"
         />

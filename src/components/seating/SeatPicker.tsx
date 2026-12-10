@@ -4,6 +4,7 @@ import { conflictsIfSeated, parseSeat, seatOf } from '../../lib/seating'
 import type { SeatingPlan, Student } from '../../lib/types'
 import { Avatar } from '../Avatar'
 import { IconClose, IconTrash } from '../Icons'
+import { SearchField } from '../SearchField'
 
 type Common = {
   plan: SeatingPlan
@@ -111,10 +112,10 @@ export function SeatPicker({
         )}
 
         <div className="border-b p-4 hairline">
-          <input
+          <SearchField
             className="field"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={setQuery}
             placeholder="Search the class"
             autoFocus
           />

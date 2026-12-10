@@ -14,6 +14,7 @@ import { Avatar } from '../Avatar'
 import { IconCheck } from '../Icons'
 import type { DocAudience } from '../../lib/documents/types'
 import { rosterOf } from '../../lib/roster'
+import { SearchField } from '../SearchField'
 
 export function DocSubject({
   audience,
@@ -95,11 +96,11 @@ export function DocSubject({
               {audience === 'one' ? (studentIds.length ? '1 chosen' : 'none chosen') : `${studentIds.length} chosen`}
             </span>
           </div>
-          <input
+          <SearchField
             className="field mt-1.5 w-full"
             value={query}
             placeholder="Search the roster"
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={setQuery}
             aria-label="Search students"
           />
           {audience === 'many' && studentIds.length > 0 && (

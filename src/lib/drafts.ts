@@ -76,7 +76,7 @@ export function clearTabDrafts(tabId: string) {
 
 export type Field = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 
-const SKIP_TYPES = new Set(['password', 'file', 'hidden', 'submit', 'button', 'reset', 'image'])
+const SKIP_TYPES = new Set(['search', 'password', 'file', 'hidden', 'submit', 'button', 'reset', 'image'])
 
 export function isDraftable(el: EventTarget | null): el is Field {
   if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return !el.closest('[data-no-draft]')

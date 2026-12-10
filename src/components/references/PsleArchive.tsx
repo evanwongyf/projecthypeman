@@ -6,6 +6,7 @@ import { NativeSelect } from '../NativeSelect'
 import { loadPsleArchive, PAPER_LABEL, psleScanUrl, type PsleQuestion } from '../../lib/psle'
 import { PSLE_TOPICS } from '../../lib/psle-topics'
 import { questionPreviewHtml } from '../../lib/worksheet'
+import { SearchField } from '../SearchField'
 
 const PAGE = 30
 const TOPIC_ORDER = Object.keys(PSLE_TOPICS)
@@ -82,7 +83,7 @@ export function PsleArchive({ copied, onCopy }: { copied: string | null; onCopy:
               <circle cx="8.5" cy="8.5" r="5.5" />
               <path d="M13 13l4.5 4.5" />
             </svg>
-            <input className="field" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions, answers, UIDs…" aria-label="Search the archive" />
+            <SearchField className="field" value={q} onChange={setQ} placeholder="Search questions, answers, UIDs…" aria-label="Search the archive" />
           </label>
           <NativeSelect className="field !w-auto min-w-[12rem]" value={topic} onChange={(e) => (setTopic(e.target.value), setConcept('all'))} aria-label="Topic">
             <option value="all">All topics</option>
