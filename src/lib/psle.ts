@@ -41,6 +41,17 @@ export function loadPsleArchive(): Promise<PsleQuestion[]> {
   return cache
 }
 
+/**
+ * Each figure written out as editable code (a "scene" diagram, or a "group" of them), by UID.
+ * Built by scripts/psle-figs from the scans and checked against them. The page shows the scan
+ * cut (figs); the code is what the generator edits to draw a new figure for its numbers.
+ */
+let scenes: Promise<Record<string, unknown>> | null = null
+export function loadPsleScenes(): Promise<Record<string, unknown>> {
+  scenes ??= import('../data/psle-scenes.json').then((m) => m.default as Record<string, unknown>)
+  return scenes
+}
+
 /** An archive question in the shape of a reference question, so the generator can anchor to it by UID like any other. */
 export function psleAsRef(q: PsleQuestion) {
   return {
