@@ -6,6 +6,7 @@ import { Select } from '../Select'
 import { formatStamp } from '../../lib/format'
 import { LEVELS, type ProjectEntry } from '../../lib/worksheet'
 import { ProjectPanel } from './ProjectPanel'
+import { SearchField } from '../SearchField'
 
 type Sort = 'new' | 'old' | 'name'
 const SORTS: { value: Sort; label: string }[] = [
@@ -61,7 +62,7 @@ export function Library({ projects, loaded, openId, reload }: { projects: Projec
               <circle cx="8.5" cy="8.5" r="5.5" />
               <path d="M13 13l4.5 4.5" />
             </svg>
-            <input className="field" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search projects, titles, subtitles…" aria-label="Search worksheet projects" />
+            <SearchField className="field" value={q} onChange={setQ} placeholder="Search projects, titles, subtitles…" aria-label="Search worksheet projects" />
           </label>
           <div className="ml-auto flex items-center gap-2">
             <span className="label">sort</span>

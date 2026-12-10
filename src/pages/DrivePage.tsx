@@ -10,6 +10,7 @@ import { ImportModal } from '../components/drive/ImportModal'
 import { drive, formatSize, MAX_UPLOAD, typeLabel, type DriveFile, type DriveFolder, type DriveIndex } from '../lib/drive'
 import { formatStamp } from '../lib/format'
 import { NativeSelect } from '../components/NativeSelect'
+import { SearchField } from '../components/SearchField'
 
 type Sort = 'name' | 'new' | 'old' | 'size'
 
@@ -230,7 +231,7 @@ export function DrivePage() {
                   <circle cx="8.5" cy="8.5" r="5.5" />
                   <path d="M13 13l4.5 4.5" />
                 </svg>
-                <input className="field" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the whole drive…" aria-label="Search drive" />
+                <SearchField className="field" value={q} onChange={setQ} placeholder="Search the whole drive…" aria-label="Search drive" />
               </label>
               <NativeSelect className="field !w-auto" value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort files">
                 <option value="name">Name</option>

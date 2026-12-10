@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Modal } from '../Modal'
 import { formatStamp } from '../../lib/format'
 import type { ProjectEntry } from '../../lib/worksheet'
+import { SearchField } from '../SearchField'
 
 /** Pick finished worksheets from the Worksheet Studio library to copy into the open folder. */
 export function ImportModal({ folderName, onImport, onClose }: { folderName: string; onImport: (ids: string[]) => Promise<void>; onClose: () => void }) {
@@ -53,7 +54,7 @@ export function ImportModal({ folderName, onImport, onClose }: { folderName: str
       }
     >
       <div className="space-y-3">
-        <input className="field" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search worksheets…" autoFocus />
+        <SearchField className="field" value={q} onChange={setQ} placeholder="Search worksheets…" autoFocus />
         {!projects ? (
           <p className="label">loading library…</p>
         ) : shown.length === 0 ? (

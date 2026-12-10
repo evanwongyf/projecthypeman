@@ -9,6 +9,7 @@ import type { ClassRoom, Student } from '../lib/types'
 import { Avatar } from './Avatar'
 import { Field } from './Field'
 import { Modal } from './Modal'
+import { SearchField } from './SearchField'
 
 /**
  * Editing a class is one form. Making one starts with a choice: a brand new
@@ -248,7 +249,7 @@ export function MembersPicker({
       <section className="space-y-2">
         <p className="label">joining from other classes · {joining.length}</p>
         <div className="relative">
-          <input className="field" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a student to add…" aria-label="Add a student from another class" />
+          <SearchField className="field" value={q} onChange={setQ} placeholder="Search a student to add…" aria-label="Add a student from another class" />
           {results.length > 0 && (
             <ul className="member-results panel">
               {results.map((s) => (

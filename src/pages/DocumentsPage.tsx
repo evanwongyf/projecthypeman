@@ -20,6 +20,7 @@ import { ConfirmModal } from '../components/ConfirmModal'
 import { Empty } from '../components/Empty'
 import { DocSubject } from '../components/documents/DocSubject'
 import { IconDocument, IconPlus, IconTrash } from '../components/Icons'
+import { SearchField } from '../components/SearchField'
 
 export function DocumentsPage() {
   const navigate = useNavigate()
@@ -185,12 +186,12 @@ function TemplateGallery({ onClose, onPick }: { onClose: () => void; onPick: (t:
   return (
     <Modal title="Choose a template" onClose={onClose} wide>
       <div className="grid gap-4">
-        <input
+        <SearchField
           className="field w-full"
           value={query}
           autoFocus
           placeholder="Search by name or use"
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={setQuery}
           aria-label="Search templates"
         />
         <div className="flex flex-wrap gap-1.5">
