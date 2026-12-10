@@ -1,0 +1,200 @@
+{
+"PSLE-4WX793": {
+"kind": "geometry",
+"points": {
+"P": [
+0,
+0
+],
+"Q": [
+3,
+1.29
+],
+"R": [
+6,
+0
+],
+"S": [
+3,
+-1.25
+],
+"Y": [
+3.58,
+0
+]
+},
+"polygons": [
+"PQRS"
+],
+"segments": [
+{
+"points": "PR"
+},
+{
+"points": "QY"
+}
+],
+"angles": [
+{
+"angle": "RPS",
+"label": "21°"
+},
+{
+"angle": "PQY",
+"label": ""
+},
+{
+"angle": "YQR",
+"label": "40°"
+}
+],
+"labels": {
+"Y": "s"
+}
+},
+"PSLE-3CUJA8": {
+"kind": "geometry",
+"points": {
+"P": [
+0,
+0
+],
+"Q": [
+8,
+0
+],
+"R": [
+9,
+0
+]
+},
+"segments": [
+{
+"points": "PR"
+}
+],
+"dots": [
+"P",
+"Q",
+"R"
+],
+"lengths": [
+{
+"side": "PQ",
+"label": "4000 m",
+"dim": true
+},
+{
+"side": "QR",
+"label": "600 m",
+"dim": true
+}
+],
+"labels": {
+"P": "n",
+"Q": "n",
+"R": "n"
+}
+},
+"PSLE-2RNRVY": null,
+"PSLE-2T9DV9": null,
+"PSLE-39DVB3": null,
+"PSLE-3QMF5F": null,
+"PSLE-4DZM3P": null,
+"PSLE-4ED2WM": null,
+"PSLE-4JJ7HT": null,
+"PSLE-4WKDMD": null,
+"PSLE-5N8PMT": null,
+"PSLE-5SRPK9": null,
+"PSLE-5XXE5K": null,
+"PSLE-6TY6FF": null,
+"PSLE-6X6RVJ": null,
+"PSLE-6YCUE6": null,
+"PSLE-76AEWB": null,
+"PSLE-7S2H64": null,
+"PSLE-7ZM4TG": null,
+"PSLE-8QAG9B": null,
+"PSLE-9FVGMC": null,
+"PSLE-9KNJ2E": null,
+"PSLE-9T5DJJ": null,
+"PSLE-9Z7EGT": null,
+"PSLE-A7FJTD": null,
+"PSLE-B4TTHZ": null,
+"PSLE-B59US6": null,
+"PSLE-B774XV": null,
+"PSLE-B7CJZZ": null,
+"PSLE-BRQHXY": null,
+"PSLE-BRRPHC": null,
+"PSLE-BZG8D8": null,
+"PSLE-C5MQ88": null,
+"PSLE-C66Z4G": null,
+"PSLE-CEM9DA": null,
+"PSLE-CJENY3": null,
+"PSLE-CT6359": null,
+"PSLE-DAS7NF": null,
+"PSLE-DYGUC6": null,
+"PSLE-E6BQ7X": null,
+"PSLE-EJBR2P": null,
+"PSLE-EWZ82Y": null,
+"PSLE-EXSBDJ": null,
+"PSLE-FC5DE9": null,
+"PSLE-FGNJV3": null,
+"PSLE-FJEXJC": null,
+"PSLE-FPYGRU": null,
+"PSLE-FWMFP3": null,
+"PSLE-GH65UQ": null,
+"PSLE-GW3RUU": null,
+"PSLE-HG5S7U": null,
+"PSLE-HQ34YS": null,
+"PSLE-HSDS8D": null,
+"PSLE-JCDMG9": null,
+"PSLE-JCZRPA": null,
+"PSLE-JH9V6D": null,
+"PSLE-K2RHZJ": null,
+"PSLE-KEQ53R": null,
+"PSLE-KNUN47": null,
+"PSLE-KXQWBN": null,
+"PSLE-KZW347": null,
+"PSLE-MP8W9H": null,
+"PSLE-MV66D9": null,
+"PSLE-N9F3GN": null,
+"PSLE-NEN752": null,
+"PSLE-NJP296": null,
+"PSLE-NVV8WX": null,
+"PSLE-PEB92J": null,
+"PSLE-PH35C6": null,
+"PSLE-PX368Z": null,
+"PSLE-PXE3XT": null,
+"PSLE-QHGQAB": null,
+"PSLE-QT92RV": null,
+"PSLE-R6884G": null,
+"PSLE-R7WDPU": null,
+"PSLE-TNRJZD": null,
+"PSLE-TU33JR": null,
+"PSLE-U3B5NN": null,
+"PSLE-U3D4SV": null,
+"PSLE-U6C3RW": null,
+"PSLE-UD9TJR": null,
+"PSLE-UR4QCS": null,
+"PSLE-UV6VXU": null,
+"PSLE-V6RRBJ": null,
+"PSLE-V8NTA2": null,
+"PSLE-VNJ3YE": null,
+"PSLE-VX6NAU": null,
+"PSLE-W9WHJ9": null,
+"PSLE-WP58U3": null,
+"PSLE-WWKCQH": null,
+"PSLE-WWMXTN": null,
+"PSLE-WXJEXX": null,
+"PSLE-WZPGH8": null,
+"PSLE-XD6X7R": null,
+"PSLE-XJ9T55": null,
+"PSLE-XJRJJ9": null,
+"PSLE-XQDAZX": null,
+"PSLE-Y66DHT": null,
+"PSLE-YKP5EY": null,
+"PSLE-YTAA23": null,
+"PSLE-ZHC72W": null,
+"PSLE-ZNNGCN": null,
+"PSLE-ZUUBEY": null
+}
