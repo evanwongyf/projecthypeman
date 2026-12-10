@@ -12,8 +12,6 @@
  * kit in src/lessons; this is a print-only, dependency-free version of it.
  */
 
-import { scene } from './figure-scene'
-
 type P = [number, number]
 type Box = { x: number; y: number; w: number; h: number }
 
@@ -943,8 +941,6 @@ function renderFigureAt(spec: unknown, sizeIn: string | undefined, depth: number
         return numberLine(d, size)
       case 'grid':
         return grid(d, size)
-      case 'scene':
-        return scene(d)
       default:
         return ''
     }

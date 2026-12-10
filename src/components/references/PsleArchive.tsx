@@ -3,10 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { IconCopy } from '../Icons'
 import { Modal } from '../Modal'
 import { NativeSelect } from '../NativeSelect'
-import { loadPsleArchive, loadPsleScenes, PAPER_LABEL, psleScanUrl, type PsleQuestion } from '../../lib/psle'
+import { loadPsleArchive, PAPER_LABEL, psleScanUrl, type PsleQuestion } from '../../lib/psle'
 import { PSLE_TOPICS } from '../../lib/psle-topics'
 import { questionPreviewHtml } from '../../lib/worksheet'
-import { renderFigure } from '../../lib/worksheet-figs'
 
 const PAGE = 30
 const TOPIC_ORDER = Object.keys(PSLE_TOPICS)
@@ -154,10 +153,12 @@ export function PsleArchive({ copied, onCopy }: { copied: string | null; onCopy:
   )
 }
 
+/** Drawn figures that hold real pictures (cones, a bicycle, cupcakes, plants, map icons): these show the scan instead. */
+const PICTURE_FIGS = new Set(['PSLE-9T5DJJ', 'PSLE-C5MQ88', 'PSLE-4WKDMD', 'PSLE-76AEWB', 'PSLE-EXSBDJ'])
+
 function ArchiveCard({ q, copied, onCopy, onScan, onUse }: { q: PsleQuestion; copied: boolean; onCopy: () => void; onScan: (page: number) => void; onUse: () => void }) {
   const [open, setOpen] = useState(false)
-  const [code, setCode] = useState(false)
-  const html = useMemo(() => questionPreviewHtml({ ...q, number: q.number }), [q])
+  const html = useMemo(() => questionPreviewHtml({ ...q, number: q.number, figs: q.diagram && !PICTURE_FIGS.has(q.uid) ? undefined : q.figs }), [q])
   const working = useMemo(() => (q.working || q.workingDiagram ? questionPreviewHtml({ text: q.working + (q.workingDiagram ? '\n[FIGURE]' : ''), options: [], diagram: q.workingDiagram, diagramSize: q.workingDiagramSize }) : ''), [q])
   return (
     <li className={`panel ref-q${copied ? ' is-copied' : ''}`}>
@@ -204,16 +205,10 @@ function ArchiveCard({ q, copied, onCopy, onScan, onUse }: { q: PsleQuestion; co
               tap to reveal
             </span>
           )}
-          {q.figs && q.figs.length > 0 && (
-            <button type="button" className="btn !py-1 text-xs" onClick={() => setCode((c) => !c)} aria-expanded={code}>
-              {code ? 'Hide figure code' : 'Figure code'}
-            </button>
-          )}
           <button type="button" className="btn ml-auto !py-1 text-xs" onClick={onUse}>
             Use in generator →
           </button>
         </div>
-        {code && <FigureCode q={q} />}
         {open && (
           <div className="mt-2 space-y-2">
             <p className="text-sm">
@@ -229,56 +224,6 @@ function ArchiveCard({ q, copied, onCopy, onScan, onUse }: { q: PsleQuestion; co
         )}
       </div>
     </li>
-  )
-}
-
-/**
- * The figure as code: the scene the generator edits, drawn beside the scan cut so the two can be
- * compared, with the code open to change and see redrawn.
- */
-function FigureCode({ q }: { q: PsleQuestion }) {
-  const [src, setSrc] = useState<string | null>(null)
-  const [missing, setMissing] = useState(false)
-  useEffect(() => {
-    let live = true
-    loadPsleScenes()
-      .then((all) => {
-        if (!live) return
-        const s = all[q.uid]
-        if (s) setSrc(JSON.stringify(s, null, 1))
-        else setMissing(true)
-      })
-      .catch(() => live && setMissing(true))
-    return () => {
-      live = false
-    }
-  }, [q.uid])
-  const drawn = useMemo(() => {
-    if (!src) return { svg: '', error: '' }
-    try {
-      const svg = renderFigure(JSON.parse(src), 'large')
-      const m = /data-w="([\d.]+)" data-h="([\d.]+)"/.exec(svg)
-      return { svg: m ? svg.replace('<svg ', `<svg style="width:${m[1]}mm;max-width:100%;height:auto" `) : svg, error: svg ? '' : 'nothing to draw' }
-    } catch (e) {
-      return { svg: '', error: e instanceof Error ? e.message : 'not valid JSON' }
-    }
-  }, [src])
-  if (missing) return <p className="mt-2 text-xs" style={{ color: 'var(--ink-faint)' }}>No coded figure for this question yet.</p>
-  if (src === null) return <p className="mt-2 text-xs" style={{ color: 'var(--ink-faint)' }}>Loading…</p>
-  return (
-    <div className="fig-code mt-2">
-      <div className="fig-code-pair">
-        <figure>
-          <figcaption>Scan</figcaption>
-          {q.figs?.map((f) => <img key={f.src} src={f.src} alt="" style={{ width: `${f.w}mm`, maxWidth: '100%' }} />)}
-        </figure>
-        <figure>
-          <figcaption>Code</figcaption>
-          {drawn.svg ? <div dangerouslySetInnerHTML={{ __html: drawn.svg }} /> : <p className="text-xs" style={{ color: 'var(--danger, #c00)' }}>{drawn.error}</p>}
-        </figure>
-      </div>
-      <textarea className="fig-code-src mono" value={src} spellCheck={false} onChange={(e) => setSrc(e.target.value)} aria-label="Figure code" />
-    </div>
   )
 }
 
