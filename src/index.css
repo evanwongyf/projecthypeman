@@ -2178,3 +2178,27 @@ textarea.field {
 .um-dot { position: absolute; top: 0; left: 0; width: 0.7rem; height: 0.7rem; border-radius: 999px; border: 2px solid var(--line); background: var(--panel); z-index: 1; }
 .um-timeline li[data-done="true"] .um-dot { border-color: var(--collected); background: var(--collected); }
 .um-timeline li[data-bad="true"][data-done="true"] .um-dot { border-color: var(--overdue); background: var(--overdue); }
+
+/* ---------- touch screens (iPad, all sizes) ---------- */
+/* Fields are always typeable, whatever they sit inside. */
+input, textarea, select, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+/* No double-tap-to-zoom delay swallowing quick taps. */
+a, button, input, textarea, select, label, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+}
+@media (pointer: coarse) {
+  /* Under 16px Safari zooms in on focus, which in Split View and Slide Over
+     can push the field off screen; 16px keeps the page still. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select, .field, .select-trigger {
+    font-size: 16px;
+  }
+  .invite-code-input { font-size: 1.6rem; }
+}
+/* Clear of the rounded corners and home indicator when the page runs edge to edge. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
