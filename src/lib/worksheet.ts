@@ -503,7 +503,22 @@ const PAGINATE = `(function () {
       qs.forEach(function (q, i) { var w = workOf(q); if (w) w.style.height = (FLOOR + (want[i] - FLOOR) * k) + 'px'; });
     });
   }
+  function placeEditBoxes() {
+    [].slice.call(document.querySelectorAll('.e-ed')).forEach(function (row) {
+      var t = row.querySelector('.t'), bx = row.querySelector('.bx'), floor = 0;
+      var base = bx.getBoundingClientRect().top;
+      [].slice.call(bx.children).forEach(function (b) {
+        var m = t.querySelector('.e-ul[data-n="' + b.getAttribute('data-n') + '"]');
+        var top = m ? m.getBoundingClientRect().bottom - base - b.offsetHeight + 6 : floor;
+        top = Math.max(top, floor);
+        b.style.top = top + 'px';
+        floor = top + b.offsetHeight + 3;
+      });
+      bx.style.minHeight = floor + 'px';
+    });
+  }
   function paginate() {
+    placeEditBoxes();
     var out = document.getElementById('pages');
     [].slice.call(document.querySelectorAll('.flow')).forEach(function (flow) {
       var key = flow.classList.contains('key');
@@ -686,9 +701,27 @@ function englishQuestionHtml(q: Question, n: number, marks: boolean, num: (k: st
   const mcq = q.type === 'mcq' && q.options.length > 0
   // A write-in line already in the text (synthesis: "Although ______") is the answer space.
   const inlineLine = /_{4,}/.test(q.text)
-  const rules = mcq || inlineLine ? (inlineLine && q.type === 'long' ? 1 : 0) : linesFor(q)
+  const rules = mcq || inlineLine ? (inlineLine && q.type === 'long' ? 2 : 0) : linesFor(q)
   const body = `${textless ? '' : askedWordHtml(q.text, num)}${mcq ? optionsHtml(q.options.map(bareOption), num) + '<div class="e-br">(&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)</div>' : ''}${Array.from({ length: rules }, () => '<div class="e-rule"></div>').join('')}`
   return `<div class="e-q eq-${mcq ? 'mcq' : 'open'}${textless ? ' e-tl' : ''}"><span class="n">${n}.</span><div class="b">${body}</div><span class="m">${marks && !mcq && q.marks > 1 ? `[${q.marks}]` : ''}</span></div>`
+}
+
+/** An editing passage: each paragraph with a column of answer boxes; the page script lines each box up with its error. */
+function editingRows(blocks: EBlock[], num: (k: string) => string): string[] {
+  const out: string[] = []
+  for (const b of blocks) {
+    if (b.t !== 'p') {
+      out.push(...blockHtml(b, num))
+      continue
+    }
+    const paras = b.text.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
+    paras.forEach((para, i) => {
+      const ks = [...para.matchAll(/\]\]?\s*\((\d{1,3})\)/g)].map((m) => num(m[1]))
+      const cls = `e-psg e-ed${i === 0 ? ' first' : ''}${i === paras.length - 1 ? ' last' : ''}`
+      out.push(`<div class="${cls}"><div class="t">${i === 0 && b.title ? `<div class="e-ttl">${esc(b.title)}</div>` : ''}<p>${inline(para, num)}</p></div><div class="bx">${ks.map((k) => `<span class="e-eb" data-n="${k}"><b>${k}</b><i></i></span>`).join('')}</div></div>`)
+    })
+  }
+  return out
 }
 
 /** Long answer spaces (a composition) are split into rows so they can run on over pages. */
@@ -718,7 +751,8 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     // Section name with its kind beside it; the instructions below end with the section's marks.
     rows.push(`<div class="e-head"><h2 class="sec"><span>${esc(p.label.toUpperCase())}</span>${kind ? ` <b class="e-kind">${esc(kind)}</b>` : ''}</h2><p class="e-ins">${inline(ins, num)}${showMarks ? ` <b>(${marks} mark${marks === 1 ? '' : 's'})</b>` : ''}</p></div>`)
     const layout = passageLayout(p)
-    for (const b of p.stimulus ?? []) rows.push(...blockHtml(b, num).map((r) => (layout === 'editing' ? r : r.replace(/class="e-ul"/g, 'class="e-ul e-ask"'))))
+    if (layout === 'editing') rows.push(...editingRows(p.stimulus ?? [], num))
+    else for (const b of p.stimulus ?? []) rows.push(...blockHtml(b, num).map((r) => r.replace(/class="e-ul"/g, 'class="e-ul e-ask"')))
     if (layout === 'cloze') {
       // The blanks in the passage are the answer spaces; an MCQ cloze lists each blank's options.
       for (const q of p.questions) {
@@ -726,7 +760,7 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
         if (q.type === 'mcq' && q.options.length) rows.push(englishQuestionHtml(q, n, showMarks, num, true))
       }
     } else if (layout === 'editing') {
-      rows.push(`<div class="e-edit">${p.questions.map(() => `<span><b>(${++n})</b><i></i></span>`).join('')}</div>`)
+      n += p.questions.length
     } else {
       for (const q of p.questions) rows.push(...englishQuestionRows(q, ++n, showMarks, num))
     }
@@ -758,8 +792,17 @@ ${keys.join('\n')}
 }
 
 const EN_CSS = `
-.en { font-weight: 400; font-size: 12.5pt; line-height: 1.5; }
-.en .flow, .page .body { gap: 2.6mm; }
+.en { font-weight: 400; font-size: 11.5pt; line-height: 1.5; }
+.en .flow, .en .page .body { gap: 4.2mm; }
+.en .e-q { grid-template-columns: 8mm 1fr 9mm; }
+.en .e-rule { height: 9mm; border-bottom: 1px solid #555; }
+.e-fill { display: flex; align-items: flex-end; gap: 1.5mm; white-space: pre-wrap; }
+.e-fill > .e-line:last-child { flex: 1; min-width: 30mm; }
+.e-ed { display: grid; grid-template-columns: 1fr 50mm; gap: 0 5mm; }
+.e-ed .bx { position: relative; }
+.e-eb { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 1.6mm; }
+.e-eb b { width: 6mm; text-align: right; font-size: 10pt; }
+.e-eb i { flex: 1; height: 9mm; border: 1.3px solid #000; border-radius: 1.2mm; }
 .en .e-q { grid-template-columns: 8mm 1fr auto; }
 .en .e-q .b { min-width: 0; }
 .en .e-cont { padding-left: 10mm; }

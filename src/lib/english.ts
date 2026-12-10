@@ -22,7 +22,7 @@ export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 /** Inline marks; `num` renumbers blanks (a worksheet numbers questions across sections). */
 export function inline(text: string, num: (n: string) => string = (n) => n): string {
   let s = esc(text)
-  s = s.replace(/\[\[?([^[\]\n]+?)\]\]?\s*\((\d{1,3})\)/g, (_, w, n) => `<span class="e-ul"><u>${w}</u><sup>(${num(n)})</sup></span>`)
+  s = s.replace(/\[\[?([^[\]\n]+?)\]\]?\s*\((\d{1,3})\)/g, (_, w, n) => `<span class="e-ul" data-n="${num(n)}"><u>${w}</u><sup>(${num(n)})</sup></span>`)
   s = s.replace(/\((\d{1,3})\)\s*_{3,}/g, (_, n) => `<span class="e-blank"><b>(${num(n)})</b><i></i></span>`)
   s = s.replace(/_{4,}/g, '<span class="e-line"></span>')
   s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
@@ -67,7 +67,7 @@ export function questionTextHtml(text: string, num?: (n: string) => string): str
     .filter((l) => l.trim())
     .map((l) => {
       const part = /^\(([a-z]|i{1,3}|iv|v)\)\s*/.exec(l)
-      return part ? `<div class="e-part"><b>(${esc(part[1])})</b><span>${inline(l.slice(part[0].length), num)}</span></div>` : `<div class="e-line-p">${inline(l, num)}</div>`
+      return part ? `<div class="e-part"><b>(${esc(part[1])})</b><span>${inline(l.slice(part[0].length), num)}</span></div>` : `<div class="e-line-p${/_{4,}\s*$/.test(l) ? ' e-fill' : ''}">${inline(l, num)}</div>`
     })
     .join('')
 }
@@ -91,12 +91,12 @@ ${s('.e-psg:not(.last) p')} { margin-bottom: 0; }
 ${s('.e-ttl')} { font-weight: 700; text-align: center; margin-bottom: 2mm; }
 ${s('.e-blank')} { white-space: nowrap; }
 ${s('.e-blank b')} { font-weight: 700; margin-right: 0.6mm; }
-${s('.e-blank i')} { display: inline-block; width: 24mm; border-bottom: 1.3px solid #000; vertical-align: baseline; height: 1em; }
+${s('.e-blank i')} { display: inline-block; width: 30mm; border-bottom: 1.3px solid #000; vertical-align: baseline; height: 1em; }
 ${s('.e-line')} { display: inline-block; min-width: 30mm; border-bottom: 1.3px solid #000; height: 1em; vertical-align: baseline; }
 ${s('.e-ul u')} { text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
 ${s('.e-ul sup')} { font-size: 0.68em; font-weight: 700; margin-left: 0.3mm; }
-${s('.e-box')} { border: 1.5px solid #000; border-radius: 2mm; padding: 2.4mm 3mm; }
-${s('.e-words')} { display: grid; grid-template-columns: repeat(auto-fill, minmax(30mm, 1fr)); gap: 1.4mm 4mm; }
+${s('.e-box')} { border: 1.5px solid #000; border-radius: 2mm; padding: 2.6mm 5mm; width: 82%; margin-left: auto !important; margin-right: auto !important; }
+${s('.e-words')} { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm 4mm; justify-items: center; }
 ${s('.e-words span')} { white-space: nowrap; }
 ${s('.e-notice')} { border: 2px solid #000; border-radius: 2mm; padding: 3mm 4mm; text-align: center; }
 ${s('.e-notice .e-nt')} { font-weight: 700; font-size: 1.15em; margin-bottom: 1.6mm; text-transform: uppercase; letter-spacing: 0.04em; }
