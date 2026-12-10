@@ -197,7 +197,36 @@ function diagramHtml(q: Question): string {
  * number, marks or answer lines: for showing a question outside a worksheet,
  * such as a References card. Style it with the .ref-paper rules in index.css.
  */
-export function questionPreviewHtml(q: { text: string; options: string[]; diagram?: string; diagramSize?: Question['diagramSize']; number?: string }): string {
+/** A printed figure as an image, at print size (mm). */
+type FigImage = { src: string; w: number; h: number; at?: number }
+const figImg = (f: FigImage, maxMm?: number) =>
+  `<img class="rq-img" src="${esc(f.src)}" alt="" loading="lazy" style="width:${Math.min(f.w, maxMm ?? f.w)}mm;aspect-ratio:${f.w}/${f.h}">`
+
+/**
+ * Where each printed figure goes. Picture options (as many figures as options, or one more for the question's own)
+ * take the last ones. The rest go to the text's markers: by `at`, else by [FIG n], else in order with any extra
+ * at the first marker; no marker at all puts them after the first paragraph (-1).
+ */
+function placeFigs(figs: FigImage[], nOptions: number, markers: (string | undefined)[]) {
+  const optFigs = nOptions > 1 && (figs.length === nOptions || figs.length === nOptions + 1) ? figs.slice(figs.length - nOptions) : null
+  const own = optFigs ? figs.slice(0, figs.length - nOptions) : figs
+  const at = new Map<number, FigImage[]>()
+  const put = (m: number, f: FigImage) => at.set(m, [...(at.get(m) ?? []), f])
+  if (!markers.length) own.forEach((f) => put(-1, f))
+  else if (own.some((f) => f.at)) own.forEach((f) => put(Math.min((f.at ?? 1) - 1, markers.length - 1), f))
+  else if (markers.every((n) => n && Number(n) <= own.length)) {
+    const used = new Set(markers.map(Number))
+    markers.forEach((n, m) => put(m, own[Number(n) - 1]))
+    own.forEach((f, i) => used.has(i + 1) || put(markers.length - 1, f))
+  } else {
+    const extra = Math.max(0, own.length - markers.length)
+    own.forEach((f, i) => put(Math.max(0, i - extra), f))
+  }
+  return { optFigs, at }
+}
+
+export function questionPreviewHtml(q: { text: string; options: string[]; diagram?: string; diagramSize?: Question['diagramSize']; number?: string; figs?: FigImage[] }): string {
+  if (q.figs?.length) return figsPreviewHtml(q as typeof q & { figs: FigImage[] })
   const opts = q.options.length ? `<div class="opts">${q.options.map((o, i) => `<span><b>(${i + 1})</b> ${fr(o)}</span>`).join('')}</div>` : ''
   // The figure, whole or split: a column "group" can be placed piece by piece with [FIG 1], [FIG 2]… in the text.
   let spec: Record<string, unknown> | null = null
@@ -237,6 +266,46 @@ export function questionPreviewHtml(q: { text: string; options: string[]; diagra
   // Text with no marker (older reads): the figure goes after the first paragraph, as most books print it.
   if (!used.size && spec !== null) rows.splice(Math.min(1, rows.length), 0, figAt(undefined))
   else if (!used.size && (q.diagram ?? '').trim()) rows.push(diagramHtml(q as Question))
+  const num = q.number ? `<span class="rq-n">${esc(q.number.replace(/\(.*$/, ''))}.</span>` : ''
+  return `<div class="rq">${num}<div class="rq-body">${rows.join('')}${opts}</div></div>`
+}
+
+/** One line of a question's text: a paragraph, or a part "(a) …", with its marks on the right. */
+function textRowHtml(line: string): string {
+  const mk = /\s*\[(\d+)\]$/.exec(line)
+  const body = mk ? line.slice(0, mk.index) : line
+  const marks = mk ? `<span class="rq-m">[${mk[1]}]</span>` : ''
+  const part = /^\(([a-z]|[ivx]+)\)\s*/i.exec(body)
+  return part
+    ? `<div class="rq-part"><b>(${esc(part[1])})</b><span>${fr(body.slice(part[0].length))}</span>${marks}</div>`
+    : `<div class="rq-p"><span>${fr(body)}</span>${marks}</div>`
+}
+
+/** A question whose figures are images cut from the printed page. */
+function figsPreviewHtml(q: { text: string; options: string[]; number?: string; figs: FigImage[] }): string {
+  const lines = q.text
+    .replace(/\r/g, '')
+    .replace(/[ﬀ-ﬆ]/g, (c) => c.normalize('NFKC'))
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const MARK = /^\[FIG(?:URE)?\s*(\d+)?\](?:\s*\[(\d+)\])?$/i
+  const markers = lines.flatMap((l) => {
+    const m = MARK.exec(l)
+    return m ? [m[1]] : []
+  })
+  const { optFigs, at } = placeFigs(q.figs, q.options.length, markers)
+  const group = (fs: FigImage[] | undefined, marks?: string) =>
+    fs?.length ? `<div class="rq-figs">${fs.map((f) => figImg(f)).join('')}${marks ? `<span class="rq-m">[${marks}]</span>` : ''}</div>` : marks ? `<div class="rq-p"><span></span><span class="rq-m">[${marks}]</span></div>` : ''
+  let m = 0
+  const rows = lines.map((line) => {
+    const mk = MARK.exec(line)
+    return mk ? group(at.get(m++), mk[2]) : textRowHtml(line)
+  })
+  if (at.has(-1)) rows.splice(Math.min(1, rows.length), 0, group(at.get(-1)))
+  const opts = q.options.length
+    ? `<div class="opts${optFigs ? ' opts-figs' : ''}">${q.options.map((o, i) => `<span><b>(${i + 1})</b> ${optFigs ? figImg(optFigs[i], 80) : fr(o)}</span>`).join('')}</div>`
+    : ''
   const num = q.number ? `<span class="rq-n">${esc(q.number.replace(/\(.*$/, ''))}.</span>` : ''
   return `<div class="rq">${num}<div class="rq-body">${rows.join('')}${opts}</div></div>`
 }

@@ -2058,6 +2058,10 @@ textarea.field {
 .ref-paper .rq-body > .diagram { margin: 0.4rem 0 0.7rem; }
 .ref-paper .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.5rem; margin-top: 0.5rem; padding-left: 0.4rem; }
 .ref-paper .opts > span { min-width: 0; overflow-wrap: anywhere; }
+.ref-paper .rq-figs { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 0.6rem 1.6rem; margin: 0.5rem 0 0.7rem; }
+.ref-paper .rq-figs > .rq-m { position: absolute; right: 0; bottom: 0; }
+.ref-paper .rq-img { display: block; max-width: 100%; height: auto; }
+.ref-paper .opts-figs > span { display: flex; align-items: flex-start; gap: 0.5rem; }
 .ref-paper .diagram { display: flex; justify-content: center; margin: 0.7rem 0 0.3rem; }
 .ref-paper .diagram svg { max-width: 100%; height: auto; }
 .ref-paper svg text { font-family: var(--font-display); }

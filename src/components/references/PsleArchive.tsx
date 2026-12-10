@@ -183,7 +183,7 @@ function ArchiveCard({ q, copied, onCopy, onScan, onUse }: { q: PsleQuestion; co
       </div>
       <div className="mt-2 space-y-1.5">
         <div className="ref-paper" dangerouslySetInnerHTML={{ __html: html }} />
-        {q.hasDiagram && !q.diagram && (
+        {q.hasDiagram && !q.diagram && !q.figs?.length && (
           <p className="text-xs" style={{ color: 'var(--ink-soft)' }}>
             <b>Figure:</b> {q.figure}{' '}
             <button type="button" className="underline" style={{ color: 'var(--accent)' }} onClick={() => onScan(q.pages[0])}>
