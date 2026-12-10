@@ -713,7 +713,7 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     keys.push(`<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span></h2>`)
     for (const q of p.questions) {
       const opt = q.type === 'mcq' && q.correctOption >= 0 && !q.answer.trim().startsWith(`(${q.correctOption + 1})`) ? `(${q.correctOption + 1}) ` : ''
-      keys.push(`<div class="ek"><span class="qn">${String(k++).padStart(2, '0')}</span><div><div class="ea">${opt}${inline(q.answer, num)}</div>${q.explanation ? `<div class="ex">${inline(q.explanation, num)}</div>` : ''}</div></div>`)
+      keys.push(`<div class="ek"><span class="qn">${String(k++).padStart(2, '0')}</span><div><div class="ea">${opt}${inline(q.answer, num)}</div>${q.explanation ? `<div class="ex"><b>Why:</b> ${inline(q.explanation.replace(/^Why:\s*/, ''), num)}</div>` : ''}</div></div>`)
     }
   }
   const head = (sub: string) =>

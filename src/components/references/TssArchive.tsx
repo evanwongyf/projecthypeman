@@ -181,7 +181,9 @@ function QuestionRow({ q, open, compact, copied, onCopy, onUse }: { q: TssQuesti
           <p>
             <b>Answer:</b> {q.answer || <em>not in the book</em>}
           </p>
-          {q.explanation && <p className="tss-why">{q.explanation}</p>}
+          {q.explanation && <p className="tss-why">
+              <b>Why:</b> {q.explanation}
+            </p>}
         </div>
       )}
       <div className="tss-tools">

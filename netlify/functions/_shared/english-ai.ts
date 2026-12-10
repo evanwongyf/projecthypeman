@@ -33,7 +33,13 @@ Questions
 - "type": "mcq" (exactly 4 options, "correctOption" 0-3), "short" (a word, a phrase or one sentence) or "long" (an answer of two or more sentences, or a piece of writing).
 - "lines": ruled lines for the pupil's answer: 0 for mcq and for blanks in a passage, 1-2 short, 3-4 long, 20-30 for a composition or situational writing task.
 - "answer": the answer exactly as a teacher's key would give it (the word, the corrected word, the full rewritten sentence, a model answer). For a word-box cloze give the letter and word, e.g. "J (since)".
-- "explanation": one short line on why, the way the model's key explains (the rule, the clue in the passage, the mark scheme). For writing tasks, the marking points.
+- "explanation": REQUIRED for every question, never empty or vague. Give the actual reason the answer is right, at the pupil's level, in one or two sentences, as a good teacher's key would. Never write only "clue in the sentence", "refer to the passage" or "spelling".
+  - Grammar and grammar cloze: name the rule and show where it applies in this sentence, e.g. "'Neither ... nor' agrees with the nearer subject, 'the players', which is plural, so 'were'." Add why the tempting wrong option fails when there is a trap.
+  - Vocabulary and vocabulary cloze: give the meaning of the answer and the words in the sentence that point to it, and why a near-miss does not fit.
+  - Editing: say whether it is spelling or grammar, then the rule, e.g. "Grammar: 'had' is followed by the past participle, so 'had washed'." or "Spelling: 'necessary' has one c and double s."
+  - Synthesis: name the structure and what changes, e.g. "'Although' joins two contrasting ideas; drop 'but' and keep one clause."
+  - Comprehension and visual text: quote or point to the exact line or part of the text that gives the answer, and explain the inference. Add the mark scheme (e.g. "1 mark each for any two") for answers worth more than 1 mark.
+  - Composition and situational writing: why the model scores well and the marking points (purpose, audience, tone, every point covered, content and language).
 - "marks": as in the model.`
 
 const Block = z.object({
@@ -52,7 +58,7 @@ const EQuestion = z.object({
   marks: z.number().int(),
   lines: z.number().int(),
   answer: z.string(),
-  explanation: z.string(),
+  explanation: z.string().describe('The reason the answer is right: the grammar rule, meaning or text evidence applied to this question. Never empty.'),
 })
 const EPart = z.object({ instructions: z.string(), stimulus: z.array(Block), questions: z.array(EQuestion) })
 type EPartT = z.infer<typeof EPart>
@@ -108,7 +114,11 @@ async function writePart(prompt: string): Promise<EPartT> {
       if (message.stop_reason === 'refusal') throw new Error('The model declined to write this worksheet. Try different sections or notes.')
       if (message.stop_reason === 'max_tokens') throw new Error('A section was too long to finish. Try fewer questions.')
       const text = message.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('')
-      return EPart.parse(JSON.parse(text))
+      const part = EPart.parse(JSON.parse(text))
+      const thin = part.questions.filter((q) => q.explanation.trim().length < 20 || /^(clue in the (sentence|passage)|refer to the (passage|text)|spelling|grammar)\.?$/i.test(q.explanation.trim()))
+      // A key without reasons is not finished: try once more, then keep what we have rather than fail.
+      if (thin.length && attempt < 2) throw new Error(`${thin.length} answers had no reason`)
+      return part
     } catch (err) {
       if (attempt >= 2 || (err instanceof Error && err.message.startsWith('The model declined'))) throw err
     }
