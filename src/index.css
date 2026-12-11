@@ -2213,6 +2213,22 @@ body {
 .tss-why { margin-top: 0.3rem; white-space: pre-line; color: #333; font-size: 0.95em; }
 .tss-tools { display: flex; align-items: center; gap: 0.7rem; margin: 0.35rem 0 0 calc(7mm + 0.5rem); font-size: 0.78rem; color: #555; }
 .tss-tools .ref-uid { font-size: 0.72rem; padding: 0.05rem 0.4rem; }
+.st-walt { border: 1.5px dashed #555; border-radius: 6px; padding: 0.5rem 0.8rem; font-size: 0.93em; }
+.st-walt ol { list-style: decimal; padding-left: 1.3rem; margin-top: 0.2rem; }
+.st-part { display: flex; gap: 0.6rem; font-weight: 600; margin-top: 0.6rem; }
+.st-part > b { flex: none; }
+.st-pic { font-size: 0.88em; font-style: italic; color: #444; border-left: 3px solid #bbb; padding: 0.2rem 0.6rem; }
+.st-pic b { font-style: normal; }
+.st-pic-img { margin: 0.4rem 0; border-left: none; padding: 0; }
+.st-pic-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+.st-pic-row img { max-width: 100%; max-height: 14rem; height: auto; object-fit: contain; }
+.st-pic-row img:only-child { max-height: 26rem; }
+.st-pic-img figcaption { font-size: 0.8em; color: #666; margin-top: 0.2rem; }
+.st-ans > span > div { display: block; }
+.st-scans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem; }
+.st-scans a { display: block; border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; position: relative; }
+.st-scans img { display: block; width: 100%; height: auto; }
+.st-scans span { position: absolute; right: 0.4rem; bottom: 0.3rem; font-size: 0.7rem; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 0 0.35rem; border-radius: 3px; }
 .tss-blocks > * + .e-box, .tss-blocks > .e-box + *, .tss-blocks > .e-img + *, .tss-blocks > * + .e-img { margin-top: 0.7rem; }
 
 /* Mission Central: good-deed cards with pixel art. */

@@ -1,4 +1,4 @@
-import type { EBlock } from './english.js'
+import { blockText, type EBlock } from './english.js'
 
 /**
  * The TSS English assessment books (P1 to P6): every practice and exam
@@ -57,9 +57,7 @@ export const isTssUid = (uid: string) => /^T[1-6]-/.test(uid)
 
 /** Everything the generator needs to copy one section: its material and questions as plain text. */
 export function tssSectionText(s: TssSection, focus?: string): string {
-  const blocks = s.blocks
-    .map((b) => (b.t === 'p' ? b.text : b.t === 'box' ? `[WORD BOX] ${b.items.join('  ')}` : b.t === 'img' ? `[PICTURE${b.alt ? `, its text: ${b.alt.replace(/\n/g, ' / ')}` : ''}]` : b.t === 'table' ? b.rows.map((r) => r.join(' | ')).join('\n') : b.text))
-    .join('\n')
+  const blocks = s.blocks.map(blockText).join('\n')
   const qs = s.questions
     .map((q) => `${q.uid === focus ? '>>> ' : ''}Q${q.number}${q.marks ? ` [${q.marks}]` : ''}: ${q.inPassage ? '(blank in the passage) ' : ''}${q.text}${q.options.length ? ` Options: ${q.options.map((o, i) => `(${i + 1}) ${o}`).join(' ')}` : ''} ANSWER: ${q.answer}${q.explanation ? ` (${q.explanation.split('\n')[0]})` : ''}`)
     .join('\n')

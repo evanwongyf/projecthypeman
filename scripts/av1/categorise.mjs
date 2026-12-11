@@ -5,6 +5,11 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { readFileSync, writeFileSync } from 'node:fs'
 
+// Never on the paid key from inside Claude Code (it sets CLAUDECODE=1 in its shells).
+if (process.env.CLAUDECODE) {
+  console.error('Paid AI API calls are blocked inside Claude Code. Do the categorising in-session instead.')
+  process.exit(1)
+}
 const client = new Anthropic()
 const MODEL = 'claude-sonnet-5-5'
 

@@ -8,7 +8,7 @@ export type QType = 'mcq' | 'short' | 'long'
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
 export type SpecRow = { chapter: string; chapterPart: string; concept: string; type: QType; difficulty: Difficulty; /** A reference question to write a close variant of. */ uid?: string }
-export type SpecPart = { label: string; type: QType | 'mixed'; count: number; rows: SpecRow[]; /** English: the book chapter. */ chapter?: string; /** English: the TSS section (or a question UID in it) to model the section on. */ ref?: string }
+export type SpecPart = { label: string; type: QType | 'mixed'; count: number; rows: SpecRow[]; /** English: copied from a TSS book section or a STELLAR learning sheet. */ source?: 'tss' | 'stellar'; /** English: the TSS chapter, or the STELLAR sheet type. */ chapter?: string; /** English: the TSS section or STELLAR sheet (or a question UID in it) to model the section on. */ ref?: string }
 export type WorksheetSpec = {
   level: string
   mode: 'topic' | 'mixed' | 'custom'
@@ -762,7 +762,13 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     } else if (layout === 'editing') {
       n += p.questions.length
     } else {
-      for (const q of p.questions) rows.push(...englishQuestionRows(q, ++n, showMarks, num))
+      // A question the pupil answers inside the section's table or diagram (no lines of its own) is not printed again below it; it keeps its number for the key.
+      const fills = (p.stimulus ?? []).some((b) => (b.t === 'table' && b.rows.slice(1).some((r) => r.some((c) => !c.trim() || /_{3,}/.test(c)))) || (b.t === 'diagram' && b.groups.some((g) => g.some((c) => /_{3,}/.test(c)))))
+      for (const q of p.questions) {
+        n++
+        if (fills && q.type !== 'mcq' && !q.workingLines && !/_{4,}/.test(q.text)) continue
+        rows.push(...englishQuestionRows(q, n, showMarks, num))
+      }
     }
     let k = start
     keys.push(`<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span></h2>`)

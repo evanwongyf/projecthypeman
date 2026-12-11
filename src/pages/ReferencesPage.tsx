@@ -16,15 +16,17 @@ import { PsleArchive } from '../components/references/PsleArchive'
 import { SearchField } from '../components/SearchField'
 import { AllReferences } from '../components/references/AllReferences'
 import { TssArchive } from '../components/references/TssArchive'
+import { StellarArchive } from '../components/references/StellarArchive'
 
 const REF_PAGE = 60
 
-type Section = 'all' | 'mine' | 'psle' | 'tss'
+type Section = 'all' | 'mine' | 'psle' | 'tss' | 'stellar'
 const SECTIONS: [Section, string][] = [
   ['all', 'All'],
   ['mine', 'Uploaded'],
   ['psle', 'PSLE'],
   ['tss', 'TSS'],
+  ['stellar', 'STELLAR'],
 ]
 
 /**
@@ -47,10 +49,10 @@ export function ReferencesPage() {
   const [page, setPage] = useState<{ upload: RefUpload; n: number } | null>(null)
   const [dropUpload, setDropUpload] = useState<RefUpload | null>(null)
   const [copied, setCopied] = useState<string | null>(null)
-  // All references together, the teacher's own uploads, the PSLE archive and the TSS English books.
+  // All references together, the teacher's own uploads, the PSLE archive, the TSS English books and the STELLAR sheets.
   const [params, setParams] = useSearchParams()
   const raw = params.get('section')
-  const section: Section = raw === 'mine' || raw === 'psle' || raw === 'tss' ? raw : 'all'
+  const section: Section = raw === 'mine' || raw === 'psle' || raw === 'tss' || raw === 'stellar' ? raw : 'all'
   const lookFor = params.get('q') ?? ''
   const goSection = (s: Section, q = '') => setParams({ ...(s === 'all' ? {} : { section: s }), ...(q ? { q } : {}) }, { replace: true })
   // Opened from All with a UID: search for it.
@@ -149,6 +151,8 @@ export function ReferencesPage() {
           <AllReferences mine={all} onOpen={(tab, uid) => goSection(tab, uid)} />
         ) : section === 'tss' ? (
           <TssArchive key={lookFor} copied={copied} onCopy={copy} initialQuery={lookFor} />
+        ) : section === 'stellar' ? (
+          <StellarArchive key={lookFor} copied={copied} onCopy={copy} initialQuery={lookFor} />
         ) : section === 'psle' ? (
           <PsleArchive key={lookFor} copied={copied} onCopy={copy} initialQuery={lookFor} />
         ) : (
