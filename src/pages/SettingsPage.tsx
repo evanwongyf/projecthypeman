@@ -32,7 +32,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Settings" title="Settings" />
+      <PageHeader title="Settings" />
 
       <div className="border-b px-5 sm:px-8 hairline">
         <div role="tablist" className="-mb-px flex gap-1 overflow-x-auto">
@@ -79,8 +79,7 @@ function DesignTab() {
         {/* Presets set every axis at once; the pickers below then tune any of them. */}
         <Picker
           legend="Presets"
-          hint="A whole look in one click. Everything below stays editable afterwards."
-          options={PRESETS.map((p) => ({ id: p.id, label: p.label, hint: p.hint }))}
+          options={PRESETS.map((p) => ({ id: p.id, label: p.label }))}
           value={activePreset ?? ''}
           onChange={(id) => {
             const preset = PRESETS.find((p) => p.id === id)
@@ -91,15 +90,14 @@ function DesignTab() {
 
         <Picker
           legend="Mode"
-          options={MODES}
+          options={MODES.map(({ hint: _, ...o }) => o)}
           value={design.mode}
           onChange={(mode) => set({ mode: mode as typeof design.mode })}
         />
 
         <Picker
           legend="Palette"
-          hint="Each palette ships a light and a dark face, the left half of every swatch is light, the right is dark."
-          options={THEMES}
+          options={THEMES.map(({ hint: _, ...o }) => o)}
           value={design.theme}
           onChange={(theme) => set({ theme })}
           columns="wide"
@@ -108,7 +106,6 @@ function DesignTab() {
 
         <Picker
           legend="Accent"
-          hint="Overrides the palette's own accent. Used for the primary action on each page."
           options={ACCENTS}
           value={design.accent}
           onChange={(accent) => set({ accent })}
