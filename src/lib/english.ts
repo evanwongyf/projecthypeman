@@ -16,6 +16,8 @@ export type EBlock =
   | { t: 'img'; src: string; w: number; h: number; alt?: string }
   | { t: 'table'; rows: string[][]; title?: string }
   | { t: 'notice'; text: string; title?: string }
+  /** A worked example shown once above the questions, in a dashed box. */
+  | { t: 'example'; text: string; title?: string }
   /** A graphic organiser drawn in code (Venn, cline, mind map, flow chart, cycle). */
   | ({ t: 'diagram' } & Diagram)
   /** A line drawing written as SVG; shown only if it passes safeSvg. */
@@ -43,6 +45,8 @@ export function blockText(b: EBlock): string {
     case 'p':
     case 'notice':
       return b.text
+    case 'example':
+      return `[EXAMPLE] ${b.text}`
     case 'box':
       return `[WORD BOX] ${b.items.join('  ')}`
     case 'table':
@@ -66,8 +70,14 @@ export function blockHtml(b: EBlock, num?: (n: string) => string, figBase = ''):
       const out = paras.map((p, i) => `<div class="e-psg${i === 0 ? ' first' : ''}${i === paras.length - 1 ? ' last' : ''}">${i === 0 && b.title ? `<div class="e-ttl">${esc(b.title)}</div>` : ''}<p>${inline(p, num)}</p></div>`)
       return out
     }
-    case 'box':
-      return [`<div class="e-box">${b.title ? `<div class="e-ttl">${esc(b.title)}</div>` : ''}<div class="e-words">${b.items.map((w) => `<span>${inline(w, num)}</span>`).join('')}</div></div>`]
+    case 'box': {
+      // As many columns as the longest entry allows, so long expressions never spill out of the box.
+      const longest = Math.max(0, ...b.items.map((w) => w.replace(/\*\*/g, '').length))
+      const cols = Math.min(b.items.length || 1, longest <= 14 ? 4 : longest <= 22 ? 3 : longest <= 34 ? 2 : 1)
+      return [`<div class="e-box c${cols}">${b.title ? `<div class="e-ttl">${esc(b.title)}</div>` : ''}<div class="e-words">${b.items.map((w) => `<span>${inline(w, num)}</span>`).join('')}</div></div>`]
+    }
+    case 'example':
+      return [`<div class="e-example"><div class="e-ex-t">${esc(b.title || 'Example')}</div>${b.text.split(/\n+/).filter((x) => x.trim()).map((l) => `<p>${inline(l, num)}</p>`).join('')}</div>`]
     case 'notice':
       return [`<div class="e-notice">${b.title ? `<div class="e-nt">${esc(b.title)}</div>` : ''}${b.text.split(/\n+/).filter((x) => x.trim()).map((l) => `<p>${inline(l, num)}</p>`).join('')}</div>`]
     case 'table': {
@@ -138,7 +148,16 @@ ${s('.e-ul u')} { text-decoration-thickness: 1.5px; text-underline-offset: 2px; 
 ${s('.e-ul sup')} { font-size: 0.68em; font-weight: 700; margin-left: 0.3mm; }
 ${s('.e-box')} { border: 1.5px solid #000; border-radius: 2mm; padding: 2.6mm 5mm; width: 82%; margin-left: auto !important; margin-right: auto !important; }
 ${s('.e-words')} { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm 4mm; justify-items: center; }
+${s('.e-box.c3 .e-words')} { grid-template-columns: repeat(3, 1fr); }
+${s('.e-box.c2 .e-words')} { grid-template-columns: repeat(2, 1fr); justify-items: start; }
+${s('.e-box.c1 .e-words')} { grid-template-columns: 1fr; justify-items: start; }
+${s('.e-box:not(.c4)')} { width: 92%; }
 ${s('.e-words span')} { white-space: nowrap; }
+${s('.e-box.c1 .e-words span')} { white-space: normal; }
+${s('.e-example')} { border: 1.4px dashed #000; border-radius: 2mm; padding: 2mm 4mm 2.4mm; break-inside: avoid; }
+${s('.e-example .e-ex-t')} { font-weight: 700; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 1mm; }
+${s('.e-example p')} { margin: 0.6mm 0; line-height: 1.5; }
+${s('.e-sub')} { font-weight: 700; margin: 0 0 1.2mm; }
 ${s('.e-notice')} { border: 2px solid #000; border-radius: 2mm; padding: 3mm 4mm; text-align: center; }
 ${s('.e-notice .e-nt')} { font-weight: 700; font-size: 1.15em; margin-bottom: 1.6mm; text-transform: uppercase; letter-spacing: 0.04em; }
 ${s('.e-notice p')} { margin: 0.8mm 0; }

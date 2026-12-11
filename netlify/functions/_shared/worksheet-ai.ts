@@ -74,7 +74,7 @@ const Question = z.object({
   explanation: z.string().optional().describe('English worksheets: why the answer is right. Leave out for maths.'),
 })
 const EBlock = z.object({
-  t: z.enum(['p', 'box', 'notice', 'table', 'img', 'diagram', 'svg', 'gallery']),
+  t: z.enum(['p', 'box', 'notice', 'table', 'img', 'example', 'diagram', 'svg', 'gallery']),
   title: z.string().optional(),
   /** For diagram, svg and gallery blocks: the figure as one JSON string, so the edit's output schema stays small enough for structured output. */
   text: z.string().optional().describe('For diagram, svg and gallery blocks: the figure as JSON. Keep it exactly unless asked to change that figure; then edit the JSON (diagram: kind, labels, groups; svg: svg; gallery: pictures, keep each src, w and h).'),

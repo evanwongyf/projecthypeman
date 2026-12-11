@@ -39,7 +39,8 @@ Layout (the printer lays the section out from these; keep it as tidy as the mode
 - "parts": one part, unless the model sheet has parts (A), (B), (C) with their own instructions: then the same parts, in order, each with its own "heading" ("A", "B"...), "instructions", "stimulus" and "questions". Question numbers count from 1 in each part.
 - Tables: a header row first, every row the same number of cells. A graphic organiser or chart for the pupil to complete keeps those cells empty ("") and puts what goes in them in the answers; give each such cell its own question, in reading order.
 - A question answered in the passage, a table cell or a diagram blank has "lines" 0 and its "text" says which blank or cell (e.g. "Row 2: what the habitat is made of"). A question answered on its own lines gets 1-2 for a word or sentence, 3-4 for two or more sentences.
-- A model sheet's examples (e.g. "Example: a giant | big | like a giant") stay as a worked example inside the stimulus, never as a question.
+- The instruction every question shares ("Rewrite using an expression for effect.") goes once in "instructions", never repeated at the start of each question. Each question's "text" is only its own item (the sentence to rewrite, the word to use).
+- A worked example goes once in the stimulus, after any word box, as {"t":"example","text":"line\\nline"} (e.g. "Auntie Lena was very tired.\\nAuntie Lena was dead on her feet."), never inside a question and never as a question. A model's example row in a table stays in the table.
 
 Pictures and diagrams (only when the prompt says drawings are on, and the model has a picture, a diagram or a graphic organiser, or the teacher asks for one)
 - {"t":"diagram","kind":"...","title":"...","labels":[...],"groups":[[...]]}: a diagram the printer draws. Write NEW content for it, of the same kind as the model's. A blank for the pupil to fill is "____".
@@ -75,9 +76,9 @@ Questions
 - "marks": as in the model (1 each when the model sheet gives none).`
 
 const Block = z.object({
-  t: z.enum(['p', 'box', 'notice', 'table', 'diagram', 'picture', 'svg']),
+  t: z.enum(['p', 'box', 'notice', 'table', 'example', 'diagram', 'picture', 'svg']),
   title: z.string(),
-  text: z.string().describe('For p and notice; empty otherwise.'),
+  text: z.string().describe('For p, notice and example; empty otherwise.'),
   items: z.array(z.string()).describe('For box; empty otherwise.'),
   rows: z.array(z.array(z.string())).describe('For table; empty otherwise.'),
   kind: z.enum(['', 'venn', 'cline', 'web', 'flow', 'cycle']).describe('For diagram; empty otherwise.'),
