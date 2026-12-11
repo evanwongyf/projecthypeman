@@ -21,6 +21,11 @@ import { NotFound } from './pages/NotFound'
 import { RunningPage } from './pages/RunningPage'
 import { RaceLabPage } from './pages/RaceLabPage'
 import { UsersPage } from './pages/UsersPage'
+import { ResponsibilitiesPage } from './pages/ResponsibilitiesPage'
+import { RemarksPage } from './pages/RemarksPage'
+import { RemarksStudioPage } from './pages/RemarksStudioPage'
+import { ContactLogPage } from './pages/ContactLogPage'
+import { MessageWizardPage } from './pages/MessageWizardPage'
 
 // Lessons carry their own pixel art, stage styles and activities, so they load on demand.
 const LessonsPage = lazy(() => import('./pages/LessonsPage').then((m) => ({ default: m.LessonsPage })))
@@ -48,6 +53,9 @@ export const pageRoutes = (
     <Route path="/classes/:classId/seating" element={<SeatingPage />} />
     <Route path="/classes/:classId/seating/:planId" element={<SeatingPage />} />
     <Route path="/classes/:classId/sociogram" element={<SociogramPage />} />
+    <Route path="/classes/:classId/responsibilities" element={<ResponsibilitiesPage />} />
+    <Route path="/classes/:classId/responsibilities/:sub" element={<ResponsibilitiesPage />} />
+    <Route path="/classes/:classId/remarks" element={<RemarksPage />} />
     <Route path="/worksheets" element={<Navigate to="/worksheets/generator" replace />} />
     <Route path="/worksheets/:section" element={<WorksheetStudioPage />} />
     <Route path="/worksheets/:section/:projectId" element={<WorksheetStudioPage />} />
@@ -87,6 +95,9 @@ export const pageRoutes = (
     />
     <Route path="/settings" element={<SettingsPage />} />
     <Route path="/admin/users" element={<UsersPage />} />
+    <Route path="/admin/remarks" element={<RemarksStudioPage />} />
+    <Route path="/admin/contact-log" element={<ContactLogPage />} />
+    <Route path="/admin/message-wizard" element={<MessageWizardPage />} />
     <Route path="*" element={<NotFound />} />
   </>
 )

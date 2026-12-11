@@ -1,6 +1,7 @@
 import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { mutate } from './_shared/store.js'
+import { linkWorksheet } from './_shared/homework-link.js'
 
 export default async (req: Request, context: { params: { id: string } }) => {
   const guard = await requireSession(req)
@@ -20,7 +21,7 @@ export default async (req: Request, context: { params: { id: string } }) => {
     return Response.json({ ok: true })
   }
 
-  const body = (await req.json()) as { title?: string; description?: string; dueDate?: string }
+  const body = (await req.json()) as { title?: string; description?: string; dueDate?: string; worksheetId?: string | null; worksheetName?: string }
 
   const result = await mutate(username, (data) => {
     const hw = data.homework.find((h) => h.id === id)
@@ -37,6 +38,7 @@ export default async (req: Request, context: { params: { id: string } }) => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) return { error: 'date' as const }
       hw.dueDate = dueDate
     }
+    linkWorksheet(hw, body)
     return { hw }
   })
 

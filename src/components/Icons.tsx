@@ -298,3 +298,16 @@ export const IconUsers = (p: Props) => (
     <path d="M15.5 14.5l1 1 2-2.5" />
   </Svg>
 )
+
+export const IconPhone = (p: Props) => (
+  <Svg {...p}>
+    <path d="M5 3h2.5l1.2 3.2-1.6 1.1a8 8 0 0 0 4.6 4.6l1.1-1.6L16 11.5V14a1.5 1.5 0 0 1-1.6 1.5A12 12 0 0 1 3.5 4.6 1.5 1.5 0 0 1 5 3z" />
+  </Svg>
+)
+
+export const IconChat = (p: Props) => (
+  <Svg {...p}>
+    <path d="M3.5 4.5h12v8h-7l-3.5 3v-3h-1.5z" />
+    <path d="M6.5 7.5h6M6.5 10h4" />
+  </Svg>
+)

@@ -14,6 +14,7 @@ import { Fact, FactRow } from '../components/Facts'
 import { StudentFormModal } from '../components/StudentFormModal'
 import { Select } from '../components/Select'
 import { rosterOf } from '../lib/roster'
+import { studentCode } from '../lib/codes'
 
 type Sort = 'name' | 'outstanding'
 
@@ -53,7 +54,7 @@ export function StudentsPage() {
   const matches = (s: Student) => {
     const q = query.trim().toLowerCase()
     if (!q) return true
-    return s.fullName.toLowerCase().includes(q) || (s.preferredName ?? '').toLowerCase().includes(q)
+    return s.fullName.toLowerCase().includes(q) || (s.preferredName ?? '').toLowerCase().includes(q) || studentCode(s.id).toLowerCase().includes(q)
   }
 
   const classes = useMemo(() => [...data.classes].sort((a, b) => a.name.localeCompare(b.name)), [data.classes])

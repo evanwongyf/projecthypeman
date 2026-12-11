@@ -5,6 +5,8 @@ import { Guardians } from '../components/profile/Guardians'
 import { Relationships } from '../components/profile/Relationships'
 import { JourneyPlanner } from '../components/profile/Journeys'
 import { HomeworkSummary, PointsSummary } from '../components/profile/Record'
+import { StudentMessages } from '../components/messages/StudentMessages'
+import { Defaulters } from '../components/homework/Defaulters'
 import { SECTIONS, StudentChrome, type SectionId } from '../components/profile/StudentChrome'
 
 /**
@@ -26,10 +28,16 @@ export function StudentSectionPage() {
     <>
       <StudentChrome student={student} section={id} />
       <div className="p-5 sm:p-8">
-        {id === 'homework' && <HomeworkSummary student={student} />}
+        {id === 'homework' && (
+          <div className="space-y-6">
+            <Defaulters student={student} />
+            <HomeworkSummary student={student} />
+          </div>
+        )}
         {id === 'points' && <PointsSummary student={student} />}
         {id === 'relationships' && <Relationships student={student} />}
         {id === 'contacts' && <Guardians studentId={student.id} guardians={student.guardians} />}
+        {id === 'messages' && <StudentMessages student={student} />}
         {id === 'notes' && (
           <EntryLog
             studentId={student.id}

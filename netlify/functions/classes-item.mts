@@ -1,6 +1,7 @@
 import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { mutate } from './_shared/store.js'
+import { cleanDuties, cleanRoles } from './_shared/class-duties.js'
 
 export default async (req: Request, context: { params: { id: string } }) => {
   const guard = await requireSession(req)
@@ -32,7 +33,7 @@ export default async (req: Request, context: { params: { id: string } }) => {
     return Response.json({ ok: true })
   }
 
-  const body = (await req.json()) as { name?: string; school?: string; subject?: string; memberIds?: string[] }
+  const body = (await req.json()) as { name?: string; school?: string; subject?: string; memberIds?: string[]; isFormClass?: boolean; duties?: unknown; roles?: unknown }
   const updated = await mutate(username, (data) => {
     const cls = data.classes.find((c) => c.id === id)
     if (!cls) return null
@@ -46,6 +47,20 @@ export default async (req: Request, context: { params: { id: string } }) => {
     if (body.memberIds !== undefined && cls.memberIds) {
       const known = new Set(data.students.map((s) => s.id))
       cls.memberIds = [...new Set(body.memberIds.filter((sid) => known.has(sid)))]
+    }
+    if (typeof body.isFormClass === 'boolean') {
+      // One form class: marking this one unmarks any other.
+      for (const c of data.classes) {
+        if (body.isFormClass && c.id === id) c.isFormClass = true
+        else if (body.isFormClass || c.id === id) delete c.isFormClass
+      }
+    }
+    if (body.duties !== undefined || body.roles !== undefined) {
+      const known = new Set(data.students.map((s) => s.id))
+      const duties = body.duties === undefined ? null : cleanDuties(body.duties, known)
+      const roles = body.roles === undefined ? null : cleanRoles(body.roles, known)
+      if (duties) cls.duties = duties
+      if (roles) cls.roles = roles
     }
     return cls
   })

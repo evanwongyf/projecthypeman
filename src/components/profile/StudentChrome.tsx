@@ -8,6 +8,7 @@ import { resolveRelationships } from '../../lib/relationships'
 import { displayState } from '../../lib/status'
 import type { Student } from '../../lib/types'
 import { useNow } from '../../lib/useNow'
+import { studentCode } from '../../lib/codes'
 import { ConfirmModal } from '../ConfirmModal'
 import { IconEdit, IconTrash } from '../Icons'
 import { PageHeader } from '../PageHeader'
@@ -20,6 +21,7 @@ export const SECTIONS = [
   { id: 'points', label: 'Points' },
   { id: 'relationships', label: 'Relationships' },
   { id: 'contacts', label: 'Contacts' },
+  { id: 'messages', label: 'Messages' },
   { id: 'notes', label: 'Notes' },
   { id: 'incidents', label: 'Incidents' },
   { id: 'journeys', label: 'Journeys' },
@@ -62,6 +64,9 @@ export function StudentChrome({ student }: { student: Student; section?: Section
               <Meta label="full name">{student.fullName}</Meta>
               {cls?.school && <Meta label="school">{cls.school}</Meta>}
               <Meta label="class">{cls ? cls.name : 'Unassigned'}</Meta>
+              <Meta label="code">
+                <span className="mono">{studentCode(student.id)}</span>
+              </Meta>
             </div>
             <div className="fact-col">
               {cls?.subject && <Meta label="subject">{cls.subject}</Meta>}

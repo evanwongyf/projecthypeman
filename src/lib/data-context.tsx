@@ -23,6 +23,7 @@ const EMPTY: TerminalData = {
   behaviours: [],
   awards: [],
   seatingPlans: [],
+  contactLogs: [],
   settings: {},
 }
 

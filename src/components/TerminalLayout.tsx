@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
+import { IconArchive, IconBook, IconChat, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -12,6 +12,8 @@ import { PathBar } from './tabs/PathBar'
 import { TabPane } from './tabs/TabPane'
 import { PROFILE_MODES } from '../lib/profile-context'
 import { canUse, moduleForPath } from '../lib/permissions'
+import { useNow } from '../lib/useNow'
+import { dueFollowUps } from '../pages/ContactLogPage'
 
 const NAV = {
   teaching: [
@@ -36,8 +38,17 @@ const NAV = {
   ],
 }
 
-/** User management sits in every mode's rail, for the admin account only. */
-const USERS_LINK = { to: '/admin/users', label: 'Users', Icon: IconUsers }
+/** The Admin group sits at the foot of every mode's rail, for the admin account only. */
+const ADMIN_LINKS = [
+  { to: '/admin/users', label: 'Users', Icon: IconUsers, adminOnly: true },
+  { to: '/admin/remarks', label: 'Remarks Studio', Icon: IconNote, adminOnly: true },
+]
+
+/** Teaching tools in the Admin group, for every teacher. */
+const TEACHER_ADMIN_LINKS = [
+  { to: '/admin/contact-log', label: 'Contact Log', Icon: IconPhone },
+  { to: '/admin/message-wizard', label: 'Message Wizard', Icon: IconChat },
+]
 
 /** The terminal: rail on the left, tabs and their pages on the right. */
 export function TerminalLayout() {
@@ -50,7 +61,7 @@ export function TerminalLayout() {
 
 function Shell() {
   const { user, logout } = useAuth()
-  const { error } = useData()
+  const { error, data } = useData()
   const navigate = useNavigate()
   const [signingOut, setSigningOut] = useState(false)
   const [confirmingOut, setConfirmingOut] = useState(false)
@@ -58,12 +69,19 @@ function Shell() {
   const isAdmin = user?.role === 'admin'
   const perms = user?.permissions
 
-  // Only the modules this account may use; the admin also gets user management.
+  // Only the modules this account may use; the admin also gets the Admin group.
   const nav = NAV[mode].filter(({ to }) => {
     const m = moduleForPath(to)
     return !m || !perms || canUse(perms, m)
   })
-  if (isAdmin) nav.splice(nav.length - 1, 0, USERS_LINK)
+
+  // The Admin group: the contact log and message wizard for teaching, user tools for the admin account.
+  const now = useNow()
+  const followUps = dueFollowUps(data.contactLogs, now).length
+  const admin = [
+    ...(mode === 'teaching' ? TEACHER_ADMIN_LINKS.filter(({ to }) => !perms || canUse(perms, moduleForPath(to)!)) : []),
+    ...(isAdmin ? ADMIN_LINKS : []),
+  ].map((l) => (l.to === '/admin/contact-log' && followUps ? { ...l, badge: followUps } : l))
 
   // A mode switched off for this account moves it to one it has.
   useEffect(() => {
@@ -71,6 +89,41 @@ function Shell() {
     const next = PROFILE_MODES.find((m) => perms.modes[m.id])
     if (next) switchMode(next.id)
   }, [perms, mode, switchMode])
+
+  // Ctrl/Cmd-click or middle-click opens the page in a new tab, as in a browser.
+  const link = ({ to, label, Icon, badge, ...rest }: { to: string; label: string; Icon: (p: { className?: string }) => ReactNode; end?: boolean; badge?: number }) => (
+    <NavLink
+      key={to}
+      to={to}
+      end={'end' in rest ? Boolean(rest.end) : undefined}
+      onClick={(e) => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault()
+          open(to)
+        }
+      }}
+      onAuxClick={(e) => {
+        if (e.button === 1) {
+          e.preventDefault()
+          open(to)
+        }
+      }}
+      className={({ isActive }) =>
+        `flex items-center gap-2.5 border px-3 py-2 font-mono text-[11px] font-medium tracking-[0.1em] uppercase whitespace-nowrap transition-colors ${
+          isActive ? '' : 'border-transparent'
+        }`
+      }
+      style={({ isActive }) => ({
+        background: isActive ? 'var(--panel-3)' : 'transparent',
+        borderColor: isActive ? 'var(--line)' : 'transparent',
+        color: isActive ? 'var(--ink)' : 'var(--ink-soft)',
+      })}
+    >
+      <Icon />
+      {label}
+      {badge ? <span className="rail-badge" title={`${badge} follow-up ${badge === 1 ? 'reminder' : 'reminders'}`}>{badge}</span> : null}
+    </NavLink>
+  )
 
   async function signOut() {
     setSigningOut(true)
@@ -102,39 +155,13 @@ function Shell() {
         </div>
 
         <nav className="flex gap-1 overflow-x-auto p-3 lg:min-h-0 lg:flex-1 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto">
-          {nav.map(({ to, label, Icon, ...rest }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={'end' in rest ? Boolean(rest.end) : undefined}
-              // Ctrl/Cmd-click or middle-click opens the page in a new tab, as in a browser.
-              onClick={(e) => {
-                if (e.ctrlKey || e.metaKey) {
-                  e.preventDefault()
-                  open(to)
-                }
-              }}
-              onAuxClick={(e) => {
-                if (e.button === 1) {
-                  e.preventDefault()
-                  open(to)
-                }
-              }}
-              className={({ isActive }) =>
-                `flex items-center gap-2.5 border px-3 py-2 font-mono text-[11px] font-medium tracking-[0.1em] uppercase whitespace-nowrap transition-colors ${
-                  isActive ? '' : 'border-transparent'
-                }`
-              }
-              style={({ isActive }) => ({
-                background: isActive ? 'var(--panel-3)' : 'transparent',
-                borderColor: isActive ? 'var(--line)' : 'transparent',
-                color: isActive ? 'var(--ink)' : 'var(--ink-soft)',
-              })}
-            >
-              <Icon />
-              {label}
-            </NavLink>
-          ))}
+          {nav.map(link)}
+          {admin.length > 0 && (
+            <>
+              <p className="label rail-group">Admin</p>
+              {admin.map(link)}
+            </>
+          )}
         </nav>
 
         <div className="mt-auto hidden shrink-0 border-t p-5 lg:block hairline">

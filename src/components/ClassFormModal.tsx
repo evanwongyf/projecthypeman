@@ -308,6 +308,7 @@ function ClassDetailsForm({ cls, onClose, onBack }: { cls?: ClassRoom; onClose: 
   const [name, setName] = useState(cls?.name ?? '')
   const [school, setSchool] = useState(cls?.school ?? '')
   const [subject, setSubject] = useState(cls?.subject ?? '')
+  const [form, setForm] = useState(Boolean(cls?.isFormClass))
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -321,8 +322,11 @@ function ClassDetailsForm({ cls, onClose, onBack }: { cls?: ClassRoom; onClose: 
     setError(null)
     try {
       const body = { name: name.trim(), school: school.trim(), subject: subject.trim() }
-      if (cls) await api.updateClass(cls.id, body)
-      else await api.createClass(body)
+      if (cls) await api.updateClass(cls.id, { ...body, isFormClass: form })
+      else {
+        const made = await api.createClass(body)
+        if (form) await api.updateClass(made.id, { isFormClass: true })
+      }
       await reload()
       onClose()
     } catch (err) {
@@ -362,6 +366,17 @@ function ClassDetailsForm({ cls, onClose, onBack }: { cls?: ClassRoom; onClose: 
         <Field label="Subject">
           <input className="field" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. Mathematics" />
         </Field>
+        <label className="flex cursor-pointer items-center gap-3">
+          <button type="button" role="switch" aria-checked={form} className="um-switch" data-on={form} onClick={() => setForm(!form)}>
+            <span className="um-switch-knob" />
+          </button>
+          <span>
+            <span className="block text-sm font-semibold">My form class</span>
+            <span className="block text-xs" style={{ color: 'var(--ink-faint)' }}>
+              Marked with a star. Only one class can be your form class.
+            </span>
+          </span>
+        </label>
 
         {error && (
           <p className="font-mono text-xs" style={{ color: 'var(--overdue)' }}>

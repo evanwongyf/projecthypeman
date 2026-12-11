@@ -85,7 +85,8 @@ export const TabPane = memo(function TabPane({ tab, visible, onDraftChange }: { 
   // A page this account can't open (a link, an old tab) says so instead of loading.
   const { user } = useAuth()
   const module = moduleForPath(tab.path)
-  const allowed = tab.path.startsWith('/admin') ? user?.role === 'admin' : !module || !user?.permissions || canUse(user.permissions, module)
+  const adminOnly = tab.path.startsWith('/admin/users') || tab.path.startsWith('/admin/remarks')
+  const allowed = adminOnly ? user?.role === 'admin' : !module || !user?.permissions || canUse(user.permissions, module)
 
   return (
     <div ref={ref} hidden={!visible} data-tab={tab.id}>
