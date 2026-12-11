@@ -141,6 +141,61 @@ export type ClassRoom = {
    */
   baseClassId?: string
   memberIds?: string[]
+  /** The teacher's own form class, marked on its header and in the class list. */
+  isFormClass?: boolean
+  /** Duty roster: each task with the students on it for each school day. */
+  duties?: Duty[]
+  /** Leadership and roles: a role per row, the student optional so it can be filled in later. */
+  roles?: ClassRole[]
+}
+
+export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] as const
+
+export type Duty = {
+  id: string
+  name: string
+  /** Five lists of student ids, Monday to Friday. */
+  days: string[][]
+}
+
+export type ClassRole = {
+  id: string
+  role: string
+  studentId?: string
+}
+
+export const REMARK_TONES = ['Warm', 'Encouraging', 'Balanced', 'Formal', 'Firm'] as const
+export const REMARK_COVERAGE = ['Academic', 'Effort', 'Conduct', 'Character', 'Leadership', 'CCA', 'Relationships', 'Next steps'] as const
+
+/** A report-book remark for one student: drafts until one is submitted for the report book. */
+export type Remark = {
+  id: string
+  studentId: string
+  text: string
+  status: 'draft' | 'submitted'
+  tone?: string
+  coverage?: string[]
+  prompt?: string
+  /** Earlier wordings, newest first, so a refine can be undone. */
+  history?: { text: string; at: string; prompt?: string }[]
+  createdAt: string
+  updatedAt: string
+}
+
+/** A remark draft being written: one per student at a time. */
+export type RemarkJob = { status: 'running' | 'error'; error?: string; startedAt: string; refineId?: string }
+
+export type RemarkStore = { remarks: Remark[]; jobs: Record<string, RemarkJob> }
+
+/** An example remark the admin keeps in the Remarks Studio for the AI to copy the style of. */
+export type RemarkSample = {
+  id: string
+  text: string
+  tone?: string
+  /** Form teacher's remark or a subject teacher's. */
+  kind?: 'form' | 'subject'
+  note?: string
+  createdAt: string
 }
 
 export type Student = {
@@ -183,6 +238,9 @@ export type Homework = {
   submissions: Record<string, SubmissionState>
   /** studentId -> when it was marked collected. */
   collectedAt: Record<string, string>
+  /** A worksheet from the Worksheet Studio this homework hands out, and its name when linked. */
+  worksheetId?: string
+  worksheetName?: string
   /**
    * Item analysis. Set once the teacher initialises the paper: one entry per
    * question with its full marks and, optionally, the concept it tests.
@@ -249,9 +307,70 @@ export type TerminalData = {
   behaviours: Behaviour[]
   awards: Award[]
   seatingPlans: SeatingPlan[]
+  contactLogs: ContactLog[]
   settings: Settings
 }
 
 export function emptyData(): TerminalData {
-  return { classes: [], students: [], homework: [], behaviours: [], awards: [], seatingPlans: [], settings: {} }
+  return { classes: [], students: [], homework: [], behaviours: [], awards: [], seatingPlans: [], contactLogs: [], settings: {} }
+}
+
+export const CONTACT_METHODS = ['Call', 'Message', 'Email', 'Meeting', 'Other'] as const
+
+/** One time the teacher got in touch with a student's family, with notes and any follow-up. */
+export type ContactLog = {
+  id: string
+  studentId: string
+  /** The guardian on the student's contacts; the name and relation are kept as they were at the time. */
+  guardianId?: string
+  contactName: string
+  relation?: string
+  method?: string
+  /** The day of the contact, YYYY-MM-DD. */
+  contactedAt: string
+  details: string
+  notes: Entry[]
+  followUp?: { date: string; what: string; done?: boolean }
+  createdAt: string
+  updatedAt: string
+}
+
+export const MESSAGE_TOPICS = [
+  'General update',
+  'Academic progress',
+  'Homework',
+  'Behaviour',
+  'Attendance',
+  'Praise',
+  'Health & wellbeing',
+  'Upcoming event',
+  'Meeting request',
+  'Follow-up',
+  'Other',
+] as const
+export const MESSAGE_TONES = ['Warm', 'Friendly', 'Neutral', 'Formal', 'Firm'] as const
+export const MESSAGE_LENGTHS = ['Short', 'Medium', 'Long'] as const
+
+/** A message to a parent or guardian: drafted with the wizard, refined, then marked sent. */
+export type ParentMessage = {
+  id: string
+  studentId: string
+  guardianId?: string
+  contactName: string
+  relation?: string
+  /** "Hi Jude's mum", worked out from the contact's relation. */
+  greeting: string
+  topic: string
+  tone: string
+  length: string
+  prompt: string
+  signOff?: string
+  text: string
+  status: 'draft' | 'sent'
+  sentAt?: string
+  /** Earlier wordings, newest first, each with the prompt that replaced it. */
+  versions: { text: string; at: string; prompt?: string }[]
+  job?: { status: 'running' | 'error'; error?: string; startedAt: string }
+  createdAt: string
+  updatedAt: string
 }

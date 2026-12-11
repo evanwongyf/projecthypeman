@@ -14,6 +14,7 @@ import { Fact, FactRow } from '../components/Facts'
 import { PageHeader } from '../components/PageHeader'
 import { Select } from '../components/Select'
 import { ItemAnalysis } from '../components/homework/ItemAnalysis'
+import { worksheetCode } from '../lib/codes'
 
 type Sort = 'name' | 'completion'
 
@@ -104,6 +105,16 @@ export function HomeworkDetailPage() {
       />
 
       <div className="p-5 sm:p-8">
+        {hw.worksheetId && (
+          <Link to={`/worksheets/library/${hw.worksheetId}`} className="panel row-hover mb-4 flex items-center gap-3 px-5 py-3">
+            <span className="label">worksheet</span>
+            <span className="lib-chip mono">{worksheetCode(hw.worksheetId)}</span>
+            <span className="min-w-0 flex-1 truncate font-medium">{hw.worksheetName ?? 'Linked worksheet'}</span>
+            <span className="text-xs" style={{ color: 'var(--ink-faint)' }}>
+              Open in Worksheet Studio →
+            </span>
+          </Link>
+        )}
         {hw.description && (
           <div className="panel mb-6 p-5">
             <p className="label mb-2">description</p>

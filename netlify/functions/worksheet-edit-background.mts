@@ -18,7 +18,7 @@ export default async (req: Request) => {
   try {
     const out = await editWorksheet({ worksheet: p.worksheet as Worksheet, title: p.title, subtitle: p.subtitle, chat: p.chat ?? [], message })
     const latest = (await readProject(u, p.id)) ?? p
-    const versions = [{ at: now(), note: message.slice(0, 120), title: p.title, subtitle: p.subtitle, worksheet: p.worksheet }, ...(p.versions ?? [])].slice(0, 15)
+    const versions = [{ at: now(), note: message.slice(0, 120), title: p.title, subtitle: p.subtitle, worksheet: p.worksheet }, ...(p.versions ?? [])].slice(0, 40)
     await saveProject(u, {
       ...latest,
       status: 'done',

@@ -36,8 +36,9 @@ export default async (req: Request, context: { params: { id: string } }) => {
     next.worksheet = v.worksheet
     next.title = v.title
     next.subtitle = v.subtitle
-    next.versions = p.versions.slice(body.restore + 1)
-    next.chat = [...(p.chat ?? []), { role: 'assistant', text: `Restored the version from before “${v.note}”.`, at: next.updatedAt }]
+    // The version being left goes into the history too, so a restore can itself be undone.
+    next.versions = [{ at: next.updatedAt, note: `before restoring an earlier version`, title: p.title, subtitle: p.subtitle, worksheet: p.worksheet }, ...p.versions].slice(0, 40)
+    next.chat = [...(p.chat ?? []), { role: 'assistant', text: `Restored the version from before “${v.note}”. The version you left is saved in History.`, at: next.updatedAt }]
   }
   await saveProject(u, next)
   return Response.json(next)

@@ -13,6 +13,8 @@ const TABS = [
   { to: '/points', label: 'Points' },
   { to: '/seating', label: 'Seating' },
   { to: '/sociogram', label: 'Sociogram' },
+  { to: '/responsibilities', label: 'Responsibilities' },
+  { to: '/remarks', label: 'Remarks' },
 ] as const
 
 /** The header every class tab shares: the same facts on every tab, then the tabs. */
@@ -25,6 +27,7 @@ export function ClassHeader({ cls, actions }: { cls: ClassRoom; actions?: ReactN
       <PageHeader
         back={{ to: '/classes', label: 'All classes' }}
         title={cls.name}
+        badge={cls.isFormClass ? <FormClassBadge /> : undefined}
         meta={
           <FactRow>
             {cls.school && <Fact label="school">{cls.school}</Fact>}
@@ -45,5 +48,14 @@ export function ClassHeader({ cls, actions }: { cls: ClassRoom; actions?: ReactN
         ))}
       </nav>
     </>
+  )
+}
+
+/** Marks the teacher's own form class, on its header and in the class list. */
+export function FormClassBadge({ small }: { small?: boolean }) {
+  return (
+    <span className={`form-badge${small ? ' sm' : ''}`} title="Your form class">
+      <span aria-hidden="true">★</span> Form class
+    </span>
   )
 }

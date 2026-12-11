@@ -7,6 +7,7 @@ import { PixelFruit, fruitFor } from '../components/PixelFruit'
 import { IconClass, IconPlus } from '../components/Icons'
 import { PageHeader } from '../components/PageHeader'
 import { rosterOf } from '../lib/roster'
+import { FormClassBadge } from '../components/ClassTabs'
 
 export function ClassesPage() {
   const { data, loading } = useData()
@@ -53,7 +54,10 @@ export function ClassesPage() {
                 className="panel row-hover flex items-center gap-3 px-3.5 py-3 transition-colors"
               >
                 <PixelFruit index={fruit} size={40} />
-                <h2 className="min-w-0 flex-1 truncate text-base font-semibold tracking-tight">{cls.name}</h2>
+                <span className="min-w-0 flex-1">
+                  <h2 className="truncate text-base font-semibold tracking-tight">{cls.name}</h2>
+                  {cls.isFormClass && <FormClassBadge small />}
+                </span>
                 <span className="class-count" title={`${roster} ${roster === 1 ? 'student' : 'students'}`}>
                   <span className="mono">{roster}</span>
                   <span className="label">{roster === 1 ? 'student' : 'students'}</span>

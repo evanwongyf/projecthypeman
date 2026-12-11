@@ -11,6 +11,11 @@ import type {
   HomeworkQuestion,
   Relationship,
   RelationshipKind,
+  ContactLog,
+  ParentMessage,
+  Remark,
+  RemarkSample,
+  RemarkStore,
   RouteLeg,
   SeatingPlan,
   Student,
@@ -18,6 +23,22 @@ import type {
   SubmissionState,
   TerminalData,
 } from './types'
+
+/** Creating or editing a parent contact log entry. */
+export type ContactBody = {
+  studentId?: string
+  guardianId?: string | null
+  contactName?: string
+  relation?: string
+  method?: string
+  contactedAt?: string
+  details?: string
+  notes?: string[]
+  followUp?: { date: string; what: string; done?: boolean } | null
+  addNote?: string
+  editNote?: { id: string; text: string }
+  removeNote?: string
+}
 
 /** A OneMap search hit. */
 export type Place = { label: string; address: string; postal: string; lat: number; lng: number }
@@ -63,7 +84,7 @@ export const api = {
 
   createClass: (body: { name: string; school: string; subject: string; baseClassId?: string; memberIds?: string[] }) =>
     send<ClassRoom>('/api/classes', json('POST', body)),
-  updateClass: (id: string, body: Partial<Pick<ClassRoom, 'name' | 'school' | 'subject' | 'memberIds'>>) =>
+  updateClass: (id: string, body: Partial<Pick<ClassRoom, 'name' | 'school' | 'subject' | 'memberIds' | 'isFormClass' | 'duties' | 'roles'>>) =>
     send<ClassRoom>(`/api/classes/${id}`, json('PATCH', body)),
   deleteClass: (id: string) => send<{ ok: true }>(`/api/classes/${id}`, { method: 'DELETE' }),
 
@@ -113,9 +134,9 @@ export const api = {
     }),
   deletePhoto: (studentId: string) => send<{ ok: true }>(`/api/students/${studentId}/photo`, { method: 'DELETE' }),
 
-  createHomework: (body: { classId: string; title: string; description: string; dueDate: string }) =>
+  createHomework: (body: { classId: string; title: string; description: string; dueDate: string; worksheetId?: string | null; worksheetName?: string }) =>
     send<Homework>('/api/homework', json('POST', body)),
-  updateHomework: (id: string, body: Partial<Pick<Homework, 'title' | 'description' | 'dueDate'>>) =>
+  updateHomework: (id: string, body: Partial<Pick<Homework, 'title' | 'description' | 'dueDate' | 'worksheetName'>> & { worksheetId?: string | null }) =>
     send<Homework>(`/api/homework/${id}`, json('PATCH', body)),
   deleteHomework: (id: string) => send<{ ok: true }>(`/api/homework/${id}`, { method: 'DELETE' }),
   setSubmission: (homeworkId: string, studentId: string, state: SubmissionState) =>
@@ -155,6 +176,41 @@ export const api = {
     send<Entry>(`/api/relationships/${id}/notes`, json('POST', { text, kind, tone })),
   deleteRelationshipNote: (id: string, noteId: string) =>
     send<{ ok: true }>(`/api/relationships/${id}/notes/${noteId}`, { method: 'DELETE' }),
+
+  remarks: () => send<RemarkStore>('/api/remarks', { cache: 'no-store' }),
+  createRemark: (body: { studentId: string; text?: string }) => send<Remark>('/api/remarks', json('POST', body)),
+  updateRemark: (id: string, body: { text?: string; status?: Remark['status']; undo?: boolean; restore?: number }) =>
+    send<Remark>(`/api/remarks/${id}`, json('PATCH', body)),
+  deleteRemark: (id: string) => send<{ ok: true }>(`/api/remarks/${id}`, { method: 'DELETE' }),
+  /** Dismisses a failed draft job for a student. */
+  dismissRemarkJob: (studentId: string) => send<{ ok: true }>(`/api/remarks/job-${studentId}`, { method: 'DELETE' }),
+  /** Starts writing drafts (or rewriting one) in the background; poll remarks() for the result. */
+  cookRemarks: async (body: { studentId: string; tone: string; coverage: string[]; prompt: string; refineId?: string; count?: number }) => {
+    const res = await fetch('/.netlify/functions/remarks-cook-background', { method: 'POST', credentials: 'same-origin', ...json('POST', body) })
+    if (!res.ok && res.status !== 202) throw new Error('Could not start the drafts.')
+  },
+  remarkSamples: () => send<{ samples: RemarkSample[] }>('/api/admin/remark-samples', { cache: 'no-store' }),
+  addRemarkSamples: (body: { texts: string[]; tone?: string; kind?: string; note?: string }) =>
+    send<{ added: number; skipped: number }>('/api/admin/remark-samples', json('POST', body)),
+  updateRemarkSample: (id: string, body: Partial<Pick<RemarkSample, 'text' | 'tone' | 'kind' | 'note'>>) =>
+    send<RemarkSample>(`/api/admin/remark-samples/${id}`, json('PATCH', body)),
+  deleteRemarkSample: (id: string) => send<{ ok: true }>(`/api/admin/remark-samples/${id}`, { method: 'DELETE' }),
+
+  createContactLog: (body: ContactBody) => send<ContactLog>('/api/contact-logs', json('POST', body)),
+  updateContactLog: (id: string, body: ContactBody) => send<ContactLog>(`/api/contact-logs/${id}`, json('PATCH', body)),
+  deleteContactLog: (id: string) => send<{ ok: true }>(`/api/contact-logs/${id}`, { method: 'DELETE' }),
+
+  messages: () => send<{ messages: ParentMessage[] }>('/api/messages', { cache: 'no-store' }),
+  createMessage: (body: { studentId: string; guardianId?: string; contactName?: string; relation?: string; topic: string; tone: string; length: string; prompt: string; signOff?: string; text?: string }) =>
+    send<ParentMessage>('/api/messages', json('POST', body)),
+  updateMessage: (id: string, body: { text?: string; status?: ParentMessage['status']; restore?: number; tone?: string; length?: string; topic?: string; signOff?: string; dismissError?: boolean }) =>
+    send<ParentMessage>(`/api/messages/${id}`, json('PATCH', body)),
+  deleteMessage: (id: string) => send<{ ok: true }>(`/api/messages/${id}`, { method: 'DELETE' }),
+  /** Drafts the message, or rewrites it with a further prompt, in the background; poll messages() for the result. */
+  cookMessage: async (id: string, refine?: string) => {
+    const res = await fetch('/.netlify/functions/messages-cook-background', { credentials: 'same-origin', ...json('POST', { id, refine }) })
+    if (!res.ok && res.status !== 202) throw new Error('Could not start the draft.')
+  },
 
   createSeatingPlan: (body: { classId: string; name: string; rows?: number; cols?: number }) =>
     send<SeatingPlan>('/api/seating-plans', json('POST', body)),

@@ -9,6 +9,8 @@ import { HomeworkFormModal } from '../components/HomeworkFormModal'
 import { IconHomework, IconPlus } from '../components/Icons'
 import { ClassHeader } from '../components/ClassTabs'
 import { rosterOf } from '../lib/roster'
+import { worksheetCode } from '../lib/codes'
+import { Defaulters } from '../components/homework/Defaulters'
 
 /** Every homework set for one class, with how much has come in. */
 export function ClassHomeworkPage() {
@@ -44,7 +46,8 @@ export function ClassHomeworkPage() {
         }
       />
 
-      <div className="p-5 sm:p-8">
+      <div className="space-y-6 p-5 sm:p-8">
+        {homework.length > 0 && <Defaulters classId={cls.id} />}
         {homework.length === 0 ? (
           <Empty
             title="nothing set"
@@ -78,6 +81,11 @@ export function ClassHomeworkPage() {
                         <Link to={`/homework/${hw.id}`} className="font-medium" onClick={(e) => e.stopPropagation()}>
                           {hw.title}
                         </Link>
+                        {hw.worksheetId && (
+                          <span className="lib-chip mono ml-2" title={hw.worksheetName}>
+                            {worksheetCode(hw.worksheetId)}
+                          </span>
+                        )}
                       </td>
                       <td className="mono whitespace-nowrap">{formatDate(hw.createdAt.slice(0, 10))}</td>
                       <td className="num mono">

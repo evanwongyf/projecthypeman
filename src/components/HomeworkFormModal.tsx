@@ -1,4 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { worksheetCode } from '../lib/codes'
+import type { ProjectEntry } from '../lib/worksheet'
+import { Select } from './Select'
 import { api } from '../lib/api'
 import { useData } from '../lib/data-context'
 import { todayIso } from '../lib/format'
@@ -25,8 +29,19 @@ export function HomeworkFormModal({
   const [title, setTitle] = useState(homework?.title ?? '')
   const [description, setDescription] = useState(homework?.description ?? '')
   const [dueDate, setDueDate] = useState(homework?.dueDate ?? todayIso())
+  const [worksheetId, setWorksheetId] = useState(homework?.worksheetId ?? '')
+  const [projects, setProjects] = useState<ProjectEntry[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+
+  // Worksheets from the Worksheet Studio that are ready to hand out.
+  useEffect(() => {
+    fetch('/api/worksheet-projects', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => (r.ok ? (r.json() as Promise<ProjectEntry[]>) : []))
+      .then((list) => setProjects(list.filter((p) => p.status === 'done')))
+      .catch(() => setProjects([]))
+  }, [])
+  const linked = projects?.find((p) => p.id === worksheetId)
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -36,7 +51,13 @@ export function HomeworkFormModal({
     setBusy(true)
     setError(null)
     try {
-      const body = { title: title.trim(), description: description.trim(), dueDate }
+      const body = {
+        title: title.trim(),
+        description: description.trim(),
+        dueDate,
+        worksheetId: worksheetId || null,
+        worksheetName: linked?.projectName ?? homework?.worksheetName,
+      }
       if (homework) await api.updateHomework(homework.id, body)
       else await api.createHomework({ classId, ...body })
       await reload()
@@ -94,6 +115,31 @@ export function HomeworkFormModal({
             onChange={(e) => setDueDate(e.target.value)}
             required
           />
+        </Field>
+
+        <Field label="Worksheet" hint="optional, from the Worksheet Studio">
+          <Select
+            ariaLabel="Linked worksheet"
+            value={worksheetId}
+            onChange={(v) => {
+              setWorksheetId(v)
+              const p = projects?.find((x) => x.id === v)
+              if (p && !title.trim()) setTitle(p.title || p.projectName)
+            }}
+            options={[
+              { value: '', label: projects === null ? 'Loading worksheets…' : projects.length ? 'No worksheet' : 'No finished worksheets yet' },
+              ...(projects ?? []).map((p) => ({ value: p.id, label: `${worksheetCode(p.id)} · ${p.projectName}${p.level ? ` · ${p.level}` : ''}` })),
+              // Keep a link to a worksheet that has since been deleted visible, so saving doesn't drop it silently.
+              ...(homework?.worksheetId && projects && !projects.some((p) => p.id === homework.worksheetId)
+                ? [{ value: homework.worksheetId, label: `${worksheetCode(homework.worksheetId)} · ${homework.worksheetName ?? 'Worksheet'} (not found)` }]
+                : []),
+            ]}
+          />
+          {worksheetId && (
+            <Link to={`/worksheets/library/${worksheetId}`} className="mt-1.5 inline-block text-xs underline" onClick={onClose}>
+              Open {worksheetCode(worksheetId)} in the Worksheet Studio →
+            </Link>
+          )}
         </Field>
 
         {error && (
