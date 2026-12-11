@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 import { z } from 'zod'
+import { safeSvg } from '../../../src/lib/english-figures.js'
 import refsJson from './worksheet-refs.json' with { type: 'json' }
 
 /** What the teacher asked for. Parts carry either a count (topic / mixed modes) or one row per question (custom mode). */
@@ -74,13 +75,9 @@ const Question = z.object({
 })
 const EBlock = z.object({
   t: z.enum(['p', 'box', 'notice', 'table', 'img', 'diagram', 'svg', 'gallery']),
-  kind: z.enum(['venn', 'cline', 'web', 'flow', 'cycle']).optional().describe('diagram only.'),
-  labels: z.array(z.string()).optional().describe('diagram only.'),
-  groups: z.array(z.array(z.string())).optional().describe('diagram only.'),
-  svg: z.string().optional().describe('svg only: the drawing.'),
-  pictures: z.array(z.object({ src: z.string(), w: z.number(), h: z.number(), alt: z.string().optional(), label: z.string().optional() })).optional().describe('gallery only. Keep src, w and h as they are.'),
   title: z.string().optional(),
-  text: z.string().optional(),
+  /** For diagram, svg and gallery blocks: the figure as one JSON string, so the edit's output schema stays small enough for structured output. */
+  text: z.string().optional().describe('For diagram, svg and gallery blocks: the figure as JSON. Keep it exactly unless asked to change that figure; then edit the JSON (diagram: kind, labels, groups; svg: svg; gallery: pictures, keep each src, w and h).'),
   items: z.array(z.string()).optional(),
   rows: z.array(z.array(z.string())).optional(),
   src: z.string().optional(),
@@ -396,7 +393,7 @@ export async function editWorksheet(input: {
     `Current title: ${input.title}`,
     `Current subtitle: ${input.subtitle}`,
     'Current worksheet (JSON):',
-    JSON.stringify(input.worksheet),
+    JSON.stringify(packFigures(input.worksheet)),
     history ? `\nEarlier in this chat:\n${history}` : '',
     `\nThe teacher asks: ${input.message}`,
   ].join('\n')
@@ -413,5 +410,46 @@ export async function editWorksheet(input: {
   if (message.stop_reason === 'max_tokens') throw new Error('the worksheet got too long to finish')
   const text = message.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('')
   const out = EditSchema.parse(JSON.parse(text))
-  return { ...out, worksheet: cleanDiagrams(out.worksheet) }
+  // An English worksheet stays English through an edit (cleanDiagrams keeps only the parts).
+  return { ...out, worksheet: { ...(out.worksheet.subject ? { subject: out.worksheet.subject } : {}), ...cleanDiagrams(unpackFigures(out.worksheet)) } }
+}
+
+const FIGURES = new Set(['diagram', 'svg', 'gallery'])
+type AnyBlock = Record<string, unknown> & { t: string; title?: string }
+
+/** Figure blocks as { t, title, text: JSON } for the edit, so their fields need no schema of their own. */
+export function packFigures(ws: Worksheet): Worksheet {
+  return {
+    ...ws,
+    parts: ws.parts.map((p) => ({
+      ...p,
+      stimulus: p.stimulus?.map((b) => {
+        const { t, title, ...rest } = b as unknown as AnyBlock
+        return (FIGURES.has(t) ? { t, ...(title ? { title } : {}), text: JSON.stringify(rest) } : b) as (typeof p.stimulus & object)[number]
+      }),
+    })),
+  }
+}
+
+/** Figure blocks back to their own fields after an edit; a figure whose JSON no longer reads, or a drawing that is no longer plain shapes, is dropped. */
+export function unpackFigures(ws: Worksheet): Worksheet {
+  return {
+    ...ws,
+    parts: ws.parts.map((p) => ({
+      ...p,
+      stimulus: p.stimulus?.flatMap((b) => {
+        if (!FIGURES.has(b.t)) return [b]
+        try {
+          const fig = JSON.parse(b.text ?? '') as Record<string, unknown>
+          const block = { ...fig, t: b.t, ...(b.title ? { title: b.title } : {}) } as AnyBlock
+          if (b.t === 'svg' && !safeSvg(String(block.svg ?? ''))) return []
+          if (b.t === 'diagram' && !['venn', 'cline', 'web', 'flow', 'cycle'].includes(String(block.kind))) return []
+          if (b.t === 'gallery' && !Array.isArray(block.pictures)) return []
+          return [block as unknown as typeof b]
+        } catch {
+          return []
+        }
+      }),
+    })),
+  }
 }
