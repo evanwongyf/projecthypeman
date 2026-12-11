@@ -14,6 +14,8 @@ export type WorksheetSpec = {
   mode: 'topic' | 'mixed' | 'custom'
   topics: string[]
   difficulty: Difficulty | 'mixed'
+  /** Several chapters: a difficulty for each chapter, overriding `difficulty` for its questions. */
+  topicDifficulty?: Record<string, Difficulty>
   parts: SpecPart[]
   notes: string
   /** Draw diagrams where questions call for them (default on). */

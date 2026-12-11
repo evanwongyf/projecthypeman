@@ -10,6 +10,8 @@ export const SpecSchema = z.object({
   mode: z.enum(['topic', 'mixed', 'custom']),
   topics: z.array(z.string()),
   difficulty: z.enum(['easy', 'medium', 'hard', 'mixed']),
+  /** Several chapters: a difficulty for each chapter, which overrides "difficulty" for its questions. */
+  topicDifficulty: z.record(z.string(), z.enum(['easy', 'medium', 'hard'])).optional(),
   parts: z.array(
     z.object({
       label: z.string(),
@@ -246,7 +248,7 @@ function slots(spec: WorksheetSpec, anchors: Record<string, Anchor> = {}): Slot[
       const types = Object.keys(REFS[spec.level]?.[chapter] ?? {})
       // Spread across the chapter's types: step through them so neighbours differ.
       const qtype = types.length ? types[(Math.floor(n / Math.max(1, spec.topics.length)) * 3 + i) % types.length] : ''
-      out.push({ part: pi, chapter, qtype, concept: '', type: p.type, difficulty: spec.difficulty === 'mixed' ? diffs[n % 3] : spec.difficulty, ref: qtype ? pickRef(chapter, qtype, n) : null })
+      out.push({ part: pi, chapter, qtype, concept: '', type: p.type, difficulty: spec.topicDifficulty?.[chapter] ?? (spec.difficulty === 'mixed' ? diffs[n % 3] : spec.difficulty), ref: qtype ? pickRef(chapter, qtype, n) : null })
     }
   })
   return out

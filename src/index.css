@@ -1523,6 +1523,8 @@ textarea.field {
 .seg > button:last-child { border-right: 0; }
 .seg > button:hover:not(.on) { background: var(--panel-2); }
 .seg > button.on { background: var(--ink); color: var(--panel); }
+/* A segmented toggle in a row of form fields: as tall as a .field beside it. */
+.seg.seg-field > button { padding-top: 0.6rem; padding-bottom: 0.6rem; font-family: var(--font-display); font-size: 14px; line-height: inherit; }
 
 .ws-progress { width: 35%; animation: ws-slide 1.4s ease-in-out infinite; }
 @keyframes ws-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
