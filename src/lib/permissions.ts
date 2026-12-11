@@ -10,6 +10,7 @@ export type ModuleKey =
   | 'classes'
   | 'worksheets'
   | 'references'
+  | 'additionals'
   | 'drive'
   | 'lessons'
   | 'runs'
@@ -30,6 +31,7 @@ export const MODULE_LIST: { id: ModuleKey; mode: ModeKey; label: string }[] = [
   { id: 'classes', mode: 'teaching', label: 'Classes' },
   { id: 'worksheets', mode: 'teaching', label: 'Worksheet Studio' },
   { id: 'references', mode: 'teaching', label: 'References' },
+  { id: 'additionals', mode: 'teaching', label: 'Additionals' },
   { id: 'drive', mode: 'teaching', label: 'Drive' },
   { id: 'lessons', mode: 'teaching', label: 'Lessons' },
   { id: 'runs', mode: 'running', label: 'Runs' },
@@ -81,6 +83,7 @@ export function moduleForPath(path: string): ModuleKey | null {
   if (p.startsWith('/classes') || p.startsWith('/homework')) return 'classes'
   if (p.startsWith('/worksheets')) return 'worksheets'
   if (p.startsWith('/references')) return 'references'
+  if (p.startsWith('/additionals')) return 'additionals'
   if (p.startsWith('/drive')) return 'drive'
   if (p.startsWith('/lessons')) return 'lessons'
   return null

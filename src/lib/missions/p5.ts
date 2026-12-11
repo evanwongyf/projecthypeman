@@ -1,0 +1,53 @@
+/** Primary 5 missions: tier|motif|Name|Description|ideas|success criteria */
+export const P5 = `
+1|smile|Respect Radar|Greet and thank every adult who helps you in school this week.|The bus driver; The canteen staff; The cleaners and security guards|I greeted and thanked them all week; I used their names where I could; I was sincere
+1|hand|Courtesy Habit|Make courtesy a habit: hold doors, let others pass and say excuse me.|In corridors; At the lift; On staircases|I was courteous all week; I said excuse me; Others noticed my manners
+1|bin|Litter-Free Zone|Keep your class's area litter-free for a week.|Check the floor before leaving; Remind others politely; Bring a small bag for scraps|The area stayed clean; I checked daily; I set a good example
+1|chair|Event Crew|Volunteer to help set up or clear up a school event.|Ask your teacher how to sign up; Follow instructions; Stay until the end|I volunteered; I was responsible; I stayed until the job was done
+1|book|Shelf Keeper|Keep the class library organised for two weeks.|Sort by genre; Make labels; Check returns|The library was organised; I made labels; It stayed tidy for two weeks
+1|drop|Water Audit|Find three ways your family can save water and try them.|Collect rinse water for plants; Use a half-flush; Turn off taps tightly|I found three ways; My family tried them; I explained why they help
+1|bulb|Switch-Off Squad|Check that lights, fans and the projector are off when your class leaves.|Make a checklist; Take turns with a friend; Report broken switches|Everything was off every day; I used a checklist; I reported problems
+1|cup|Tray Ambassador|Remind others politely to return trays at the canteen.|Lead by example; Thank people who return trays; Help clear a messy table|I returned my tray every day; I reminded others kindly; The tables were cleaner
+1|heart|Encouragement Notes|Write encouraging notes for classmates before a test.|Use sticky notes; Write a short, positive message; Put them on desks|I wrote notes for several classmates; They were positive; Classmates felt encouraged
+1|pencil|Study Notes Sharer|Share clear notes with a classmate who missed a lesson.|Highlight key points; Add examples; Explain anything unclear|My notes were clear; I explained them; They caught up
+1|letter|Specific Thanks|Write a thank-you note to a teacher saying exactly how they helped you.|Mention a lesson; Mention advice they gave; Say what changed for you|My note was specific; It was sincere; I gave it in person
+1|shoe|Independent Morning|Handle your whole morning routine on your own for a week.|Wake up on time; Make your own breakfast; Check your bag|I was independent all week; I was on time; I did not need reminders
+1|bag|Planner Pro|Use a planner to track homework and deadlines for two weeks.|Write tasks daily; Tick when done; Plan for tests|I used my planner daily; I met all deadlines; I planned ahead
+1|plant|Herb Grower|Grow a herb your family can use in cooking.|Try basil, mint or spring onion; Water it properly; Use it in a meal|The herb grew; I cared for it; We used it in cooking
+1|ball|Sportsmanship Star|Show good sportsmanship in every game this week.|Shake hands; Praise the other team; Accept decisions calmly|I was gracious; I praised others; I stayed calm
+1|smile|Active Listener|Practise active listening with family and friends.|Nod and make eye contact; Repeat back what you heard; Ask a follow-up question|I listened actively; I asked good questions; People felt heard
+1|bowl|Food Waste Watch|Track and reduce your family's food waste for a week.|Note what is thrown away; Plan smaller portions; Use leftovers|I tracked the waste; We reduced it; I suggested changes
+1|house|Home Organiser|Organise one messy space at home, like a cupboard or drawer.|Sort items into keep, give and throw; Label boxes; Ask before throwing|The space was organised; I asked before throwing things; It stayed tidy
+1|dog|Animal Welfare Learner|Learn how to help stray or community animals safely.|Read about community cats in Singapore; Learn why we should not feed strays carelessly; Share with your family|I learnt the facts; I shared them; I know how to act safely
+1|tree|Park Protector|Respect nature during a visit to a park or nature reserve.|Stay on paths; Take your litter home; Do not feed wild animals|I stayed on paths; I left no litter; I did not disturb wildlife
+2|chat|Inclusion Champion|Include a classmate who is often alone in your group or game.|Invite them to sit with you; Ask their opinion in group work; Pick them for your team|I included them; I made them feel welcome; I did it more than once
+2|ball|Coach a Friend|Help a classmate improve in a sport or game.|Practise together at recess; Give one tip at a time; Praise improvement|I coached patiently; I gave helpful tips; They improved
+2|plus|Wellbeing Check|Check on a friend who seems stressed or upset.|Ask "How are you really?"; Listen without judging; Encourage them to speak to a trusted adult|I checked on them; I listened; I suggested help if needed
+2|broom|Classroom Makeover|Lead a small team to tidy and brighten a part of the classroom.|Plan with your teacher; Assign jobs; Add a display|We improved the space; Everyone had a job; Our teacher approved
+2|book|Reading Mentor|Read with a younger pupil every week for a month.|Choose books together; Help with hard words; Talk about the story|I met them weekly; I helped them read; They read more confidently
+2|clock|Time Manager|Help your group plan its time for a project.|Make a timeline; Set mini deadlines; Check progress together|We had a plan; We kept to deadlines; We finished on time
+2|pencil|Peer Explainer|Explain a difficult topic to classmates in a simple way.|Use drawings or examples; Check they understand; Answer questions patiently|I explained clearly; Classmates understood; I was patient
+2|bird|Calm Corner|Help keep your class calm and focused during quiet work.|Lower your voice; Use signals; Thank others for being quiet|The class was calmer; I set an example; I encouraged others kindly
+2|shirt|Pre-loved Sorter|Sort out clothes you have outgrown and donate the good ones.|Wash and fold them; Ask your parents; Find a donation point|I sorted my clothes; They were clean; I donated them
+2|house|Family Cook|Cook a simple, healthy meal with a family member.|Plan the menu; Buy or prepare ingredients; Clean up after|I helped cook; The meal was healthy; I cleaned up
+2|heart|Senior Connect|Spend quality time with an elderly person.|Teach them to use an app; Listen to their stories; Play a game together|I spent time with them; I listened; They enjoyed it
+2|flower|Garden Crew|Join or help the school garden or eco club.|Water and weed; Plant new seeds; Help make plant labels|I helped regularly; I learnt about plants; The garden improved
+2|bottle|Reuse Challenge|Find new uses for things that would be thrown away.|Make a pencil holder from a can; Use jars for storage; Reuse paper for notes|I reused several things; They were useful; I shared my ideas
+2|bus|Gracious Commuter|Practise graciousness on public transport all week.|Offer your seat; Queue properly; Keep the volume down|I was gracious every trip; I offered my seat; I followed the queue
+2|cake|Celebration Organiser|Help organise a small celebration for a classmate or teacher.|Plan with friends; Get permission; Clean up after|I helped organise; It went smoothly; The person felt appreciated
+2|star|Kindness Spotter|Notice and appreciate kindness in your class.|Write appreciation notes; Share them at class meetings; Thank people in person|I noticed many kind acts; I appreciated them; Classmates felt valued
+2|umbrella|Safety Buddy|Help others stay safe in school and on the way home.|Walk with a younger child to the bus; Remind friends about road safety; Report hazards|I helped others stay safe; I reported a hazard; I set a good example
+2|key|Honesty Hero|Show honesty even when it is hard.|Return extra change; Own up to a mistake; Hand in found items|I was honest; I owned my mistakes; I did the right thing
+3|letter|Appreciation Project|Lead your class to make an appreciation board for school staff.|Collect messages and drawings; Get permission to display it; Invite staff to see it|The board was displayed; Many classmates took part; The staff felt appreciated
+3|house|Family Responsibility|Take full charge of one household task for a month.|Do the dishes; Water the plants; Take out the recycling|I did it for a month; I did it well; I did not need reminders
+3|puzzle|Mini Workshop|Teach younger pupils a skill you are good at.|Origami; A simple magic trick; A board game|I planned the session; I taught clearly; They learnt the skill
+3|trophy|Kindness Challenge Leader|Run a kindness challenge for your class for two weeks.|Make a chart; Suggest ideas; Celebrate at the end|The class joined in; We recorded kind acts; We celebrated together
+3|globe|Green Habit Campaign|Campaign for one green habit in your class.|Make posters; Give a short talk; Track how many join in|I made a campaign; Classmates joined in; I tracked the results
+3|smile|Peer Supporter|Be a peer supporter for a classmate who is having a hard time.|Check in daily; Sit with them; Encourage them to talk to a teacher|I checked in regularly; I was a good listener; They felt supported
+3|gift|Charity Collection|Organise a collection of items for a charity with your class.|Choose a charity; Get your teacher's approval; Collect and pack items|The collection was approved; We collected items; We delivered them
+3|note|Joy Performance|Perform or present something cheerful for an audience who would enjoy it.|Sing at a family gathering; Play an instrument for your grandparents; Perform at an assembly|I practised; I performed well; My audience enjoyed it
+3|bulb|Problem Solver|Find a small problem in school and suggest a solution.|A messy shoe rack; Long canteen queues; Wasted paper|I found a real problem; I suggested a solution; I shared it with a teacher
+3|heart|Gratitude Journal|Keep a gratitude journal for two weeks.|Write three things each day; Include people who helped you; Thank one of them|I wrote every day; I noticed good things; I thanked someone
+3|sun|Bright Days Project|Brighten the days of residents at an elderly home or your grandparents for a month.|Make weekly calls or visits; Send drawings or letters; Teach them a simple game|I kept in touch every week; I was cheerful and patient; They looked forward to it
+3|brush|Mural Helper|Help design a cheerful poster or mural for a school corner, with permission.|Plan the design with friends; Use positive messages; Ask a teacher where to put it|We planned the design; It was neat and positive; It was put up with permission
+`

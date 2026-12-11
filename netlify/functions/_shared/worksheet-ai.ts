@@ -25,6 +25,12 @@ export const SpecSchema = z.object({
           uid: z.string().max(20).optional(),
         })
       ),
+      /** English: copied from a TSS book section (default) or a STELLAR learning sheet. */
+      source: z.enum(['tss', 'stellar']).optional(),
+      /** English: the TSS chapter, or the STELLAR sheet type (its skill). */
+      chapter: z.string().max(80).optional(),
+      /** English: a TSS section id, STELLAR sheet id, or a question UID in one, to model the section on. */
+      ref: z.string().max(40).optional(),
     })
   ),
   notes: z.string(),
@@ -34,6 +40,8 @@ export const SpecSchema = z.object({
   marks: z.boolean().optional(),
   /** Typeface of the printout; only the renderer uses it. */
   font: z.enum(['pixel', 'arial', 'calibri']).optional(),
+  /** Maths (default) or English from the TSS books. */
+  subject: z.enum(['maths', 'english']).optional(),
 })
 export type WorksheetSpec = z.infer<typeof SpecSchema>
 
@@ -62,13 +70,34 @@ const Question = z.object({
   subparts: z.array(Sub).describe('Parts (a), (b) for long questions; otherwise empty.'),
   answer: z.string().describe('Only the final answer with units, never working or corrections. If there are subparts, summarise as "(a) ... (b) ...".'),
   steps: z.array(Step).describe('Worked solution. Empty when the question has subparts (each subpart has its own steps).'),
+  explanation: z.string().optional().describe('English worksheets: why the answer is right. Leave out for maths.'),
+})
+const EBlock = z.object({
+  t: z.enum(['p', 'box', 'notice', 'table', 'img', 'diagram', 'svg', 'gallery']),
+  kind: z.enum(['venn', 'cline', 'web', 'flow', 'cycle']).optional().describe('diagram only.'),
+  labels: z.array(z.string()).optional().describe('diagram only.'),
+  groups: z.array(z.array(z.string())).optional().describe('diagram only.'),
+  svg: z.string().optional().describe('svg only: the drawing.'),
+  pictures: z.array(z.object({ src: z.string(), w: z.number(), h: z.number(), alt: z.string().optional(), label: z.string().optional() })).optional().describe('gallery only. Keep src, w and h as they are.'),
+  title: z.string().optional(),
+  text: z.string().optional(),
+  items: z.array(z.string()).optional(),
+  rows: z.array(z.array(z.string())).optional(),
+  src: z.string().optional(),
+  w: z.number().optional(),
+  h: z.number().optional(),
+  alt: z.string().optional(),
 })
 export const WorksheetSchema = z.object({
+  /** English worksheets keep their passages through an edit. */
+  subject: z.enum(['english']).optional(),
   parts: z.array(
     z.object({
       label: z.string(),
       instructions: z.string(),
       questions: z.array(Question),
+      title: z.string().optional().describe('English: the kind of section, e.g. Grammar Cloze. Keep it.'),
+      stimulus: z.array(EBlock).optional().describe('English: the passage, word box, notice or table the questions share. Keep it unless asked to change it.'),
     })
   ),
 })
@@ -296,8 +325,19 @@ async function writeChunk(client: Anthropic, prompt: string, images: NonNullable
  * deploys with AI Gateway on) points the SDK at its gateway through
  * ANTHROPIC_BASE_URL, which answers 401 for a key that is not its own and may not
  * carry the newest models.
+ *
+ * Refuses inside a Claude Code session (it sets CLAUDECODE=1 in every shell it
+ * starts): conversions asked of Claude Code are done by hand, never on the owner's
+ * paid key. The site's own users are unaffected, as Netlify never sets it.
  */
+export function assertNotClaudeCode(): void {
+  if (process.env.CLAUDECODE) {
+    throw new Error('Paid AI API calls are blocked inside Claude Code. Do the conversion in-session instead.')
+  }
+}
+
 export function anthropic(opts: { maxRetries?: number } = {}): Anthropic {
+  assertNotClaudeCode()
   // CLAUDE_API_KEY first: Netlify swaps ANTHROPIC_API_KEY for its gateway token.
   const key = [process.env.CLAUDE_API_KEY, process.env.ANTHROPIC_API_KEY].find((k) => k?.startsWith('sk-ant-'))
   return key ? new Anthropic({ ...opts, apiKey: key, baseURL: 'https://api.anthropic.com' }) : new Anthropic(opts)

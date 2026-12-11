@@ -1,0 +1,53 @@
+/** Primary 3 missions: tier|motif|Name|Description|ideas|success criteria */
+export const P3 = `
+1|smile|Name Greeter|Greet five adults in school by name this week.|Learn the names of the security guard and cleaner; Greet the office staff; Greet a teacher you do not know|I learnt their names; I greeted them by name; I did it on several days
+1|hand|Doorway Kindness|Hold doors and let others go first throughout the day.|At the classroom door; At the lift; At the canteen|I let others go first; I held doors; I did it more than three times
+1|bin|Litter Sweep|Pick up five pieces of litter around school this week.|Check the bus bay; Check the staircases; Check under canteen tables|I picked up five pieces; I sorted recyclables; I washed my hands
+1|chair|Room Reset|Help reset the classroom before you go home.|Push in chairs; Close windows; Switch off lights and fans|The room was ready for the next day; I checked everything; I did it without being asked
+1|book|Library Respect|Return library books on time and in good condition.|Check due dates; Keep books in a clean bag; Report any damage honestly|I returned books on time; They were in good condition; I was honest about damage
+1|drop|Water Wise|Save water when brushing teeth and washing hands.|Turn off the tap while brushing; Use a cup; Fix a dripping tap with an adult|I saved water every day; I used a cup; I told an adult about drips
+1|bulb|Unplug It|Unplug chargers and switch off appliances you are not using at home.|Unplug phone chargers; Switch off the TV at the wall; Turn off your desk lamp|I switched off what I did not use; I did it every day; I reminded my family
+1|cup|Tray Champion|Return your tray and help clear one extra tray at the canteen.|Help a younger pupil; Wipe your table; Push in the bench|I cleared my tray; I helped clear another; The table was clean
+1|heart|Sincere Praise|Praise a classmate for their effort, not just for being right.|"You worked really hard on that"; "Your drawing has so much detail"; "You didn't give up"|I praised effort; I was sincere; My classmate felt proud
+1|pencil|Supply Sharer|Share your stationery with classmates who need it.|Lend a ruler; Share colour pencils; Offer glue or tape|I shared willingly; I took care of shared items; I got my things back or let them keep it
+1|letter|Teacher Thanks|Thank a teacher for something specific they did.|Thank them for explaining something; Thank them for a fun activity; Write it on a note|I said or wrote my thanks; I mentioned something specific; I gave it personally
+1|shoe|Home Organiser|Organise your study desk at home.|Sort your books; Throw away old papers; Put stationery in a box|My desk was tidy; I could find things easily; I kept it neat for a week
+1|bag|Self Manager|Manage your own bag, homework and timetable this week.|Check your homework diary; Pack your bag at night; Hand in homework on time|I managed my own things; I handed in all homework; Nobody had to remind me
+1|plant|Green Thumb|Grow a plant from a seed or cutting.|Try a bean or a spring onion; Water it regularly; Measure it each week|I grew a plant; I cared for it regularly; I measured its growth
+1|ball|Good Sport|Show good sportsmanship in PE or a game.|Shake hands after a game; Cheer for the other team; Accept the referee's decision|I was a good sport; I congratulated others; I did not complain
+1|smile|Patience Practice|Stay calm and patient when you have to wait today.|Wait your turn to speak; Wait in the queue; Wait for others to finish|I stayed patient; I did not interrupt; I kept calm
+1|bowl|Lunch Box Hero|Bring lunch or snacks in a reusable container this week.|Use a lunch box; Avoid plastic bags; Wash it every day|I used a reusable container; I avoided plastic; I washed it daily
+1|house|Room Ranger|Tidy your bedroom without being asked.|Make your bed; Put away clothes; Clear the floor|My room was tidy; I did it on my own; I kept it tidy for three days
+1|cat|Animal Kindness|Learn how to treat a pet or animal kindly and share it with someone.|Read about how to care for cats; Watch a video with an adult; Tell your family|I learnt something new; I shared it with someone; I treated animals kindly
+1|bird|Bird Watcher|Watch birds or insects in school without disturbing them.|Stay quiet; Keep a distance; Draw what you see|I observed without disturbing; I drew or wrote what I saw; I shared with a friend
+2|chat|Lunch Buddy|Sit with someone different at recess every day this week.|Ask "Can I sit with you?"; Ask about their hobbies; Share a joke|I sat with someone different each day; I learnt about them; I made a new friend
+2|ball|Game Includer|Make sure no one is left out of your recess game.|Ask anyone watching to join; Make teams fair; Change the game so everyone can play|I included everyone; Teams were fair; Nobody was left out
+2|plus|Kind Nurse|Look after a classmate who is unwell or hurt.|Walk them to the sick bay; Carry their things; Copy notes for them|I helped them get care; I took care of their things; I checked on them
+2|broom|Clean Team|Organise friends to clean a messy area of the classroom.|Ask your teacher first; Give each person a job; Finish within ten minutes|We cleaned the area; Everyone had a job; It looked much better
+2|book|Story Time|Read a story aloud to younger children or a sibling.|Use different voices; Ask questions about the story; Let them choose the book|I read with expression; I asked questions; My listeners enjoyed it
+2|clock|Time Keeper|Help your class be on time for lessons and lining up.|Remind friends when recess ends; Line up quickly; Help the line stay quiet|I helped my class be on time; I reminded others kindly; We were ready
+2|pencil|Study Buddy|Help a classmate revise a topic they find hard.|Make flashcards together; Quiz each other; Explain with drawings|I helped them revise; I was patient; They understood better
+2|bird|Peace Keeper|Keep calm and help keep the class quiet during work time.|Lower your own voice; Use a hand signal; Thank others for being quiet|I stayed calm; I helped others focus; The class was quieter
+2|shirt|Uniform Pride|Keep your uniform neat and help a younger pupil fix theirs.|Tuck in your shirt; Tie shoelaces properly; Help a P1 with their badge|I looked neat; I helped someone; I was kind, not bossy
+2|house|Kitchen Helper|Help prepare a meal at home.|Wash and peel vegetables; Measure ingredients; Clean the counter|I helped safely; I followed instructions; I cleaned up
+2|heart|Elderly Friend|Help an elderly neighbour or relative with a small task.|Carry their groceries; Press the lift button; Chat with them|I helped someone elderly; I was polite and patient; They were thankful
+2|flower|Garden Guardian|Help in the school or community garden.|Water the plants; Pull out weeds; Label the plants|I helped in the garden; I learnt about plants; The garden looked better
+2|bottle|Recycling Reminder|Make a small poster reminding classmates what goes in the blue bin.|Draw paper, plastic and cans; Use bright colours; Stick it near the bin|I made a clear poster; I put it up with permission; Classmates used it
+2|bus|Public Courtesy|Be courteous on public transport this week.|Give up your seat; Keep your voice down; Let people alight first|I was courteous; I gave up my seat; I let others alight first
+2|cake|Celebration Helper|Help plan a small celebration for a classmate or teacher.|Make a card everyone signs; Help decorate; Clean up after|I helped plan; Everyone took part; The person felt special
+2|star|Shine Spotter|Notice and tell the teacher about a classmate's good deed.|Look for kind acts; Tell the teacher at the end of the day; Thank the classmate too|I noticed a good deed; I told the teacher; I thanked my classmate
+2|umbrella|Shelter Helper|Help someone carry things or stay dry when it rains.|Share your umbrella; Help carry bags; Mop up a wet floor with permission|I helped someone; I was safe; They stayed dry
+2|chat|Apology Bridge|Make up with someone you had a disagreement with.|Say sorry for your part; Listen to them; Find a way to be friends again|I apologised sincerely; I listened; We became friends again
+3|letter|Gratitude Wall|Collect thank-you notes from classmates for school staff.|Ask each classmate to write one line; Put them on one big card; Present it together|Many classmates joined; The card was neat; We presented it
+3|house|Family Helper Week|Take on one bigger chore at home for a whole week.|Wash the dishes each night; Take out the rubbish; Water all the plants|I did the chore every day; I did it well; My family noticed
+3|puzzle|Recess Games Club|Run a simple game corner at recess for a week.|Bring board games or cards; Teach the rules; Keep the games tidy|I ran it for a week; Others joined; The games were kept neat
+3|trophy|Kindness Challenge|Challenge your class to do 50 kind acts in a week.|Make a tally chart; Count every act; Celebrate when you reach 50|The class joined in; We counted kind acts; We reached our goal or came close
+3|globe|Plastic-Free Day|Plan a plastic-free day for your family.|Use cloth bags; Avoid straws and cups; Count the plastic saved|My family joined in; We avoided plastic; I counted what we saved
+3|smile|Buddy Mentor|Be a buddy to a younger pupil for a week.|Meet them at recess; Help them find places; Ask how their day was|I met my buddy every day; I helped them; They felt more confident
+3|gift|Donation Drive|Collect old but good items at home for donation.|Clothes that no longer fit; Books you have read; Toys in good condition|I collected good items; They were clean; I helped donate them
+3|broom|Class Job Champion|Do your class duty well every day for two weeks.|Be on time for your duty; Do it properly; Help others with their duties|I did my duty every day; I did it well; I helped others
+3|pencil|Peer Tutor|Help a classmate improve in one subject over two weeks.|Meet at recess twice a week; Practise together; Celebrate progress|We met regularly; I explained patiently; They improved
+3|heart|Thank-You Interview|Interview a school staff member about their job and thank them.|Ask what they do each day; Ask what is hard; Share with your class|I asked good questions; I thanked them; I shared what I learnt
+3|apple|Healthy Habit Helper|Encourage your family to eat more fruit and vegetables for a week.|Help prepare a fruit plate; Make a simple chart; Try a new vegetable together|My family ate more fruit and vegetables; I kept a chart; We tried something new
+3|brush|Art Cheer Cards|Make cheer-up cards with friends for a hospital or elderly home drive.|Ask your teacher about a card drive; Draw bright pictures; Write simple kind messages|We made several cards; They were neat and cheerful; They were sent out
+`

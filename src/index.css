@@ -2202,3 +2202,72 @@ body {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
 }
+
+/* ---------- TSS English references ---------- */
+.tss-paper { font-size: 14.5px; line-height: 1.55; }
+.tss-paper ol { list-style: none; padding: 0; margin: 0; }
+.tss-q { padding-top: 0.55rem; border-top: 1px dashed #bbb; }
+.tss-q:first-child { border-top: 0; padding-top: 0; }
+.tss-q.is-copied { outline: 2px solid var(--accent); outline-offset: 4px; }
+.tss-ans { margin: 0.45rem 0 0 calc(7mm + 0.5rem); padding: 0.5rem 0.7rem; border-left: 3px solid #1a7f37; background: #f1f8f3; font-size: 0.93em; }
+.tss-why { margin-top: 0.3rem; white-space: pre-line; color: #333; font-size: 0.95em; }
+.tss-tools { display: flex; align-items: center; gap: 0.7rem; margin: 0.35rem 0 0 calc(7mm + 0.5rem); font-size: 0.78rem; color: #555; }
+.tss-tools .ref-uid { font-size: 0.72rem; padding: 0.05rem 0.4rem; }
+.st-walt { border: 1.5px dashed #555; border-radius: 6px; padding: 0.5rem 0.8rem; font-size: 0.93em; }
+.st-walt ol { list-style: decimal; padding-left: 1.3rem; margin-top: 0.2rem; }
+.st-part { display: flex; gap: 0.6rem; font-weight: 600; margin-top: 0.6rem; }
+.st-part > b { flex: none; }
+.st-pic { font-size: 0.88em; font-style: italic; color: #444; border-left: 3px solid #bbb; padding: 0.2rem 0.6rem; }
+.st-pic b { font-style: normal; }
+.st-pic-img { margin: 0.4rem 0; border-left: none; padding: 0; }
+.st-pic-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+.st-pic-row img { max-width: 100%; max-height: 14rem; height: auto; object-fit: contain; }
+.st-pic-row img:only-child { max-height: 26rem; }
+.st-pic-img figcaption { font-size: 0.8em; color: #666; margin-top: 0.2rem; }
+.st-ans > span > div { display: block; }
+.st-scans { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem; }
+.st-scans a { display: block; border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; position: relative; }
+.st-scans img { display: block; width: 100%; height: auto; }
+.st-scans span { position: absolute; right: 0.4rem; bottom: 0.3rem; font-size: 0.7rem; background: rgba(0, 0, 0, 0.6); color: #fff; padding: 0 0.35rem; border-radius: 3px; }
+.tss-blocks > * + .e-box, .tss-blocks > .e-box + *, .tss-blocks > .e-img + *, .tss-blocks > * + .e-img { margin-top: 0.7rem; }
+
+/* Mission Central: good-deed cards with pixel art. */
+.mission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+.mission-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; }
+.mission-head { display: flex; gap: 0.85rem; align-items: center; }
+.mission-art { width: 72px; height: 72px; flex-shrink: 0; image-rendering: pixelated; border: 2px solid var(--ink); border-radius: 6px; background: #fff; }
+.mission-name { font-weight: 700; font-size: 1.05rem; line-height: 1.25; margin-top: 0.3rem; }
+.mission-desc { font-size: 0.92rem; line-height: 1.45; }
+.mission-ideas, .mission-check { display: grid; gap: 0.25rem; font-size: 0.88rem; line-height: 1.4; }
+.mission-ideas li { padding-left: 1rem; position: relative; }
+.mission-ideas li::before { content: ''; position: absolute; left: 0.2rem; top: 0.55em; width: 5px; height: 5px; background: var(--ink); }
+.mission-check li { padding-left: 1.4rem; position: relative; }
+.mission-check li::before { content: ''; position: absolute; left: 0; top: 0.2em; width: 0.85rem; height: 0.85rem; border: 1.5px solid var(--ink); border-radius: 3px; }
+.mission-tier { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.mission-badge { font-family: var(--font-mono, monospace); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.5rem; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; }
+.mission-badge.t1 { color: #1f8a4c; background: #e7f7ee; }
+.mission-badge.t2 { color: #b26a00; background: #fff3dc; }
+.mission-badge.t3 { color: #b3261e; background: #fde8e6; }
+
+/* Dilemma Cards */
+.value-badge { font-family: var(--font-mono, monospace); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.2rem 0.5rem; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; }
+.value-badge.vR { color: #6d3fc0; background: #f1eafd; }
+.value-badge.vS { color: #1f5fa8; background: #e6f0fb; }
+.value-badge.vE { color: #b26a00; background: #fff3dc; }
+.value-badge.vI { color: #1f8a4c; background: #e7f7ee; }
+.value-badge.vC { color: #c0306b; background: #fde8f0; }
+.value-badge.vH { color: #0f7f86; background: #e3f6f7; }
+.dilemma-choices { display: grid; gap: 0.35rem; font-size: 0.88rem; line-height: 1.4; }
+.dilemma-choices li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.dilemma-choices b { flex-shrink: 0; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border: 1.5px solid var(--ink); border-radius: 4px; font-size: 0.75rem; }
+.dilemma-notes { border-top: 1px dashed var(--hairline, #ccc); padding-top: 0.6rem; }
+
+/* Printables (Additionals) */
+.print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.print-card { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.a4-preview { width: 100%; overflow: hidden; border: 1px solid var(--hairline, #ddd); background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.print-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; }
+.service-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; }
+.service-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.75rem; text-align: left; cursor: pointer; }
+.service-item .mission-art { width: 48px; height: 48px; }
+.service-item.on { outline: 2px solid var(--accent, #e4572e); outline-offset: -2px; }

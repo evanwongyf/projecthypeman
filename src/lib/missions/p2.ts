@@ -1,0 +1,53 @@
+/** Primary 2 missions: tier|motif|Name|Description|ideas|success criteria */
+export const P2 = `
+1|smile|Greeting Guru|Greet five different people in school with a smile and their name.|Greet the security guard; Greet the librarian; Greet a teacher from another class|I greeted five people; I used their names; I smiled and made eye contact
+1|hand|Door Holder|Hold the door open for someone today.|Hold it for a teacher carrying books; Hold it for a classmate; Wait until they pass|I held the door; I waited patiently; I did it more than once
+1|bin|Wrapper Watch|Pick up three pieces of litter in school.|Check the canteen; Check the field; Check the staircase|I picked up three pieces; I put them in the right bin; I washed my hands
+1|chair|Stack Helper|Help stack or arrange chairs after an assembly or activity.|Ask the teacher in charge; Stack them safely; Line them up neatly|I helped until the job was done; I was careful; The chairs were neat
+1|book|Shelf Sorter|Put books back on the class shelf in the right place.|Stand them upright; Sort by size or colour; Fix any torn covers with help|The shelf was neat; Books were in the right place; I did it without being asked
+1|drop|Bottle Refill|Bring your own water bottle every day this week instead of buying drinks.|Wash it every night; Fill it before school; Refill it at the water cooler|I brought my bottle every day; I did not buy sweet drinks; I kept it clean
+1|bulb|Power Saver|Switch off lights and fans in empty rooms at home.|Check your bedroom; Check the bathroom; Remind your family kindly|I switched off what was not used; I did it every day; I reminded someone
+1|cup|Canteen Courtesy|Say thank you to the canteen staff every time you buy food.|Say please when ordering; Wait patiently; Return your tray|I said please and thank you; I was patient; I returned my tray
+1|heart|Compliment Card|Give a sincere compliment to two classmates.|Praise their handwriting; Praise their kindness; Praise their effort in PE|I gave two compliments; They were true; My classmates smiled
+1|pencil|Spare Pencil|Bring a spare pencil to lend to anyone who needs one.|Sharpen it the night before; Offer it kindly; Ask for it back politely|I brought a spare pencil; I lent it to someone; I was kind about it
+1|letter|Thank Your Teacher|Write a short thank-you message to a teacher.|Thank them for a lesson you enjoyed; Draw a picture too; Give it at the end of the day|I wrote a message; I said what I was thankful for; I gave it to my teacher
+1|shoe|Shoe Rack Champ|Keep the shoe rack at home neat for a week.|Pair up the shoes; Put slippers on the bottom; Help your siblings|The rack was neat every day; I did it for a week; My family noticed
+1|bag|Bag Check|Check you have everything you need for school without help.|Use a checklist; Check your timetable; Pack your PE kit on PE days|I packed by myself; I had everything I needed; I used a checklist
+1|plant|Seed Sprouter|Plant a seed and water it every day.|Use a cup with soil; Put it near sunlight; Draw it as it grows|I planted a seed; I watered it every day; I recorded how it grew
+1|ball|Fair Player|Play fairly and follow the rules in a game at recess.|Take turns; Do not cheat; Say "Good game" at the end|I followed the rules; I took turns; I was a good sport win or lose
+1|smile|Patient Queue|Wait patiently in every queue today without pushing.|Stand in line quietly; Keep your hands to yourself; Let someone in a hurry go first|I waited patiently; I did not push; I was polite
+1|bowl|No Waste Lunch|Finish your food and do not waste any this week.|Ask for a smaller portion; Try your vegetables; Pack leftovers at home|I did not waste food; I tried everything on my plate; I did it all week
+1|house|Bed Maker|Make your own bed every morning this week.|Straighten the blanket; Put your pillow neatly; Fold your pyjamas|I made my bed every day; It looked neat; I did it before breakfast
+1|cat|Pet Carer|Help feed or care for a pet at home or a class pet.|Fill the water bowl; Give the right amount of food; Clean up gently|I helped care for a pet; I was gentle; I did it on more than one day
+1|bird|Tree Friend|Do not pluck leaves or flowers in school for a whole week.|Admire plants without touching; Remind friends kindly; Draw a plant instead|I did not pluck anything; I reminded a friend; I drew a plant
+2|chat|Recess Inviter|Invite someone new to play with you at recess.|Look for someone alone; Ask what they like to play; Include them in your group|I invited someone new; They joined us; I made them feel welcome
+2|plus|Care Checker|Help a classmate who is hurt or unwell get help.|Walk them to the teacher; Carry their bag; Check on them later|I noticed they needed help; I got an adult; I checked on them later
+2|broom|Class Cleaner|Volunteer for an extra cleaning duty in class.|Wipe the whiteboard; Sweep the floor; Clean the windowsill|I volunteered; I did the job well; The classroom looked better
+2|book|Reading Partner|Read with a classmate who finds reading hard.|Take turns reading pages; Help sound out words; Be patient and kind|I read with someone; I was patient; They read more confidently
+2|clock|Ready First|Be ready with your books before each lesson starts.|Take out books during the break; Sit down when the bell rings; Help your table be ready|I was ready every lesson; I helped my table; The teacher could start on time
+2|pencil|Homework Helper|Help a classmate understand homework without giving them the answers.|Explain the question; Show an example; Let them try|I explained clearly; I did not give answers; They understood
+2|bird|Quiet Corner|Keep your voice soft when others are resting or working.|Whisper at home when someone is sleeping; Keep quiet in the library; Use indoor voices|I kept my voice soft; I respected others; Nobody had to remind me
+2|shirt|Laundry Helper|Help fold the laundry at home.|Fold your own clothes; Match the socks; Put clothes in the right drawers|I folded neatly; I helped until the end; I did it without being asked
+2|house|Dish Duty|Help wash or dry the dishes after dinner.|Ask a grown-up to show you; Be careful with glass; Wipe the table too|I helped with the dishes; I was careful; The kitchen was tidy
+2|heart|Grandparent Time|Spend time with a grandparent or elderly relative.|Ask about their childhood; Play a game together; Help them with a small task|I spent time with them; I listened; They were happy
+2|flower|Plant Care Week|Take care of a class or home plant for one week.|Water it on the right days; Remove dead leaves; Turn it to the sun|I cared for it all week; The plant stayed healthy; I recorded what I did
+2|bottle|Sort It Out|Sort the recycling at home into paper, plastic and cans.|Rinse the bottles; Flatten the boxes; Put them in the blue bin|I sorted correctly; I rinsed things; I took them to the bin
+2|bus|Seat Giver|Give your seat on the bus or train to someone who needs it.|Look out for elderly people; Look for pregnant ladies; Offer politely|I gave up my seat; I offered politely; I did it without being told
+2|cake|Birthday Wisher|Wish a classmate happy birthday and make them feel special.|Draw a card; Sing with the class; Say something nice about them|I remembered their birthday; I did something kind; They felt special
+2|star|Encourager|Encourage a classmate who is finding something hard.|Say "Don't give up!"; Help them try again; Celebrate when they succeed|I encouraged someone; I stayed with them; They kept trying
+2|umbrella|Rainy Day Helper|Help a friend or family member on a rainy day.|Share your umbrella; Help carry things to shelter; Wipe up wet floors|I helped on a rainy day; I kept others dry; I was safe
+2|chat|Peace Maker|Help two friends stop arguing and make up.|Listen to both sides; Suggest taking turns; Get a teacher if it gets worse|I stayed calm; I helped them talk; They made up
+2|key|Honest Finder|Hand in anything you find that is not yours.|Give it to a teacher; Give it to the general office; Do not keep it|I handed it in; I did not keep it; The owner could get it back
+3|letter|Thank-You Tour|Thank three school staff members with cards or notes.|Thank the cleaner; Thank the security guard; Thank the canteen staff|I made three notes; I delivered them myself; I said thank you
+3|house|Chore Chart|Do one household chore every day for a week.|Make a chart; Tick each day; Try a new chore each day|I did a chore every day; I kept a chart; I finished the week
+3|puzzle|Game Leader|Teach and lead a game for a group of classmates at recess.|Choose a simple game; Explain the rules; Make sure everyone gets a turn|I led the game; Everyone understood the rules; Everyone had a turn
+3|trophy|Kindness Diary|Keep a kindness diary for a week, one act per day.|Write or draw each kind act; Note how the person felt; Share it with your class|I filled my diary for a week; I did a kind act each day; I shared it
+3|globe|Bring-Your-Own Week|Use your own bottle and container instead of disposables for a week.|Bring a lunch box; Bring a bottle; Say "No straw, please"|I used no disposables all week; I reminded my family; I counted the plastic I saved
+3|smile|New Student Guide|Show a new student around the school.|Show them the canteen; Show them the toilets; Introduce them to friends|I showed them important places; I introduced them to friends; They felt welcome
+3|gift|Book Swap|Bring a book you have finished to swap with a classmate.|Choose a book in good condition; Write a short note about why it is good; Swap kindly|I brought a good book; I wrote a note; I swapped and read a new book
+3|broom|Neat Corner Keeper|Look after one area of the classroom for two weeks.|Pick the library corner or shoe rack; Check it every day; Report anything broken|I kept it neat for two weeks; I checked it every day; I reported problems
+3|pencil|Spelling Coach|Help a classmate practise their spelling words.|Test them kindly; Make a fun game; Celebrate their progress|I helped them practise; I made it fun; They improved
+3|heart|Family Surprise|Plan a small surprise to thank your family.|Draw a family picture; Set the table nicely; Write a thank-you card for each person|I planned a surprise; I did it myself; My family felt thanked
+3|sun|Sunshine Morning|Make the start of someone's day brighter for a whole week.|Leave a cheerful note for a family member; Greet your class with a smile; Help someone carry their things|I did it every morning; People felt happier; I did it for the whole week
+3|brush|Art for Others|Draw or paint a picture to cheer up someone who is unwell or lonely.|Draw something they love; Write a kind message on it; Give it with an adult's help|I made the picture carefully; I wrote a kind message; It reached the person
+`

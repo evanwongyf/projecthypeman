@@ -4,6 +4,7 @@ import { SpecSchema, generateWorksheet, type Anchor } from './_shared/worksheet-
 import { normUid, pageKey, readRefs } from './_shared/references.js'
 import { getBlob } from './_shared/store.js'
 import { PSLE, psleAnchor } from './_shared/psle.js'
+import { generateEnglish } from './_shared/english-ai.js'
 
 /**
  * Background function (the "-background" name): writing a worksheet with its
@@ -37,6 +38,11 @@ export default async (req: Request) => {
   p.spec = spec.data
   await saveProject(u, p)
   try {
+    if (spec.data.subject === 'english') {
+      const worksheet = await generateEnglish(spec.data)
+      const latest = (await readProject(u, p.id)) ?? p
+      return await saveProject(u, { ...latest, status: 'done', task: undefined, worksheet, updatedAt: new Date().toISOString(), finishedAt: new Date().toISOString() })
+    }
     // Rows anchored to a reference question carry its UID; look each one up in the teacher's References.
     const uids = new Set(spec.data.parts.flatMap((part) => part.rows.map((r) => normUid(r.uid)).filter(Boolean)))
     const anchors: Record<string, Anchor> = {}
