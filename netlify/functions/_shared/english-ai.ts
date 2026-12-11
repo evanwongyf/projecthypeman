@@ -40,7 +40,8 @@ Layout (the printer lays the section out from these; keep it as tidy as the mode
 - Tables: a header row first, every row the same number of cells. A graphic organiser or chart for the pupil to complete keeps those cells empty ("") and puts what goes in them in the answers; give each such cell its own question, in reading order.
 - A question answered in the passage, a table cell or a diagram blank has "lines" 0 and its "text" says which blank or cell (e.g. "Row 2: what the habitat is made of"). A question answered on its own lines gets 1-2 for a word or sentence, 3-4 for two or more sentences.
 - The instruction every question shares ("Rewrite using an expression for effect.") goes once in "instructions", never repeated at the start of each question. Each question's "text" is only its own item (the sentence to rewrite, the word to use).
-- A worked example goes once in the stimulus, after any word box, as {"t":"example","text":"line\\nline"} (e.g. "Auntie Lena was very tired.\\nAuntie Lena was dead on her feet."), never inside a question and never as a question. A model's example row in a table stays in the table.
+- A worked example goes once in the stimulus, after any word box, as {"t":"example","text":"..."}: the question line(s) first, then the answer as the LAST line (e.g. "Auntie Lena was very tired.\\nAuntie Lena was dead on her feet."; for synthesis "Ali was tired. He finished his homework.\\nAlthough ______\\nAlthough Ali was tired, he finished his homework."). The printer labels them Question and Answer. Never put the example inside a question or make it a question. A model's example row in a table stays in the table.
+- "instructions" are said once: no sentence in them repeated, and none of it said again at the start of the questions.
 
 Pictures and diagrams (only when the prompt says drawings are on, and the model has a picture, a diagram or a graphic organiser, or the teacher asks for one)
 - {"t":"diagram","kind":"...","title":"...","labels":[...],"groups":[[...]]}: a diagram the printer draws. Write NEW content for it, of the same kind as the model's. A blank for the pupil to fill is "____".
@@ -100,7 +101,9 @@ const EQuestion = z.object({
   explanation: z.string().describe('The reason the answer is right: the grammar rule, meaning or text evidence applied to this question. Never empty.'),
 })
 const EPart = z.object({ heading: z.string().describe('"" for a one-part section, else "A", "B"...'), instructions: z.string(), stimulus: z.array(Block), questions: z.array(EQuestion) })
-const ESection = z.object({ parts: z.array(EPart).describe('One part, or the model sheet\'s parts (A), (B)... in order.') })
+const ESection = z.object({
+  name: z.string().describe('What this section is, as an assessment book heads it: the task, not the broad skill. E.g. "Grammar Cloze", "Vocabulary Cloze", "Expressions for Effect", "Similes", "Synthesis and Transformation", "Editing", "Comprehension", "Visual Text", "Word Cline". Never just "Vocabulary" or "Grammar".'),
+  parts: z.array(EPart).describe('One part, or the model sheet\'s parts (A), (B)... in order.') })
 type ESectionT = z.infer<typeof ESection>
 
 /** What a section is modelled on: a TSS book section or a STELLAR learning sheet, as text. */
@@ -271,7 +274,8 @@ export async function generateEnglish(spec: WorksheetSpec): Promise<Worksheet> {
   const jobs = spec.parts.map((p, i) => {
     const model = modelFor(spec.level, p, drawings, seed + i * 7)
     if (!model) throw new Error(`No ${p.source === 'stellar' ? 'STELLAR sheet' : 'TSS section'} to model ${p.label} on.`)
-    kinds[i] = p.source === 'stellar' || isStellarUid(p.ref?.trim() ?? '') ? model.kind : p.chapter || model.kind
+    // A TSS chapter already names the task (Grammar Cloze); a STELLAR skill is broad (Vocabulary), so the writer names those.
+    kinds[i] = p.source === 'stellar' || isStellarUid(p.ref?.trim() ?? '') ? '' : p.chapter || model.kind
     const count = Math.max(1, Math.min(40, p.count || model.count))
     return writeSection(partPrompt(spec, p, model, count, seed + i * 31, drawings))
   })
@@ -282,7 +286,7 @@ export async function generateEnglish(spec: WorksheetSpec): Promise<Worksheet> {
       const subs = done[i].parts.filter((s) => s.questions.length)
       return subs.map((r, k) => ({
         label: subs.length > 1 ? `${p.label} (${r.heading.trim() || String.fromCharCode(65 + k)})` : p.label,
-        title: k === 0 ? kinds[i] : undefined,
+        title: k === 0 ? kinds[i] || done[i].name.trim() || undefined : undefined,
         instructions: r.instructions,
         stimulus: r.stimulus.flatMap((b) => toEBlock(b, drawings) ?? []),
         questions: r.questions.map((q) => ({

@@ -76,8 +76,15 @@ export function blockHtml(b: EBlock, num?: (n: string) => string, figBase = ''):
       const cols = Math.min(b.items.length || 1, longest <= 14 ? 4 : longest <= 22 ? 3 : longest <= 34 ? 2 : 1)
       return [`<div class="e-box c${cols}">${b.title ? `<div class="e-ttl">${esc(b.title)}</div>` : ''}<div class="e-words">${b.items.map((w) => `<span>${inline(w, num)}</span>`).join('')}</div></div>`]
     }
-    case 'example':
-      return [`<div class="e-example"><div class="e-ex-t">${esc(b.title || 'Example')}</div>${b.text.split(/\n+/).filter((x) => x.trim()).map((l) => `<p>${inline(l, num)}</p>`).join('')}</div>`]
+    case 'example': {
+      // Question line(s) then its answer, labelled; a one-line example prints as it is.
+      const ls = b.text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
+      const body =
+        ls.length >= 2
+          ? `<div class="e-qa"><b>Question:</b><div>${ls.slice(0, -1).map((l) => `<p>${inline(l, num)}</p>`).join('')}</div><b>Answer:</b><div><p>${inline(ls[ls.length - 1], num)}</p></div></div>`
+          : ls.map((l) => `<p>${inline(l, num)}</p>`).join('')
+      return [`<div class="e-example"><div class="e-ex-t">${esc(b.title || 'Example')}</div>${body}</div>`]
+    }
     case 'notice':
       return [`<div class="e-notice">${b.title ? `<div class="e-nt">${esc(b.title)}</div>` : ''}${b.text.split(/\n+/).filter((x) => x.trim()).map((l) => `<p>${inline(l, num)}</p>`).join('')}</div>`]
     case 'table': {
@@ -132,9 +139,8 @@ export function englishCss(scope = ''): string {
       .join(', ')
   return `
 ${s('.e-psg')} { border-left: 1.5px solid #000; border-right: 1.5px solid #000; padding: 0 4mm; margin: 0 !important; }
-${s('.e-psg.first')} { border-top: 1.5px solid #000; padding-top: 3mm; border-radius: 2mm 2mm 0 0; }
-${s('.e-psg.last')} { border-bottom: 1.5px solid #000; padding-bottom: 3mm; border-radius: 0 0 2mm 2mm; }
-${s('.e-psg.first.last')} { border-radius: 2mm; }
+${s('.e-psg.first')} { border-top: 1.5px solid #000; padding-top: 3mm; }
+${s('.e-psg.last')} { border-bottom: 1.5px solid #000; padding-bottom: 3mm; }
 ${s('.e-psg p')} { margin: 0 0 2.4mm; line-height: 1.75; text-align: left; }
 ${s('.e-psg.last p')} { margin-bottom: 0; }
 ${s('.e-psg:not(.first)')} { margin-top: -2.6mm !important; padding-top: 2.6mm; }
@@ -146,7 +152,7 @@ ${s('.e-blank i')} { display: inline-block; width: 30mm; border-bottom: 1.3px so
 ${s('.e-line')} { display: inline-block; min-width: 30mm; border-bottom: 1.3px solid #000; height: 1em; vertical-align: baseline; }
 ${s('.e-ul u')} { text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
 ${s('.e-ul sup')} { font-size: 0.68em; font-weight: 700; margin-left: 0.3mm; }
-${s('.e-box')} { border: 1.5px solid #000; border-radius: 2mm; padding: 2.6mm 5mm; width: 82%; margin-left: auto !important; margin-right: auto !important; }
+${s('.e-box')} { border: 1.5px solid #000; padding: 2.6mm 5mm; width: 82%; margin-left: auto !important; margin-right: auto !important; }
 ${s('.e-words')} { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6mm 4mm; justify-items: center; }
 ${s('.e-box.c3 .e-words')} { grid-template-columns: repeat(3, 1fr); }
 ${s('.e-box.c2 .e-words')} { grid-template-columns: repeat(2, 1fr); justify-items: start; }
@@ -154,12 +160,14 @@ ${s('.e-box.c1 .e-words')} { grid-template-columns: 1fr; justify-items: start; }
 ${s('.e-box:not(.c4)')} { width: 92%; }
 ${s('.e-words span')} { white-space: nowrap; }
 ${s('.e-box.c1 .e-words span')} { white-space: normal; }
-${s('.e-example')} { border: 1.4px dashed #000; border-radius: 2mm; padding: 2mm 4mm 2.4mm; break-inside: avoid; }
-${s('.e-example .e-ex-t')} { font-weight: 700; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 1mm; }
+${s('.e-example')} { border: 1.5px solid #000; padding: 2mm 4mm 2.4mm; break-inside: avoid; }
+${s('.e-example .e-ex-t')} { font-weight: 700; margin-bottom: 1mm; }
+${s('.e-example .e-qa')} { display: grid; grid-template-columns: auto 1fr; gap: 0.6mm 3mm; }
+${s('.e-example .e-qa b')} { font-weight: 700; }
 ${s('.e-example p')} { margin: 0.6mm 0; line-height: 1.5; }
 ${s('.e-sub')} { font-weight: 700; margin: 0 0 1.2mm; }
-${s('.e-notice')} { border: 2px solid #000; border-radius: 2mm; padding: 3mm 4mm; text-align: center; }
-${s('.e-notice .e-nt')} { font-weight: 700; font-size: 1.15em; margin-bottom: 1.6mm; text-transform: uppercase; letter-spacing: 0.04em; }
+${s('.e-notice')} { border: 2px solid #000; padding: 3mm 4mm; text-align: center; }
+${s('.e-notice .e-nt')} { font-weight: 700; margin-bottom: 1.6mm; text-transform: uppercase; letter-spacing: 0.04em; }
 ${s('.e-notice p')} { margin: 0.8mm 0; }
 ${s('.e-table')} { width: 100%; border-collapse: collapse; }
 ${s('.e-table th, .e-table td')} { border: 1.2px solid #000; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
@@ -183,7 +191,7 @@ ${s('.e-part')} { display: flex; gap: 2mm; margin-top: 1.2mm; }
 ${s('.e-line-p')} { margin: 0 0 0.8mm; }
 ${s('.e-q')} { display: grid; grid-template-columns: 7mm 1fr auto; gap: 0 2mm; align-items: start; break-inside: avoid; }
 ${s('.e-q .n')} { font-weight: 700; }
-${s('.e-q .m')} { font-weight: 700; font-size: 0.9em; white-space: nowrap; }
+${s('.e-q .m')} { font-weight: 700; white-space: nowrap; }
 ${s('.e-q .br')} { white-space: nowrap; font-weight: 700; }
 ${s('.e-rule')} { border-bottom: 1.2px solid #000; height: 8.5mm; }
 ${s('.e-grid')} { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm 6mm; }
@@ -192,6 +200,6 @@ ${s('.e-grid > span b')} { font-weight: 700; }
 ${s('.e-grid > span i')} { flex: 1; border-bottom: 1.3px solid #000; height: 7mm; }
 ${s('.e-edit')} { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.4mm 3mm; }
 ${s('.e-edit > span')} { display: flex; align-items: center; gap: 1.6mm; }
-${s('.e-edit > span i')} { flex: 1; border: 1.3px solid #000; height: 8mm; border-radius: 1mm; }
+${s('.e-edit > span i')} { flex: 1; border: 1.3px solid #000; height: 8mm; }
 `
 }

@@ -36,10 +36,10 @@ function wrap(text: string, max: number): string[] {
   return out.length ? out : ['']
 }
 
-const LH = 17 // line height, in viewBox units (600 wide ≈ 160 mm)
+const LH = 19 // line height, in viewBox units (600 wide ≈ 160 mm)
 
 function textLines(lines: string[], cx: number, top: number, opts: { bold?: boolean; size?: number } = {}): string {
-  const size = opts.size ?? 13
+  const size = opts.size ?? 15
   return lines
     .map((l, i) => `<text x="${cx}" y="${top + i * LH + size}" text-anchor="middle" font-size="${size}"${opts.bold ? ' font-weight="700"' : ''}>${x(l)}</text>`)
     .join('')
@@ -55,7 +55,7 @@ function venn(d: Diagram): string {
   const [a = '', b = ''] = d.labels
   const [left = [], both = [], right = []] = d.groups
   const col = (items: string[], max: number) => items.flatMap((t) => [...wrap(t, max), ''])
-  const L = col(left, 15), M = col(both, 11), R = col(right, 15)
+  const L = col(left, 13), M = col(both, 10), R = col(right, 13)
   const tallest = Math.max(L.length, M.length, R.length) * LH
   const r = Math.max(130, tallest / 2 + 50)
   const cy = 40 + r, h = cy + r + 14
@@ -65,7 +65,7 @@ function venn(d: Diagram): string {
     600,
     h,
     `<circle cx="${c1}" cy="${cy}" r="${r}" stroke="#000" stroke-width="2"/><circle cx="${c2}" cy="${cy}" r="${r}" stroke="#000" stroke-width="2"/>` +
-      `<g fill="#000">${textLines([plain(a)], c1 - r * 0.35, 6, { bold: true, size: 16 })}${textLines([plain(b)], c2 + r * 0.35, 6, { bold: true, size: 16 })}` +
+      `<g fill="#000">${textLines([plain(a)], c1 - r * 0.35, 6, { bold: true })}${textLines([plain(b)], c2 + r * 0.35, 6, { bold: true })}` +
       `${textLines(L, c1 - r * 0.5, top(L.length))}${textLines(M, 300, top(M.length))}${textLines(R, c2 + r * 0.5, top(R.length))}</g>`,
   )
 }
@@ -75,7 +75,7 @@ function cline(d: Diagram): string {
   const words = d.groups[0] ?? []
   const n = Math.max(words.length, 1)
   const col = 560 / n, bw = col - 10
-  const wrapped = words.map((w) => wrap(w, Math.max(6, Math.floor(bw / 7.5))))
+  const wrapped = words.map((w) => wrap(w, Math.max(6, Math.floor(bw / 9))))
   const bh = Math.max(...wrapped.map((l) => l.length), 1) * LH + 12
   const rise = Math.min(bh + 8, 260 / n + 10)
   const H = 40 + bh + rise * (n - 1) + 40
@@ -83,19 +83,19 @@ function cline(d: Diagram): string {
   let body = `<line x1="14" y1="${H - 22}" x2="588" y2="${base(n - 1) - bh - 6 + rise * 0.2}" stroke="#000" stroke-width="2.5" marker-end="url(#ah)"/>`
   wrapped.forEach((lines, i) => {
     const cx = 20 + col * i + col / 2, y = base(i) - bh - 14
-    body += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/><g fill="#000">${textLines(lines, cx, y + 5)}</g>`
+    body += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${bh}" fill="#fff" stroke="#000" stroke-width="1.5"/><g fill="#000">${textLines(lines, cx, y + 5)}</g>`
   })
   const [lo = '', hi = ''] = d.labels
-  body += `<g fill="#000" font-style="italic">${lo ? `<text x="12" y="${H - 4}" font-size="12">${x(plain(lo))}</text>` : ''}${hi ? `<text x="588" y="${base(n - 1) - bh - 22}" font-size="12" text-anchor="end">${x(plain(hi))}</text>` : ''}</g>`
+  body += `<g fill="#000" font-style="italic">${lo ? `<text x="12" y="${H - 4}" font-size="15">${x(plain(lo))}</text>` : ''}${hi ? `<text x="588" y="${base(n - 1) - bh - 22}" font-size="15" text-anchor="end">${x(plain(hi))}</text>` : ''}</g>`
   return svg(600, H, ARROW + body)
 }
 
 /** Boxes of wrapped text, sized to their lines. */
 function box(lines: string[], heading: string | null, cx: number, cy: number, w: number) {
-  const head = heading ? wrap(heading, Math.floor(w / 8)) : []
+  const head = heading ? wrap(heading, Math.floor(w / 9)) : []
   const hgt = (head.length + lines.length) * LH + 14 + (head.length && lines.length ? 4 : 0)
   const y = cy - hgt / 2
-  const svg = `<rect x="${cx - w / 2}" y="${y}" width="${w}" height="${hgt}" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/><g fill="#000">${textLines(head, cx, y + 6, { bold: true })}${textLines(lines, cx, y + 6 + head.length * LH + (head.length ? 4 : 0))}</g>`
+  const svg = `<rect x="${cx - w / 2}" y="${y}" width="${w}" height="${hgt}" fill="#fff" stroke="#000" stroke-width="1.5"/><g fill="#000">${textLines(head, cx, y + 6, { bold: true })}${textLines(lines, cx, y + 6 + head.length * LH + (head.length ? 4 : 0))}</g>`
   return { svg, h: hgt, y }
 }
 
@@ -103,7 +103,7 @@ function web(d: Diagram): string {
   const branches = d.groups.filter((g) => g.length)
   const k = Math.max(branches.length, 1)
   const W = 640, bw = k > 4 ? 150 : 175
-  const sized = branches.map(([head, ...items]) => box(items.flatMap((t) => wrap(t, Math.floor(bw / 8))), head ?? '', 0, 0, bw).h)
+  const sized = branches.map(([head, ...items]) => box(items.flatMap((t) => wrap(t, Math.floor(bw / 9))), head ?? '', 0, 0, bw).h)
   const tall = Math.max(60, ...sized)
   const rx = 225, ry = Math.max(140, tall / 2 + 95)
   const H = ry * 2 + tall + 20, cx = W / 2, cy = H / 2
@@ -112,11 +112,11 @@ function web(d: Diagram): string {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / k
     const bx = cx + rx * Math.cos(a), by = cy + ry * Math.sin(a)
     lines += `<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#000" stroke-width="1.5"/>`
-    boxes += box(items.flatMap((t) => wrap(t, Math.floor(bw / 8))), head ?? '', bx, by, bw).svg
+    boxes += box(items.flatMap((t) => wrap(t, Math.floor(bw / 9))), head ?? '', bx, by, bw).svg
   })
   const centre = wrap(d.labels[0] ?? '', 16)
   const eh = centre.length * LH + 30
-  boxes += `<ellipse cx="${cx}" cy="${cy}" rx="95" ry="${eh / 2 + 6}" fill="#fff" stroke="#000" stroke-width="2"/><g fill="#000">${textLines(centre, cx, cy - (centre.length * LH) / 2 - 2, { bold: true, size: 14 })}</g>`
+  boxes += `<ellipse cx="${cx}" cy="${cy}" rx="95" ry="${eh / 2 + 6}" fill="#fff" stroke="#000" stroke-width="2"/><g fill="#000">${textLines(centre, cx, cy - (centre.length * LH) / 2 - 2, { bold: true })}</g>`
   return svg(W, H, lines + boxes)
 }
 
@@ -125,13 +125,13 @@ function flow(d: Diagram): string {
   const per = steps.length <= 4 ? steps.length : steps.length <= 6 ? 3 : 4
   const bw = per >= 4 ? 120 : 150, gap = (600 - per * bw) / Math.max(per, 1)
   const rows = Math.ceil(steps.length / Math.max(per, 1))
-  const tall = Math.max(50, ...steps.map((s) => wrap(s, Math.floor(bw / 8)).length * LH + 14))
+  const tall = Math.max(50, ...steps.map((s) => wrap(s, Math.floor(bw / 9)).length * LH + 14))
   const rowH = tall + 46, H = rows * rowH + 10
   let body = ''
   steps.forEach((s, i) => {
     const r = Math.floor(i / per), c = i % per
     const cx = gap / 2 + bw / 2 + c * (bw + gap), cy = 10 + r * rowH + tall / 2
-    body += box(wrap(s, Math.floor(bw / 8)), null, cx, cy, bw).svg
+    body += box(wrap(s, Math.floor(bw / 9)), null, cx, cy, bw).svg
     if (i < steps.length - 1) {
       if (c < per - 1) body += `<line x1="${cx + bw / 2 + 4}" y1="${cy}" x2="${cx + bw / 2 + gap - 6}" y2="${cy}" stroke="#000" stroke-width="1.8" marker-end="url(#ah)"/>`
       else {
@@ -147,7 +147,7 @@ function cycle(d: Diagram): string {
   const stages = d.groups[0] ?? []
   const k = Math.max(stages.length, 1)
   const bw = k > 5 ? 130 : 150
-  const tall = Math.max(46, ...stages.map((s) => wrap(s, Math.floor(bw / 8)).length * LH + 14))
+  const tall = Math.max(46, ...stages.map((s) => wrap(s, Math.floor(bw / 9)).length * LH + 14))
   const rx = 200, ry = Math.max(120, tall + 60)
   const W = 600, H = ry * 2 + tall + 20, cx = W / 2, cy = H / 2
   const pos = stages.map((_, i) => {
@@ -166,7 +166,7 @@ function cycle(d: Diagram): string {
     const [sx, sy] = p(t0), [qx, qy] = [mx + ox, my + oy], [ex, ey] = p(t1)
     arrows += `<path d="M${sx} ${sy} Q${qx} ${qy} ${ex} ${ey}" stroke="#000" stroke-width="1.8" marker-end="url(#ah)"/>`
   })
-  const boxes = stages.map((s, i) => box(wrap(s, Math.floor(bw / 8)), null, pos[i][0], pos[i][1], bw).svg).join('')
+  const boxes = stages.map((s, i) => box(wrap(s, Math.floor(bw / 9)), null, pos[i][0], pos[i][1], bw).svg).join('')
   return svg(W, H, ARROW + arrows + boxes)
 }
 

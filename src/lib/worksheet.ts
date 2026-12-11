@@ -668,6 +668,12 @@ table.eq td.r { white-space: nowrap; width: 1%; }
 /* ---------- English worksheets ---------- */
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+/** Do the instructions already say what this line says (most of its words are in them)? */
+const saysSame = (instructions: string, line: string) => {
+  const have = new Set(norm(instructions).split(' '))
+  const words = norm(line).split(' ').filter((w) => w.length > 3 && !['each', 'with', 'this', 'that', 'them', 'your', 'from', 'below', 'following'].includes(w))
+  return !words.length || words.filter((w) => have.has(w) || have.has(w.replace(/s$/, ''))).length / words.length >= 0.5
+}
 const firstSentence = (line: string) => /^.*?[.!?:](?=\s|$)/.exec(line.trim())?.[0] ?? line.trim()
 
 /**
@@ -806,7 +812,7 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
       // A question the pupil answers inside the section's table or diagram (no lines of its own) is not printed again below it; it keeps its number for the key.
       const fills = (p.stimulus ?? []).some((b) => (b.t === 'table' && b.rows.slice(1).some((r) => r.some((c) => !c.trim() || /_{3,}/.test(c)))) || (b.t === 'diagram' && b.groups.some((g) => g.some((c) => /_{3,}/.test(c)))))
       const shared = sharedLead(p.questions)
-      if (shared.lead && !norm(p.instructions).includes(norm(shared.lead))) rows.push(`<p class="e-sub">${inline(shared.lead, num)}</p>`)
+      if (shared.lead && !saysSame(p.instructions, shared.lead)) rows.push(`<p class="e-sub">${inline(shared.lead, num)}</p>`)
       if (shared.example) rows.push(...blockHtml({ t: 'example', text: shared.example }, num))
       for (const q of shared.questions) {
         n++
@@ -852,7 +858,7 @@ const EN_CSS = `
 .e-ed { display: grid; grid-template-columns: 1fr 50mm; gap: 0 5mm; }
 .e-ed .bx { position: relative; }
 .e-eb { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 1.6mm; }
-.e-eb b { width: 6mm; text-align: right; font-size: 10pt; }
+.e-eb b { width: 6mm; text-align: right; }
 .e-eb i { flex: 1; height: 9mm; border: 1.3px solid #000; border-radius: 1.2mm; }
 .en .e-q { grid-template-columns: 8mm 1fr auto; }
 .en .e-q .b { min-width: 0; }
@@ -862,12 +868,12 @@ const EN_CSS = `
 .e-head .sec { margin: 0; }
 .e-kind { font-size: 12pt; font-weight: 700; }
 .e-ins b { white-space: nowrap; }
-.e-ins { margin: 1.4mm 0 0; font-size: 11.5pt; font-weight: 600; line-height: 1.4; }
+.e-ins { margin: 1.4mm 0 0; font-size: inherit; font-weight: 700; line-height: 1.4; }
 .e-ask, .e-ask u { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .e-tl .e-opts { margin-top: 0; }
 .e-br { text-align: right; font-weight: 700; margin-top: 0.6mm; white-space: pre; }
-.ek { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: start; border-bottom: 1px solid #000; padding: 1.2mm 0 1.6mm; break-inside: avoid; font-size: 11pt; }
+.ek { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: start; border-bottom: 1px solid #000; padding: 1.2mm 0 1.6mm; break-inside: avoid; font-size: 11.5pt; }
 .ek .qn { margin-top: 0.6mm; }
 .ek .ea { font-weight: 700; }
-.ek .ex { font-size: 10pt; margin-top: 0.4mm; white-space: pre-line; }
+.ek .ex { margin-top: 0.4mm; white-space: pre-line; }
 `
