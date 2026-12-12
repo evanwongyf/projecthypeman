@@ -2,254 +2,380 @@ import * as THREE from 'three'
 import type { WorldDef, WorldInstance } from './engine'
 import type { Env, Mood } from './mood'
 import { Water } from './water'
+import { radialGround, scatter, terrainMaterial, type Placement } from './assets'
+import { snowy, translucent } from './foliage'
+import { logCabin } from './buildings'
+import { flock, rowboat } from './life'
+import { smokeColumn, snowfall } from './effects'
 import { aurora } from './aurora'
-import { glowTexture, rng, roughen, vary } from './util'
-import { bumpyNormal, noiseRoughness, tile } from './textures'
+import { fbm, noise2, rng } from './util'
+import { windDirection } from './wind'
+
+/**
+ * Drift Ice: the edge of the land at the top of the world.
+ *
+ * You stand on a snowbound rocky shore by a red hut, its stove going, a
+ * dinghy turned over for the winter. Out on the black water floes turn and
+ * nudge each other in the swell, drifting with the wind; bergs stand on the
+ * horizon, glowing blue where the light comes through them. Gulls wheel
+ * overhead by day; at night the aurora hangs over everything.
+ */
 
 const MOODS: Mood[] = [
   {
     name: 'long dawn',
     skyTop: '#2b4a74', skyLow: '#e3b9a4', sunGlow: '#ffd3ac',
-    fog: '#b9bfc6', fogNear: 40, fogFar: 260,
-    sunAz: 178, sunEl: 4, sunColor: '#ffc39a', sunInt: 1.7,
+    fog: '#b9bfc6', fogNear: 40, fogFar: 700,
+    sunAz: 178, sunEl: 4, sunColor: '#ffc39a', sunInt: 1.9,
     hemiSky: '#9db7d4', hemiGround: '#5d6a78', hemiInt: 0.95,
-    stars: 0.25, exposure: 1.0, bloom: 0.38,
+    stars: 0.25, exposure: 1.0, bloom: 0.38, wind: 0.5, cloud: 0.35,
   },
   {
     name: 'pale noon',
     skyTop: '#3f7fb8', skyLow: '#d4e6ef', sunGlow: '#fdf2e0',
-    fog: '#d3e0e8', fogNear: 60, fogFar: 340,
-    sunAz: 40, sunEl: 22, sunColor: '#f6f0e4', sunInt: 2.3,
+    fog: '#d3e0e8', fogNear: 70, fogFar: 1100,
+    sunAz: 40, sunEl: 20, sunColor: '#f6f0e4', sunInt: 2.5,
     hemiSky: '#cde2f0', hemiGround: '#8fa0ad', hemiInt: 1.1,
-    stars: 0, exposure: 0.88, bloom: 0.13,
+    stars: 0, exposure: 0.9, bloom: 0.13, wind: 1, cloud: 0.22,
   },
   {
     name: 'ice blue hour',
     skyTop: '#182c4e', skyLow: '#6e8cab', sunGlow: '#c8d8f0',
-    fog: '#7b8fa6', fogNear: 32, fogFar: 230,
-    sunAz: 212, sunEl: 2, sunColor: '#9fb6d8', sunInt: 1.1,
+    fog: '#7b8fa6', fogNear: 40, fogFar: 650,
+    sunAz: 212, sunEl: 2, sunColor: '#9fb6d8', sunInt: 1.2,
     hemiSky: '#6d87a8', hemiGround: '#3d4a59', hemiInt: 0.6,
-    stars: 0.55, exposure: 1.04, bloom: 0.5,
+    stars: 0.55, exposure: 1.04, bloom: 0.5, wind: 0.6, cloud: 0.3,
   },
   {
     name: 'polar night',
     skyTop: '#03060f', skyLow: '#0b1626', sunGlow: '#cfdcff',
-    fog: '#091120', fogNear: 22, fogFar: 170,
+    fog: '#091120', fogNear: 30, fogFar: 520,
     sunAz: 300, sunEl: 36, sunColor: '#9fb0dc', sunInt: 0.5,
     hemiSky: '#1d2a44', hemiGround: '#080c13', hemiInt: 0.3,
-    stars: 1, exposure: 1.1, bloom: 0.66,
+    stars: 1, exposure: 1.1, bloom: 0.66, wind: 0.35, cloud: 0.1,
   },
 ]
+
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
+  return t * t * (3 - 2 * t)
+}
+
+/** How far inland a point is: negative out at sea. */
+const coastD = (x: number, z: number) => z - (12 + fbm(x * 0.025 + 3, 1.7, 3) * 7 + Math.max(0, Math.abs(x) - 60) * 0.25)
+
+export function arcticGround(x: number, z: number) {
+  const d = coastD(x, z)
+  if (d < 0) return Math.max(-14, 0.3 + d * 0.22) + noise2(x * 0.2, z * 0.2) * 0.3
+  const rocky = fbm(x * 0.08, z * 0.08, 3) * 0.8 * smooth(0, 6, d)
+  const hills = smooth(15, 120, d) * (10 + 45 * (fbm(x * 0.008 + 2, z * 0.008, 4) * 0.5 + 0.5))
+  return 0.3 + Math.min(d, 20) * 0.1 + rocky + hills
+}
+
+/** An irregular slab of sea ice, white on top and blue at the broken edges. */
+function floeGeometry(r: () => number, size: number) {
+  const n = 10 + Math.floor(r() * 6)
+  const shape = new THREE.Shape()
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2
+    const rad = size * (0.7 + r() * 0.45)
+    const x = Math.cos(a) * rad
+    const y = Math.sin(a) * rad * (0.7 + r() * 0.3)
+    if (i === 0) shape.moveTo(x, y)
+    else shape.lineTo(x, y)
+  }
+  shape.closePath()
+  const thick = 0.35 + r() * 0.3
+  const g = new THREE.ExtrudeGeometry(shape, { depth: thick, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.12, bevelSegments: 2, curveSegments: 1 })
+  g.rotateX(-Math.PI / 2)
+  // Most of a floe rides under the surface.
+  g.translate(0, -thick * 0.75, 0)
+  g.computeVertexNormals()
+  const pos = g.attributes.position as THREE.BufferAttribute
+  const nrm = g.attributes.normal as THREE.BufferAttribute
+  const col = new Float32Array(pos.count * 3)
+  for (let i = 0; i < pos.count; i++) {
+    // Lumps of snow on top; the sides glassy blue-green.
+    if (nrm.getY(i) > 0.6) pos.setY(i, pos.getY(i) + noise2(pos.getX(i) * 1.3, pos.getZ(i) * 1.3) * 0.08)
+    const top = THREE.MathUtils.smoothstep(nrm.getY(i), 0.2, 0.8)
+    col[i * 3] = 0.55 + top * 0.42
+    col[i * 3 + 1] = 0.78 + top * 0.2
+    col[i * 3 + 2] = 0.86 + top * 0.12
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3))
+  g.computeVertexNormals()
+  return g
+}
+
+/** An iceberg: a broken tabular block, flat-topped, with cliffs and a blue core. */
+function bergGeometry(r: () => number, w: number, h: number, tabular: boolean) {
+  const g = new THREE.IcosahedronGeometry(1, 6)
+  const pos = g.attributes.position as THREE.BufferAttribute
+  const s1 = r() * 100
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i)
+    let y = pos.getY(i)
+    let z = pos.getZ(i)
+    const n = fbm(x * 2.2 + s1, z * 2.2 + y * 1.7, 5)
+    // Tabular: squash, then shear the top flat and the sides steep.
+    x *= w * (1 + n * 0.35)
+    z *= w * (0.6 + r() * 0.02) * (1 + n * 0.35)
+    if (tabular) {
+      y = Math.min(y, 0.55 + n * 0.12) * h
+      if (y > h * 0.3) y = h * (0.45 + n * 0.08) + (y - h * 0.45) * 0.15
+    } else {
+      // Weathered: a dome or a leaning pinnacle, carved by the sea.
+      const lean = Math.max(0, y) * 0.35
+      x += lean * w * 0.4
+      y = (y > 0 ? Math.pow(y, 0.8) * (1 + n * 0.6) : y * 0.5) * h
+    }
+    // Fluting: vertical grooves down the cliffs.
+    const ang = Math.atan2(z, x)
+    const flute = Math.sin(ang * 26 + s1) * 0.03 * w
+    x += Math.cos(ang) * flute
+    z += Math.sin(ang) * flute
+    pos.setXYZ(i, x, y, z)
+  }
+  g.computeVertexNormals()
+  const nrm = g.attributes.normal as THREE.BufferAttribute
+  const col = new Float32Array(pos.count * 3)
+  for (let i = 0; i < pos.count; i++) {
+    const top = THREE.MathUtils.smoothstep(nrm.getY(i), 0.3, 0.85)
+    const band = 0.5 + 0.5 * Math.sin(pos.getY(i) * 0.9 + noise2(pos.getX(i) * 0.1, pos.getZ(i) * 0.1) * 3)
+    const blue = (1 - top) * (0.35 + band * 0.35)
+    col[i * 3] = 0.97 - blue * 0.55
+    col[i * 3 + 1] = 0.99 - blue * 0.25
+    col[i * 3 + 2] = 1.0
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3))
+  return g
+}
+
+const MAX_FLOES = 90
+const HUT = { x: -9.5, z: 21.5, rot: -0.2 }
 
 export const ARCTIC: WorldDef = {
   id: 'arctic',
   name: 'Drift Ice',
-  blurb: 'Black water, floes turning in it, bergs on the horizon and the lights out most of the year.',
+  blurb: 'A red hut on a frozen shore, floes turning on black water, bergs on the horizon and the lights out most of the year.',
   tapHint: 'tap the water to break out a new floe',
   moods: MOODS,
-  shadowSpan: 34,
-  camera: { az: 14, el: 7, dist: 30, target: [0, 1.5, 0], minDist: 4, maxDist: 110, minEl: 1.2, maxEl: 60, drift: 0.85 },
+  shadowSpan: 38,
+  wind: [250, 0.45],
+  clouds: { cover: 0.25, density: 0.7, scale: 1.3 },
+  air: { halfHeight: 50, scatter: 1.1, density: 0.6 },
+  sound: { wind: 0.85, water: 'surf', waterLevel: 0.45, ice: 0.7 },
+  camera: { az: 4, el: 7, dist: 30, target: [0, 1.5, 2], minDist: 4, maxDist: 140, minEl: 1.2, maxEl: 60, drift: 0.85 },
   skyline: (u) => {
     // Bergs: a few sharp ones, otherwise a low, flat horizon.
     const berg = Math.max(0, Math.sin(u * 9.1) * 0.55 - 0.18) + Math.max(0, Math.sin(u * 23 + 2) * 0.3 - 0.12)
     return Math.min(1, 0.07 + berg)
   },
   portals: [
-    { to: 'pines', at: [-10, 1.9, 8], rotY: 24, scale: 1.5 },
-    { to: 'singapore', at: [10, 1.9, 8], rotY: -24, scale: 1.5 },
+    { to: 'pines', at: [-10, 1.9, 6], rotY: 24, scale: 1.5 },
+    { to: 'garden', at: [10, 1.9, 6], rotY: -24, scale: 1.5 },
   ],
 
-  build(): WorldInstance {
+  build(renderer): WorldInstance {
     const group = new THREE.Group()
-    const r = rng(90210)
+    const r = rng(4242)
+    const snowAmt = { value: 0.9 }
+    const g = arcticGround
 
-    const water = new Water(420, 220, '#060e16')
+    const water = new Water({ radius: 700, kind: 'sea', deep: '#071820', shallow: '#2a6a74', murk: 0.8, foam: 0.5, reach: 120 })
     group.add(water.mesh)
 
-    // ---- floes: flat irregular slabs that turn in the current ----
-    // Sea ice: a pitted crust, polished in patches where meltwater has refrozen.
-    const iceNormal = bumpyNormal('ice', { scale: 15, strength: 30, octaves: 5 })
-    const iceRough = noiseRoughness('ice', 0.5, 0.74, { scale: 8 })
-    tile(2.4, iceNormal, iceRough)
-    const iceMat = new THREE.MeshStandardMaterial({
-      color: '#cfdde8',
-      normalMap: iceNormal,
-      normalScale: new THREE.Vector2(0.3, 0.3),
-      roughnessMap: iceRough,
-      metalness: 0.04,
-      emissive: new THREE.Color('#1b2a3c'),
-      emissiveIntensity: 0,
-    })
-    const MAX_FLOES = 220
-    const floeGeo = roughen(new THREE.CylinderGeometry(1, 0.86, 0.34, 26, 3), 0.6, 0.22, 11)
-    const floes = new THREE.InstancedMesh(floeGeo, iceMat, MAX_FLOES)
-    floes.castShadow = true
-    floes.receiveShadow = true
-    floes.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
-    group.add(floes)
+    // ---- the shore ----
+    const paint = (x: number, z: number, y: number): [number, number, number] => {
+      const d = coastD(x, z)
+      // Bare, wet rock at the tideline; scree where it is too steep for snow.
+      const tide = 1 - smooth(-0.5, 1.2, y)
+      const outcrop = smooth(0.62, 0.8, noise2(x * 0.06 + 1, z * 0.06)) * smooth(2, 8, d)
+      return [0, 0, Math.max(tide, outcrop)]
+    }
+    const ground = new THREE.Mesh(
+      radialGround(900, g, paint, { cz: 26, segs: 256 }),
+      terrainMaterial({
+        base: 'snow', baseScale: 3.5,
+        rock: 'snowrock', rockScale: 5, rockSlope: [0.82, 0.6],
+        wet: 0,
+        tints: { base: new THREE.Color(1.25, 1.28, 1.36), rock: '#9da3ab' },
+      }),
+    )
+    ground.receiveShadow = true
+    ground.castShadow = true
+    group.add(ground)
+    // Shoreline boulders, and a scanned stretch of rocky coast at each side.
+    const boulders: Placement[] = []
+    for (let i = 0; boulders.length < 40 && i < 600; i++) {
+      const x = (r() - 0.5) * 140
+      const z = 4 + r() * 30
+      const y = g(x, z)
+      if (y < -1.2 || y > 1.4) continue
+      if (Math.hypot(x - 2, z - 32) < 12 || Math.hypot(x - HUT.x, z - HUT.z) < 7) continue
+      const s = 0.4 + r() * 1.2
+      boulders.push({ x, y: y - 0.3 * s, z, rot: r() * 6.28, scale: s, tilt: [(r() - 0.5) * 0.4, (r() - 0.5) * 0.4] })
+    }
+    void scatter(group, 'boulder', boulders.filter((_, i) => i % 2 === 0), { adjust: (m) => snowy(m, snowAmt), tint: '#b8bcc2' })
+    void scatter(group, 'nboulder2', boulders.filter((_, i) => i % 2 === 1).map((b) => ({ ...b, scale: (b.scale ?? 1) * 0.8 })), { adjust: (m) => snowy(m, snowAmt), tint: '#9fa4aa' })
+    void scatter(group, 'coastrocks', [
+      { x: -62, y: g(-62, 14) - 1.4, z: 14, rot: 0.3, scale: 0.7 },
+      { x: 70, y: g(70, 18) - 1.4, z: 18, rot: 2.9, scale: 0.65 },
+    ], { whole: true, adjust: (m) => snowy(m, snowAmt), tint: '#a9adb3' })
 
-    const state: { x: number; z: number; s: number; spin: number; rot: number; phase: number; grown: number }[] = []
+    // ---- the hut, its stove smoke, the boat laid up for winter ----
+    const hut = logCabin({ snow: true, seed: 8, paint: '#8e2f25' })
+    hut.group.position.set(HUT.x, g(HUT.x, HUT.z) - 0.05, HUT.z)
+    hut.group.rotation.y = HUT.rot + Math.PI
+    group.add(hut.group)
+    hut.group.updateMatrixWorld(true)
+    const stove = smokeColumn({ at: hut.chimney.clone().applyMatrix4(hut.group.matrixWorld), count: 30, life: 9, rise: 6, size: [0.4, 4], color: '#d6d4d0', opacity: 0.3 })
+    group.add(stove.mesh)
+    const dinghy = rowboat({ paint: '#d8d2c4', length: 3.6, beam: 1.2 })
+    dinghy.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined
+      if (m && (o as THREE.Mesh).isMesh) snowy(m, snowAmt)
+    })
+    dinghy.position.set(-3, g(-3, 17) + 0.32, 17)
+    dinghy.rotation.set(Math.PI, 0.6, 0.08)
+    group.add(dinghy)
+    // Mooring posts out into the shallows.
+    const postMat = new THREE.MeshStandardMaterial({ color: '#4a3e34', roughness: 0.9 })
+    snowy(postMat, snowAmt)
+    for (const [x, z] of [[-3, 10], [-1.2, 6.5], [0.8, 3]] as const) {
+      const bed = g(x, z)
+      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 2.2 - bed, 10), postMat)
+      p.position.set(x, bed + (2.2 - bed) / 2 - 0.4, z)
+      p.rotation.z = (r() - 0.5) * 0.15
+      p.castShadow = true
+      group.add(p)
+    }
+
+    // ---- icebergs on the horizon, and a few growlers closer in ----
+    const bergMat = translucent(
+      new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.4, envMapIntensity: 1.2 }),
+      0.7,
+    )
+    const bergs: THREE.Mesh[] = []
+    const bergAt = (a: number, d: number, w: number, h: number) => {
+      const m = new THREE.Mesh(bergGeometry(r, w, h, r() < 0.55), bergMat)
+      m.position.set(Math.sin(a) * d, -h * 0.12, -Math.cos(a) * d)
+      m.rotation.y = r() * 6.28
+      m.castShadow = true
+      m.receiveShadow = true
+      m.userData.phase = r() * 6.28
+      group.add(m)
+      bergs.push(m)
+    }
+    for (let i = 0; i < 9; i++) bergAt((r() - 0.5) * 2.4, 180 + r() * 320, 14 + r() * 30, 14 + r() * 28)
+    for (let i = 0; i < 4; i++) bergAt((r() - 0.5) * 1.6, 45 + r() * 50, 3 + r() * 4, 3 + r() * 3)
+
+    // ---- floes ----
+    const iceMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, envMapIntensity: 0.9 })
+    const KINDS = 6
+    const per = Math.ceil(MAX_FLOES / KINDS)
+    const floeMeshes = Array.from({ length: KINDS }, (_, k) => {
+      const m = new THREE.InstancedMesh(floeGeometry(r, 1.2 + k * 0.45), iceMat, per)
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
+      m.castShadow = true
+      m.receiveShadow = true
+      m.frustumCulled = false
+      group.add(m)
+      return m
+    })
+    type Floe = { x: number; z: number; rot: number; spin: number; s: number; kind: number; slot: number; vx: number; vz: number }
+    const floes: Floe[] = []
+    const used = new Array(KINDS).fill(0)
+    const hidden = new THREE.Matrix4().makeScale(0, 0, 0)
+    for (const m of floeMeshes) for (let i = 0; i < per; i++) m.setMatrixAt(i, hidden)
+    const addFloe = (x: number, z: number) => {
+      const kind = Math.floor(r() * KINDS)
+      let slot: number
+      if (used[kind] < per) slot = used[kind]++
+      else {
+        // Reuse the oldest of this kind.
+        const old = floes.findIndex((f) => f.kind === kind)
+        slot = floes[old].slot
+        floes.splice(old, 1)
+      }
+      floes.push({ x, z, rot: r() * 6.28, spin: (r() - 0.5) * 0.03, s: 0.7 + r() * 0.6, kind, slot, vx: 0, vz: 0 })
+    }
+    for (let i = 0; i < 60; i++) {
+      const x = (r() - 0.5) * 130
+      const z = -6 - r() * 120
+      if (g(x, z) > -0.8) continue
+      addFloe(x, z)
+    }
+
+    const gulls = flock({ count: 8, centre: [10, 22, -30], radius: 45, span: 1.3, color: '#eef0f2', seed: 9, glide: 0.8 })
+    group.add(gulls.mesh)
+    const snow = snowfall({ count: 3000, box: 60, size: 0.045 })
+    group.add(snow.points)
+    const lights = aurora({ radius: 800, y: 260, low: '#3fffa0', high: '#8a5cff' })
+    group.add(lights.mesh)
+
     const m4 = new THREE.Matrix4()
     const q = new THREE.Quaternion()
-    const hide = new THREE.Matrix4().makeScale(0, 0, 0)
-    const iceBase = new THREE.Color('#cfdde8')
-
-    function addFloe(x: number, z: number, grown: number) {
-      if (state.length >= MAX_FLOES) return
-      state.push({ x, z, s: 1.2 + Math.pow(r(), 1.6) * 5.5, spin: (r() - 0.5) * 0.09, rot: r() * 6.28, phase: r() * 6.28, grown })
-      floes.setColorAt(state.length - 1, vary(iceBase, r, 0.02, 0.07))
-      if (floes.instanceColor) floes.instanceColor.needsUpdate = true
-    }
-    for (let i = 0; i < MAX_FLOES; i++) floes.setMatrixAt(i, hide)
-    for (let i = 0; i < 150; i++) {
-      const a = r() * 6.28
-      const d = 7 + Math.pow(r(), 0.7) * 95
-      addFloe(Math.sin(a) * d, Math.cos(a) * d, 1)
-    }
-
-    // ---- bergs ----
-    const bergNormal = bumpyNormal('berg', { scale: 17, strength: 34, octaves: 5 })
-    bergNormal.repeat.set(5, 3)
-    const bergMat = new THREE.MeshStandardMaterial({
-      color: '#dce9f2',
-      normalMap: bergNormal,
-      normalScale: new THREE.Vector2(0.3, 0.3),
-      roughness: 0.46,
-      metalness: 0.05,
-    })
-    for (let i = 0; i < 16; i++) {
-      const a = r() * 6.28
-      const d = 58 + r() * 110
-      const h = 6 + Math.pow(r(), 1.5) * 26
-      // Tabular, not conical: an iceberg is a broken-off slab, so the top is
-      // broad and flat-ish and the sides are cliffs, with the noise only
-      // chipping at them.
-      const w = h * (0.7 + r() * 0.8)
-      const berg = new THREE.Mesh(
-        roughen(new THREE.CylinderGeometry(w * (0.55 + r() * 0.3), w, h, 7 + Math.floor(r() * 4), 3), 0.1, h * 0.14, i + 5),
-        bergMat,
-      )
-      berg.position.set(Math.sin(a) * d, h * 0.4 - 1.6, Math.cos(a) * d)
-      berg.rotation.set((r() - 0.5) * 0.2, r() * 6.28, (r() - 0.5) * 0.2)
-      berg.castShadow = true
-      group.add(berg)
-    }
-
-    // ---- the ice shelf, far off ----
-    const shelf = new THREE.Mesh(
-      new THREE.CylinderGeometry(215, 218, 16, 96, 1, true),
-      new THREE.MeshStandardMaterial({ color: '#cbd9e4', roughness: 0.8, side: THREE.BackSide }),
-    )
-    shelf.position.y = 5
-    group.add(shelf)
-
-    // ---- snow and sea smoke ----
-    const snowN = 1400
-    const snowPos = new Float32Array(snowN * 3)
-    const snowSeed = new Float32Array(snowN * 2)
-    for (let i = 0; i < snowN; i++) {
-      snowPos[i * 3] = (r() - 0.5) * 120
-      snowPos[i * 3 + 1] = r() * 32
-      snowPos[i * 3 + 2] = (r() - 0.5) * 120
-      snowSeed[i * 2] = 0.5 + r() * 1.2
-      snowSeed[i * 2 + 1] = r() * 6.28
-    }
-    const snowGeo = new THREE.BufferGeometry()
-    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3))
-    const snowMat = new THREE.PointsMaterial({
-      map: glowTexture('rgba(255,255,255,0.9)', 'rgba(255,255,255,0.3)'),
-      size: 0.24,
-      transparent: true,
-      opacity: 0.7,
-      depthWrite: false,
-    })
-    group.add(new THREE.Points(snowGeo, snowMat))
-
-    const smokeTex = glowTexture('rgba(255,255,255,0.45)', 'rgba(255,255,255,0.14)')
-    const smoke: THREE.Mesh[] = []
-    for (let i = 0; i < 4; i++) {
-      const sheet = new THREE.Mesh(
-        new THREE.PlaneGeometry(130, 130),
-        new THREE.MeshBasicMaterial({ map: smokeTex, transparent: true, opacity: 0.07, depthWrite: false, fog: false }),
-      )
-      sheet.rotation.x = -Math.PI / 2
-      sheet.position.set((r() - 0.5) * 40, 0.6 + i * 0.7, (r() - 0.5) * 40)
-      smoke.push(sheet)
-      group.add(sheet)
-    }
-
-    const sky = aurora({ low: '#39ffb0', high: '#4f7bff', y: 68 })
-    group.add(sky.mesh)
-
-    const growing: number[] = []
+    const e = new THREE.Euler()
+    const sc = new THREE.Vector3()
+    const pv = new THREE.Vector3()
+    const vp = new THREE.Vector2()
     let night = 0
-
-    function write(i: number, t: number) {
-      const f = state[i]
-      if (!f) return
-      const s = f.s * f.grown
-      const y = water.heightAt(f.x, f.z, t) - 0.1
-      q.setFromEuler(new THREE.Euler(Math.sin(t * 0.3 + f.phase) * 0.03, f.rot + f.spin * t, Math.cos(t * 0.26 + f.phase) * 0.03))
-      m4.compose(new THREE.Vector3(f.x, y, f.z), q, new THREE.Vector3(s, 1 + f.s * 0.08, s))
-      floes.setMatrixAt(i, m4)
-    }
 
     return {
       group,
       taps: [water.mesh],
       update(dt, t) {
         water.tick(t)
-        sky.uniforms.uTime.value = t
-
-        for (let i = 0; i < state.length; i++) write(i, t)
-        floes.instanceMatrix.needsUpdate = true
-
-        if (growing.length) {
-          for (let n = growing.length - 1; n >= 0; n--) {
-            const f = state[growing[n]]
-            f.grown = Math.min(1, f.grown + dt * 0.8)
-            if (f.grown >= 1) growing.splice(n, 1)
+        gulls.update(dt, t)
+        stove.update(t)
+        const h = renderer.getDrawingBufferSize(vp).y
+        snow.update(t, h)
+        lights.uniforms.uTime.value = t
+        // Floes drift downwind, turn slowly, and ride the swell.
+        const wd = windDirection()
+        for (const f of floes) {
+          f.vx += (wd.x * 0.18 - f.vx) * dt * 0.1
+          f.vz += (wd.y * 0.18 - f.vz) * dt * 0.1
+          f.x += f.vx * dt
+          f.z += f.vz * dt
+          f.rot += f.spin * dt
+          // Grounded floes stop; ones that drift out of sight come back upwind.
+          if (g(f.x, f.z) > -0.6) {
+            f.x -= f.vx * dt
+            f.z -= f.vz * dt
           }
+          if (Math.abs(f.x) > 90 || f.z < -150 || f.z > 20) {
+            f.x = -wd.x * 70 + (r() - 0.5) * 60
+            f.z = -40 - r() * 80
+          }
+          const hy = water.heightAt(f.x, f.z, t)
+          const sx = water.heightAt(f.x + 1, f.z, t) - hy
+          const sz = water.heightAt(f.x, f.z + 1, t) - hy
+          e.set(sz * 0.9, f.rot, -sx * 0.9, 'YXZ')
+          q.setFromEuler(e)
+          m4.compose(pv.set(f.x, hy, f.z), q, sc.setScalar(f.s))
+          floeMeshes[f.kind].setMatrixAt(f.slot, m4)
         }
-
-        const sp = snowGeo.attributes.position as THREE.BufferAttribute
-        for (let i = 0; i < snowN; i++) {
-          let y = sp.getY(i) - snowSeed[i * 2] * dt * 1.1
-          if (y < 0) y += 32
-          sp.setXYZ(
-            i,
-            snowPos[i * 3] + Math.sin(t * 0.4 * snowSeed[i * 2] + snowSeed[i * 2 + 1]) * 2.4,
-            y,
-            snowPos[i * 3 + 2] + Math.cos(t * 0.33 * snowSeed[i * 2] + snowSeed[i * 2 + 1]) * 2.4,
-          )
-        }
-        sp.needsUpdate = true
-
-        for (let i = 0; i < smoke.length; i++) {
-          smoke[i].rotation.z = t * (0.003 + i * 0.002) * (i % 2 ? -1 : 1)
-          smoke[i].position.x = Math.sin(t * 0.02 + i) * 16
-        }
+        for (const m of floeMeshes) m.instanceMatrix.needsUpdate = true
+        for (const b of bergs) b.position.y += Math.sin(t * 0.2 + b.userData.phase) * 0.002
       },
       apply(env: Env) {
-        night = env.mood.stars
         water.apply(env)
-        sky.uniforms.uOpacity.value = Math.max(0, night - 0.2) * 0.95
-        iceMat.color.copy(new THREE.Color('#cfdde8')).lerp(env.skyLow, 0.2)
-        iceMat.emissive.copy(env.skyLow)
-        iceMat.emissiveIntensity = night * 0.45
-        bergMat.color.copy(new THREE.Color('#dce9f2')).lerp(env.skyLow, 0.24)
-        snowMat.opacity = 0.35 + 0.35 * (1 - night)
-        for (const s of smoke) (s.material as THREE.MeshBasicMaterial).color.copy(env.fog).lerp(new THREE.Color('#ffffff'), 0.25)
+        night = env.mood.stars
+        hut.setNight(Math.max(night, 0.4 * (1 - THREE.MathUtils.smoothstep(env.mood.sunEl, 2, 16))))
+        stove.light(env.sunDir, env.sunColor, env.skyLow, night)
+        gulls.mesh.visible = night < 0.5
+        lights.uniforms.uOpacity.value = Math.max(0, night - 0.3) * 1.5
+        snow.u.uColor.value.set('#ffffff').lerp(env.skyLow, 0.2 + night * 0.4)
       },
       tap(point: THREE.Vector3) {
-        water.ripple(point.x, point.z, 1.1)
-        addFloe(point.x, point.z, 0.05)
-        growing.push(state.length - 1)
+        water.ripple(point.x, point.z, 1.2)
+        addFloe(point.x, point.z)
       },
       dispose() {
         water.dispose()
-        smokeTex.dispose()
-        ;(sky.mesh.material as THREE.Material).dispose()
+        snow.points.geometry.dispose()
       },
     }
   },

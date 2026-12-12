@@ -4,11 +4,17 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js'
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js'
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { installAtmosphere, setAir, type AirSpec } from './atmosphere'
 import { SkyLight } from './envmap'
-import { Sky } from './sky'
+import { Sky, type CloudSpec } from './sky'
 import { Portal, type PortalSpec } from './portal'
 import { moodAt, resolveEnv, type Env, type Mood } from './mood'
+import { FinishPass, GrainPass, RaysPass } from './post'
+import { setWind, tickWind } from './wind'
+import type { Soundscape, SoundSpec } from './audio'
+
+// Before any material compiles: every surface fades through the same air.
+installAtmosphere()
 
 /** Where the camera starts, and how far a visitor may push it. */
 export type CameraRig = {
@@ -54,7 +60,17 @@ export type WorldDef = {
   portals?: PortalSpec[]
   /** This world's horizon, 0–1 across the view: what its gates show of it from elsewhere. */
   skyline?: (u: number) => number
+  /** The breeze: compass direction it blows towards, in degrees, and strength 0–1. */
+  wind?: [number, number]
+  clouds?: CloudSpec
+  air?: AirSpec
+  sound?: SoundSpec
   build(renderer: THREE.WebGLRenderer): WorldInstance
+}
+
+/** Anything that must render its own views of the scene before the frame, such as water. */
+type Capture = {
+  capture(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, detail: boolean): void
 }
 
 /**
@@ -62,20 +78,36 @@ export type WorldDef = {
  *
  * GTAO works from a depth and normal prepass, and that prepass swaps every
  * material in the scene for a flat one — which turns each glow sprite, lantern
- * pane and portal disc into an opaque slab floating in front of the world, and
- * paints a black rectangle of false occlusion behind it. The beauty pass has
- * already been rendered by the time this runs, so hiding those objects for the
- * duration costs nothing visible and fixes it.
+ * pane and portal disc into an opaque slab floating in front of the world. The
+ * beauty pass has already been rendered by the time this runs, so hiding those
+ * objects for the duration costs nothing visible and fixes it.
  */
 class SceneAO extends GTAOPass {
   private hidden: THREE.Object3D[] = []
 
+  constructor(scene: THREE.Scene, camera: THREE.PerspectiveCamera, w: number, h: number) {
+    super(scene, camera, w, h)
+    // Occlusion is a near-field effect. Far off, depth precision runs out and
+    // GTAO paints regular stripes down distant slopes, so it fades out by a
+    // hundred metres.
+    const m = this.gtaoMaterial
+    m.fragmentShader = m.fragmentShader.replace(
+      'ao = pow(ao, scale);',
+      'ao = pow(ao, scale); ao = mix(ao, 1.0, smoothstep(40.0, 100.0, -viewPos.z));',
+    )
+    m.needsUpdate = true
+  }
+
   private seeThrough(o: THREE.Object3D): boolean {
+    if (o.userData.noAO) return true
     const any = o as THREE.Mesh & { isSprite?: boolean; isPoints?: boolean }
     if (any.isSprite || any.isPoints) return true
     const m = any.material
     if (!m) return false
-    return Array.isArray(m) ? m.some((x) => x.transparent) : m.transparent === true
+    // Cut-out leaves, grass cards and laundry are drawn whole by the prepass
+    // (and without their sway), so they would occlude as dark rectangles.
+    const skip = (x: THREE.Material) => x.transparent || x.alphaTest > 0 || x.alphaToCoverage
+    return Array.isArray(m) ? m.some(skip) : skip(m)
   }
 
   render(
@@ -100,11 +132,19 @@ class SceneAO extends GTAOPass {
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 const DEG = Math.PI / 180
 
+/** Smooth 1D noise for the hand-held drift of the camera. */
+const wander = (t: number, seed: number) =>
+  Math.sin(t * 0.31 + seed) * 0.5 + Math.sin(t * 0.73 + seed * 2.1) * 0.3 + Math.sin(t * 1.37 + seed * 3.7) * 0.2
+
 /**
  * The viewer: one WebGL canvas that can hold any world, a camera you drag,
  * a slider's worth of light, and a render loop that stops when nobody is
  * looking. Worlds are built and thrown away through `load`; everything a world
  * allocates hangs off its own group so disposing it is total.
+ *
+ * Each frame: the wind and the air advance; water renders its reflection and
+ * refraction; then the scene goes through the pass stack — scene, light
+ * shafts, ambient occlusion, bloom, grade and tone map, edge smoothing, grain.
  */
 export class Viewer {
   readonly renderer: THREE.WebGLRenderer
@@ -116,18 +156,18 @@ export class Viewer {
   private sun = new THREE.DirectionalLight('#ffffff', 1)
   private composer: EffectComposer | null = null
   private bloom: UnrealBloomPass | null = null
-  private renderPass: RenderPass | null = null
+  private rays: RaysPass | null = null
+  private finish: FinishPass | null = null
   private ao: GTAOPass | null = null
   private skyLight: SkyLight
-  /** Set when the light has moved and the environment needs repainting. */
   private envDirty = true
   private envAt = 0
+  private captures: Capture[] = []
 
   private world: WorldInstance | null = null
   private def: WorldDef | null = null
   private portals: Portal[] = []
   private portalGroup = new THREE.Group()
-  /** Every world the gates may point at, by id. Set with `setWorlds`. */
   private registry = new Map<string, WorldDef>()
   private hovered: Portal | null = null
   private env: Env
@@ -137,8 +177,12 @@ export class Viewer {
   private az = 0
   private el = 12
   private dist = 20
+  private distGoal = 20
+  private azVel = 0
+  private elVel = 0
   private target = new THREE.Vector3()
   private idle = 0
+  private dragging = false
 
   private raf = 0
   private last = 0
@@ -148,9 +192,10 @@ export class Viewer {
   private dprCap = 2
   private glow = true
   private calm = false
-  /** Ambient occlusion, sharper shadows, water reflections, edge smoothing. */
   private detail = true
   private ray = new THREE.Raycaster()
+  private sound: Soundscape | null = null
+  private soundOn = false
 
   /** Fires after each world is built, so the UI can pick up its hint text. */
   onWorld?: (def: WorldDef) => void
@@ -166,23 +211,25 @@ export class Viewer {
     this.calm = opts?.calm ?? false
     this.detail = opts?.detail ?? true
 
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' })
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(this.dprCap, window.devicePixelRatio || 1))
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFShadowMap
+    // Shadows are drawn once per frame, not once per view (the water renders the scene twice more).
+    this.renderer.shadowMap.autoUpdate = false
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
 
-    this.camera = new THREE.PerspectiveCamera(45, 1, 0.3, 2000)
+    this.camera = new THREE.PerspectiveCamera(45, 1, 0.3, 2400)
     this.scene.add(this.sky.mesh, this.hemi, this.sun, this.sun.target, this.portalGroup)
     this.scene.fog = new THREE.Fog('#000000', 40, 400)
 
     this.sun.castShadow = true
     this.sun.shadow.mapSize.set(this.detail ? 4096 : 2048, this.detail ? 4096 : 2048)
-    this.sun.shadow.bias = -0.00035
-    this.sun.shadow.normalBias = 0.022
+    this.sun.shadow.bias = -0.0003
+    this.sun.shadow.normalBias = 0.03
 
-    this.skyLight = new SkyLight(this.renderer)
+    this.skyLight = new SkyLight(this.renderer, this.sky)
 
     this.env = resolveEnv(moodAt([FALLBACK], 0))
     this.bindPointer()
@@ -190,7 +237,6 @@ export class Viewer {
 
   // ---------- worlds ----------
 
-  /** Hands the viewer the full set of worlds, so gates can look into them. */
   setWorlds(defs: WorldDef[]) {
     this.registry = new Map(defs.map((d) => [d.id, d]))
   }
@@ -200,11 +246,17 @@ export class Viewer {
     this.def = def
     this.world = def.build(this.renderer)
     this.scene.add(this.world.group)
+    this.captures = []
+    this.world.group.traverse((o) => {
+      const c = o.userData.capture as Capture | undefined
+      if (c?.capture) this.captures.push(c)
+    })
 
     this.rig = def.camera
     this.az = def.camera.az
     this.el = def.camera.el
-    this.dist = def.camera.dist
+    this.dist = this.distGoal = def.camera.dist
+    this.azVel = this.elVel = 0
     this.target.set(...def.camera.target)
     this.camera.fov = def.camera.fov ?? 45
     this.camera.updateProjectionMatrix()
@@ -230,6 +282,7 @@ export class Viewer {
       this.portalGroup.add(portal.group)
     }
 
+    this.sound?.setWorld(def.sound ?? {})
     this.born = performance.now() / 1000
     this.applyMood()
     this.onWorld?.(def)
@@ -244,6 +297,7 @@ export class Viewer {
     }
     this.portals = []
     this.hovered = null
+    this.captures = []
     this.canvas.style.cursor = 'grab'
     if (!this.world) return
     this.scene.remove(this.world.group)
@@ -265,41 +319,68 @@ export class Viewer {
 
   private applyMood() {
     if (!this.def) return
-    const mood = moodAt(this.def.moods, this.moodT)
+    const def = this.def
+    const mood = moodAt(def.moods, this.moodT)
     this.env = resolveEnv(mood)
+    const env = this.env
 
-    this.sky.apply(this.env)
-    this.hemi.color.copy(new THREE.Color(mood.hemiSky))
-    this.hemi.groundColor.copy(new THREE.Color(mood.hemiGround))
-    this.hemi.intensity = mood.hemiInt
-    this.sun.color.copy(this.env.sunColor)
-    this.sun.intensity = mood.sunInt
-    ;(this.scene.fog as THREE.Fog).color.copy(this.env.fog)
-    ;(this.scene.fog as THREE.Fog).near = mood.fogNear
-    ;(this.scene.fog as THREE.Fog).far = mood.fogFar
-    // The sky now contributes ambient light the palettes were not tuned for.
-    this.renderer.toneMappingExposure = mood.exposure * 0.82
-    if (this.bloom) this.bloom.strength = mood.bloom
-    // The sky lights the world as well as backing it; repainting is throttled
-    // so dragging the slider does not rebuild it sixty times a second.
+    const clouds = { ...def.clouds, cover: mood.cloud ?? def.clouds?.cover }
+    this.sky.apply(env, clouds)
+    setAir(env, def.air)
+    const [deg, strength] = def.wind ?? [30, 0.45]
+    setWind(deg, strength * (mood.wind ?? 1))
+
+    this.hemi.color.set(mood.hemiSky)
+    this.hemi.groundColor.set(mood.hemiGround)
+    this.sun.color.copy(env.sunColor)
+    // The sun dims as it nears the horizon, the way the air thickens in front of it.
+    const horizon = THREE.MathUtils.smoothstep(mood.sunEl, -2, 12)
+    this.sun.intensity = mood.sunInt * (0.35 + 0.65 * horizon)
+    const fog = this.scene.fog as THREE.Fog
+    fog.color.copy(env.fog)
+    fog.near = mood.fogNear
+    fog.far = mood.fogFar
+    this.renderer.toneMappingExposure = mood.exposure * 1.05
+    if (this.bloom) this.bloom.strength = mood.bloom * 0.85
+
+    if (this.finish) {
+      const u = this.finish.u
+      u.uShadowTint.value.copy(env.skyTop).lerp(env.fog, 0.3)
+      u.uHighTint.value.copy(env.sunColor)
+      u.uGrade.value.set(0.07 + mood.stars * 0.04, 1.06, 1.05, 0.24)
+    }
+
     this.envDirty = true
+    this.sound?.setEnv(env)
     for (const p of this.portals) p.setMood(this.moodT)
-    this.world?.apply?.(this.env)
+    this.world?.apply?.(env)
   }
 
   // ---------- camera ----------
 
   private bindPointer() {
     const c = this.canvas
-    let drag: { x: number; y: number; moved: number; id: number } | null = null
+    const pointers = new Map<number, { x: number; y: number }>()
+    let drag: { moved: number; id: number; last: number } | null = null
+    let pinch = 0
 
     c.addEventListener('pointerdown', (e) => {
-      drag = { x: e.clientX, y: e.clientY, moved: 0, id: e.pointerId }
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
       c.setPointerCapture(e.pointerId)
       this.idle = 0
+      if (pointers.size === 1) {
+        drag = { moved: 0, id: e.pointerId, last: performance.now() }
+        this.dragging = true
+        this.azVel = this.elVel = 0
+      } else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()]
+        pinch = Math.hypot(a.x - b.x, a.y - b.y)
+        if (drag) drag.moved = 99
+      }
     })
     c.addEventListener('pointermove', (e) => {
-      if (!drag) {
+      const prev = pointers.get(e.pointerId)
+      if (!prev) {
         const over = this.portalUnder(e)
         if (over !== this.hovered) {
           this.hovered?.setHover(false)
@@ -310,23 +391,45 @@ export class Viewer {
         }
         return
       }
-      if (e.pointerId !== drag.id) return
-      const dx = e.clientX - drag.x
-      const dy = e.clientY - drag.y
-      drag.x = e.clientX
-      drag.y = e.clientY
-      drag.moved += Math.abs(dx) + Math.abs(dy)
-      this.az -= dx * 0.22
-      this.el = clamp(this.el + dy * 0.16, this.rig.minEl ?? 1.5, this.rig.maxEl ?? 70)
+      const dx = e.clientX - prev.x
+      const dy = e.clientY - prev.y
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
       this.idle = 0
+      if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()]
+        const d = Math.hypot(a.x - b.x, a.y - b.y)
+        if (pinch > 0 && d > 0) this.zoom(pinch / d)
+        pinch = d
+        return
+      }
+      if (!drag || e.pointerId !== drag.id) return
+      drag.moved += Math.abs(dx) + Math.abs(dy)
+      const now = performance.now()
+      const dt = Math.max(0.008, (now - drag.last) / 1000)
+      drag.last = now
+      const dAz = -dx * 0.22
+      const dEl = dy * 0.16
+      this.az += dAz
+      this.el = clamp(this.el + dEl, this.rig.minEl ?? 1.5, this.rig.maxEl ?? 70)
+      // Remember how fast the hand was moving, so letting go carries the turn on.
+      this.azVel = this.azVel * 0.6 + (dAz / dt) * 0.4
+      this.elVel = this.elVel * 0.6 + (dEl / dt) * 0.4
       this.renderOnce()
     })
     const end = (e: PointerEvent) => {
+      pointers.delete(e.pointerId)
+      if (c.hasPointerCapture(e.pointerId)) c.releasePointerCapture(e.pointerId)
+      if (pointers.size < 2) pinch = 0
       if (!drag || e.pointerId !== drag.id) return
       const wasTap = drag.moved < 6
+      // A hand that stopped before letting go does not fling.
+      if (performance.now() - drag.last > 90) this.azVel = this.elVel = 0
       drag = null
-      if (c.hasPointerCapture(e.pointerId)) c.releasePointerCapture(e.pointerId)
-      if (wasTap) this.pick(e)
+      this.dragging = false
+      if (wasTap) {
+        this.azVel = this.elVel = 0
+        this.pick(e)
+      }
     }
     c.addEventListener('pointerup', end)
     c.addEventListener('pointercancel', end)
@@ -335,12 +438,19 @@ export class Viewer {
       'wheel',
       (e) => {
         e.preventDefault()
-        this.dist = clamp(this.dist * Math.exp(e.deltaY * 0.0012), this.rig.minDist ?? 3, this.rig.maxDist ?? 120)
+        this.zoom(Math.exp(e.deltaY * 0.0012))
         this.idle = 0
-        this.renderOnce()
       },
       { passive: false },
     )
+  }
+
+  private zoom(k: number) {
+    this.distGoal = clamp(this.distGoal * k, this.rig.minDist ?? 3, this.rig.maxDist ?? 120)
+    if (!this.running) {
+      this.dist = this.distGoal
+      this.renderOnce()
+    }
   }
 
   private aim(e: PointerEvent) {
@@ -351,7 +461,6 @@ export class Viewer {
     )
   }
 
-  /** The gate under the pointer, if any. */
   private portalUnder(e: PointerEvent): Portal | null {
     if (!this.portals.length) return null
     this.aim(e)
@@ -363,7 +472,6 @@ export class Viewer {
   }
 
   private pick(e: PointerEvent) {
-    // A gate takes the tap before the ground does.
     const portal = this.portalUnder(e)
     if (portal) {
       this.onTeleport?.(portal.to)
@@ -378,29 +486,53 @@ export class Viewer {
     }
   }
 
-  /** Puts the camera back where the world opened. */
   reset() {
     if (!this.def) return
     this.az = this.def.camera.az
     this.el = this.def.camera.el
-    this.dist = this.def.camera.dist
+    this.dist = this.distGoal = this.def.camera.dist
+    this.azVel = this.elVel = 0
     this.target.set(...this.def.camera.target)
     this.renderOnce()
   }
 
-  private placeCamera(t: number) {
+  /**
+   * The camera has weight: a flick keeps turning and slows, zoom eases in, and
+   * when nobody is touching it there is the faint drift of a hand-held camera
+   * — the difference between looking through a lens and looking at a render.
+   */
+  private placeCamera(t: number, dt: number) {
+    if (!this.dragging && dt > 0) {
+      this.az += this.azVel * dt
+      this.el = clamp(this.el + this.elVel * dt, this.rig.minEl ?? 1.5, this.rig.maxEl ?? 70)
+      const k = Math.exp(-dt * 3.2)
+      this.azVel *= k
+      this.elVel *= k
+      if (Math.abs(this.azVel) < 0.02) this.azVel = 0
+      if (Math.abs(this.elVel) < 0.02) this.elVel = 0
+      this.dist += (this.distGoal - this.dist) * (1 - Math.exp(-dt * 6))
+    }
     const el = this.el * DEG
     const az = this.az * DEG
-    const bob = this.calm ? 0 : Math.sin(t * 0.21) * 0.12 + Math.sin(t * 0.37) * 0.05
     this.camera.position.set(
       this.target.x + Math.cos(el) * Math.sin(az) * this.dist,
-      this.target.y + Math.sin(el) * this.dist + bob,
+      this.target.y + Math.sin(el) * this.dist,
       this.target.z + Math.cos(el) * Math.cos(az) * this.dist,
     )
-    this.camera.lookAt(this.target)
+    const look = this.target.clone()
+    if (!this.calm) {
+      const k = 0.022 * Math.sqrt(this.dist)
+      this.camera.position.x += wander(t, 1) * k
+      this.camera.position.y += wander(t, 2) * k * 0.7
+      this.camera.position.z += wander(t, 3) * k
+      look.x += wander(t * 0.8, 4) * k * 0.6
+      look.y += wander(t * 0.8, 5) * k * 0.4
+    }
+    this.camera.lookAt(look)
+    if (!this.calm) this.camera.rotateZ(wander(t * 0.6, 6) * 0.0025)
+    this.camera.updateMatrixWorld()
     this.sky.mesh.position.copy(this.camera.position)
 
-    // Keep the sun's shadow box over whatever the camera is looking at.
     this.sun.target.position.copy(this.target)
     this.sun.position.copy(this.target).addScaledVector(this.env.sunDir, (this.def?.shadowSpan ?? 40) * 2.2)
   }
@@ -421,13 +553,15 @@ export class Viewer {
 
       this.idle += dt
       const drift = this.rig.drift ?? 1.1
-      if (!this.calm && this.idle > 4) this.az += drift * dt * Math.min(1, (this.idle - 4) / 3)
+      if (!this.calm && this.idle > 5 && !this.dragging) this.az += drift * dt * Math.min(1, (this.idle - 5) / 4)
 
-      if (this.envDirty && now - this.envAt > 90) this.refreshEnvironment(now)
+      tickWind(t)
+      if (this.envDirty && now - this.envAt > 120) this.refreshEnvironment(now)
       this.sky.tick(t)
       for (const p of this.portals) p.tick(t)
       this.world?.update(dt, t, this.env)
-      this.placeCamera(t)
+      this.placeCamera(t, dt)
+      this.sound?.update(dt, this.camera)
       this.draw()
     }
     this.raf = requestAnimationFrame(step)
@@ -441,21 +575,28 @@ export class Viewer {
   private refreshEnvironment(now = performance.now()) {
     this.envDirty = false
     this.envAt = now
-    this.scene.environment = this.skyLight.build(this.env)
-    this.scene.environmentIntensity = 0.32
-    // With the sky doing the ambient work, the fill light only has to help it.
-    this.hemi.intensity = this.env.mood.hemiInt * 0.22
+    this.scene.environment = this.skyLight.build()
+    this.scene.environmentIntensity = 0.62
+    // The sky does the ambient work; the fill light only helps it in the shade.
+    this.hemi.intensity = this.env.mood.hemiInt * 0.2
   }
 
-  /** One frame, for when something changed while the loop is paused. */
   private renderOnce() {
     if (this.running) return
     if (this.envDirty) this.refreshEnvironment()
-    this.placeCamera(performance.now() / 1000 - this.born)
+    this.placeCamera(performance.now() / 1000 - this.born, 0)
     this.draw()
   }
 
   private draw() {
+    this.renderer.shadowMap.needsUpdate = true
+    for (const c of this.captures) c.capture(this.renderer, this.scene, this.camera, this.detail)
+    if (this.rays) {
+      const m = this.env.mood
+      const low = 1 - THREE.MathUtils.smoothstep(m.sunEl, 5, 45)
+      const strength = (0.5 + low * 1.1) * (1 - m.stars * 0.75) * (m.sunEl > -3 ? 1 : 0)
+      this.rays.aim(this.camera, this.env.sunDir, strength, this.env.sunGlow, this.size.w / this.size.h)
+    }
     if (this.composer) this.composer.render()
     else this.renderer.render(this.scene, this.camera)
   }
@@ -465,6 +606,7 @@ export class Viewer {
   setGlow(on: boolean) {
     this.glow = on
     this.buildComposer()
+    this.applyMood()
     this.renderOnce()
   }
 
@@ -474,61 +616,71 @@ export class Viewer {
     this.resize(this.size.w, this.size.h)
   }
 
-  /** Still camera, no bob, no drift — for anyone who would rather nothing moved. */
   setCalm(on: boolean) {
     this.calm = on
+    if (on) this.azVel = this.elVel = 0
+  }
+
+  /** Ambient sound. Made on first use, since browsers allow audio only after a tap. */
+  async setSound(on: boolean) {
+    this.soundOn = on
+    if (on && !this.sound) {
+      const { Soundscape } = await import('./audio')
+      this.sound = new Soundscape()
+      this.sound.setWorld(this.def?.sound ?? {})
+      this.sound.setEnv(this.env)
+    }
+    this.sound?.setEnabled(this.soundOn)
   }
 
   /**
-   * The pass stack. Scene, then ambient occlusion (the soft darkening where
-   * surfaces meet, which no light in the scene can produce on its own), then
-   * bloom, then edge smoothing, then tone mapping. Everything but the scene
-   * is optional, so a slower machine can drop to the plain render.
+   * The pass stack. Scene; light shafts through the gaps; ambient occlusion;
+   * bloom; the finish (tone map and grade); edge smoothing; grain.
    */
   private buildComposer() {
     this.composer?.dispose()
     this.composer = null
     this.bloom = null
-    this.renderPass = null
+    this.rays = null
     this.ao = null
-    if (!this.glow && !this.detail) return
+    this.finish = null
 
     const c = new EffectComposer(this.renderer)
-    // Multisampling on the first target: thin things (reeds, rails, spokes)
-    // alias badly without it, and SMAA alone cannot recover them.
     c.renderTarget1.samples = this.detail ? 4 : 0
     c.renderTarget2.samples = this.detail ? 4 : 0
+    c.addPass(new RenderPass(this.scene, this.camera))
 
-    this.renderPass = new RenderPass(this.scene, this.camera)
-    c.addPass(this.renderPass)
-
+    if (this.glow) {
+      this.rays = new RaysPass()
+      c.addPass(this.rays)
+    }
     if (this.detail) {
       const ao = new SceneAO(this.scene, this.camera, this.size.w, this.size.h)
       ao.output = GTAOPass.OUTPUT.Default
-      ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 })
+      ao.blendIntensity = 0.85
+      ao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.6, thickness: 1.4, scale: 1.0, samples: 12 })
       this.ao = ao
       c.addPass(ao)
     }
-
     if (this.glow) {
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(this.size.w, this.size.h), this.env.mood.bloom, 0.6, 1.0)
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(this.size.w, this.size.h), this.env.mood.bloom, 0.55, 0.92)
       c.addPass(this.bloom)
     }
-
+    this.finish = new FinishPass()
+    c.addPass(this.finish)
     if (this.detail) c.addPass(new SMAAPass())
-
-    c.addPass(new OutputPass())
+    c.addPass(new GrainPass())
     c.setSize(this.size.w, this.size.h)
     this.composer = c
   }
 
-  /** Ambient occlusion, soft shadows, reflections and edge smoothing. */
   setDetail(on: boolean) {
     this.detail = on
     this.sun.shadow.mapSize.set(on ? 4096 : 2048, on ? 4096 : 2048)
     this.sun.shadow.map?.dispose()
     this.sun.shadow.map = null
     this.buildComposer()
+    this.applyMood()
     this.renderOnce()
   }
 
@@ -537,8 +689,10 @@ export class Viewer {
     this.renderer.setSize(this.size.w, this.size.h, false)
     this.camera.aspect = this.size.w / this.size.h
     this.camera.updateProjectionMatrix()
-    if (!this.composer) this.buildComposer()
-    else {
+    if (!this.composer) {
+      this.buildComposer()
+      this.applyMood()
+    } else {
       this.composer.setSize(this.size.w, this.size.h)
       this.ao?.setSize(this.size.w, this.size.h)
     }
@@ -551,6 +705,7 @@ export class Viewer {
     this.skyLight.dispose()
     this.sky.dispose()
     this.composer?.dispose()
+    this.sound?.dispose()
     this.renderer.dispose()
   }
 }
