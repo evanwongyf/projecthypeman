@@ -311,3 +311,10 @@ export const IconChat = (p: Props) => (
     <path d="M6.5 7.5h6M6.5 10h4" />
   </Svg>
 )
+
+export const IconClock = (p: Props) => (
+  <Svg {...p}>
+    <circle cx="10" cy="10" r="6.5" />
+    <path d="M10 6.5V10l2.5 1.5" />
+  </Svg>
+)

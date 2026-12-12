@@ -7,6 +7,7 @@ import { JourneyPlanner } from '../components/profile/Journeys'
 import { HomeworkSummary, PointsSummary } from '../components/profile/Record'
 import { StudentMessages } from '../components/messages/StudentMessages'
 import { Defaulters } from '../components/homework/Defaulters'
+import { StudentRemarksTab } from '../components/remarks/StudentRemarks'
 import { SECTIONS, StudentChrome, type SectionId } from '../components/profile/StudentChrome'
 
 /**
@@ -38,6 +39,7 @@ export function StudentSectionPage() {
         {id === 'relationships' && <Relationships student={student} />}
         {id === 'contacts' && <Guardians studentId={student.id} guardians={student.guardians} />}
         {id === 'messages' && <StudentMessages student={student} />}
+        {id === 'remarks' && <StudentRemarksTab student={student} />}
         {id === 'notes' && (
           <EntryLog
             studentId={student.id}

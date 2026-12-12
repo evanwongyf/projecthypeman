@@ -24,6 +24,7 @@ const EMPTY: TerminalData = {
   awards: [],
   seatingPlans: [],
   contactLogs: [],
+  timetable: [],
   settings: {},
 }
 

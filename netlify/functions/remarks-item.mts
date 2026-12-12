@@ -17,9 +17,10 @@ export default async (req: Request, context: { params: { id: string } }) => {
   if (req.method === 'DELETE') {
     const ok = await mutateRemarks(u, (s) => {
       if (id.startsWith('job-')) return delete s.jobs[id.slice(4)]
-      const n = s.remarks.length
+      const n = s.remarks.length + (s.studio?.length ?? 0)
       s.remarks = s.remarks.filter((r) => r.id !== id)
-      return s.remarks.length < n
+      s.studio = (s.studio ?? []).filter((d) => d.id !== id)
+      return s.remarks.length + s.studio.length < n
     })
     return ok ? Response.json({ ok: true }) : Response.json({ error: 'Remark not found.' }, { status: 404 })
   }

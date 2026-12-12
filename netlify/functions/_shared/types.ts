@@ -185,7 +185,11 @@ export type Remark = {
 /** A remark draft being written: one per student at a time. */
 export type RemarkJob = { status: 'running' | 'error'; error?: string; startedAt: string; refineId?: string }
 
-export type RemarkStore = { remarks: Remark[]; jobs: Record<string, RemarkJob> }
+/** A draft cooked in the Remarks Studio's generator, not tied to a student. */
+export type StudioDraft = { id: string; text: string; tone: string; coverage: string[]; prompt: string; codes: string[]; createdAt: string }
+
+/** Jobs are keyed by student id; the studio generator's job is keyed 'studio'. */
+export type RemarkStore = { remarks: Remark[]; jobs: Record<string, RemarkJob>; studio?: StudioDraft[] }
 
 /** An example remark the admin keeps in the Remarks Studio for the AI to copy the style of. */
 export type RemarkSample = {
@@ -308,11 +312,34 @@ export type TerminalData = {
   awards: Award[]
   seatingPlans: SeatingPlan[]
   contactLogs: ContactLog[]
+  timetable: TimetableEntry[]
   settings: Settings
 }
 
+export const ACTIVITY_TYPES = ['Class', 'Remedial', 'Meeting', 'Preparation', 'Recess', 'Lunch', 'CCA', 'Other'] as const
+
+/** One block on the teacher's weekly timetable, in 15-minute steps. */
+export type TimetableEntry = {
+  id: string
+  /** 0 = Monday … 4 = Friday. */
+  day: number
+  /** Minutes from midnight; end is exclusive. */
+  start: number
+  end: number
+  type: (typeof ACTIVITY_TYPES)[number]
+  /** For Other: what kind of activity it is. */
+  otherType?: string
+  /** Every type but Class has a name. */
+  name?: string
+  /** For Class (required) and Remedial (optional): which class, and so which subject. */
+  classId?: string
+  /** For Recess and Lunch: on duty during it. */
+  duty?: boolean
+}
+
+
 export function emptyData(): TerminalData {
-  return { classes: [], students: [], homework: [], behaviours: [], awards: [], seatingPlans: [], contactLogs: [], settings: {} }
+  return { classes: [], students: [], homework: [], behaviours: [], awards: [], seatingPlans: [], contactLogs: [], timetable: [], settings: {} }
 }
 
 export const CONTACT_METHODS = ['Call', 'Message', 'Email', 'Meeting', 'Other'] as const

@@ -10,6 +10,7 @@ import { ConfirmModal } from '../components/ConfirmModal'
 import { Field, FieldGroup } from '../components/Field'
 import { IconCheck, IconClose, IconEdit, IconPlus, IconTrash } from '../components/Icons'
 import { Modal } from '../components/Modal'
+import { Fact, FactRow } from '../components/Facts'
 import { PageHeader } from '../components/PageHeader'
 import { SearchField } from '../components/SearchField'
 import { Select } from '../components/Select'
@@ -67,12 +68,15 @@ export function ContactLogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Admin"
         title="Parent Contact Log"
         meta={
-          <span style={{ color: 'var(--ink-soft)' }}>
-            {data.contactLogs.length} {data.contactLogs.length === 1 ? 'contact' : 'contacts'} logged · {reminders.length} follow-up {reminders.length === 1 ? 'reminder' : 'reminders'}
-          </span>
+          <FactRow>
+            <Fact label="contacts logged">{data.contactLogs.length}</Fact>
+            <Fact label="follow-ups due" tone={reminders.length ? 'var(--accent)' : undefined}>
+              {reminders.length}
+            </Fact>
+            <Fact label="students">{new Set(data.contactLogs.map((l) => l.studentId)).size}</Fact>
+          </FactRow>
         }
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
