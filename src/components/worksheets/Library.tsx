@@ -7,6 +7,7 @@ import { formatStamp } from '../../lib/format'
 import { LEVELS, type ProjectEntry } from '../../lib/worksheet'
 import { ProjectPanel } from './ProjectPanel'
 import { SearchField } from '../SearchField'
+import { worksheetCode } from '../../lib/codes'
 
 type Sort = 'new' | 'old' | 'name'
 const SORTS: { value: Sort; label: string }[] = [
@@ -37,7 +38,7 @@ export function Library({ projects, loaded, openId, reload }: { projects: Projec
     const list = projects.filter((p) => {
       if (level !== 'all' && p.level !== level) return false
       if (subject !== 'all' && (p.subject ?? 'Maths') !== subject) return false
-      const hay = `${p.projectName} ${p.title} ${p.subtitle ?? ''} ${p.level ?? ''}`.toLowerCase()
+      const hay = `${p.projectName} ${p.title} ${p.subtitle ?? ''} ${p.level ?? ''} ${worksheetCode(p.id)}`.toLowerCase()
       return words.every((w) => hay.includes(w))
     })
     return list.sort((a, b) => (sort === 'name' ? a.projectName.localeCompare(b.projectName) : sort === 'old' ? when(a) - when(b) : when(b) - when(a)))
@@ -143,6 +144,7 @@ export function Library({ projects, loaded, openId, reload }: { projects: Projec
                       </span>
                     </span>
                     <span className="hidden flex-wrap items-center justify-end gap-1.5 sm:flex">
+                      <span className="lib-chip mono">{worksheetCode(p.id)}</span>
                       {p.level && <span className="lib-chip">{p.level}</span>}
                       <span className="lib-chip">{p.subject ?? 'Maths'}</span>
                       {p.questions ? <span className="lib-chip">{p.questions} Qs</span> : null}

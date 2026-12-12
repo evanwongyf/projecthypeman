@@ -3,6 +3,8 @@ import { Field } from '../Field'
 import { worksheetHtml, WORKSHEET_FONTS, type WorksheetFont, type WorksheetJob } from '../../lib/worksheet'
 import { ChefScene } from './ChefScene'
 import { clock, Elapsed, took } from './timer'
+import { worksheetCode } from '../../lib/codes'
+import { VersionHistory } from '../VersionHistory'
 
 /**
  * One project, opened in the library: its header, print options, the time it
@@ -153,6 +155,9 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
               </span>
             )}
           </div>
+          <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
+            Worksheet code <span className="mono font-semibold" style={{ color: 'var(--ink)' }}>{worksheetCode(job.id)}</span>
+          </p>
           <Field label="Project name">
             <input key={`${job.id}-p-${job.projectName}`} className="field" defaultValue={job.projectName} onBlur={(e) => e.target.value.trim() && e.target.value !== job.projectName && patch({ projectName: e.target.value })} />
           </Field>
@@ -203,9 +208,12 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
             <div className="mb-2 flex items-center justify-between gap-2">
               <h3 className="label">copilot</h3>
               {!!job.versions?.length && (
-                <button type="button" className="btn btn-ghost !py-1 text-xs" disabled={busy} onClick={() => patch({ restore: 0 })} title={`Undo “${job.versions[0].note}”`}>
-                  Undo last change
-                </button>
+                <div className="flex items-center gap-1">
+                  <button type="button" className="btn btn-ghost !py-1 text-xs" disabled={busy} onClick={() => patch({ restore: 0 })} title={`Undo “${job.versions[0].note}”`}>
+                    Undo last change
+                  </button>
+                  <VersionHistory disabled={busy} versions={job.versions.map((v) => ({ at: v.at, text: `Before “${v.note}”` }))} onRestore={(restore) => patch({ restore })} />
+                </div>
               )}
             </div>
             <div className="max-h-[22rem] space-y-2 overflow-y-auto">

@@ -7,6 +7,7 @@ import { api, type AdminUser, type Invite } from '../lib/api'
 import type { Permissions } from '../lib/permissions'
 import { PermissionsEditor, Switch, permissionSummary } from '../components/users/PermissionsEditor'
 import { NewUserModal, copyText, inviteLink, inviteMessage } from '../components/users/NewUserModal'
+import { userCode } from '../lib/codes'
 
 const when = (iso?: string) =>
   iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''
@@ -222,7 +223,7 @@ function AccountCard({ u, invite, onSave }: { u: AdminUser; invite?: Invite; onS
             {u.disabled && <span className="lib-chip bad ml-1">disabled</span>}
           </p>
           <p className="label mt-1 normal-case">
-            {u.username} · {u.email}
+            {u.username} · {u.email} · <span className="mono">{userCode(u.username)}</span>
           </p>
           <p className="mt-1 text-xs" style={{ color: 'var(--ink-faint)' }}>
             joined {when(u.createdAt)}

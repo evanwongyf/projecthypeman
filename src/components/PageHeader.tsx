@@ -9,9 +9,12 @@ export function PageHeader({
   back,
   actions,
   media,
+  badge,
 }: {
   /** A picture to the left of the title and meta, e.g. a student's photo. */
   media?: ReactNode
+  /** A tag beside the title, e.g. a class marked as the teacher's form class. */
+  badge?: ReactNode
   eyebrow?: string
   title: string
   meta?: ReactNode
@@ -34,7 +37,10 @@ export function PageHeader({
           {media}
           <div className="min-w-0">
             {eyebrow && <p className="label mb-2">{eyebrow}</p>}
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
+            <h1 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+              {title}
+              {badge}
+            </h1>
             {meta && <div className="mt-3 flex flex-wrap items-start gap-x-6 gap-y-2 text-sm">{meta}</div>}
           </div>
         </div>

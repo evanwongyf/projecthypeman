@@ -32,6 +32,13 @@ export default async (req: Request, context: { params: { id: string } }) => {
       }
       // And from every subject class they were in.
       for (const c of data.classes) if (c.memberIds) c.memberIds = c.memberIds.filter((sid) => sid !== id)
+      // And their parent contact log.
+      data.contactLogs = data.contactLogs.filter((l) => l.studentId !== id)
+      // And off every duty roster and leadership role (the role stays, empty).
+      for (const c of data.classes) {
+        for (const d of c.duties ?? []) d.days = d.days.map((day) => day.filter((sid) => sid !== id))
+        for (const r of c.roles ?? []) if (r.studentId === id) delete r.studentId
+      }
       // And from anyone who recorded a relationship with them.
       for (const other of data.students) {
         other.relationships = other.relationships.filter((r) => r.otherStudentId !== id)

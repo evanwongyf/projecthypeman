@@ -14,6 +14,7 @@ function dataKey(username: string) {
  */
 function migrate(data: TerminalData): TerminalData {
   data.seatingPlans ??= []
+  data.contactLogs ??= []
   for (const p of data.seatingPlans) p.seats ??= {}
   for (const s of data.students) {
     s.ccas ??= []

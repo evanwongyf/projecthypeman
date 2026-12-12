@@ -3,12 +3,13 @@ import { requireSession } from './_shared/auth.js'
 import { mutate, newId, nowIso } from './_shared/store.js'
 import { inClass } from './_shared/roster.js'
 import type { Homework } from './_shared/types.js'
+import { linkWorksheet } from './_shared/homework-link.js'
 
 export default async (req: Request) => {
   const guard = await requireSession(req)
   if ('response' in guard) return guard.response
 
-  const body = (await req.json()) as { classId?: string; title?: string; description?: string; dueDate?: string }
+  const body = (await req.json()) as { classId?: string; title?: string; description?: string; dueDate?: string; worksheetId?: string | null; worksheetName?: string }
 
   const classId = body.classId?.trim()
   const title = body.title?.trim()
@@ -30,6 +31,7 @@ export default async (req: Request) => {
     submissions: {},
     collectedAt: {},
   }
+  linkWorksheet(hw, body)
 
   const ok = await mutate(guard.session.username, (data) => {
     const cls = data.classes.find((c) => c.id === classId)
