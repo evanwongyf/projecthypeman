@@ -688,6 +688,102 @@ projecthypeman/
 An unknown field id is kept rather than dropped on save, so editing a template
 never silently discards what a teacher typed.
 
+## Worlds
+
+Personal → **Worlds** is the one page in the terminal with no records in it:
+six hand-lit 3D places to sit in and look at.
+
+| World | What is in it | What a tap does |
+| --- | --- | --- |
+| **Still Lake** | Open water, reeds, a jetty, paper lanterns, fireflies after dark | Sets a lantern adrift |
+| **Snow Pines** | A clearing, a fire, falling snow, aurora once the stars are out | Plants a pine |
+| **Drift Ice** | Black water, turning floes, bergs, polar night | Breaks out a new floe |
+| **Raked Garden** | Sand, standing stones, a maple, a stone basin, a lit lantern | Rakes a ring, or ripples the basin |
+| **Open Country** | Fields in the wind, a farmhouse, a barn, a mill that turns | Puts up a flock of birds |
+| **Marina Bay** | The bay at night: towers, supertrees, the wheel, bumboats | Sets off fireworks |
+
+Drag to look, scroll to move closer, and the camera drifts on its own when you
+leave it alone. Everything is procedural — there are no models, textures or
+audio files to download; the geometry, the surfaces, the lit windows and the
+glow sprites are all built in the browser at load.
+
+### The light slider
+
+Each world keys three or four `Mood` palettes (sky, fog, sun angle and colour,
+hemisphere light, stars, exposure, bloom) and the slider walks continuously
+between them, so every position is a hand-picked look rather than a physical
+sun model that happens to go muddy at 4pm. `moodAt` blends the pair you are
+between, `resolveEnv` turns that into colours and a sun vector, and the viewer
+pushes it to the sky shader, the lights, the fog and the world itself.
+
+### Surfaces and light
+
+Nothing here is a flat colour on a faceted shape, because that is what makes
+real-time 3D read as a toy. Every solid surface gets three maps, generated at
+load from the same noise the geometry uses and cached across the worlds
+(`textures.ts`): a mottled colour, a normal map so the light catches the
+roughness, and a roughness map so a surface is not uniformly matte. Mountains
+and icebergs are not cones — `ridge()` in `util.ts` carves a cone with noise at
+three scales (gullies down the flanks, ridges, grain) and shades it smoothly,
+so the shape comes from the light rather than from the triangles.
+
+Above that sits an image-based lighting and post-processing chain
+(`envmap.ts`, `engine.ts`): the sky is painted to an equirectangular canvas and
+PMREM-filtered into a real environment map, so every material picks up sky
+colour from the direction it faces; then ambient occlusion, bloom and edge
+smoothing, under ACES filmic tone mapping. **Fine detail** in the toolbar turns
+the heavier half of that off (AO, 4× MSAA, anti-aliasing, the bigger shadow
+map) for a weaker machine; the choice is remembered.
+
+Two traps worth knowing if you touch `textures.ts`. `new THREE.Color('#hex')`
+converts to the renderer's **linear** working space, so writing `color.r * 255`
+straight into a canvas comes out far too dark — convert back with
+`convertLinearToSRGB()` first. And plain fbm does not tile; sampling it round a
+torus turns two independent walks into a plaid. The fix is the four-shifted-
+copies cross-fade in `heightField`.
+
+Where a material has a `map`, its `color` stays white. A mid-grey map times a
+mid-grey colour lands near black, which is exactly the bug it looks like.
+
+### Gates
+
+Every world has two **gates** standing in it, and tapping one travels. The disc
+inside a gate's frame is not a picture: it is the destination's own sky, lit by
+the destination's own palette **at whatever time of day the slider is set to**,
+with that world's horizon drawn into it from its `skyline` function and its
+stars if it has any. Move the slider and every gate in sight changes with it.
+
+A world never imports another. It declares its gates by id —
+`portals: [{ to: 'arctic', at: [-11, 2, 5] }]` — and the viewer resolves them
+against the registry in `index.ts` when the world is built, so the graph can be
+rewired in one file. The gates make a loop: lake → pines → ice → bay →
+country → garden → lake, with a few crossings.
+
+### The code
+
+`src/personal/lib/worlds/`:
+
+| File | What it holds |
+| --- | --- |
+| `engine.ts` | The viewer: renderer, camera rig, bloom, render loop, world and gate lifecycle |
+| `mood.ts` | The `Mood` palette type, blending, and the resolved `Env` |
+| `sky.ts`, `aurora.ts` | Sky dome with sun halo and stars; the polar curtains |
+| `water.ts` | Crossing swells, per-pixel ripple detail, taps that spread rings |
+| `portal.ts` | The gates: the window shader, the horizon strip, the frame and the label |
+| `textures.ts` | Colour, normal and roughness maps built from noise; the seamless tile |
+| `envmap.ts` | The sky painted to an equirect canvas and PMREM-filtered for IBL |
+| `sway.ts`, `util.ts` | Wind injected into standard materials; noise, seeded random, `ridge()`, glow sprites |
+| `lake.ts` … `singapore.ts` | The six worlds |
+
+Three things to keep in mind when adding a world. **Small ripples belong in the
+fragment shader, not the mesh** — at the water plane's vertex spacing they
+alias into stripes as geometry, but tilt the normal per pixel and they read as
+texture and glitter. **A reflection on water has to lie on the surface**, not
+hang from a billboard, or the water plane hides it. And **the page renders only
+while its tab is the visible one** (`useTabVisible`) and the window is awake, so
+a world left open in a background tab costs nothing; three.js and the
+post-processing passes are loaded on demand the first time the page opens.
+
 ## Design
 
 Settings → Design. Eight adjustable axes, each a `data-*` attribute on `<html>`

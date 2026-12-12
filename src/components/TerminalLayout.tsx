@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconChat, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
+import { IconArchive, IconBook, IconChat, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers, IconWorld } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -28,6 +28,7 @@ const NAV = {
   ],
   personal: [
     { to: '/personal/archive', label: 'Archive', Icon: IconBook },
+    { to: '/personal/worlds', label: 'Worlds', Icon: IconWorld },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
   ],
   running: [

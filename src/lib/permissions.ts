@@ -17,6 +17,7 @@ export type ModuleKey =
   | 'raceLab'
   | 'runningArchive'
   | 'personalArchive'
+  | 'worlds'
 
 export type Permissions = { modes: Record<ModeKey, boolean>; modules: Record<ModuleKey, boolean> }
 
@@ -38,6 +39,7 @@ export const MODULE_LIST: { id: ModuleKey; mode: ModeKey; label: string }[] = [
   { id: 'raceLab', mode: 'running', label: 'Race Lab' },
   { id: 'runningArchive', mode: 'running', label: 'Running Archive' },
   { id: 'personalArchive', mode: 'personal', label: 'Personal Archive' },
+  { id: 'worlds', mode: 'personal', label: 'Worlds' },
 ]
 
 /** A new account: teaching on with all of its modules, the other modes off. */
@@ -78,6 +80,7 @@ export function moduleForPath(path: string): ModuleKey | null {
   if (p.startsWith('/running/race-lab')) return 'raceLab'
   if (p.startsWith('/running/archive')) return 'runningArchive'
   if (p.startsWith('/running')) return 'runs'
+  if (p.startsWith('/personal/worlds')) return 'worlds'
   if (p.startsWith('/personal')) return 'personalArchive'
   // The parent contact log and message wizard sit under Admin in the rail but work on students.
   if (p.startsWith('/admin/contact-log') || p.startsWith('/admin/message-wizard')) return 'students'
