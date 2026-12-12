@@ -11,6 +11,8 @@ export const SpecSchema = z.object({
   mode: z.enum(['topic', 'mixed', 'custom']),
   topics: z.array(z.string()),
   difficulty: z.enum(['easy', 'medium', 'hard', 'mixed']),
+  /** Several chapters: a difficulty for each chapter, which overrides "difficulty" for its questions. */
+  topicDifficulty: z.record(z.string(), z.enum(['easy', 'medium', 'hard'])).optional(),
   parts: z.array(
     z.object({
       label: z.string(),
@@ -75,7 +77,7 @@ const Question = z.object({
   explanation: z.string().optional().describe('English worksheets: why the answer is right. Leave out for maths.'),
 })
 const EBlock = z.object({
-  t: z.enum(['p', 'box', 'notice', 'table', 'img', 'diagram', 'svg', 'gallery']),
+  t: z.enum(['p', 'box', 'notice', 'table', 'img', 'example', 'diagram', 'svg', 'gallery']),
   title: z.string().optional(),
   /** For diagram, svg and gallery blocks: the figure as one JSON string, so the edit's output schema stays small enough for structured output. */
   text: z.string().optional().describe('For diagram, svg and gallery blocks: the figure as JSON. Keep it exactly unless asked to change that figure; then edit the JSON (diagram: kind, labels, groups; svg: svg; gallery: pictures, keep each src, w and h).'),
@@ -247,7 +249,7 @@ function slots(spec: WorksheetSpec, anchors: Record<string, Anchor> = {}): Slot[
       const types = Object.keys(REFS[spec.level]?.[chapter] ?? {})
       // Spread across the chapter's types: step through them so neighbours differ.
       const qtype = types.length ? types[(Math.floor(n / Math.max(1, spec.topics.length)) * 3 + i) % types.length] : ''
-      out.push({ part: pi, chapter, qtype, concept: '', type: p.type, difficulty: spec.difficulty === 'mixed' ? diffs[n % 3] : spec.difficulty, ref: qtype ? pickRef(chapter, qtype, n) : null })
+      out.push({ part: pi, chapter, qtype, concept: '', type: p.type, difficulty: spec.topicDifficulty?.[chapter] ?? (spec.difficulty === 'mixed' ? diffs[n % 3] : spec.difficulty), ref: qtype ? pickRef(chapter, qtype, n) : null })
     }
   })
   return out
