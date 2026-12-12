@@ -7,10 +7,11 @@
 import { pixelArt, SPRITES } from '../missions/pixel'
 import { a4Doc, esc, svgImg } from './a4'
 
-export type Ctx = { cls: string }
-export type Template = { key: string; name: string; note: string; html: (c: Ctx) => string }
+export type Ctx = { cls: string; name?: string }
+/** A template can ask for a plain Arial page instead of the kit's pixel look. */
+export type Template = { key: string; name: string; note: string; font?: 'arial' | 'pixel'; group?: string; html: (c: Ctx) => string }
 export type Theme = { main: string; dark: string; light: string; accent: string }
-export type Kit = { key: string; name: string; blurb: string; theme: Theme; motif: string; templates: Template[] }
+export type Kit = { key: string; name: string; blurb: string; theme: Theme; motif: string; templates: Template[]; askName?: boolean }
 
 export { esc }
 
@@ -138,11 +139,33 @@ const kitCss = (t: Theme) => `
 .big { font-size: 15pt; }
 .tag { display: inline-block; background: var(--m); color: #fff; padding: 0.6mm 2.4mm; font-size: 9pt; font-weight: 700; }
 .foot { text-align: center; font-size: 10pt; color: #777; }
+/* Plain Arial pages: black on white, square, no pixel type. */
+.pg.arial { font-family: Arial, Helvetica, sans-serif; font-size: 11.5pt; gap: 3.5mm; }
+.pg.arial .px { font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
+.pg.arial .kh { background: #fff; color: #111; border: 0; border-bottom: 1.2mm solid #111; box-shadow: none; padding: 0 0 3mm; }
+.pg.arial .kh-k { font-size: 9pt; letter-spacing: 0.12em; opacity: 1; color: var(--m); }
+.pg.arial .kh h1 { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 21pt; }
+.pg.arial .kh p { font-size: 11pt; color: #444; }
+.pg.arial .cd { border-width: 0.45mm; padding: 3mm 4mm; }
+.pg.arial .cd.shadow { box-shadow: none; }
+.pg.arial .cd.soft { background: #f4f4f4; }
+.pg.arial .cd-h { font-size: 10pt; letter-spacing: 0.02em; color: #111; }
+.pg.arial .cd-h em { font-style: normal; font-weight: 400; color: #555; }
+.pg.arial .st li > span { font-size: 10pt; background: #111; border-color: #111; }
+.pg.arial .tb th { background: #eee; }
+.pg.arial .tag { background: #111; }
+.pg.pixel .cd-h em { font-family: 'Pixelify Sans', sans-serif; font-style: normal; font-size: 10pt; letter-spacing: 0; color: #555; }
+.hint { font-size: 9.5pt; color: #666; line-height: 1.3; }
+.scale { display: flex; gap: 2mm; }
+.scale span { flex: 1; border: 0.4mm solid #1d1d1f; text-align: center; padding: 1mm 0; font-size: 10pt; }
+.sig { display: grid; gap: 6mm; }
+/* Boxes beside a fixed piece of art take the rest of the row. */
+.xrow > .cd { flex: 1 1 auto; min-width: 0; }
 `
 
 /** The printable document for some or all of a kit's templates. */
 export function kitDoc(kit: Kit, keys: string[], c: Ctx): string {
-  const pages = kit.templates.filter((t) => keys.includes(t.key)).map((t) => `<div class="pg">${t.html(c)}</div>`)
+  const pages = kit.templates.filter((t) => keys.includes(t.key)).map((t) => `<div class="pg${t.font ? ` ${t.font}` : ''}">${t.html(c)}</div>`)
   return a4Doc(kit.name, pages, kitCss(kit.theme))
 }
 
