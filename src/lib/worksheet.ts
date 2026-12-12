@@ -14,6 +14,8 @@ export type WorksheetSpec = {
   mode: 'topic' | 'mixed' | 'custom'
   topics: string[]
   difficulty: Difficulty | 'mixed'
+  /** Several chapters: a difficulty for each chapter, overriding `difficulty` for its questions. */
+  topicDifficulty?: Record<string, Difficulty>
   parts: SpecPart[]
   notes: string
   /** Draw diagrams where questions call for them (default on). */
@@ -667,6 +669,53 @@ table.eq td.r { white-space: nowrap; width: 1%; }
 
 /* ---------- English worksheets ---------- */
 
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+/** Do the instructions already say what this line says (most of its words are in them)? */
+const saysSame = (instructions: string, line: string) => {
+  const have = new Set(norm(instructions).split(' '))
+  const words = norm(line).split(' ').filter((w) => w.length > 3 && !['each', 'with', 'this', 'that', 'them', 'your', 'from', 'below', 'following'].includes(w))
+  return !words.length || words.filter((w) => have.has(w) || have.has(w.replace(/s$/, ''))).length / words.length >= 0.5
+}
+const firstSentence = (line: string) => /^.*?[.!?:](?=\s|$)/.exec(line.trim())?.[0] ?? line.trim()
+
+/**
+ * Questions that each repeat the same instruction ("Rewrite using an expression
+ * for effect.") and carry the worked example inside the first one: the
+ * instruction once, the example on its own, and each question only its item.
+ */
+function sharedLead(qs: Question[]): { lead: string; example: string; questions: Question[] } {
+  const lines = (q: Question) => q.text.split(/\n+/).map((l) => l.trim()).filter(Boolean)
+  let lead = ''
+  let out = qs.map((q) => ({ ...q }))
+  const open = qs.filter((q) => q.type !== 'mcq')
+  if (open.length >= 2 && open.length === qs.length) {
+    const firsts = qs.map((q) => firstSentence(lines(q)[0] ?? ''))
+    if (firsts[0] && firsts[0].length <= 140 && firsts.every((f) => norm(f) === norm(firsts[0]))) {
+      lead = firsts[0]
+      out = out.map((q) => {
+        const [head = '', ...rest] = lines(q)
+        const left = head.trim().slice(firsts[0].length).replace(/^\s*the first one has been done for you\.?\s*/i, '').trim()
+        return { ...q, text: [left, ...rest].filter(Boolean).join('\n') }
+      })
+    }
+  }
+  // The worked example: from an "Example:" line in a question up to that question's own item.
+  let example = ''
+  const at = out.findIndex((q) => lines(q).some((l) => /^e\.?g\.?[,:]|^example\b/i.test(l)))
+  if (at >= 0) {
+    const ls = lines(out[at])
+    const start = ls.findIndex((l) => /^e\.?g\.?[,:]|^example\b/i.test(l))
+    const others = out.filter((_, i) => i !== at).map((q) => lines(q).length).filter((n) => n > 0)
+    const keep = others.length ? Math.min(...others) : 1
+    const end = ls.length - keep
+    if (end > start) {
+      example = ls.slice(start, end).map((l, i) => (i === 0 ? l.replace(/^(e\.?g\.?[,:]|example\s*:?)\s*/i, '') : l)).join('\n')
+      out[at] = { ...out[at], text: [...ls.slice(0, start), ...ls.slice(end)].join('\n') }
+    }
+  }
+  return { lead, example, questions: out }
+}
+
 /** Is every question in this part a blank or underlined word inside its passage? */
 function passageLayout(p: Worksheet['parts'][number]): 'cloze' | 'editing' | null {
   const text = (p.stimulus ?? []).map((b) => ('text' in b ? b.text : '')).join('\n')
@@ -764,7 +813,10 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     } else {
       // A question the pupil answers inside the section's table or diagram (no lines of its own) is not printed again below it; it keeps its number for the key.
       const fills = (p.stimulus ?? []).some((b) => (b.t === 'table' && b.rows.slice(1).some((r) => r.some((c) => !c.trim() || /_{3,}/.test(c)))) || (b.t === 'diagram' && b.groups.some((g) => g.some((c) => /_{3,}/.test(c)))))
-      for (const q of p.questions) {
+      const shared = sharedLead(p.questions)
+      if (shared.lead && !saysSame(p.instructions, shared.lead)) rows.push(`<p class="e-sub">${inline(shared.lead, num)}</p>`)
+      if (shared.example) rows.push(...blockHtml({ t: 'example', text: shared.example }, num))
+      for (const q of shared.questions) {
         n++
         if (fills && q.type !== 'mcq' && !q.workingLines && !/_{4,}/.test(q.text)) continue
         rows.push(...englishQuestionRows(q, n, showMarks, num))
@@ -802,12 +854,13 @@ const EN_CSS = `
 .en .flow, .en .page .body { gap: 4.2mm; }
 .en .e-q { grid-template-columns: 8mm 1fr 9mm; }
 .en .e-rule { height: 9mm; border-bottom: 1px solid #555; }
+.en .e-q .b > :not(.e-rule) + .e-rule { margin-top: 2.5mm; }
 .e-fill { display: flex; align-items: flex-end; gap: 1.5mm; white-space: pre-wrap; }
 .e-fill > .e-line:last-child { flex: 1; min-width: 30mm; }
 .e-ed { display: grid; grid-template-columns: 1fr 50mm; gap: 0 5mm; }
 .e-ed .bx { position: relative; }
 .e-eb { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 1.6mm; }
-.e-eb b { width: 6mm; text-align: right; font-size: 10pt; }
+.e-eb b { width: 6mm; text-align: right; }
 .e-eb i { flex: 1; height: 9mm; border: 1.3px solid #000; border-radius: 1.2mm; }
 .en .e-q { grid-template-columns: 8mm 1fr auto; }
 .en .e-q .b { min-width: 0; }
@@ -817,12 +870,12 @@ const EN_CSS = `
 .e-head .sec { margin: 0; }
 .e-kind { font-size: 12pt; font-weight: 700; }
 .e-ins b { white-space: nowrap; }
-.e-ins { margin: 1.4mm 0 0; font-size: 11.5pt; font-weight: 600; line-height: 1.4; }
+.e-ins { margin: 1.4mm 0 0; font-size: inherit; font-weight: 700; line-height: 1.4; }
 .e-ask, .e-ask u { font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .e-tl .e-opts { margin-top: 0; }
 .e-br { text-align: right; font-weight: 700; margin-top: 0.6mm; white-space: pre; }
-.ek { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: start; border-bottom: 1px solid #000; padding: 1.2mm 0 1.6mm; break-inside: avoid; font-size: 11pt; }
+.ek { display: grid; grid-template-columns: auto 1fr; gap: 2.5mm; align-items: start; border-bottom: 1px solid #000; padding: 1.2mm 0 1.6mm; break-inside: avoid; font-size: 11.5pt; }
 .ek .qn { margin-top: 0.6mm; }
 .ek .ea { font-weight: 700; }
-.ek .ex { font-size: 10pt; margin-top: 0.4mm; white-space: pre-line; }
+.ek .ex { margin-top: 0.4mm; white-space: pre-line; }
 `
