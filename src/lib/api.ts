@@ -12,6 +12,7 @@ import type {
   Relationship,
   RelationshipKind,
   ContactLog,
+  TimetableEntry,
   ParentMessage,
   Remark,
   RemarkSample,
@@ -185,7 +186,18 @@ export const api = {
   /** Dismisses a failed draft job for a student. */
   dismissRemarkJob: (studentId: string) => send<{ ok: true }>(`/api/remarks/job-${studentId}`, { method: 'DELETE' }),
   /** Starts writing drafts (or rewriting one) in the background; poll remarks() for the result. */
-  cookRemarks: async (body: { studentId: string; tone: string; coverage: string[]; prompt: string; refineId?: string; count?: number }) => {
+  cookRemarks: async (body: {
+    /** Leave out (with studio: true) for the Remarks Studio's generator. */
+    studentId?: string
+    tone: string
+    coverage: string[]
+    prompt: string
+    refineId?: string
+    count?: number
+    /** Up to 3 sample codes (RS-…) to follow closely. */
+    sampleCodes?: string[]
+    studio?: boolean
+  }) => {
     const res = await fetch('/.netlify/functions/remarks-cook-background', { method: 'POST', credentials: 'same-origin', ...json('POST', body) })
     if (!res.ok && res.status !== 202) throw new Error('Could not start the drafts.')
   },
@@ -196,6 +208,8 @@ export const api = {
     send<RemarkSample>(`/api/admin/remark-samples/${id}`, json('PATCH', body)),
   deleteRemarkSample: (id: string) => send<{ ok: true }>(`/api/admin/remark-samples/${id}`, { method: 'DELETE' }),
 
+  /** Replaces the whole weekly timetable. */
+  saveTimetable: (entries: TimetableEntry[]) => send<{ timetable: TimetableEntry[] }>('/api/timetable', json('PUT', { entries })),
   createContactLog: (body: ContactBody) => send<ContactLog>('/api/contact-logs', json('POST', body)),
   updateContactLog: (id: string, body: ContactBody) => send<ContactLog>(`/api/contact-logs/${id}`, json('PATCH', body)),
   deleteContactLog: (id: string) => send<{ ok: true }>(`/api/contact-logs/${id}`, { method: 'DELETE' }),

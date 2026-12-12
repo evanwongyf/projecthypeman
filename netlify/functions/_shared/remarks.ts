@@ -17,7 +17,7 @@ const SAMPLES_KEY = ['remarks', 'samples.json']
 
 export async function readRemarks(username: string): Promise<RemarkStore> {
   const s = await readJsonAt<Partial<RemarkStore>>(storeKey(username), () => ({}))
-  return { remarks: s.remarks ?? [], jobs: s.jobs ?? {} }
+  return { remarks: s.remarks ?? [], jobs: s.jobs ?? {}, studio: s.studio ?? [] }
 }
 
 export async function writeRemarks(username: string, store: RemarkStore): Promise<void> {
@@ -98,6 +98,8 @@ export type CookInput = {
   coverage: string[]
   prompt: string
   samples: RemarkSample[]
+  /** Up to 3 samples the teacher picked by code: the drafts follow these closely. */
+  refs?: RemarkSample[]
   form: boolean
   /** Rewrite this remark instead of writing new ones. */
   refine?: string
@@ -111,15 +113,22 @@ function pickSamples(all: RemarkSample[], tone: string, form: boolean): RemarkSa
 }
 
 export async function cookRemarks(input: CookInput): Promise<string[]> {
-  const samples = pickSamples(input.samples, input.tone, input.form)
+  const refIds = new Set((input.refs ?? []).map((r) => r.id))
+  const samples = pickSamples(input.samples.filter((s) => !refIds.has(s.id)), input.tone, input.form).slice(0, input.refs?.length ? 12 : 24)
   const lines = [
     'Records about the pupil:',
-    input.brief,
+    input.brief.trim() || "No records: write a remark the teacher can adapt, using [Name] where the pupil's name goes and only what the request says.",
     '',
     `Tone: ${input.tone}.`,
     input.coverage.length ? `Cover these areas: ${input.coverage.join(', ')}.` : 'Cover what the records support best.',
   ]
   if (input.prompt) lines.push('', `The teacher's request: ${input.prompt}`)
+  if (input.refs?.length)
+    lines.push(
+      '',
+      'Referenced remarks: model the drafts closely on these (their structure, emphasis, phrasing and feel), blended with the records, without copying whole sentences:',
+      ...input.refs.map((s, i) => `R${i + 1}. ${s.text}`)
+    )
   if (samples.length) lines.push('', 'Sample remarks in the house style:', ...samples.map((s, i) => `${i + 1}. ${s.text}`))
   if (input.refine) {
     lines.push('', 'Rewrite this remark as the teacher asks, keeping what they did not ask to change:', input.refine, '', 'Return "drafts" with exactly 1 remark.')

@@ -81,6 +81,7 @@ export function moduleForPath(path: string): ModuleKey | null {
   if (p.startsWith('/personal')) return 'personalArchive'
   // The parent contact log and message wizard sit under Admin in the rail but work on students.
   if (p.startsWith('/admin/contact-log') || p.startsWith('/admin/message-wizard')) return 'students'
+  if (p.startsWith('/admin/timetable')) return 'classes'
   if (p.startsWith('/students') || p.startsWith('/documents')) return 'students'
   if (p.startsWith('/classes') || p.startsWith('/homework')) return 'classes'
   if (p.startsWith('/worksheets')) return 'worksheets'

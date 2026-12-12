@@ -22,6 +22,7 @@ export const SECTIONS = [
   { id: 'relationships', label: 'Relationships' },
   { id: 'contacts', label: 'Contacts' },
   { id: 'messages', label: 'Messages' },
+  { id: 'remarks', label: 'Remarks' },
   { id: 'notes', label: 'Notes' },
   { id: 'incidents', label: 'Incidents' },
   { id: 'journeys', label: 'Journeys' },
@@ -63,10 +64,12 @@ export function StudentChrome({ student }: { student: Student; section?: Section
             <div className="fact-col">
               <Meta label="full name">{student.fullName}</Meta>
               {cls?.school && <Meta label="school">{cls.school}</Meta>}
-              <Meta label="class">{cls ? cls.name : 'Unassigned'}</Meta>
-              <Meta label="code">
-                <span className="mono">{studentCode(student.id)}</span>
-              </Meta>
+              <div className="fact-row">
+                <Meta label="class">{cls ? cls.name : 'Unassigned'}</Meta>
+                <Meta label="code">
+                  <span className="mono">{studentCode(student.id)}</span>
+                </Meta>
+              </div>
             </div>
             <div className="fact-col">
               {cls?.subject && <Meta label="subject">{cls.subject}</Meta>}
