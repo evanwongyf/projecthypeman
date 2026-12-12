@@ -688,6 +688,47 @@ projecthypeman/
 An unknown field id is kept rather than dropped on save, so editing a template
 never silently discards what a teacher typed.
 
+## Worlds
+
+Personal → **Worlds** is the one page in the terminal with no records in it:
+three hand-lit 3D places to sit in and look at. **Still Lake** (water, reeds, a
+jetty, paper lanterns, fireflies after dark), **Snow Pines** (a clearing, a
+fire, falling snow, aurora once the stars are out) and **Raked Garden** (sand,
+standing stones, a maple, a stone basin). Drag to look, scroll to move closer,
+and tap the ground: the lake sets a lantern adrift, the forest plants a pine,
+the garden rakes a ring in the sand or ripples the basin.
+
+Everything is procedural — there are no models, textures or audio files to
+download; the geometry, the raked sand and the glow sprites are all built in
+the browser at load.
+
+The **light slider** is the heart of it. Each world keys three or four `Mood`
+palettes (sky, fog, sun angle and colour, hemisphere light, stars, exposure,
+bloom) and the slider walks continuously between them, so every position is a
+hand-picked look rather than a physical sun model that happens to go muddy at
+4pm. `moodAt` blends the pair you are between, `resolveEnv` turns that into
+colours and a sun vector, and the viewer pushes it to the sky shader, the
+lights, the fog and the world itself.
+
+The code sits in `src/personal/lib/worlds/`:
+
+| File | What it holds |
+| --- | --- |
+| `engine.ts` | The viewer: renderer, camera rig, bloom, the render loop, world lifecycle |
+| `mood.ts` | The `Mood` palette type, blending, and the resolved `Env` |
+| `sky.ts` | Sky dome: gradient, sun halo, stars |
+| `water.ts` | Water: crossing swells, per-pixel ripple detail, taps that spread rings |
+| `sway.ts`, `util.ts` | Wind injected into standard materials; noise, seeded random, glow sprites |
+| `lake.ts`, `pines.ts`, `garden.ts` | The worlds themselves |
+
+Two things to keep in mind when adding a world. **Small ripples belong in the
+fragment shader, not the mesh** — at the water plane's vertex spacing they
+alias into stripes as geometry, but tilt the normal per pixel and they read as
+texture and glitter. And **the page renders only while its tab is the visible
+one** (`useTabVisible`) and the window is awake, so a world left open in a
+background tab costs nothing; three.js and the post-processing passes are
+loaded on demand the first time the page opens.
+
 ## Design
 
 Settings → Design. Eight adjustable axes, each a `data-*` attribute on `<html>`
