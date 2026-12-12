@@ -71,6 +71,12 @@ export type PbrOpts = {
   metalness?: number
   side?: THREE.Side
   envMapIntensity?: number
+  /**
+   * Paint over the scan: `color` becomes the surface colour and the scan keeps
+   * only this much of its own light and dark (0–1), relative to its average.
+   * For cream plaster from a grey scan, or painted sheet from a rusty one.
+   */
+  paint?: number
 }
 
 /** A standard material dressed in a scanned surface. */
@@ -94,6 +100,30 @@ export function pbr(key: string, opts: PbrOpts = {}) {
     envMapIntensity: opts.envMapIntensity ?? 1,
   })
   if (tri) triplanar(m, tri)
+  if (opts.paint !== undefined) painted(m, opts.paint)
+  return m
+}
+
+/** See `PbrOpts.paint`. The map's smallest mip is its average colour. */
+function painted<T extends THREE.MeshStandardMaterial>(m: T, keep: number): T {
+  const prev = m.onBeforeCompile
+  m.onBeforeCompile = (shader, renderer) => {
+    prev.call(m, shader, renderer)
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#ifdef USE_MAP
+      {
+        const vec3 LUM = vec3(0.2126, 0.7152, 0.0722);
+        float here = dot(diffuseColor.rgb, LUM) / max(dot(diffuse, LUM), 1e-4);
+        float mean = dot(textureLod(map, vec2(0.5), 14.0).rgb, LUM);
+        diffuseColor.rgb = diffuse * mix(1.0, clamp(here / max(mean, 1e-4), 0.25, 2.0), ${keep.toFixed(3)});
+      }
+      #endif
+      #include <color_fragment>`,
+    )
+  }
+  const key = m.customProgramCacheKey.bind(m)
+  m.customProgramCacheKey = () => `${key()}|paint${keep.toFixed(3)}`
   return m
 }
 

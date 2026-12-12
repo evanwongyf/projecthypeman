@@ -159,7 +159,7 @@ export const GARDEN: WorldDef = {
   sound: { wind: 0.3, leaves: 0.5, birds: 0.7, chimes: [13, 3.6, -11.6], fountain: [-6.2, 0.4, -8.2], cicadas: 0.25, frogs: 0.4, crickets: 0.5 },
   skyline: (u) => 0.16 + (u > 0.55 && u < 0.72 ? 0.34 : 0) + Math.max(0, Math.sin(u * 3.7) * 0.2),
   portals: [
-    { to: 'arctic', at: [-13, gardenGround(-13, 9) + 2.0, 9], rotY: 28, scale: 1.6 },
+    { to: 'heartland', at: [-13, gardenGround(-13, 9) + 2.0, 9], rotY: 28, scale: 1.6 },
     { to: 'lake', at: [17, gardenGround(17, 8) + 2.0, 8], rotY: -28, scale: 1.6 },
   ],
   camera: { az: 32, el: 19, dist: 30, target: [0, 1.2, -2], minDist: 3, maxDist: 90, minEl: 3, maxEl: 75, drift: 0.8 },

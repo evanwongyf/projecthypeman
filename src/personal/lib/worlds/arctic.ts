@@ -173,7 +173,7 @@ export const ARCTIC: WorldDef = {
   },
   portals: [
     { to: 'pines', at: [-10, 1.9, 6], rotY: 24, scale: 1.5 },
-    { to: 'garden', at: [10, 1.9, 6], rotY: -24, scale: 1.5 },
+    { to: 'heartland', at: [10, 1.9, 6], rotY: -24, scale: 1.5 },
   ],
 
   build(renderer): WorldInstance {

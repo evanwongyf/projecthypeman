@@ -279,12 +279,13 @@ export function hdbEstate(blocks: BlockSpec[], seed = 11) {
 
   // ---- materials ----
   const plaster = (c: string) => {
-    const m = pbr('plaster', { color: c, normalScale: 0.5 })
+    const m = pbr('plaster', { color: c, normalScale: 0.5, paint: 0.4 })
     for (const t of [m.map, m.normalMap, m.aoMap]) t?.repeat.set(1 / 3, 1 / 3)
     return m
   }
+  // Gloss paint over the same render: the 'painted' scan is weathered green metal.
   const painted = (c: string) => {
-    const m = pbr('painted', { color: c, normalScale: 0.5 })
+    const m = pbr('plaster', { color: c, normalScale: 0.3, roughness: 0.75, paint: 0.25 })
     for (const t of [m.map, m.normalMap, m.aoMap]) t?.repeat.set(1 / 2.5, 1 / 2.5)
     return m
   }
@@ -448,8 +449,8 @@ export function kopitiam(seed = 5) {
 
   const terrazzo = pbr('terrazzo', { color: '#d9d4ca' })
   for (const t of [terrazzo.map, terrazzo.normalMap, terrazzo.aoMap]) t?.repeat.set(0.5, 0.5)
-  const cream = pbr('painted', { color: '#efe6cf' })
-  const roof = pbr('corrugated', { color: '#b0b4b5', metalness: 0.6 })
+  const cream = pbr('plaster', { color: '#efe6cf', normalScale: 0.4, paint: 0.3 })
+  const roof = pbr('corrugated', { color: '#a9b0b3', metalness: 0.6, paint: 0.45 })
   roof.side = THREE.DoubleSide
   const st = new THREE.MeshStandardMaterial({ color: '#c6cacd', metalness: 1, roughness: 0.3 })
   const glassBox = new THREE.MeshPhysicalMaterial({ color: '#dde8ec', roughness: 0.05, transparent: true, opacity: 0.3, depthWrite: false })
