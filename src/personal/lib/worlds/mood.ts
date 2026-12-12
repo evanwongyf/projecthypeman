@@ -28,6 +28,10 @@ export type Mood = {
   exposure: number
   /** How hard lanterns, fireflies and other emissive things bloom. */
   bloom: number
+  /** Multiplies the world's breeze. */
+  wind?: number
+  /** Overrides the world's cloud cover, 0–1. */
+  cloud?: number
 }
 
 /** A mood with its colours and sun resolved into objects the shaders can take. */
@@ -70,6 +74,8 @@ export function blendMood(a: Mood, b: Mood, k: number): Mood {
     stars: lerp(a.stars, b.stars, k),
     exposure: lerp(a.exposure, b.exposure, k),
     bloom: lerp(a.bloom, b.bloom, k),
+    wind: lerp(a.wind ?? 1, b.wind ?? 1, k),
+    cloud: a.cloud === undefined && b.cloud === undefined ? undefined : lerp(a.cloud ?? 0.4, b.cloud ?? 0.4, k),
   }
 }
 
