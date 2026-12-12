@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconChat, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers, IconWorld } from './Icons'
+import { IconArchive, IconBook, IconChat, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers, IconWorld } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -49,6 +49,7 @@ const ADMIN_LINKS = [
 const TEACHER_ADMIN_LINKS = [
   { to: '/admin/contact-log', label: 'Contact Log', Icon: IconPhone },
   { to: '/admin/message-wizard', label: 'Message Wizard', Icon: IconChat },
+  { to: '/admin/timetable', label: 'Timetable', Icon: IconClock },
 ]
 
 /** The terminal: rail on the left, tabs and their pages on the right. */

@@ -85,7 +85,9 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
             ? { label: 'Contact Log', to: '/admin/contact-log' }
             : b === 'message-wizard'
               ? { label: 'Message Wizard', to: '/admin/message-wizard' }
-              : { label: 'Users', to: '/admin/users' }
+              : b === 'timetable'
+                ? { label: 'Timetable', to: '/admin/timetable' }
+                : { label: 'Users', to: '/admin/users' }
       )
       break
     case 'settings':

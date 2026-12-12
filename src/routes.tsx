@@ -26,6 +26,7 @@ import { RemarksPage } from './pages/RemarksPage'
 import { RemarksStudioPage } from './pages/RemarksStudioPage'
 import { ContactLogPage } from './pages/ContactLogPage'
 import { MessageWizardPage } from './pages/MessageWizardPage'
+import { TimetablePage } from './pages/TimetablePage'
 
 // Lessons carry their own pixel art, stage styles and activities, so they load on demand.
 const LessonsPage = lazy(() => import('./pages/LessonsPage').then((m) => ({ default: m.LessonsPage })))
@@ -108,6 +109,7 @@ export const pageRoutes = (
     <Route path="/admin/remarks" element={<RemarksStudioPage />} />
     <Route path="/admin/contact-log" element={<ContactLogPage />} />
     <Route path="/admin/message-wizard" element={<MessageWizardPage />} />
+    <Route path="/admin/timetable" element={<TimetablePage />} />
     <Route path="*" element={<NotFound />} />
   </>
 )

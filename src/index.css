@@ -1523,6 +1523,8 @@ textarea.field {
 .seg > button:last-child { border-right: 0; }
 .seg > button:hover:not(.on) { background: var(--panel-2); }
 .seg > button.on { background: var(--ink); color: var(--panel); }
+/* A segmented toggle in a row of form fields: as tall as a .field beside it. */
+.seg.seg-field > button { padding-top: 0.6rem; padding-bottom: 0.6rem; font-family: var(--font-display); font-size: 14px; line-height: inherit; }
 
 .ws-progress { width: 35%; animation: ws-slide 1.4s ease-in-out infinite; }
 @keyframes ws-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }
@@ -2363,3 +2365,39 @@ body {
 .msg-greeting strong { color: var(--ink); }
 
 .divide-line > * + * { border-top: 1px solid var(--line); }
+
+/* Remarks Studio: sample codes and the generator's referenced samples. */
+.studio-code { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; padding: 0.12rem 0.45rem; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); background: transparent; white-space: nowrap; }
+button.studio-code:hover { background: var(--panel-2); }
+.studio-ref { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.55rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); }
+
+/* Timetable: Monday to Friday in 15-minute slots. */
+.tt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.tt-key { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); padding: 0.15rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; }
+.tt-key::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 2px; background: var(--c); }
+.tt-area { position: relative; }
+.tt-wrap { overflow-x: auto; padding: 0; }
+/* The activity panel sits over two day columns, beside the days being edited. */
+.tt-panel { position: absolute; z-index: 5; width: calc((100% - 4.2rem) * 2 / 5); min-width: 19rem; scroll-margin: 8rem 1rem 1.5rem; }
+.tt-panel.right { right: 0; }
+.tt-panel.left { left: 4.2rem; }
+.tt-panel-inner { display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem 1.2rem; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.28), var(--shadow-card); animation: tt-in 0.14s ease-out; }
+@keyframes tt-in { from { opacity: 0; transform: translateY(4px); } }
+.tt-type.on { background: var(--c); border-color: var(--c); color: #fff; }
+.tt-duty-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.75rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.tt-duty { display: inline-block; margin-right: 0.3rem; padding: 0 0.3rem; border-radius: 3px; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; background: var(--c); color: #fff; vertical-align: 1px; }
+.tt-grid { width: 100%; min-width: 46rem; border-collapse: collapse; table-layout: fixed; user-select: none; }
+.tt-grid thead th { position: sticky; top: 0; z-index: 2; background: var(--panel); padding: 0.55rem 0.4rem; font-size: 0.8rem; font-weight: 600; text-align: left; border-bottom: 1px solid var(--line); }
+.tt-time { width: 4.2rem; font-size: 0.68rem; font-weight: 500; color: var(--ink-faint); text-align: right; padding: 0 0.5rem; vertical-align: top; line-height: 1; transform: translateY(-0.35rem); }
+.tt-grid tbody tr.hour td { border-top-color: var(--line); }
+.tt-gap td, .tt-gap th { height: 0.75rem; padding: 0; border-left: 1px solid var(--line); }
+.tt-gap th { border-left: 0; }
+.tt-cell { height: 1.35rem; border-left: 1px solid var(--line); border-top: 1px dashed color-mix(in srgb, var(--line) 55%, transparent); cursor: pointer; position: relative; padding: 0; }
+.tt-cell:hover { background: var(--panel-2); }
+.tt-cell.fill { background: color-mix(in srgb, var(--c) 16%, var(--panel)); box-shadow: inset 3px 0 0 var(--c); border-top-color: transparent; }
+.tt-cell.fill.first { border-top: 1px solid var(--c); }
+.tt-cell.fill.last { border-bottom: 1px solid var(--c); }
+.tt-cell.on { background: color-mix(in srgb, var(--accent) 30%, var(--panel)); outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+.tt-label { position: absolute; inset: 0.15rem 0.35rem auto 0.55rem; z-index: 1; display: flex; flex-direction: column; font-size: 0.72rem; line-height: 1.2; pointer-events: none; overflow: visible; white-space: nowrap; }
+.tt-label strong { font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+.tt-label .mono { font-size: 0.64rem; color: var(--ink-soft); }

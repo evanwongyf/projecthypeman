@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { Fact, FactRow } from '../components/Facts'
 import { PageHeader } from '../components/PageHeader'
 import { ConfirmModal } from '../components/ConfirmModal'
 import { IconCopy, IconPlus, IconUsers } from '../components/Icons'
@@ -22,6 +24,7 @@ type Filter = 'all' | 'open' | 'registered' | 'revoked'
  */
 export function UsersPage() {
   const { user } = useAuth()
+  const [params, setParams] = useSearchParams()
   const [users, setUsers] = useState<AdminUser[]>([])
   const [invites, setInvites] = useState<Invite[]>([])
   const [loading, setLoading] = useState(true)
@@ -94,6 +97,9 @@ export function UsersPage() {
     setRevoking(null)
   }
 
+  const invitesTab = params.get('tab') === 'invitations'
+  const setTab = (t: 'users' | 'invitations') => setParams(t === 'invitations' ? { tab: 'invitations' } : {}, { replace: true })
+
   if (user?.role !== 'admin') {
     return (
       <div className="p-8">
@@ -105,12 +111,14 @@ export function UsersPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Admin"
         title="Users"
         meta={
-          <span style={{ color: 'var(--ink-soft)' }}>
-            {users.length} account{users.length === 1 ? '' : 's'} · {counts.open} open invitation{counts.open === 1 ? '' : 's'}
-          </span>
+          <FactRow>
+            <Fact label="accounts">{users.length}</Fact>
+            <Fact label="active">{users.filter((u) => !u.disabled).length}</Fact>
+            <Fact label="open invitations">{counts.open}</Fact>
+            <Fact label="registered">{counts.registered}</Fact>
+          </FactRow>
         }
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>
@@ -120,6 +128,17 @@ export function UsersPage() {
         }
       />
 
+      <div className="px-5 pt-5 sm:px-8">
+        <div className="seg" role="tablist">
+          <button type="button" role="tab" aria-selected={!invitesTab} className={invitesTab ? '' : 'on'} onClick={() => setTab('users')}>
+            Users · {users.length}
+          </button>
+          <button type="button" role="tab" aria-selected={invitesTab} className={invitesTab ? 'on' : ''} onClick={() => setTab('invitations')}>
+            Invitations · {invites.length}
+          </button>
+        </div>
+      </div>
+
       <div className="space-y-8 px-5 py-6 sm:px-8">
         {error && (
           <p className="panel p-3 font-mono text-xs" style={{ borderColor: 'var(--overdue)', color: 'var(--overdue)' }}>
@@ -127,7 +146,8 @@ export function UsersPage() {
           </p>
         )}
 
-        <section className="panel flex flex-wrap items-center justify-between gap-3 p-4">
+        {invitesTab && (
+          <section className="panel flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="min-w-0">
             <p className="label">invitation link, the same for everyone</p>
             <p className="mt-1 truncate font-mono text-sm">{inviteLink()}</p>
@@ -145,9 +165,11 @@ export function UsersPage() {
             <IconCopy className="h-3.5 w-3.5" />
             {linkCopied ? 'Copied' : 'Copy link'}
           </button>
-        </section>
+          </section>
+        )}
 
         {/* ---- accounts ---- */}
+        {!invitesTab && (
         <section>
           <h2 className="label mb-3">accounts</h2>
           {loading ? (
@@ -160,8 +182,10 @@ export function UsersPage() {
             </div>
           )}
         </section>
+        )}
 
         {/* ---- invitations ---- */}
+        {invitesTab && (
         <section>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <h2 className="label">invitations</h2>
@@ -195,6 +219,7 @@ export function UsersPage() {
             ))}
           </div>
         </section>
+        )}
       </div>
 
       {creating && <NewUserModal onClose={() => setCreating(false)} onCreated={load} />}

@@ -40,7 +40,7 @@ export function MissionCentral() {
           </svg>
           <SearchField className="field" value={q} onChange={setQ} placeholder="Search missions…" aria-label="Search missions" />
         </label>
-        <div className="flex flex-wrap gap-x-6 gap-y-3">
+        <div className="flex flex-wrap gap-x-6 gap-y-3 pt-3">
           <div>
             <p className="label mb-1.5">level</p>
             <div className="seg flex-wrap">

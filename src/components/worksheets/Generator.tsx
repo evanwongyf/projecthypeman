@@ -67,6 +67,9 @@ export function Generator({
   const [topic, setTopic] = useState(CHAPTERS.P6[0])
   const [topics, setTopics] = useState<string[]>([])
   const [difficulty, setDifficulty] = useState<Difficulty | 'mixed'>('medium')
+  // Several chapters or question by question: one difficulty for all, or one per chapter / per question (each Medium to start).
+  const [modular, setModular] = useState(false)
+  const [topicDiff, setTopicDiff] = useState<Record<string, Difficulty>>({})
   const [parts, setParts] = useState<SpecPart[]>([
     { label: 'Section A', type: 'short', count: 8, rows: [] },
     { label: 'Section B', type: 'long', count: 6, rows: [] },
@@ -233,15 +236,33 @@ export function Generator({
       level,
       mode,
       topics: mode === 'topic' ? [topic] : mode === 'mixed' ? topics : [],
-      difficulty,
-      parts: parts.map((p) => (mode === 'custom' ? { ...p, count: p.rows.length } : { ...p, rows: [] })),
+      ...mathsDifficulty(),
+      parts: parts.map((p, i) =>
+        mode === 'custom'
+          ? {
+              ...p,
+              count: p.rows.length,
+              // One difficulty for every question unless set per question; "mixed" takes turns.
+              rows: modular ? p.rows : p.rows.map((r, k) => ({ ...r, difficulty: difficulty === 'mixed' ? (['easy', 'medium', 'hard'] as Difficulty[])[(parts.slice(0, i).reduce((n, x) => n + x.rows.length, 0) + k) % 3] : difficulty })),
+            }
+          : { ...p, rows: [] }
+      ),
       notes,
       diagrams,
       marks,
       font,
           },
-    [english, enParts, level, mode, topic, topics, difficulty, parts, notes, diagrams, marks, font]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [english, enParts, level, mode, topic, topics, difficulty, modular, topicDiff, parts, notes, diagrams, marks, font]
   )
+
+  /** Several chapters with a difficulty each: those, and the overall one they add up to. */
+  function mathsDifficulty(): Pick<WorksheetSpec, 'difficulty' | 'topicDifficulty'> {
+    if (mode !== 'mixed' || !modular) return { difficulty }
+    const each = Object.fromEntries(topics.map((t) => [t, topicDiff[t] ?? 'medium'])) as Record<string, Difficulty>
+    const kinds = [...new Set(Object.values(each))]
+    return { difficulty: kinds.length === 1 ? kinds[0] : 'mixed', topicDifficulty: each }
+  }
 
   useEffect(() => {
     onSummary({ level: english ? `${level} English` : level, mode: english ? 'English sections' : MODES.find((m) => m[0] === mode)![1], parts: english ? enParts.length : parts.length, total, ready, busy })
@@ -441,9 +462,22 @@ export function Generator({
                 </div>
               </div>
             )}
-            {mode !== 'custom' && (
+            {mode !== 'topic' && (
               <div>
-                <p className="label mb-1.5">difficulty</p>
+                <p className="label mb-1.5">{mode === 'mixed' ? 'difficulty per chapter' : 'difficulty per question'}</p>
+                <div className="seg">
+                  <button type="button" className={modular ? '' : 'on'} onClick={() => setModular(false)}>
+                    Off
+                  </button>
+                  <button type="button" className={modular ? 'on' : ''} onClick={() => setModular(true)}>
+                    On
+                  </button>
+                </div>
+              </div>
+            )}
+            {(mode === 'topic' || !modular) && (
+              <div>
+                <p className="label mb-1.5">{mode === 'topic' ? 'difficulty' : mode === 'mixed' ? 'difficulty · every chapter' : 'difficulty · every question'}</p>
                 <div className="seg">
                   {DIFFS.map((d) => (
                     <button key={d} type="button" className={difficulty === d ? 'on' : ''} onClick={() => setDifficulty(d)}>
@@ -452,6 +486,37 @@ export function Generator({
                   ))}
                 </div>
               </div>
+            )}
+            {mode === 'mixed' && modular && (
+              <div className="space-y-2">
+                <p className="label">difficulty · each chapter</p>
+                {!topics.length && (
+                  <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
+                    Pick chapters above to set their difficulty.
+                  </p>
+                )}
+                {chapters
+                  .filter((c) => topics.includes(c))
+                  .map((c) => (
+                    <div key={c} className="flex flex-wrap items-center justify-between gap-2 rounded border px-3 py-2" style={{ borderColor: 'var(--line)', background: 'var(--panel-2)' }}>
+                      <span className="text-sm">
+                        {chapters.indexOf(c) + 1}. {c}
+                      </span>
+                      <div className="seg">
+                        {(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => (
+                          <button key={d} type="button" className={(topicDiff[c] ?? 'medium') === d ? 'on' : ''} onClick={() => setTopicDiff((m) => ({ ...m, [c]: d }))}>
+                            {d[0].toUpperCase() + d.slice(1)}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            )}
+            {mode === 'custom' && modular && (
+              <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
+                Set each question's difficulty in its row below (each starts at Medium).
+              </p>
             )}
           </section>}
 
@@ -501,7 +566,7 @@ export function Generator({
                           <th>Question type</th>
                           <th>Extra detail</th>
                           <th>Format</th>
-                          <th>Difficulty</th>
+                          {modular && <th>Difficulty</th>}
                           <th title="A reference question's UID: the new question is a close variant of it">UID anchor</th>
                           <th />
                         </tr>
@@ -532,9 +597,9 @@ export function Generator({
                             <td>
                               <Select fit ariaLabel="Type" value={r.type} onChange={(v) => updateRow(i, k, { type: v as QType })} options={(['mcq', 'short', 'long'] as QType[]).map((t) => ({ value: t, label: TYPE_LABEL[t] }))} />
                             </td>
-                            <td>
+                            {modular && <td>
                               <Select fit ariaLabel="Difficulty" value={r.difficulty} onChange={(v) => updateRow(i, k, { difficulty: v as Difficulty })} options={(['easy', 'medium', 'hard'] as Difficulty[]).map((d) => ({ value: d, label: d[0].toUpperCase() + d.slice(1) }))} />
-                            </td>
+                            </td>}
                             <td className="min-w-[9.5rem]">
                               <input
                                 className="field mono !w-36 uppercase"

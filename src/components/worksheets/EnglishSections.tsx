@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Field } from '../Field'
+import { Field, FieldGroup } from '../Field'
 import { IconPlus, IconTrash } from '../Icons'
 import { Select } from '../Select'
 import { stellarHasPictures, stellarModels, stellarSkills, type StellarSheet } from '../../lib/stellar'
@@ -71,9 +71,8 @@ export function EnglishSections({ level, tss, stellar, drawings, parts, onChange
               <Field label="Section name">
                 <input className="field w-32" value={p.label} onChange={(e) => update(i, { label: e.target.value })} />
               </Field>
-              <div>
-                <p className="label mb-1.5">copy from</p>
-                <div className="seg">
+              <FieldGroup label="Copy from">
+                <div className="seg seg-field">
                   <button type="button" className={!st ? 'on' : ''} onClick={() => st && update(i, fresh('tss', p.label))}>
                     TSS
                   </button>
@@ -81,21 +80,13 @@ export function EnglishSections({ level, tss, stellar, drawings, parts, onChange
                     STELLAR
                   </button>
                 </div>
-              </div>
-              <Field label={st ? 'Sheet type' : 'Section type'}>
+              </FieldGroup>
+              <Field label="Section type">
                 <Select
-                  ariaLabel={st ? 'Sheet type' : 'Section type'}
+                  ariaLabel="Section type"
                   value={p.chapter}
                   onChange={(v) => update(i, { chapter: v, ref: '', count: (st ? qCount(stOf(v)[0]) : tssOf(v)[0]?.questions.length) || p.count })}
                   options={(types.includes(p.chapter) || !p.chapter ? types : [p.chapter, ...types]).map((c) => ({ value: c, label: c }))}
-                />
-              </Field>
-              <Field label={st ? 'Sheet' : 'Section'}>
-                <Select
-                  ariaLabel={st ? 'STELLAR sheet' : 'TSS section'}
-                  value={st ? (chosenSt?.id ?? '') : chosenTss && chosenTss.chapter === p.chapter ? chosenTss.id : ''}
-                  onChange={(v) => update(i, { ref: v, count: (v ? (st ? qCount(stellar.find((s) => s.id === v)) : tss.find((s) => s.id === v)?.questions.length) : 0) || p.count })}
-                  options={[{ value: '', label: `Any ${st ? 'sheet' : 'section'} of this type` }, ...options]}
                 />
               </Field>
               <Field label="Questions">
@@ -104,6 +95,16 @@ export function EnglishSections({ level, tss, stellar, drawings, parts, onChange
               <button type="button" className="btn btn-delete ml-auto !px-2" onClick={() => onChange(parts.filter((_, j) => j !== i))} disabled={parts.length <= 1} aria-label={`Remove ${p.label}`}>
                 <IconTrash className="h-3.5 w-3.5" />
               </button>
+            </div>
+            <div className="mt-3">
+              <Field label="Question type">
+                <Select
+                  ariaLabel={st ? 'STELLAR sheet' : 'TSS section'}
+                  value={st ? (chosenSt?.id ?? '') : chosenTss && chosenTss.chapter === p.chapter ? chosenTss.id : ''}
+                  onChange={(v) => update(i, { ref: v, count: (v ? (st ? qCount(stellar.find((s) => s.id === v)) : tss.find((s) => s.id === v)?.questions.length) : 0) || p.count })}
+                  options={[{ value: '', label: `Any ${st ? 'sheet' : 'section'} of this type` }, ...options]}
+                />
+              </Field>
             </div>
             {(chosenTss || chosenSt) && (
               <p className="mt-2 text-[11px] leading-snug" style={{ color: 'var(--ink-soft)' }}>
