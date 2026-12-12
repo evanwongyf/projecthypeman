@@ -90,6 +90,11 @@ export const GARDEN: WorldDef = {
   tapHint: 'tap the sand to rake a ring — or the basin for a ripple',
   moods: MOODS,
   shadowSpan: 20,
+  skyline: (u) => 0.16 + (u > 0.55 && u < 0.72 ? 0.34 : 0) + Math.max(0, Math.sin(u * 3.7) * 0.2),
+  portals: [
+    { to: 'rural', at: [-13, 2.0, 7], rotY: 28, scale: 1.6 },
+    { to: 'lake', at: [13, 2.0, 7], rotY: -28, scale: 1.6 },
+  ],
   camera: { az: 32, el: 19, dist: 27, target: [0, 1.2, 0], minDist: 3, maxDist: 70, minEl: 3, maxEl: 75, drift: 0.8 },
 
   build(): WorldInstance {

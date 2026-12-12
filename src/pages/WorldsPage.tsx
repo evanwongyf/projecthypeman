@@ -41,6 +41,9 @@ export function WorldsPage() {
   const [chrome, setChrome] = useState(true)
   const [moodName, setMoodName] = useState('')
   const [failed, setFailed] = useState<string | null>(null)
+  /** 0 while you are in a world, 1 at the moment of stepping through a gate. */
+  const [veil, setVeil] = useState(0)
+  const travelling = useRef(false)
 
   const def = defs?.find((w) => w.id === worldId) ?? defs?.[0]
 
@@ -59,7 +62,9 @@ export function WorldsPage() {
         if (dead || !canvas.current || !host.current) return
         made = new engine.Viewer(canvas.current, { glow: saved.current.glow, calm: saved.current.calm })
         viewer.current = made
+        made.setWorlds(worlds.WORLDS)
         made.onWorld = (w) => setMoodName(w.moods[0].name)
+        made.onTeleport = (id) => travel.current(id)
         made.load(worlds.worldById(saved.current.id))
         made.setMood(saved.current.mood)
         setMoodName(made.moodName)
@@ -86,6 +91,20 @@ export function WorldsPage() {
     // Built once: every later change is pushed through the effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // ---- stepping through a gate: veil, swap the world, lift the veil ----
+  const travel = useRef((id: string) => {
+    if (travelling.current) return
+    travelling.current = true
+    setVeil(1)
+    window.setTimeout(() => {
+      setWorldId(id)
+      window.setTimeout(() => {
+        setVeil(0)
+        travelling.current = false
+      }, 90)
+    }, 420)
+  })
 
   // ---- keep the saved settings and the viewer in step with the controls ----
   useEffect(() => {
@@ -171,12 +190,14 @@ export function WorldsPage() {
               <p className="mt-1.5 text-[13px] leading-snug" style={{ color: 'rgba(255,255,255,0.72)', textShadow: '0 1px 10px rgba(0,0,0,0.7)' }}>
                 {def.blurb}
               </p>
-              <p className="mt-3 text-[11px] tracking-wide" style={{ color: 'rgba(255,255,255,0.5)' }}>
+              <p className="mt-3 text-[11px] leading-relaxed tracking-wide" style={{ color: 'rgba(255,255,255,0.5)' }}>
                 drag to look · scroll to move closer · {def.tapHint}
+                <br />
+                step through a gate to travel
               </p>
             </div>
 
-            <div className="absolute top-0 right-0 flex flex-col items-end gap-2 p-4 sm:p-5">
+            <div className="absolute top-0 right-0 flex max-w-[60%] flex-col items-end gap-2 p-4 sm:p-5">
               <GlassRow>
                 {defs.map((w) => (
                   <GlassButton key={w.id} on={w.id === def.id} onClick={() => setWorldId(w.id)}>
@@ -244,6 +265,16 @@ export function WorldsPage() {
             </div>
           </>
         )}
+
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background: '#05070c',
+            opacity: veil,
+            transition: `opacity ${veil ? 420 : 620}ms ease-${veil ? 'in' : 'out'}`,
+          }}
+        />
 
         {defs && !chrome && (
           <button

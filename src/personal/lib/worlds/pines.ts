@@ -2,6 +2,7 @@ import * as THREE from 'three'
 import type { WorldDef, WorldInstance } from './engine'
 import type { Env, Mood } from './mood'
 import { fbm, glowTexture, rng, roughen, vary } from './util'
+import { aurora } from './aurora'
 
 const MOODS: Mood[] = [
   {
@@ -23,10 +24,10 @@ const MOODS: Mood[] = [
   {
     name: 'alpenglow',
     skyTop: '#2a2a52', skyLow: '#f0a08a', sunGlow: '#ffc39a',
-    fog: '#c0a0a6', fogNear: 35, fogFar: 200,
+    fog: '#c0a0a6', fogNear: 46, fogFar: 235,
     sunAz: 206, sunEl: 7, sunColor: '#ffab84', sunInt: 2.2,
     hemiSky: '#8d8fb8', hemiGround: '#5d5566', hemiInt: 0.75,
-    stars: 0.35, exposure: 1.05, bloom: 0.44,
+    stars: 0.35, exposure: 0.96, bloom: 0.4,
   },
   {
     name: 'starlight',
@@ -40,58 +41,6 @@ const MOODS: Mood[] = [
 
 const MAX_TREES = 260
 
-/** A band of aurora: additive curtains that fade in with the stars. */
-function aurora() {
-  const uniforms = {
-    uTime: { value: 0 },
-    uOpacity: { value: 0 },
-  }
-  const geo = new THREE.CylinderGeometry(300, 340, 220, 72, 24, true)
-  const mesh = new THREE.Mesh(
-    geo,
-    new THREE.ShaderMaterial({
-      uniforms,
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      side: THREE.BackSide,
-      fog: false,
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform float uTime;
-        uniform float uOpacity;
-        varying vec2 vUv;
-
-        float band(float x, float t, float freq, float drift) {
-          return sin(x * freq + t * drift) * 0.5 + 0.5;
-        }
-
-        void main() {
-          float t = uTime * 0.12;
-          float curtain = band(vUv.x * 6.2831, t, 3.0, 1.0) * band(vUv.x * 6.2831, t, 7.0, -0.6);
-          curtain = pow(curtain, 1.6);
-          float ray = 0.6 + 0.4 * sin(vUv.x * 420.0 + sin(vUv.x * 40.0 + t) * 3.0);
-          float up = smoothstep(0.05, 0.45, vUv.y) * (1.0 - smoothstep(0.45, 0.95, vUv.y));
-          float a = curtain * ray * up * uOpacity;
-          vec3 col = mix(vec3(0.25, 1.0, 0.62), vec3(0.42, 0.35, 1.0), smoothstep(0.25, 0.95, vUv.y));
-          gl_FragColor = vec4(col * a, a);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }
-      `,
-    }),
-  )
-  mesh.position.y = 72
-  mesh.renderOrder = -900
-  return { mesh, uniforms }
-}
-
 export const PINES: WorldDef = {
   id: 'pines',
   name: 'Snow Pines',
@@ -99,6 +48,15 @@ export const PINES: WorldDef = {
   tapHint: 'tap the snow to plant a pine',
   moods: MOODS,
   shadowSpan: 30,
+  skyline: (u) => {
+    // A ragged tree line with a ridge behind it.
+    const trees = Math.abs(((u * 26) % 1) - 0.5) * 0.5
+    return 0.1 + trees + Math.max(0, Math.sin(u * 4.3 + 0.7) * 0.3)
+  },
+  portals: [
+    { to: 'arctic', at: [-11, 2.0, 5], rotY: 22, scale: 1.6 },
+    { to: 'lake', at: [11, 2.0, 5], rotY: -22, scale: 1.6 },
+  ],
   camera: { az: 18, el: 9, dist: 23, target: [0, 2, 0], minDist: 4, maxDist: 90, minEl: 2, maxEl: 60, drift: 0.9 },
 
   build(): WorldInstance {

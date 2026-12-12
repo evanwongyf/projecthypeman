@@ -4,6 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { Sky } from './sky'
+import { Portal, type PortalSpec } from './portal'
 import { moodAt, resolveEnv, type Env, type Mood } from './mood'
 
 /** Where the camera starts, and how far a visitor may push it. */
@@ -46,6 +47,10 @@ export type WorldDef = {
   camera: CameraRig
   /** Half-width of the sun's shadow box, in world units. Omit for no shadows. */
   shadowSpan?: number
+  /** The gates standing in this world, and which world each opens onto. */
+  portals?: PortalSpec[]
+  /** This world's horizon, 0–1 across the view: what its gates show of it from elsewhere. */
+  skyline?: (u: number) => number
   build(renderer: THREE.WebGLRenderer): WorldInstance
 }
 
@@ -72,6 +77,11 @@ export class Viewer {
 
   private world: WorldInstance | null = null
   private def: WorldDef | null = null
+  private portals: Portal[] = []
+  private portalGroup = new THREE.Group()
+  /** Every world the gates may point at, by id. Set with `setWorlds`. */
+  private registry = new Map<string, WorldDef>()
+  private hovered: Portal | null = null
   private env: Env
   private moodT = 0.5
 
@@ -94,6 +104,8 @@ export class Viewer {
 
   /** Fires after each world is built, so the UI can pick up its hint text. */
   onWorld?: (def: WorldDef) => void
+  /** Fires when a gate is tapped. The page decides whether and when to travel. */
+  onTeleport?: (id: string) => void
 
   private canvas: HTMLCanvasElement
 
@@ -111,7 +123,7 @@ export class Viewer {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
 
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.3, 2000)
-    this.scene.add(this.sky.mesh, this.hemi, this.sun, this.sun.target)
+    this.scene.add(this.sky.mesh, this.hemi, this.sun, this.sun.target, this.portalGroup)
     this.scene.fog = new THREE.Fog('#000000', 40, 400)
 
     this.sun.castShadow = true
@@ -124,6 +136,11 @@ export class Viewer {
   }
 
   // ---------- worlds ----------
+
+  /** Hands the viewer the full set of worlds, so gates can look into them. */
+  setWorlds(defs: WorldDef[]) {
+    this.registry = new Map(defs.map((d) => [d.id, d]))
+  }
 
   load(def: WorldDef) {
     this.unload()
@@ -152,6 +169,14 @@ export class Viewer {
       cam.updateProjectionMatrix()
     }
 
+    for (const spec of def.portals ?? []) {
+      const dest = this.registry.get(spec.to)
+      if (!dest || dest.id === def.id) continue
+      const portal = new Portal(spec, dest)
+      this.portals.push(portal)
+      this.portalGroup.add(portal.group)
+    }
+
     this.born = performance.now() / 1000
     this.applyMood()
     this.onWorld?.(def)
@@ -159,6 +184,14 @@ export class Viewer {
   }
 
   private unload() {
+    for (const p of this.portals) {
+      this.portalGroup.remove(p.group)
+      p.dispose()
+      disposeTree(p.group)
+    }
+    this.portals = []
+    this.hovered = null
+    this.canvas.style.cursor = 'grab'
     if (!this.world) return
     this.scene.remove(this.world.group)
     this.world.dispose()
@@ -193,6 +226,7 @@ export class Viewer {
     ;(this.scene.fog as THREE.Fog).far = mood.fogFar
     this.renderer.toneMappingExposure = mood.exposure
     if (this.bloom) this.bloom.strength = mood.bloom
+    for (const p of this.portals) p.setMood(this.moodT)
     this.world?.apply?.(this.env)
   }
 
@@ -208,7 +242,18 @@ export class Viewer {
       this.idle = 0
     })
     c.addEventListener('pointermove', (e) => {
-      if (!drag || e.pointerId !== drag.id) return
+      if (!drag) {
+        const over = this.portalUnder(e)
+        if (over !== this.hovered) {
+          this.hovered?.setHover(false)
+          over?.setHover(true)
+          this.hovered = over
+          c.style.cursor = over ? 'pointer' : 'grab'
+          this.renderOnce()
+        }
+        return
+      }
+      if (e.pointerId !== drag.id) return
       const dx = e.clientX - drag.x
       const dy = e.clientY - drag.y
       drag.x = e.clientX
@@ -241,13 +286,34 @@ export class Viewer {
     )
   }
 
-  private pick(e: PointerEvent) {
-    if (!this.world?.tap || !this.world.taps?.length) return
+  private aim(e: PointerEvent) {
     const r = this.canvas.getBoundingClientRect()
     this.ray.setFromCamera(
       new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1),
       this.camera,
     )
+  }
+
+  /** The gate under the pointer, if any. */
+  private portalUnder(e: PointerEvent): Portal | null {
+    if (!this.portals.length) return null
+    this.aim(e)
+    const hit = this.ray.intersectObjects(
+      this.portals.map((p) => p.disc),
+      false,
+    )[0]
+    return (hit?.object.userData.portal as Portal | undefined) ?? null
+  }
+
+  private pick(e: PointerEvent) {
+    // A gate takes the tap before the ground does.
+    const portal = this.portalUnder(e)
+    if (portal) {
+      this.onTeleport?.(portal.to)
+      return
+    }
+    if (!this.world?.tap || !this.world.taps?.length) return
+    this.aim(e)
     const hit = this.ray.intersectObjects(this.world.taps, true)[0]
     if (hit) {
       this.world.tap(hit.point, this.env)
@@ -301,6 +367,7 @@ export class Viewer {
       if (!this.calm && this.idle > 4) this.az += drift * dt * Math.min(1, (this.idle - 4) / 3)
 
       this.sky.tick(t)
+      for (const p of this.portals) p.tick(t)
       this.world?.update(dt, t, this.env)
       this.placeCamera(t)
       this.draw()

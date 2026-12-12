@@ -47,6 +47,11 @@ export const LAKE: WorldDef = {
   tapHint: 'tap the water to set a lantern adrift',
   moods: MOODS,
   shadowSpan: 26,
+  skyline: (u) => 0.12 + Math.max(0, Math.sin(u * 7.4) * 0.5) * 0.7 + Math.max(0, Math.sin(u * 3.1 + 1) * 0.35),
+  portals: [
+    { to: 'pines', at: [-11, 1.9, -5], rotY: 22, scale: 1.5 },
+    { to: 'garden', at: [11, 1.9, -5], rotY: -22, scale: 1.5 },
+  ],
   camera: { az: 20, el: 6, dist: 22, target: [0, 1.2, 1], minDist: 3.5, maxDist: 95, minEl: 1.2, maxEl: 55, drift: 1.0 },
 
   build(): WorldInstance {
