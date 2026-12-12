@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import type { WorldDef, WorldInstance } from './engine'
 import type { Env, Mood } from './mood'
-import { fbm, glowTexture, rng, roughen, vary } from './util'
+import { fbm, glowTexture, ridge, rng, roughen, vary } from './util'
+import { bumpyNormal, noiseRoughness, tile, woodGrain } from './textures'
 import { aurora } from './aurora'
 
 const MOODS: Mood[] = [
@@ -97,22 +98,48 @@ export const PINES: WorldDef = {
       t.anisotropy = 8
       return t
     })()
-    const snowMat = new THREE.MeshStandardMaterial({ color: '#bcc9d8', map: grain, roughness: 0.78, metalness: 0 })
+    const snowNormal = bumpyNormal('snow', { scale: 13, strength: 26, octaves: 4 })
+    const snowRough = noiseRoughness('snow', 0.46, 0.8, { scale: 10 })
+    tile(130, snowNormal, snowRough)
+    const snowMat = new THREE.MeshStandardMaterial({
+      color: '#bcc9d8',
+      map: grain,
+      // Snow is not matte: the crust takes a sheen, and the drift normals are
+      // what make a white field read as a surface rather than a blank.
+      normalMap: snowNormal,
+      normalScale: new THREE.Vector2(0.2, 0.2),
+      roughnessMap: snowRough,
+      metalness: 0,
+    })
     const ground = new THREE.Mesh(groundGeo, snowMat)
     ground.receiveShadow = true
     group.add(ground)
 
     // ---- pines: trunk, three foliage cones, a cap of snow — all instanced ----
-    const trunkGeo = new THREE.CylinderGeometry(0.17, 0.26, 2.2, 6)
+    const trunkGeo = new THREE.CylinderGeometry(0.17, 0.26, 2.2, 14)
     trunkGeo.translate(0, 1.1, 0)
-    const trunkMat = new THREE.MeshStandardMaterial({ color: '#4a3a2e', roughness: 0.95, flatShading: true })
+    const trunkBark = woodGrain('pinebark', '#6a5440', '#2a1f16')
+    trunkBark.repeat.set(3, 1)
+    const trunkMat = new THREE.MeshStandardMaterial({
+      map: trunkBark,
+      normalMap: bumpyNormal('pinebark', { scale: 24, strength: 60 }),
+      roughness: 0.96,
+    })
     const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, MAX_TREES)
 
-    const coneGeo = new THREE.ConeGeometry(1, 1, 8)
+    // A smooth cone is a party hat. Roughening the shared geometry gives every
+    // tier a ragged edge and broken shading, which is what reads as needles.
+    const coneGeo = roughen(new THREE.ConeGeometry(1, 1, 20, 5), 3.2, 0.052, 7)
     coneGeo.translate(0, 0.5, 0)
-    const needleMat = new THREE.MeshStandardMaterial({ color: '#3a5e44', roughness: 0.88, flatShading: true })
+    const needleNormal = bumpyNormal('needle', { scale: 22, strength: 70 })
+    tile(3, needleNormal)
+    const needleMat = new THREE.MeshStandardMaterial({
+      color: '#3a5e44',
+      normalMap: needleNormal,
+      roughness: 0.92,
+    })
     const foliage = new THREE.InstancedMesh(coneGeo, needleMat, MAX_TREES * 3)
-    const capMat = new THREE.MeshStandardMaterial({ color: '#c6d2e0', roughness: 0.6, flatShading: true })
+    const capMat = new THREE.MeshStandardMaterial({ color: '#c6d2e0', normalMap: needleNormal, roughness: 0.55 })
     const caps = new THREE.InstancedMesh(coneGeo, capMat, MAX_TREES * 3)
 
     for (const m of [trunks, foliage, caps]) {
@@ -165,9 +192,10 @@ export const PINES: WorldDef = {
         foliage.setMatrixAt(i * 3 + k, m4)
         // The snow sits as a slightly smaller, flatter cone riding each tier.
         m4.compose(
-          new THREE.Vector3(tree.x, y + (tier.y + tier.h * 0.46) * s, tree.z),
+          new THREE.Vector3(tree.x, y + (tier.y + tier.h * 0.56) * s, tree.z),
           q,
-          new THREE.Vector3(tier.w * 0.66 * s, tier.h * 0.44 * s, tier.w * 0.66 * s),
+          // Narrow and shallow, so it caps the tier rather than banding it.
+          new THREE.Vector3(tier.w * 0.52 * s, tier.h * 0.3 * s, tier.w * 0.52 * s),
         )
         caps.setMatrixAt(i * 3 + k, m4)
       }
@@ -195,12 +223,19 @@ export const PINES: WorldDef = {
     }
 
     // ---- a far ridge of forest, dissolving into the fog ----
-    const ridgeMat = new THREE.MeshStandardMaterial({ color: '#2d4038', roughness: 1, flatShading: true })
+    const ridgeNormal = bumpyNormal('ridge', { scale: 18, strength: 28 })
+    ridgeNormal.repeat.set(46, 16)
+    const ridgeMat = new THREE.MeshStandardMaterial({
+      color: '#45574f',
+      normalMap: ridgeNormal,
+      normalScale: new THREE.Vector2(0.45, 0.45),
+      roughness: 1,
+    })
     for (let i = 0; i < 40; i++) {
       const a = (i / 40) * Math.PI * 2 + r() * 0.1
       const d = 150 + r() * 70
       const h = 18 + r() * 34
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(h * (1.1 + r()), h, 7, 1), ridgeMat)
+      const cone = new THREE.Mesh(ridge(h * (1.1 + r()), h, i + 4, 40, 12), ridgeMat)
       cone.position.set(Math.sin(a) * d, h / 2 - 6, Math.cos(a) * d)
       cone.rotation.y = r() * 6.28
       group.add(cone)
@@ -208,10 +243,12 @@ export const PINES: WorldDef = {
 
     // ---- the fire: stones, logs, flame sprites, a flickering light ----
     const fire = new THREE.Group()
-    const stoneMat = new THREE.MeshStandardMaterial({ color: '#6b6a68', roughness: 0.95, flatShading: true })
+    const stoneNormal = bumpyNormal('firestone', { scale: 14, strength: 70 })
+    tile(2, stoneNormal)
+    const stoneMat = new THREE.MeshStandardMaterial({ color: '#6b6a68', normalMap: stoneNormal, roughness: 0.95 })
     for (let i = 0; i < 9; i++) {
       const a = (i / 9) * Math.PI * 2
-      const s = new THREE.Mesh(roughen(new THREE.IcosahedronGeometry(0.3, 1), 1.2, 0.09, i + 2), stoneMat)
+      const s = new THREE.Mesh(roughen(new THREE.IcosahedronGeometry(0.3, 4), 1.2, 0.09, i + 2), stoneMat)
       s.position.set(Math.sin(a) * 1.15, 0.05, Math.cos(a) * 1.15)
       s.scale.set(1, 0.75, 1)
       s.castShadow = true
@@ -220,7 +257,7 @@ export const PINES: WorldDef = {
     }
     const logMat = new THREE.MeshStandardMaterial({ color: '#3b2a1e', roughness: 0.95 })
     for (let i = 0; i < 4; i++) {
-      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.5, 6), logMat)
+      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 1.5, 14), logMat)
       log.position.set(0, 0.16, 0)
       log.rotation.set(Math.PI / 2 - 0.3, (i / 4) * Math.PI * 2, 0)
       log.castShadow = true

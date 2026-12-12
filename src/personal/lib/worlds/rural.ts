@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import type { WorldDef, WorldInstance } from './engine'
 import type { Env, Mood } from './mood'
-import { fbm, glowTexture, rng, vary } from './util'
+import { fbm, glowTexture, rng, roughen, vary } from './util'
+import { bumpyNormal, mottled, surface, tile, woodGrain } from './textures'
 import { swayable } from './sway'
 
 const MOODS: Mood[] = [
@@ -67,7 +68,16 @@ export const RURAL: WorldDef = {
     for (let i = 0; i < lp.count; i++) lp.setY(i, groundY(lp.getX(i), lp.getZ(i)))
     lp.needsUpdate = true
     landGeo.computeVertexNormals()
-    const landMat = new THREE.MeshStandardMaterial({ color: '#6f7a3f', roughness: 1 })
+    // Pasture, not felt: patchy colour and a grain normal, so the field has
+    // somewhere for the light to catch between the blades.
+    const landSurf = surface('pasture', '#8b9850', {
+      dark: '#7b8845', light: '#a8b46a', repeat: 150, bump: 26, scale: 8, rough: [0.82, 1], flecks: 900,
+    })
+    const landMat = new THREE.MeshStandardMaterial({
+      ...landSurf,
+      normalScale: new THREE.Vector2(0.35, 0.35),
+      roughness: 1,
+    })
     const land = new THREE.Mesh(landGeo, landMat)
     land.receiveShadow = true
     group.add(land)
@@ -76,7 +86,7 @@ export const RURAL: WorldDef = {
     const blade = new THREE.ConeGeometry(0.055, 1, 3, 1, true)
     blade.translate(0, 0.5, 0)
     const cropMat = swayable(
-      new THREE.MeshStandardMaterial({ color: '#9aa14e', roughness: 0.92, side: THREE.DoubleSide, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: '#9aa14e', roughness: 0.92, side: THREE.DoubleSide }),
       uTime,
       0.07,
       0.85,
@@ -100,9 +110,20 @@ export const RURAL: WorldDef = {
     group.add(crop)
 
     // ---- hedgerow trees ----
-    const trunkMat = new THREE.MeshStandardMaterial({ color: '#4b3a2a', roughness: 0.95, flatShading: true })
+    const treeBark = woodGrain('treebark', '#6b5540', '#2c2116')
+    treeBark.repeat.set(3, 1)
+    const trunkMat = new THREE.MeshStandardMaterial({
+      map: treeBark,
+      normalMap: bumpyNormal('treebark', { scale: 24, strength: 58 }),
+      roughness: 0.96,
+    })
     const leafMat = swayable(
-      new THREE.MeshStandardMaterial({ color: '#4c6b34', roughness: 0.9, flatShading: true }),
+      new THREE.MeshStandardMaterial({
+        color: '#4c6b34',
+        // A leaf-scale normal map turns a smooth ball of foliage into a canopy.
+        normalMap: (() => { const n = bumpyNormal('leafmass', { scale: 20, strength: 85 }); tile(3, n); return n })(),
+        roughness: 0.93,
+      }),
       uTime,
       0.006,
       0.55,
@@ -114,12 +135,12 @@ export const RURAL: WorldDef = {
       const z = Math.cos(a) * d
       const h = 3.5 + r() * 3.5
       const tree = new THREE.Group()
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.4, h, 6), trunkMat)
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.4, h, 14), trunkMat)
       trunk.position.y = h / 2
       trunk.castShadow = true
       tree.add(trunk)
       for (let k = 0; k < 3; k++) {
-        const puff = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5 + r() * 1.3, 1), leafMat)
+        const puff = new THREE.Mesh(roughen(new THREE.IcosahedronGeometry(1.5 + r() * 1.3, 3), 1.6, 0.22, i + 9), leafMat)
         puff.position.set((r() - 0.5) * 2, h + 0.3 + r() * 1.4, (r() - 0.5) * 2)
         puff.castShadow = true
         tree.add(puff)
@@ -131,8 +152,20 @@ export const RURAL: WorldDef = {
     // ---- the farmhouse ----
     const farm = new THREE.Group()
     farm.position.set(-22, groundY(-22, -24), -24)
-    const wallMat = new THREE.MeshStandardMaterial({ color: '#d9cdb2', roughness: 0.95 })
-    const roofMat = new THREE.MeshStandardMaterial({ color: '#7b3b2c', roughness: 0.9, flatShading: true })
+    const plasterSurf = surface('plaster', '#d9cdb2', {
+      dark: '#c8bb9f', light: '#eae0c7', repeat: 3, bump: 18, scale: 7, rough: [0.78, 0.98], flecks: 600,
+    })
+    const wallMat = new THREE.MeshStandardMaterial({ ...plasterSurf, normalScale: new THREE.Vector2(0.3, 0.3), roughness: 0.95 })
+    // Pantiles: a ridged normal map does the courses, so a flat cone of roof
+    // stops reading as a single sheet of card.
+    const tileNormal = bumpyNormal('pantile', { scale: 28, strength: 55 })
+    tileNormal.repeat.set(10, 22)
+    const roofMat = new THREE.MeshStandardMaterial({
+      map: mottled('pantile', '#8a4232', { dark: '#6a3024', light: '#a7553f', scale: 9, flecks: 400 }),
+      normalMap: tileNormal,
+      normalScale: new THREE.Vector2(0.25, 0.25),
+      roughness: 0.92,
+    })
     const house = new THREE.Mesh(new THREE.BoxGeometry(9, 5, 6.5), wallMat)
     house.position.y = 2.5
     house.castShadow = true
@@ -174,7 +207,13 @@ export const RURAL: WorldDef = {
     const barn = new THREE.Group()
     barn.position.set(-34, groundY(-34, -12), -12)
     barn.rotation.y = 0.5
-    const barnMat = new THREE.MeshStandardMaterial({ color: '#8e4436', roughness: 0.92 })
+    const barnBoards = woodGrain('barn', '#9b4a3a', '#5c2a20')
+    barnBoards.repeat.set(5, 2)
+    const barnMat = new THREE.MeshStandardMaterial({
+      map: barnBoards,
+      normalMap: bumpyNormal('barn', { scale: 22, strength: 48 }),
+      roughness: 0.94,
+    })
     const barnBody = new THREE.Mesh(new THREE.BoxGeometry(11, 5.5, 7.5), barnMat)
     barnBody.position.y = 2.75
     barnBody.castShadow = true
@@ -188,8 +227,14 @@ export const RURAL: WorldDef = {
     group.add(barn)
 
     // ---- hay bales ----
-    const bale = new THREE.CylinderGeometry(1.1, 1.1, 1.6, 12)
-    const baleMat = new THREE.MeshStandardMaterial({ color: '#c8ab5e', roughness: 1, flatShading: true })
+    const bale = new THREE.CylinderGeometry(1.1, 1.1, 1.6, 28)
+    const strawNormal = bumpyNormal('straw', { scale: 30, strength: 95 })
+    strawNormal.repeat.set(7, 3)
+    const baleMat = new THREE.MeshStandardMaterial({
+      map: mottled('straw', '#c8ab5e', { dark: '#a28841', light: '#e0c87f', scale: 11, flecks: 1200 }),
+      normalMap: strawNormal,
+      roughness: 1,
+    })
     for (let i = 0; i < 9; i++) {
       const x = -6 + r() * 42
       const z = 6 + r() * 34
@@ -205,16 +250,23 @@ export const RURAL: WorldDef = {
     // ---- the mill ----
     const mill = new THREE.Group()
     mill.position.set(38, groundY(38, -44), -44)
-    const millMat = new THREE.MeshStandardMaterial({ color: '#cdc3ae', roughness: 0.95, flatShading: true })
-    const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 3.3, 12, 10), millMat)
+    const millSurf = surface('mill', '#cdc3ae', {
+      dark: '#b8ae99', light: '#e4dbc6', repeat: 4, bump: 20, scale: 8, rough: [0.8, 1], flecks: 700,
+    })
+    const millMat = new THREE.MeshStandardMaterial({ ...millSurf, roughness: 0.95 })
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 3.3, 12, 36), millMat)
     tower.position.y = 6
     tower.castShadow = true
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(2.6, 2.4, 10), roofMat)
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(2.6, 2.4, 28), roofMat)
     cap.position.y = 13
     cap.castShadow = true
     const sails = new THREE.Group()
     sails.position.set(0, 11.6, 3.1)
-    const sailMat = new THREE.MeshStandardMaterial({ color: '#8d7a5c', roughness: 0.9, side: THREE.DoubleSide })
+    const sailMat = new THREE.MeshStandardMaterial({
+      map: woodGrain('sail', '#9b8868', '#5d4e38'),
+      roughness: 0.9,
+      side: THREE.DoubleSide,
+    })
     for (let i = 0; i < 4; i++) {
       const arm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 9, 0.14), sailMat)
       const cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 7.6), sailMat)
@@ -230,7 +282,10 @@ export const RURAL: WorldDef = {
     group.add(mill)
 
     // ---- the track, a pale ribbon through the crop ----
-    const trackMat = new THREE.MeshStandardMaterial({ color: '#9c8a66', roughness: 1 })
+    const trackSurf = surface('track', '#9c8a66', {
+      dark: '#7d6d4f', light: '#b5a583', repeat: 2, bump: 46, scale: 7, rough: [0.85, 1], flecks: 800,
+    })
+    const trackMat = new THREE.MeshStandardMaterial({ ...trackSurf, roughness: 1 })
     for (let i = 0; i < 70; i++) {
       const t = i / 70
       const x = -48 + t * 96
@@ -242,7 +297,7 @@ export const RURAL: WorldDef = {
       group.add(slab)
       if (i % 6 === 0) {
         const post = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.09, 0.11, 1.3, 5),
+          new THREE.CylinderGeometry(0.09, 0.11, 1.3, 12),
           new THREE.MeshStandardMaterial({ color: '#6a573c', roughness: 0.95 }),
         )
         post.position.set(x + 2.6, groundY(x + 2.6, z + 1.8) + 0.65, z + 1.8)

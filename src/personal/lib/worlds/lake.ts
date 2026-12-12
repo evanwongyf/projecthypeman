@@ -2,7 +2,8 @@ import * as THREE from 'three'
 import type { WorldDef, WorldInstance } from './engine'
 import type { Env, Mood } from './mood'
 import { Water } from './water'
-import { glowTexture, rng, roughen, vary } from './util'
+import { glowTexture, ridge, rng, roughen, vary } from './util'
+import { bumpyNormal, surface, tile, woodGrain } from './textures'
 import { swayable } from './sway'
 
 const MOODS: Mood[] = [
@@ -63,12 +64,27 @@ export const LAKE: WorldDef = {
     group.add(water.mesh)
 
     // ---- far hills: a ring of rough cones that the fog turns into layered ridges ----
-    const hillMat = new THREE.MeshStandardMaterial({ color: '#2e4035', roughness: 1, metalness: 0, flatShading: true })
+    // Smooth-shaded and noise-carved: at this distance the fog does most of
+    // the work, but a faceted cone still reads as cardboard through it.
+    // No colour map: a cone's UVs stretch, and any pattern on them turns into
+    // horizontal banding. The shape carries it, with a fine normal map for the
+    // scree and a light enough base that the shaded flank is not a black hole.
+    const hillNormal = bumpyNormal('hill', { scale: 18, strength: 30 })
+    // Uneven repeat: a cone's UVs are stretched around the base, so an equal
+    // repeat comes out as horizontal combing.
+    hillNormal.repeat.set(46, 16)
+    const hillMat = new THREE.MeshStandardMaterial({
+      color: '#4a6150',
+      normalMap: hillNormal,
+      normalScale: new THREE.Vector2(0.45, 0.45),
+      roughness: 1,
+      metalness: 0,
+    })
     for (let i = 0; i < 34; i++) {
       const a = (i / 34) * Math.PI * 2 + r() * 0.14
       const dist = 108 + r() * 46
       const h = 14 + r() * 30
-      const geo = roughen(new THREE.ConeGeometry(h * (1.3 + r() * 0.9), h, 9, 3), 0.05, h * 0.09, i + 1)
+      const geo = ridge(h * (1.3 + r() * 0.9), h, i + 1, 40, 12)
       const m = new THREE.Mesh(geo, hillMat)
       m.position.set(Math.sin(a) * dist, h / 2 - 3.5, Math.cos(a) * dist)
       m.rotation.y = r() * 6.28
@@ -76,8 +92,9 @@ export const LAKE: WorldDef = {
     }
 
     // ---- the near bank, behind the jetty ----
-    const bankMat = new THREE.MeshStandardMaterial({ color: '#3d4a34', roughness: 1, flatShading: true })
-    const bank = new THREE.Mesh(roughen(new THREE.SphereGeometry(22, 28, 14), 0.06, 1.6, 4), bankMat)
+    const bankSurf = surface('bank', '#44513a', { dark: '#303c29', light: '#58654a', repeat: 7, bump: 34, scale: 8 })
+    const bankMat = new THREE.MeshStandardMaterial({ ...bankSurf, normalScale: new THREE.Vector2(0.4, 0.4), roughness: 1 })
+    const bank = new THREE.Mesh(roughen(new THREE.SphereGeometry(22, 64, 32), 0.06, 1.6, 4), bankMat)
     bank.scale.set(1.8, 0.07, 1)
     bank.position.set(-2, -0.55, 46)
     bank.receiveShadow = true
@@ -116,9 +133,16 @@ export const LAKE: WorldDef = {
     group.add(reeds)
 
     // ---- lily pads ----
-    const padGeo = new THREE.CircleGeometry(0.5, 14, 0, Math.PI * 1.86)
+    const padGeo = new THREE.CircleGeometry(0.5, 40, 0, Math.PI * 1.86)
     padGeo.rotateX(-Math.PI / 2)
-    const padMat = new THREE.MeshStandardMaterial({ color: '#51804f', roughness: 0.7, side: THREE.DoubleSide })
+    const padNormal = bumpyNormal('pad', { scale: 9, strength: 30 })
+    tile(1, padNormal)
+    const padMat = new THREE.MeshStandardMaterial({
+      color: '#51804f',
+      normalMap: padNormal,
+      roughness: 0.62,
+      side: THREE.DoubleSide,
+    })
     const pads = new THREE.InstancedMesh(padGeo, padMat, 60)
     const padBase = new THREE.Color('#46704a')
     for (let i = 0; i < 60; i++) {
@@ -136,7 +160,16 @@ export const LAKE: WorldDef = {
 
     // ---- the jetty ----
     const jetty = new THREE.Group()
-    const woodMat = new THREE.MeshStandardMaterial({ color: '#6b563d', roughness: 0.85 })
+    // Weathered decking: grain along the plank, and enough roughness variation
+    // that the boards do not all catch the sun identically.
+    const plankMap = woodGrain('jetty', '#8a7152', '#4a3a26')
+    plankMap.repeat.set(2, 1)
+    const woodMat = new THREE.MeshStandardMaterial({
+      map: plankMap,
+      normalMap: bumpyNormal('jetty', { scale: 22, strength: 46 }),
+      normalScale: new THREE.Vector2(0.7, 0.7),
+      roughness: 0.92,
+    })
     for (let i = 0; i < 16; i++) {
       const plank = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.09, 0.42), woodMat)
       plank.position.set(0, 0.62, 6 + i * 0.52)
@@ -146,7 +179,7 @@ export const LAKE: WorldDef = {
       jetty.add(plank)
     }
     for (const [x, z] of [[-1.05, 6.4], [1.05, 6.4], [-1.05, 10.5], [1.05, 10.5], [-1.05, 14], [1.05, 14]] as const) {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 3.2, 7), woodMat)
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 3.2, 20), woodMat)
       post.position.set(x, -0.55, z)
       post.castShadow = true
       jetty.add(post)

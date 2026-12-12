@@ -3,6 +3,7 @@ import type { WorldDef, WorldInstance } from './engine'
 import type { Env, Mood } from './mood'
 import { Water } from './water'
 import { glowTexture, rng, vary } from './util'
+import { surface } from './textures'
 import { swayable } from './sway'
 
 const MOODS: Mood[] = [
@@ -99,6 +100,39 @@ function windowTexture(seed: number) {
   return t
 }
 
+/**
+ * The same tower by day. The lit-window map is black until dusk, which leaves
+ * a bare grey box in the afternoon; this is the glass-and-mullion grid that
+ * makes a façade read as a building at any hour — darker panes, a pale frame,
+ * and a vertical gradient so the glass picks up more sky higher up.
+ */
+function facadeTexture(seed: number) {
+  const c = document.createElement('canvas')
+  c.width = 64
+  c.height = 128
+  const g = c.getContext('2d')!
+  const r = rng(seed * 31 + 7)
+  g.fillStyle = '#9aa3ad'
+  g.fillRect(0, 0, 64, 128)
+  for (let y = 3; y < 128; y += 6) {
+    for (let x = 3; x < 64; x += 6) {
+      const k = 0.66 + r() * 0.34
+      const sky = 1 - y / 190 // higher panes catch more sky
+      const v = Math.round(78 * k * (0.75 + sky * 0.5))
+      g.fillStyle = `rgb(${v},${Math.round(v * 1.08)},${Math.round(v * 1.22)})`
+      g.fillRect(x, y, 3.4, 3.8)
+    }
+  }
+  // a few spandrel bands, so the tower has floors rather than a flat weave
+  g.fillStyle = 'rgba(255,255,255,0.12)'
+  for (let y = 0; y < 128; y += 24) g.fillRect(0, y, 64, 1.6)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.anisotropy = 8
+  return t
+}
+
 export const SINGAPORE: WorldDef = {
   id: 'singapore',
   name: 'Marina Bay',
@@ -127,7 +161,10 @@ export const SINGAPORE: WorldDef = {
     group.add(water.mesh)
 
     // ---- the promenade the gates stand on ----
-    const deckMat = new THREE.MeshStandardMaterial({ color: '#4e4a45', roughness: 0.92 })
+    const deckSurf = surface('promenade', '#6a655d', {
+      dark: '#514d47', light: '#7d786f', repeat: 16, bump: 30, scale: 8, rough: [0.72, 0.96], flecks: 900,
+    })
+    const deckMat = new THREE.MeshStandardMaterial({ ...deckSurf, normalScale: new THREE.Vector2(0.4, 0.4), roughness: 0.92 })
     const deck = new THREE.Mesh(new THREE.BoxGeometry(120, 2, 46), deckMat)
     deck.position.set(0, 0.4, 32)
     deck.receiveShadow = true
@@ -136,7 +173,7 @@ export const SINGAPORE: WorldDef = {
 
     const railMat = new THREE.MeshStandardMaterial({ color: '#2b2824', roughness: 0.6, metalness: 0.3 })
     for (let i = -28; i <= 28; i++) {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.2, 6), railMat)
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.2, 14), railMat)
       post.position.set(i * 2, 2, 9.2)
       post.castShadow = true
       group.add(post)
@@ -146,7 +183,7 @@ export const SINGAPORE: WorldDef = {
     group.add(rail)
 
     // ---- palms along the promenade ----
-    const palmTrunk = new THREE.CylinderGeometry(0.16, 0.3, 7, 7)
+    const palmTrunk = new THREE.CylinderGeometry(0.16, 0.3, 7, 16)
     palmTrunk.translate(0, 3.5, 0)
     const palmMat = new THREE.MeshStandardMaterial({ color: '#5c4a35', roughness: 0.9 })
     const frondGeo = new THREE.PlaneGeometry(5.5, 1.1, 4, 1)
@@ -209,10 +246,13 @@ export const SINGAPORE: WorldDef = {
       const tex = windowTex.clone()
       tex.needsUpdate = true
       tex.repeat.set(Math.max(1, Math.round(t.w / 9)), Math.max(1, Math.round(t.h / 18)))
+      const face = facadeTexture(Math.round(t.x * 7 + t.h))
+      face.repeat.copy(tex.repeat)
       const mat = new THREE.MeshStandardMaterial({
-        color: vary(new THREE.Color('#2b3340'), r, 0.03, 0.06),
-        roughness: 0.55,
-        metalness: 0.25,
+        map: face,
+        color: vary(new THREE.Color('#aab4bf'), r, 0.02, 0.06),
+        roughness: 0.42,
+        metalness: 0.3,
         emissiveMap: tex,
         emissive: new THREE.Color('#ffd79a'),
         emissiveIntensity: 0,
@@ -225,7 +265,7 @@ export const SINGAPORE: WorldDef = {
       // A mast or crown on the taller ones.
       if (t.h > 55) {
         const mast = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.12, 0.3, 10, 6),
+          new THREE.CylinderGeometry(0.12, 0.3, 10, 14),
           new THREE.MeshStandardMaterial({ color: '#3a4350', roughness: 0.5 }),
         )
         mast.position.set(t.x, t.h + 5, t.z)
@@ -239,10 +279,13 @@ export const SINGAPORE: WorldDef = {
     hotel.position.set(86, 0, -214)
     const hotelTex = windowTexture(21)
     hotelTex.repeat.set(1, 7)
+    const hotelFace = facadeTexture(91)
+    hotelFace.repeat.set(1, 7)
     const hotelMat = new THREE.MeshStandardMaterial({
-      color: '#59636d',
-      roughness: 0.4,
-      metalness: 0.2,
+      map: hotelFace,
+      color: '#b6bfc8',
+      roughness: 0.38,
+      metalness: 0.22,
       emissiveMap: hotelTex,
       emissive: new THREE.Color('#ffd79a'),
       emissiveIntensity: 0,
@@ -272,20 +315,20 @@ export const SINGAPORE: WorldDef = {
     const wheel = new THREE.Group()
     wheel.position.set(-112, 0, -196)
     const wheelMat = new THREE.MeshStandardMaterial({ color: '#4a5560', roughness: 0.5, metalness: 0.4 })
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(17, 0.5, 8, 60), wheelMat)
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(17, 0.5, 14, 110), wheelMat)
     rim.position.y = 22
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 3, 10), wheelMat)
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 3, 24), wheelMat)
     hub.rotation.x = Math.PI / 2
     hub.position.y = 22
     const spin = new THREE.Group()
     spin.position.y = 22
     for (let i = 0; i < 16; i++) {
       const a = (i / 16) * Math.PI * 2
-      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 17, 5), wheelMat)
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 17, 10), wheelMat)
       spoke.position.set(Math.cos(a) * 8.5, Math.sin(a) * 8.5, 0)
       spoke.rotation.z = a - Math.PI / 2
       const pod = new THREE.Mesh(
-        new THREE.SphereGeometry(0.95, 10, 8),
+        new THREE.SphereGeometry(0.95, 20, 14),
         new THREE.MeshStandardMaterial({ color: '#cfe4f2', emissive: new THREE.Color('#9fd4ff'), emissiveIntensity: 0, roughness: 0.3 }),
       )
       pod.position.set(Math.cos(a) * 17, Math.sin(a) * 17, 0)
@@ -293,7 +336,7 @@ export const SINGAPORE: WorldDef = {
       spin.add(spoke, pod)
     }
     for (const [x] of [[-13], [13]] as const) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.1, 26, 7), wheelMat)
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.1, 26, 16), wheelMat)
       leg.position.set(x, 11, 0)
       leg.rotation.z = -x * 0.016
       wheel.add(leg)
@@ -309,14 +352,14 @@ export const SINGAPORE: WorldDef = {
       const h = 20 + r() * 16
       const tree = new THREE.Group()
       const trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42, 1.25, h, 9),
+        new THREE.CylinderGeometry(0.42, 1.25, h, 20),
         new THREE.MeshStandardMaterial({ color: '#4a4f44', roughness: 0.85 }),
       )
       trunk.position.y = h / 2
       trunk.castShadow = true
       // Ribs climbing the trunk, lit from within after dark.
       const ribs = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.62, 1.55, h, 9, 1, true),
+        new THREE.CylinderGeometry(0.62, 1.55, h, 20, 1, true),
         new THREE.MeshStandardMaterial({
           color: '#39323f',
           emissive: new THREE.Color('#8a5ae0'),
@@ -328,7 +371,7 @@ export const SINGAPORE: WorldDef = {
       )
       ribs.position.y = h / 2
       const canopy = new THREE.Mesh(
-        new THREE.CylinderGeometry(4.6 + r() * 1.8, 2.6, 1.1, 14, 1, true),
+        new THREE.CylinderGeometry(4.6 + r() * 1.8, 2.6, 1.1, 36, 1, true),
         new THREE.MeshStandardMaterial({
           color: '#33462f',
           emissive: new THREE.Color('#5b3ca0'),

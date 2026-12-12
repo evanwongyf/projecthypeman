@@ -4,7 +4,7 @@ import type { Viewer, WorldDef } from '../personal/lib/worlds/engine'
 
 const KEY = 'hypeman.worlds'
 
-type Saved = { id: string; mood: number; glow: boolean; calm: boolean }
+type Saved = { id: string; mood: number; glow: boolean; calm: boolean; detail: boolean }
 
 function load(): Saved {
   try {
@@ -13,10 +13,11 @@ function load(): Saved {
       id: typeof raw.id === 'string' ? raw.id : 'lake',
       mood: typeof raw.mood === 'number' ? raw.mood : 0.72,
       glow: raw.glow !== false,
+      detail: raw.detail !== false,
       calm: raw.calm === true || window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     }
   } catch {
-    return { id: 'lake', mood: 0.72, glow: true, calm: false }
+    return { id: 'lake', mood: 0.72, glow: true, calm: false, detail: true }
   }
 }
 
@@ -38,6 +39,7 @@ export function WorldsPage() {
   const [mood, setMood] = useState(saved.current.mood)
   const [glow, setGlow] = useState(saved.current.glow)
   const [calm, setCalm] = useState(saved.current.calm)
+  const [detail, setDetail] = useState(saved.current.detail)
   const [chrome, setChrome] = useState(true)
   const [moodName, setMoodName] = useState('')
   const [failed, setFailed] = useState<string | null>(null)
@@ -60,7 +62,11 @@ export function WorldsPage() {
           import('../personal/lib/worlds'),
         ])
         if (dead || !canvas.current || !host.current) return
-        made = new engine.Viewer(canvas.current, { glow: saved.current.glow, calm: saved.current.calm })
+        made = new engine.Viewer(canvas.current, {
+          glow: saved.current.glow,
+          calm: saved.current.calm,
+          detail: saved.current.detail,
+        })
         viewer.current = made
         made.setWorlds(worlds.WORLDS)
         made.onWorld = (w) => setMoodName(w.moods[0].name)
@@ -108,8 +114,8 @@ export function WorldsPage() {
 
   // ---- keep the saved settings and the viewer in step with the controls ----
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify({ id: worldId, mood, glow, calm } satisfies Saved))
-  }, [worldId, mood, glow, calm])
+    localStorage.setItem(KEY, JSON.stringify({ id: worldId, mood, glow, calm, detail } satisfies Saved))
+  }, [worldId, mood, glow, calm, detail])
 
   useEffect(() => {
     if (!defs || !viewer.current) return
@@ -130,6 +136,7 @@ export function WorldsPage() {
 
   useEffect(() => void viewer.current?.setGlow(glow), [glow])
   useEffect(() => void viewer.current?.setCalm(calm), [calm])
+  useEffect(() => void viewer.current?.setDetail(detail), [detail])
 
   // ---- render only while this tab is the visible one and the window is awake ----
   useEffect(() => {
@@ -214,6 +221,9 @@ export function WorldsPage() {
                 </GlassButton>
                 <GlassButton on={calm} onClick={() => setCalm(!calm)}>
                   hold still
+                </GlassButton>
+                <GlassButton on={detail} onClick={() => setDetail(!detail)}>
+                  fine detail
                 </GlassButton>
                 <GlassButton on={false} onClick={fullscreen}>
                   full screen

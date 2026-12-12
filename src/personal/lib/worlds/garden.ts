@@ -4,6 +4,7 @@ import type { Env, Mood } from './mood'
 import { Water } from './water'
 import { glowTexture, rng, roughen, vary } from './util'
 import { swayable } from './sway'
+import { bumpyNormal, mottled, noiseRoughness, tile, woodGrain } from './textures'
 
 const MOODS: Mood[] = [
   {
@@ -67,9 +68,9 @@ function sandTexture() {
         if (a === 0) g.moveTo(x, y)
         else g.lineTo(x, y)
       }
-      g.strokeStyle = 'rgba(120,103,78,0.16)'
+      g.strokeStyle = 'rgba(116,99,74,0.30)'
       g.stroke()
-      g.strokeStyle = 'rgba(255,252,240,0.2)'
+      g.strokeStyle = 'rgba(255,252,240,0.34)'
       g.lineWidth = 1.5
       g.stroke()
       g.lineWidth = 3
@@ -104,14 +105,36 @@ export const GARDEN: WorldDef = {
 
     // ---- sand ----
     const sandTex = sandTexture()
-    const sandMat = new THREE.MeshStandardMaterial({ map: sandTex, color: '#ffffff', roughness: 0.95, metalness: 0 })
+    // Sand: the raked pattern as colour, plus a grain normal so the ridges
+    // actually catch the sun, plus roughness variation so it is not uniform.
+    const sandNormal = bumpyNormal('sand', { scale: 26, strength: 14, octaves: 3 })
+    const sandRough = noiseRoughness('sand', 0.78, 1, { scale: 9 })
+    tile(6, sandNormal, sandRough)
+    const sandMat = new THREE.MeshStandardMaterial({
+      map: sandTex,
+      normalMap: sandNormal,
+      normalScale: new THREE.Vector2(0.1, 0.1),
+      roughnessMap: sandRough,
+      color: '#ffffff',
+      roughness: 1,
+      metalness: 0,
+    })
     const sand = new THREE.Mesh(new THREE.CircleGeometry(30, 72), sandMat)
     sand.rotation.x = -Math.PI / 2
     sand.receiveShadow = true
     group.add(sand)
 
     // ground beyond the wall, so the horizon is not empty
-    const mossMat = new THREE.MeshStandardMaterial({ color: '#4a5a3c', roughness: 1 })
+    const mossNormal = bumpyNormal('moss', { scale: 14, strength: 22 })
+    const mossMap = mottled('moss', '#5d7049', { dark: '#475a37', light: '#75895a', scale: 9, flecks: 400 })
+    tile(22, mossNormal, mossMap)
+    const mossMat = new THREE.MeshStandardMaterial({
+      map: mossMap,
+      normalMap: mossNormal,
+      // Seen almost edge-on, so a strong normal map would just turn it black.
+      normalScale: new THREE.Vector2(0.25, 0.25),
+      roughness: 1,
+    })
     const moss = new THREE.Mesh(new THREE.RingGeometry(29, 200, 64), mossMat)
     moss.rotation.x = -Math.PI / 2
     moss.position.y = -0.05
@@ -121,7 +144,9 @@ export const GARDEN: WorldDef = {
     const wall = new THREE.Group()
     const bambooGeo = new THREE.CylinderGeometry(0.075, 0.075, 2.5, 7)
     bambooGeo.translate(0, 1.25, 0)
-    const bambooMat = new THREE.MeshStandardMaterial({ color: '#b9a26a', roughness: 0.75, flatShading: true })
+    const bambooMap = woodGrain('bamboo', '#b9a26a', '#7d6a3c')
+    bambooMap.repeat.set(1, 3)
+    const bambooMat = new THREE.MeshStandardMaterial({ map: bambooMap, color: '#ffffff', roughness: 0.68 })
     const COUNT = 300
     const posts = new THREE.InstancedMesh(bambooGeo, bambooMat, COUNT)
     posts.castShadow = true
@@ -146,19 +171,31 @@ export const GARDEN: WorldDef = {
     group.add(wall)
 
     // ---- hills past the wall, so the courtyard sits in a landscape ----
-    const hillMat = new THREE.MeshStandardMaterial({ color: '#4c5a46', roughness: 1, flatShading: true })
+    const hillMat = new THREE.MeshStandardMaterial({ color: '#4c5a46', roughness: 1 })
     for (let i = 0; i < 26; i++) {
       const a = (i / 26) * Math.PI * 2 + r() * 0.2
       const d = 95 + r() * 60
       const h = 12 + r() * 26
-      const hill = new THREE.Mesh(new THREE.ConeGeometry(h * (1.4 + r()), h, 8, 1), hillMat)
+      const hill = new THREE.Mesh(roughen(new THREE.ConeGeometry(h * (1.4 + r()), h, 14, 4), 0.04, h * 0.1, i + 11), hillMat)
       hill.position.set(Math.sin(a) * d, h / 2 - 5, Math.cos(a) * d)
       hill.rotation.y = r() * 6.28
       group.add(hill)
     }
 
     // ---- standing stones ----
-    const stoneMat = new THREE.MeshStandardMaterial({ color: '#9b958b', roughness: 0.92, flatShading: true })
+    // Stones: smooth-shaded and pitted, rather than faceted.
+    const stoneNormal = bumpyNormal('stone', { scale: 11, strength: 90, octaves: 5 })
+    const stoneMap = mottled('stone', '#9b958b', { dark: '#6f6a63', light: '#b8b2a6', scale: 7, flecks: 700 })
+    const stoneRough = noiseRoughness('stone', 0.62, 0.98, { scale: 6 })
+    tile(2.4, stoneNormal, stoneMap, stoneRough)
+    const stoneMat = new THREE.MeshStandardMaterial({
+      map: stoneMap,
+      normalMap: stoneNormal,
+      normalScale: new THREE.Vector2(1.1, 1.1),
+      roughnessMap: stoneRough,
+      roughness: 1,
+      metalness: 0,
+    })
     const stones: { x: number; z: number; s: number }[] = [
       { x: -6.4, z: -2.4, s: 1.35 },
       { x: -3.6, z: 3.4, s: 0.72 },
@@ -168,7 +205,7 @@ export const GARDEN: WorldDef = {
       { x: 1.6, z: 8.4, s: 0.85 },
     ]
     stones.forEach((s, i) => {
-      const mesh = new THREE.Mesh(roughen(new THREE.IcosahedronGeometry(s.s, 2), 0.9, s.s * 0.22, i + 3), stoneMat)
+      const mesh = new THREE.Mesh(roughen(new THREE.IcosahedronGeometry(s.s, 4), 0.9, s.s * 0.2, i + 3), stoneMat)
       mesh.position.set(s.x, s.s * 0.42, s.z)
       mesh.scale.set(1, 0.85 + r() * 0.5, 0.92)
       mesh.rotation.y = r() * 6.28
@@ -188,7 +225,11 @@ export const GARDEN: WorldDef = {
     // ---- the maple ----
     const maple = new THREE.Group()
     maple.position.set(8.5, 0, -7)
-    const barkMat = new THREE.MeshStandardMaterial({ color: '#4e3b30', roughness: 0.95, flatShading: true })
+    const barkMap = woodGrain('bark', '#5b4538', '#2e2219')
+    barkMap.repeat.set(2, 1)
+    const barkNormal = bumpyNormal('bark', { scale: 20, strength: 70 })
+    barkNormal.repeat.set(2, 2)
+    const barkMat = new THREE.MeshStandardMaterial({ map: barkMap, normalMap: barkNormal, color: '#ffffff', roughness: 0.92 })
     const leafGeo = new THREE.CircleGeometry(0.17, 5)
     const leafMat = swayable(
       new THREE.MeshStandardMaterial({ color: '#d4603a', roughness: 0.78, side: THREE.DoubleSide }),
@@ -264,7 +305,11 @@ export const GARDEN: WorldDef = {
     basin.position.set(-8.6, 0, 3.4)
     basin.rotation.y = 0.22
     // A square stone trough, to match the square of water sitting in it.
-    const bowl = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.9, 2.5), new THREE.MeshStandardMaterial({ color: '#6e6a63', roughness: 0.9, flatShading: true }))
+    const bowl = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.9, 2.5), new THREE.MeshStandardMaterial({
+      map: mottled('granite', '#8d8880', { dark: '#6a655e', light: '#a8a299', scale: 10, flecks: 900 }),
+      normalMap: bumpyNormal('granite', { scale: 16, strength: 60, octaves: 5 }),
+      roughness: 0.88,
+    }))
     bowl.position.y = 0.45
     bowl.castShadow = true
     bowl.receiveShadow = true
@@ -277,7 +322,10 @@ export const GARDEN: WorldDef = {
     // ---- stone lantern ----
     const lantern = new THREE.Group()
     lantern.position.set(5.6, 0, 6.4)
-    const grey = new THREE.MeshStandardMaterial({ color: '#8d8880', roughness: 0.9, flatShading: true })
+    const greyNormal = bumpyNormal('granite', { scale: 16, strength: 60, octaves: 5 })
+    const greyMap = mottled('granite', '#8d8880', { dark: '#6a655e', light: '#a8a299', scale: 10, flecks: 900 })
+    tile(2, greyNormal, greyMap)
+    const grey = new THREE.MeshStandardMaterial({ map: greyMap, normalMap: greyNormal, color: '#ffffff', roughness: 0.85 })
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.22, 1.5, 8), grey)
     shaft.position.y = 0.75
     const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.42, 0.14, 8), grey)

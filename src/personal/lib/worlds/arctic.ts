@@ -4,6 +4,7 @@ import type { Env, Mood } from './mood'
 import { Water } from './water'
 import { aurora } from './aurora'
 import { glowTexture, rng, roughen, vary } from './util'
+import { bumpyNormal, noiseRoughness, tile } from './textures'
 
 const MOODS: Mood[] = [
   {
@@ -66,9 +67,21 @@ export const ARCTIC: WorldDef = {
     group.add(water.mesh)
 
     // ---- floes: flat irregular slabs that turn in the current ----
-    const iceMat = new THREE.MeshStandardMaterial({ color: '#cfdde8', roughness: 0.72, flatShading: true, emissive: new THREE.Color('#1b2a3c'), emissiveIntensity: 0 })
+    // Sea ice: a pitted crust, polished in patches where meltwater has refrozen.
+    const iceNormal = bumpyNormal('ice', { scale: 15, strength: 30, octaves: 5 })
+    const iceRough = noiseRoughness('ice', 0.5, 0.74, { scale: 8 })
+    tile(2.4, iceNormal, iceRough)
+    const iceMat = new THREE.MeshStandardMaterial({
+      color: '#cfdde8',
+      normalMap: iceNormal,
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      roughnessMap: iceRough,
+      metalness: 0.04,
+      emissive: new THREE.Color('#1b2a3c'),
+      emissiveIntensity: 0,
+    })
     const MAX_FLOES = 220
-    const floeGeo = roughen(new THREE.CylinderGeometry(1, 0.86, 0.34, 7), 0.6, 0.22, 11)
+    const floeGeo = roughen(new THREE.CylinderGeometry(1, 0.86, 0.34, 26, 3), 0.6, 0.22, 11)
     const floes = new THREE.InstancedMesh(floeGeo, iceMat, MAX_FLOES)
     floes.castShadow = true
     floes.receiveShadow = true
@@ -95,13 +108,28 @@ export const ARCTIC: WorldDef = {
     }
 
     // ---- bergs ----
-    const bergMat = new THREE.MeshStandardMaterial({ color: '#dce9f2', roughness: 0.62, flatShading: true })
+    const bergNormal = bumpyNormal('berg', { scale: 17, strength: 34, octaves: 5 })
+    bergNormal.repeat.set(5, 3)
+    const bergMat = new THREE.MeshStandardMaterial({
+      color: '#dce9f2',
+      normalMap: bergNormal,
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      roughness: 0.46,
+      metalness: 0.05,
+    })
     for (let i = 0; i < 16; i++) {
       const a = r() * 6.28
       const d = 58 + r() * 110
       const h = 6 + Math.pow(r(), 1.5) * 26
-      const berg = new THREE.Mesh(roughen(new THREE.ConeGeometry(h * (0.55 + r() * 0.5), h, 6, 2), 0.25, h * 0.14, i + 5), bergMat)
-      berg.position.set(Math.sin(a) * d, h * 0.38 - 1.2, Math.cos(a) * d)
+      // Tabular, not conical: an iceberg is a broken-off slab, so the top is
+      // broad and flat-ish and the sides are cliffs, with the noise only
+      // chipping at them.
+      const w = h * (0.7 + r() * 0.8)
+      const berg = new THREE.Mesh(
+        roughen(new THREE.CylinderGeometry(w * (0.55 + r() * 0.3), w, h, 7 + Math.floor(r() * 4), 3), 0.1, h * 0.14, i + 5),
+        bergMat,
+      )
+      berg.position.set(Math.sin(a) * d, h * 0.4 - 1.6, Math.cos(a) * d)
       berg.rotation.set((r() - 0.5) * 0.2, r() * 6.28, (r() - 0.5) * 0.2)
       berg.castShadow = true
       group.add(berg)
@@ -110,7 +138,7 @@ export const ARCTIC: WorldDef = {
     // ---- the ice shelf, far off ----
     const shelf = new THREE.Mesh(
       new THREE.CylinderGeometry(215, 218, 16, 96, 1, true),
-      new THREE.MeshStandardMaterial({ color: '#cbd9e4', roughness: 0.8, side: THREE.BackSide, flatShading: true }),
+      new THREE.MeshStandardMaterial({ color: '#cbd9e4', roughness: 0.8, side: THREE.BackSide }),
     )
     shelf.position.y = 5
     group.add(shelf)

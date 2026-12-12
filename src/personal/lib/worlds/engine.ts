@@ -2,7 +2,10 @@ import * as THREE from 'three'
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js'
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
+import { SkyLight } from './envmap'
 import { Sky } from './sky'
 import { Portal, type PortalSpec } from './portal'
 import { moodAt, resolveEnv, type Env, type Mood } from './mood'
@@ -54,6 +57,46 @@ export type WorldDef = {
   build(renderer: THREE.WebGLRenderer): WorldInstance
 }
 
+/**
+ * Ambient occlusion that leaves the see-through things alone.
+ *
+ * GTAO works from a depth and normal prepass, and that prepass swaps every
+ * material in the scene for a flat one — which turns each glow sprite, lantern
+ * pane and portal disc into an opaque slab floating in front of the world, and
+ * paints a black rectangle of false occlusion behind it. The beauty pass has
+ * already been rendered by the time this runs, so hiding those objects for the
+ * duration costs nothing visible and fixes it.
+ */
+class SceneAO extends GTAOPass {
+  private hidden: THREE.Object3D[] = []
+
+  private seeThrough(o: THREE.Object3D): boolean {
+    const any = o as THREE.Mesh & { isSprite?: boolean; isPoints?: boolean }
+    if (any.isSprite || any.isPoints) return true
+    const m = any.material
+    if (!m) return false
+    return Array.isArray(m) ? m.some((x) => x.transparent) : m.transparent === true
+  }
+
+  render(
+    renderer: THREE.WebGLRenderer,
+    writeBuffer: THREE.WebGLRenderTarget,
+    readBuffer: THREE.WebGLRenderTarget,
+    deltaTime: number,
+    maskActive: boolean,
+  ) {
+    this.scene.traverse((o) => {
+      if (o.visible && this.seeThrough(o)) {
+        o.visible = false
+        this.hidden.push(o)
+      }
+    })
+    super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive)
+    for (const o of this.hidden) o.visible = true
+    this.hidden.length = 0
+  }
+}
+
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 const DEG = Math.PI / 180
 
@@ -74,6 +117,11 @@ export class Viewer {
   private composer: EffectComposer | null = null
   private bloom: UnrealBloomPass | null = null
   private renderPass: RenderPass | null = null
+  private ao: GTAOPass | null = null
+  private skyLight: SkyLight
+  /** Set when the light has moved and the environment needs repainting. */
+  private envDirty = true
+  private envAt = 0
 
   private world: WorldInstance | null = null
   private def: WorldDef | null = null
@@ -100,6 +148,8 @@ export class Viewer {
   private dprCap = 2
   private glow = true
   private calm = false
+  /** Ambient occlusion, sharper shadows, water reflections, edge smoothing. */
+  private detail = true
   private ray = new THREE.Raycaster()
 
   /** Fires after each world is built, so the UI can pick up its hint text. */
@@ -109,16 +159,17 @@ export class Viewer {
 
   private canvas: HTMLCanvasElement
 
-  constructor(canvas: HTMLCanvasElement, opts?: { dprCap?: number; glow?: boolean; calm?: boolean }) {
+  constructor(canvas: HTMLCanvasElement, opts?: { dprCap?: number; glow?: boolean; calm?: boolean; detail?: boolean }) {
     this.canvas = canvas
     this.dprCap = opts?.dprCap ?? 2
     this.glow = opts?.glow ?? true
     this.calm = opts?.calm ?? false
+    this.detail = opts?.detail ?? true
 
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(this.dprCap, window.devicePixelRatio || 1))
     this.renderer.shadowMap.enabled = true
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    this.renderer.shadowMap.type = THREE.PCFShadowMap
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.outputColorSpace = THREE.SRGBColorSpace
 
@@ -127,9 +178,11 @@ export class Viewer {
     this.scene.fog = new THREE.Fog('#000000', 40, 400)
 
     this.sun.castShadow = true
-    this.sun.shadow.mapSize.set(2048, 2048)
-    this.sun.shadow.bias = -0.0005
-    this.sun.shadow.normalBias = 0.04
+    this.sun.shadow.mapSize.set(this.detail ? 4096 : 2048, this.detail ? 4096 : 2048)
+    this.sun.shadow.bias = -0.00035
+    this.sun.shadow.normalBias = 0.022
+
+    this.skyLight = new SkyLight(this.renderer)
 
     this.env = resolveEnv(moodAt([FALLBACK], 0))
     this.bindPointer()
@@ -224,8 +277,12 @@ export class Viewer {
     ;(this.scene.fog as THREE.Fog).color.copy(this.env.fog)
     ;(this.scene.fog as THREE.Fog).near = mood.fogNear
     ;(this.scene.fog as THREE.Fog).far = mood.fogFar
-    this.renderer.toneMappingExposure = mood.exposure
+    // The sky now contributes ambient light the palettes were not tuned for.
+    this.renderer.toneMappingExposure = mood.exposure * 0.82
     if (this.bloom) this.bloom.strength = mood.bloom
+    // The sky lights the world as well as backing it; repainting is throttled
+    // so dragging the slider does not rebuild it sixty times a second.
+    this.envDirty = true
     for (const p of this.portals) p.setMood(this.moodT)
     this.world?.apply?.(this.env)
   }
@@ -366,6 +423,7 @@ export class Viewer {
       const drift = this.rig.drift ?? 1.1
       if (!this.calm && this.idle > 4) this.az += drift * dt * Math.min(1, (this.idle - 4) / 3)
 
+      if (this.envDirty && now - this.envAt > 90) this.refreshEnvironment(now)
       this.sky.tick(t)
       for (const p of this.portals) p.tick(t)
       this.world?.update(dt, t, this.env)
@@ -380,9 +438,19 @@ export class Viewer {
     cancelAnimationFrame(this.raf)
   }
 
+  private refreshEnvironment(now = performance.now()) {
+    this.envDirty = false
+    this.envAt = now
+    this.scene.environment = this.skyLight.build(this.env)
+    this.scene.environmentIntensity = 0.32
+    // With the sky doing the ambient work, the fill light only has to help it.
+    this.hemi.intensity = this.env.mood.hemiInt * 0.22
+  }
+
   /** One frame, for when something changed while the loop is paused. */
   private renderOnce() {
     if (this.running) return
+    if (this.envDirty) this.refreshEnvironment()
     this.placeCamera(performance.now() / 1000 - this.born)
     this.draw()
   }
@@ -411,20 +479,57 @@ export class Viewer {
     this.calm = on
   }
 
+  /**
+   * The pass stack. Scene, then ambient occlusion (the soft darkening where
+   * surfaces meet, which no light in the scene can produce on its own), then
+   * bloom, then edge smoothing, then tone mapping. Everything but the scene
+   * is optional, so a slower machine can drop to the plain render.
+   */
   private buildComposer() {
     this.composer?.dispose()
     this.composer = null
     this.bloom = null
     this.renderPass = null
-    if (!this.glow) return
+    this.ao = null
+    if (!this.glow && !this.detail) return
+
     const c = new EffectComposer(this.renderer)
+    // Multisampling on the first target: thin things (reeds, rails, spokes)
+    // alias badly without it, and SMAA alone cannot recover them.
+    c.renderTarget1.samples = this.detail ? 4 : 0
+    c.renderTarget2.samples = this.detail ? 4 : 0
+
     this.renderPass = new RenderPass(this.scene, this.camera)
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(this.size.w, this.size.h), this.env.mood.bloom, 0.6, 1.0)
     c.addPass(this.renderPass)
-    c.addPass(this.bloom)
+
+    if (this.detail) {
+      const ao = new SceneAO(this.scene, this.camera, this.size.w, this.size.h)
+      ao.output = GTAOPass.OUTPUT.Default
+      ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: 12 })
+      this.ao = ao
+      c.addPass(ao)
+    }
+
+    if (this.glow) {
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(this.size.w, this.size.h), this.env.mood.bloom, 0.6, 1.0)
+      c.addPass(this.bloom)
+    }
+
+    if (this.detail) c.addPass(new SMAAPass())
+
     c.addPass(new OutputPass())
     c.setSize(this.size.w, this.size.h)
     this.composer = c
+  }
+
+  /** Ambient occlusion, soft shadows, reflections and edge smoothing. */
+  setDetail(on: boolean) {
+    this.detail = on
+    this.sun.shadow.mapSize.set(on ? 4096 : 2048, on ? 4096 : 2048)
+    this.sun.shadow.map?.dispose()
+    this.sun.shadow.map = null
+    this.buildComposer()
+    this.renderOnce()
   }
 
   resize(w: number, h: number) {
@@ -433,13 +538,17 @@ export class Viewer {
     this.camera.aspect = this.size.w / this.size.h
     this.camera.updateProjectionMatrix()
     if (!this.composer) this.buildComposer()
-    else this.composer.setSize(this.size.w, this.size.h)
+    else {
+      this.composer.setSize(this.size.w, this.size.h)
+      this.ao?.setSize(this.size.w, this.size.h)
+    }
     this.renderOnce()
   }
 
   dispose() {
     this.stop()
     this.unload()
+    this.skyLight.dispose()
     this.sky.dispose()
     this.composer?.dispose()
     this.renderer.dispose()

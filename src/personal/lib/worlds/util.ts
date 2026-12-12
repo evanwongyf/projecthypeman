@@ -89,3 +89,39 @@ export function vary(base: THREE.Color, r: () => number, hue = 0.02, light = 0.0
   )
   return c
 }
+
+/**
+ * A mountain. A cone is the right silhouette and the wrong surface: six flat
+ * facets read as a paper model. This keeps the cone's mass but pushes every
+ * vertex around with noise at three scales — big folds down the flanks, then
+ * ridges, then grain — and shades it smoothly, so the shape comes from the
+ * light rather than from the triangles.
+ */
+export function ridge(radius: number, height: number, seed = 1, segments = 48, rings = 16) {
+  const geo = new THREE.ConeGeometry(radius, height, segments, rings)
+  const pos = geo.attributes.position as THREE.BufferAttribute
+  const v = new THREE.Vector3()
+  const half = height / 2
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i)
+    // Clamped: rounding can put the apex a hair past 1, and a fractional
+    // power of a negative number is NaN, which poisons the whole geometry.
+    const up = Math.min(1, Math.max(0, (v.y + half) / height)) // 0 base, 1 peak
+    const a = Math.atan2(v.z, v.x)
+    // Gullies running down the flanks: a function of the bearing alone, so
+    // they stay continuous from peak to base instead of breaking into patches.
+    const flank = fbm(Math.cos(a) * 2.2 + seed, Math.sin(a) * 2.2 - seed, 4)
+    // Ridges and grain, in the vertex's own space.
+    const fold = fbm(v.x * 0.055 + seed * 5, v.z * 0.055 - seed * 3, 4)
+    const grain = fbm(v.x * 0.26 - seed, v.z * 0.26 + seed, 3)
+    const out = 1 + flank * 0.22 * (1 - up * 0.65) + fold * 0.13
+    const taper = Math.pow(1 - up, 0.55) // the peak keeps its point
+    v.x *= out
+    v.z *= out
+    v.y += (fold * 0.16 + grain * 0.05) * height * taper
+    pos.setXYZ(i, v.x, v.y, v.z)
+  }
+  pos.needsUpdate = true
+  geo.computeVertexNormals()
+  return geo
+}
