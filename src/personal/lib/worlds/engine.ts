@@ -12,6 +12,7 @@ import { moodAt, resolveEnv, type Env, type Mood } from './mood'
 import { FinishPass, GrainPass, RaysPass } from './post'
 import { setWind, tickWind } from './wind'
 import type { Soundscape, SoundSpec } from './audio'
+import { CULLERS, type CullView } from './cull'
 
 // Before any material compiles: every surface fades through the same air.
 installAtmosphere()
@@ -96,6 +97,11 @@ class SceneAO extends GTAOPass {
       'ao = pow(ao, scale); ao = mix(ao, 1.0, smoothstep(40.0, 100.0, -viewPos.z));',
     )
     m.needsUpdate = true
+  }
+
+  /** Occlusion is soft by nature: half resolution costs a quarter and looks the same. */
+  setSize(w: number, h: number) {
+    super.setSize(Math.max(1, Math.floor(w / 2)), Math.max(1, Math.floor(h / 2)))
   }
 
   private seeThrough(o: THREE.Object3D): boolean {
@@ -186,6 +192,15 @@ export class Viewer {
 
   private raf = 0
   private last = 0
+  private frame = 0
+  /** Shadows are redrawn every few frames; this forces the next one. */
+  private shadowsDirty = true
+  /** Render resolution as a share of the display's, lowered while frames run slow. */
+  private scale = 1
+  private frameMs: number[] = []
+  private scaleAt = 0
+  private cullView: CullView = { frustum: new THREE.Frustum(), eye: new THREE.Vector3(), far: 1000, keep: new THREE.Vector3(), keepR: 60 }
+  private projView = new THREE.Matrix4()
   private born = 0
   private running = false
   private size = { w: 1, h: 1 }
@@ -206,13 +221,13 @@ export class Viewer {
 
   constructor(canvas: HTMLCanvasElement, opts?: { dprCap?: number; glow?: boolean; calm?: boolean; detail?: boolean }) {
     this.canvas = canvas
-    this.dprCap = opts?.dprCap ?? 2
+    this.dprCap = opts?.dprCap ?? 1.5
     this.glow = opts?.glow ?? true
     this.calm = opts?.calm ?? false
     this.detail = opts?.detail ?? true
 
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' })
-    this.renderer.setPixelRatio(Math.min(this.dprCap, window.devicePixelRatio || 1))
+    this.renderer.setPixelRatio(this.pixelRatio())
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFShadowMap
     // Shadows are drawn once per frame, not once per view (the water renders the scene twice more).
@@ -225,7 +240,7 @@ export class Viewer {
     this.scene.fog = new THREE.Fog('#000000', 40, 400)
 
     this.sun.castShadow = true
-    this.sun.shadow.mapSize.set(this.detail ? 4096 : 2048, this.detail ? 4096 : 2048)
+    this.sun.shadow.mapSize.set(this.detail ? 2048 : 1024, this.detail ? 2048 : 1024)
     this.sun.shadow.bias = -0.0003
     this.sun.shadow.normalBias = 0.03
 
@@ -286,6 +301,12 @@ export class Viewer {
     this.born = performance.now() / 1000
     this.applyMood()
     this.onWorld?.(def)
+    this.shadowsDirty = true
+    this.frameMs = []
+    this.scaleAt = performance.now() + 2500
+    // Compile every shader now, so turning to face something new never stalls a frame.
+    this.placeCamera(0, 0)
+    this.renderer.compile(this.scene, this.camera)
     this.renderOnce()
   }
 
@@ -299,6 +320,7 @@ export class Viewer {
     this.hovered = null
     this.captures = []
     this.canvas.style.cursor = 'grab'
+    CULLERS.clear()
     if (!this.world) return
     this.scene.remove(this.world.group)
     this.world.dispose()
@@ -318,6 +340,7 @@ export class Viewer {
   }
 
   private applyMood() {
+    this.shadowsDirty = true
     if (!this.def) return
     const def = this.def
     const mood = moodAt(def.moods, this.moodT)
@@ -510,7 +533,7 @@ export class Viewer {
       this.elVel *= k
       if (Math.abs(this.azVel) < 0.02) this.azVel = 0
       if (Math.abs(this.elVel) < 0.02) this.elVel = 0
-      this.dist += (this.distGoal - this.dist) * (1 - Math.exp(-dt * 6))
+      this.dist += (this.distGoal - this.dist) * (1 - Math.exp(-dt * 14))
     }
     const el = this.el * DEG
     const az = this.az * DEG
@@ -548,6 +571,7 @@ export class Viewer {
       this.raf = requestAnimationFrame(step)
       const now = performance.now()
       const dt = Math.min(0.05, (now - this.last) / 1000)
+      this.adapt(now - this.last, now)
       this.last = now
       const t = now / 1000 - this.born
 
@@ -565,6 +589,54 @@ export class Viewer {
       this.draw()
     }
     this.raf = requestAnimationFrame(step)
+  }
+
+  /**
+   * Holds the frame rate: when frames run long the render resolution drops a
+   * step, and when they have been comfortably quick for a while it climbs
+   * back. Steps are a second or more apart so it never visibly hunts.
+   */
+  private adapt(ms: number, now: number) {
+    if (document.hidden || ms > 250) return
+    this.frameMs.push(ms)
+    if (this.frameMs.length > 40) this.frameMs.shift()
+    if (now < this.scaleAt || this.frameMs.length < 40) return
+    const sorted = [...this.frameMs].sort((a, b) => a - b)
+    const typical = sorted[Math.floor(sorted.length * 0.6)]
+    let next = this.scale
+    if (typical > 21) next = Math.max(0.5, this.scale * 0.82)
+    else if (typical < 17.5 && this.scale < 1) next = Math.min(1, this.scale * 1.12)
+    if (next !== this.scale) {
+      const down = next < this.scale
+      this.scale = next
+      this.renderer.setPixelRatio(this.pixelRatio())
+      this.resize(this.size.w, this.size.h)
+      this.frameMs = []
+      this.scaleAt = now + (down ? 1200 : 4000)
+    } else this.scaleAt = now + 1000
+  }
+
+  private pixelRatio() {
+    return Math.min(this.dprCap, window.devicePixelRatio || 1) * this.scale
+  }
+
+  /** Packs each instanced forest and field down to what this camera can see. */
+  private cull() {
+    const v = this.cullView
+    this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse)
+    v.frustum.setFromProjectionMatrix(this.projView)
+    v.eye.copy(this.camera.position)
+    const fog = this.scene.fog as THREE.Fog | null
+    v.far = Math.min(this.camera.far, (fog?.far ?? this.camera.far) * 1.05)
+    v.keep.copy(this.target)
+    v.keepR = (this.def?.shadowSpan ?? 40) * 1.5
+    for (const c of CULLERS) {
+      // A model still loading for a world already left has no business here.
+      let o: THREE.Object3D | null = c.mesh
+      while (o && o !== this.scene) o = o.parent
+      if (!o) continue
+      c.cull(v)
+    }
   }
 
   stop() {
@@ -589,7 +661,14 @@ export class Viewer {
   }
 
   private draw() {
-    this.renderer.shadowMap.needsUpdate = true
+    this.cull()
+    // The sun does not move between frames; only swaying things change the
+    // shadow map, so it is redrawn every third frame, or at once when asked.
+    this.frame++
+    if (this.shadowsDirty || !this.running || this.frame % 3 === 0) {
+      this.renderer.shadowMap.needsUpdate = true
+      this.shadowsDirty = false
+    }
     for (const c of this.captures) c.capture(this.renderer, this.scene, this.camera, this.detail)
     if (this.rays) {
       const m = this.env.mood
@@ -612,7 +691,7 @@ export class Viewer {
 
   setDprCap(cap: number) {
     this.dprCap = cap
-    this.renderer.setPixelRatio(Math.min(cap, window.devicePixelRatio || 1))
+    this.renderer.setPixelRatio(this.pixelRatio())
     this.resize(this.size.w, this.size.h)
   }
 
@@ -646,8 +725,7 @@ export class Viewer {
     this.finish = null
 
     const c = new EffectComposer(this.renderer)
-    c.renderTarget1.samples = this.detail ? 4 : 0
-    c.renderTarget2.samples = this.detail ? 4 : 0
+    // No MSAA on the composer: it multiplies every pass's cost. SMAA smooths the edges.
     c.addPass(new RenderPass(this.scene, this.camera))
 
     if (this.glow) {
@@ -658,7 +736,7 @@ export class Viewer {
       const ao = new SceneAO(this.scene, this.camera, this.size.w, this.size.h)
       ao.output = GTAOPass.OUTPUT.Default
       ao.blendIntensity = 0.85
-      ao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.6, thickness: 1.4, scale: 1.0, samples: 12 })
+      ao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.6, thickness: 1.4, scale: 1.0, samples: 8 })
       this.ao = ao
       c.addPass(ao)
     }
@@ -668,7 +746,7 @@ export class Viewer {
     }
     this.finish = new FinishPass()
     c.addPass(this.finish)
-    if (this.detail) c.addPass(new SMAAPass())
+    c.addPass(new SMAAPass())
     c.addPass(new GrainPass())
     c.setSize(this.size.w, this.size.h)
     this.composer = c
@@ -676,7 +754,7 @@ export class Viewer {
 
   setDetail(on: boolean) {
     this.detail = on
-    this.sun.shadow.mapSize.set(on ? 4096 : 2048, on ? 4096 : 2048)
+    this.sun.shadow.mapSize.set(on ? 2048 : 1024, on ? 2048 : 1024)
     this.sun.shadow.map?.dispose()
     this.sun.shadow.map = null
     this.buildComposer()

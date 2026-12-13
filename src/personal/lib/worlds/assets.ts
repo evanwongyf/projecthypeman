@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { cullInstances } from './cull'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { windDepth, windify, type WindOpts } from './wind'
@@ -561,6 +562,7 @@ export async function scatter(parent: THREE.Object3D, key: string, items: Placem
   const s = new THREE.Vector3()
   const v3 = new THREE.Vector3()
   for (const [vi, list] of byVariant) {
+    const set: THREE.InstancedMesh[] = []
     for (const part of all[vi].parts) {
       const mat = matFor(part.material)
       const mesh = new THREE.InstancedMesh(part.geometry, mat, list.length)
@@ -577,7 +579,9 @@ export async function scatter(parent: THREE.Object3D, key: string, items: Placem
       mesh.receiveShadow = opts.receive ?? true
       if (opts.wind && mesh.castShadow) mesh.customDepthMaterial = windDepth({ ...opts.wind, map: mat.map, alphaTest: mat.alphaTest || undefined })
       parent.add(mesh)
+      set.push(mesh)
     }
+    if (set.length) cullInstances(set, { margin: 1 })
   }
 }
 
