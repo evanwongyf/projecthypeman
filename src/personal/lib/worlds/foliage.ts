@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { cullInstances } from './cull'
 import { pbr } from './assets'
 import { rng } from './util'
 import { windDepth, windify } from './wind'
@@ -840,6 +841,7 @@ export function forest(
     wood.customDepthMaterial = barkDepth
     leaves.customDepthMaterial = leafDepth
     group.add(wood, leaves)
+    cullInstances([wood, leaves], { margin: 2 })
   }
   group.userData.leafMaterial = leafMat
   return group
@@ -972,5 +974,6 @@ export function grass(opts: GrassOpts) {
   mesh.castShadow = opts.shadows ?? false
   mesh.receiveShadow = true
   if (mesh.castShadow) mesh.customDepthMaterial = windDepth({ mode: 'height', height, scale: opts.sway ?? 0.22 })
+  cullInstances([mesh], { margin: height + 0.5 })
   return mesh
 }
