@@ -242,6 +242,95 @@ Marginal information sits under the topographic-map fundamentals rather than in
 any one of those. Worth keeping that spine in mind: whatever gets built can
 follow the same order without inheriting the delivery.
 
+## Batch 4 — iLEARN, captured 2026-12-14 (start of the sitting)
+
+20 screenshots, `57-…png` to `76-…png`. This is the beginning of the series:
+what a topographic map is, why it matters, the symbol system in full, and the
+first three marginal-information items that batch 3 was missing.
+
+### What a topographic map is (`76`, `72`)
+
+- A mathematically determined presentation of the surface, systematically
+  plotted to scale; man-made and natural features depicted by symbols, lines,
+  colours and forms; what gets shown is set by Ministry of Defence guidance.
+- Why it matters: pinpoint your exact location without GPS; get the variation
+  of land forms, natural features and ground features; develop a route or
+  manoeuvre plan and predict the enemy's movement.
+
+### The symbol system (`71`, `70`–`64`, `62`–`59`)
+
+**The colour rule, which governs everything else:** cultural / man-made
+features in **black**, main roads and special features in **red**, relief in
+**brown**, water in **blue**, vegetation in **green**. Other colours
+occasionally for special information.
+
+Four families, each a click-through of symbol tables paired with a real map
+extract whose hotspots point at the symbol in situ (and a **Hide labels**
+toggle):
+
+- **Cultural** (3 tables) — expressway and tunnel entrance; main road,
+  kilometre post, built-up area; secondary road class I and II; track and road
+  bridge; footpath and footbridge; underground tunnel; railway; monorail;
+  fence, stadium, tank, cemetery; large building, individual building, MRT
+  station; church, mosque, Chinese temple, Hindu temple; lighthouse and
+  wireless mast; beacon with and without light; buoy with and without light;
+  quarry and rifle range; international and district boundary; mukim boundary
+  and anchorage limit; vegetation limit and nature reserve.
+- **Relief** (2 tables) — contours and supplementary contours; index contour
+  and submarine contours; cliff and trigonometrical station; bench mark and
+  spot height. With the definitions: a **contour** is an imaginary line joining
+  equal elevation; an **index contour** is drawn heavier, usually every fifth,
+  with its value written in, to make elevations readable; a **spot height** is
+  an exact point with its height above a datum beside it; a **trigonometrical
+  station** is a fixed surveying station.
+- **Water** (2 tables) — stream and double-line river; coastline, pier, wharf,
+  breakwater; pond, bund, sluice; reservoir, dam, water pipeline; service
+  reservoir, water tank, well; canal, swimming complex, drains; rock, coral,
+  rock submerged, rock awash; sand and mud; fresh water and tidal swamp.
+- **Vegetation** (2 tables) — primary and secondary forest; mangrove,
+  scrub/lalang, grassfield; park, coconut, rubber; oil palm, sundry tree
+  cultivation, minor cultivation.
+
+Each family's map extract is a different part of the island (Bukit Panjang /
+Gombak for cultural and relief, Punggol / Serangoon for water, Pulau Tekong for
+vegetation), which is a nice touch — the symbol is shown where it actually
+occurs.
+
+**Drill:** "what does the highlighted symbol represent?" over a zoomable map
+crop, with a red box on the symbol (`69`). Radio tower vs trigonometrical
+station is the distractor pair. This is the best question type in the entire
+source: real map, real symbol, in context.
+
+### Marginal information a–c (`59`–`57`), completing batch 3
+
+- **a. Sheet name** — the name of the map, usually the largest settlement in
+  the area covered. Example: SINGAPORE.
+- **b. Square identification** — how to construct a map grid reference, with
+  the 500,000 m (small letter) and 100,000 m (large letter) square
+  identifications, and the standard procedure: read the letter identifying the
+  100,000 m square; locate the first vertical grid line to the LEFT of the
+  point and read the LARGE figures, estimating tenths; locate the first
+  horizontal grid line BELOW the point and read the LARGE figures, estimating
+  tenths; ignore the smaller figures of any grid number. Sample: point 2.6
+  Bedok Jetty, reference R 608443, or WR 608443 when reported beyond 500,000 m.
+- **c. Grid scale** — the map's scale, usually top left; the ratio of map
+  distance to the corresponding distance on the Earth's surface.
+
+With these, the marginal-information set is complete: a–p.
+
+Note **b** is the real "how to give a grid reference" procedure, and it is
+better than the grid-reference slides in batches 2 and 3: left and below,
+large figures only, estimate tenths. If one thing gets rebuilt as a drill with
+a real map, it is this.
+
+### Cold open for this playbook (`73`)
+
+A recruit asks what two centimetres on the map represents, what edition and
+year it was published, and whether there are adjoining sheets — and is told
+every answer is in the marginal information. That framing is worth keeping: the
+margin is not decoration, it is the index to the questions you will actually
+have.
+
 ## Open questions for when the specs start
 
 - Does this live under Personal → Archive as its own module, or does it want to
