@@ -80,7 +80,79 @@ Worth beating:
   interactive tool — drag a line on a map, read the scale off.
 - Typos and the inconsistencies noted above; the content isn't proofread.
 
-### Open questions for when the specs start
+## Batch 2 — iLEARN, captured 2026-12-14 (earlier in the same sitting)
+
+16 screenshots, `21-…png` to `36-…png`. Same source, same series ("Military
+Topography Map"); this batch is grid references, distance measurement, map
+preparation, and the colour-code / overlay system.
+
+### Subject matter
+
+**Map grid reference** (`34`)
+- Grid lines drawn vertically and horizontally, numerically labelled.
+- Eastings — readings running towards the East, on the horizontal axis.
+- Northings — readings running towards the North, on the vertical axis.
+- Each grid square is 1000 m × 1000 m (one kilometre square).
+- Read eastings first, then northings — "E comes before N". Worked example:
+  point X is 6733.
+
+**Measuring map distance** (`36`, `23`, `22`, `35`, `33`)
+- Straight line, 3 steps: lay the straight edge so it touches both points, tick
+  the edge at each point (that is the map distance), move it to the graphic
+  scale and read the ground distance.
+- Curved line, 5 steps: tick near one end of the string and set it at the start
+  point; align the string along a straight portion and tick both map and string
+  at the end of it; pivot the string to the next roughly straight portion and
+  tick again; repeat to the end; lay the string on the graphic scale and read
+  the ground distance.
+- Both are taught as a flat page, then drilled as a sequencing question.
+- The source wobbles between "string" and "protractor" inside the same steps —
+  pick one instrument and stay with it.
+
+**Preparing a topographic map** (`32`, `31`, `30`)
+- Cold open: a torn map in the field — "why didn't you fold and secure your map?"
+- Four steps for a single area of operations, in order: folding to the area of
+  operations, waterproofing, placing overlays, securing. Shown as four buttons
+  to click, then drilled as a ranking question.
+
+**Colour code in navigation** (`29`, `25`)
+- Blue — route of advancement.
+- Green — out of bound area.
+- Black — checkpoints, control points, anchor points and boundaries.
+- Legend marks: dotted line = route of advancement, outlined blob = out of
+  bound area, solid line = boundaries.
+- Drilled as a three-blank fill-in ("Route of Advancement is indicated by the
+  colour code ___").
+
+**Overlays** (`28`, `27`, `21`, `24`, `26`)
+A stack over one base map, each sheet carrying one layer of the plan:
+- Base map — at least 2 anchor points, each with an easting and a northing.
+- 1st overlay — anchor points, control points, out of bound area.
+- 2nd overlay — anchor points, route of advancement, checkpoints (CP 1–3).
+- 3rd overlay — anchor points only; used for plotting during the exercise.
+- 4th overlay — cover sheet, deliberately empty, protecting the stack.
+- Every overlay repeats the anchor points: that is what lets a sheet be lifted
+  off and put back in register. Worth making explicit — the source shows it on
+  every slide but never says why.
+
+### Patterns, added to the batch 1 list
+
+Worth taking:
+- **Identify-the-details on a real map image** (`21`, `24`) — labelled callouts
+  over a topo extract. The closest thing in the source to a real map exercise.
+- **Fill-in-the-blank** for the colour code (`25`), with a **WHY?** link beside
+  each answer. That link is the one good idea in their failure state.
+
+Worth beating:
+- The same failure state as batch 1, worse here: three blanks left empty show
+  as "You Wrote —" against the right answer (`25`). The WHY? is there but the
+  screen still reads as a scolding.
+- The whole overlay system — the most interesting thing in the series — is
+  delivered as scrolled PDF pages inside a "fit by width" viewer. It wants to
+  be a stack you can toggle sheet by sheet: base map, then each overlay on and
+  off, anchor points staying put underneath. That is the component.
+
+## Open questions for when the specs start
 
 - Does this live under Personal → Archive as its own module, or does it want to
   be a strand inside Lessons alongside TB/TLG and Non-academic?
