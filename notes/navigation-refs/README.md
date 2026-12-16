@@ -331,6 +331,41 @@ every answer is in the marginal information. That framing is worth keeping: the
 margin is not decoration, it is the index to the questions you will actually
 have.
 
+## Batch 5 — iLEARN, captured 2026-12-14 (the closer)
+
+Five images, `77-a8e7c3ef.png` to `81-8100861c.png`. This is the end of the series: the
+basic navigation aids, the takeaway card, and the pointer to the next module.
+
+### 77–80 — The five basic navigation aids
+
+Presented as a set, one per card, with no ranking and no statement of how they relate to
+each other:
+
+| Aid | As the source puts it |
+| --- | --- |
+| Topographic map | A map showing the shape and features of the terrain. |
+| Prismatic compass | For determining direction. |
+| Protractor | A military square protractor, for measuring grid, direction and distance on a map. |
+| Pace counter | For measuring distance covered. |
+| GPS | For determining position. |
+
+What the source does *not* say, and what the rebuild should: none of the five navigates
+on its own, and each has a failure mode the others cover. The map is dated; the compass
+points at magnetic north and lies near metal; the protractor only ever gives grid
+bearings; your pace is not a constant; the GPS has a battery, a canopy problem and a
+datum setting that will silently put you hundreds of metres out. The interesting content
+is the *set*, not the list.
+
+Note also that the protractor is introduced here, at the very end, after four modules of
+measuring grid references, distances and directions — all of which are protractor work.
+In the rebuild it belongs with the compass and the three norths, not in a closing list.
+
+### 81 — Takeaway and the pointer onward
+
+Closes the module and directs the learner to **Celestial Navigation** as the next one.
+Nothing in the five batches covers celestial navigation, so it is out of scope for this
+build; if it is wanted later it is its own guide.
+
 ## Open questions for when the specs start
 
 - Does this live under Personal → Archive as its own module, or does it want to
