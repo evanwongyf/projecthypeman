@@ -152,6 +152,96 @@ Worth beating:
   be a stack you can toggle sheet by sheet: base map, then each overlay on and
   off, anchor points staying put underneath. That is the component.
 
+## Batch 3 — iLEARN, captured 2026-12-14 (earliest in the sitting)
+
+20 screenshots, `37-…png` to `56-…png`. Two things here: the **marginal
+information** of a topographic map, item by item, and more of the map-scale /
+grid-reference playbook that batch 2 covered.
+
+### Marginal information on a topographic map (`44`–`56`)
+
+One slide, a map sheet with lettered hotspots round its margin, each opening a
+card. The letters seen in these captures run d to p (a–c were not captured):
+
+- **d. Grid note** — the metric grid system the sheet is plotted on; here
+  R.S.O. (Rectified Skew Orthomorphic).
+- **e. Series and edition number** — the series says which group of similar
+  maps the sheet belongs to; editions are numbered consecutively, so edition 2
+  is newer than edition 1 of the same map. Example: series SMU 075, sheet 1,
+  edition 9.
+- **f. Logo** — the map originator's mark (SAF Mapping Unit, "pride and
+  precision").
+- **g. Abbreviations** — the short forms used on the sheet: BT. Bukit (hill),
+  Kg. kampong, S. sungai (river/stream), Tg. tanjong (cape/headland), TK. telok
+  (bay), P. pulau (island), Pdg. padang, and the rest.
+- **h. Contour interval note** — the vertical distance between adjacent
+  contours, and the supplementary interval where one is used. Example: 20 m,
+  supplementary at 5 and 10 m, vertical datum MSL at Keppel Harbour.
+- **i. Projection note** — datum, projection, spheroid, origin, false
+  co-ordinates. Military maps use a conformal projection: small areas keep
+  their true shape, measured angles are close to true, and the scale factor is
+  the same in every direction from a point. Example: SVY 21, Transverse
+  Mercator, WGS84, origin 1°22'N 103°50'E.
+- **j. Legend** — the symbols on the sheet, grouped as cultural features,
+  relief and control, water features, vegetation.
+- **k. Disclaimer** — what the sheet was compiled from, with the source series,
+  editions and dates, and where to report errors.
+- **l. Publisher information** — who published it and the copyright line.
+- **m. Bar scale** — usually centre of the lower margin; three or more rulers,
+  each in a different unit, so the unit has to be chosen with care.
+- **n. Declination diagram** — the angular relationship between grid north,
+  true north and magnetic north, with the grid magnetic angle and the rule:
+  **magnetic bearing to grid, ADD the grid magnetic angle; grid bearing to
+  magnetic, SUBTRACT it.**
+- **o. Adjoining sheets diagram** — every other sheet published in the same
+  series, identified by sheet number.
+- **p. Additional note** — what the border ticks mean: blue ticks are the SVY21
+  (WGS 84 Transverse Mercator) grid, red ticks are geographic lat/long in WGS84
+  datum.
+
+This is the single most useful screen in the whole series and the one that most
+obviously wants rebuilding: a real sheet with hotspots is exactly the form, and
+it is already most of the way there. The improvement is to make it a map that
+can be zoomed and panned rather than a fixed image, and to let the margin items
+be searched by name.
+
+Note `n` closes the loop with batch 1: the declination diagram is where the
+three norths stop being trivia and become arithmetic you do before you walk.
+
+### Map scale and grid reference, continued (`38`–`43`, `37`)
+
+- Cold open: "no mobile signal? no sweat, there's always topographic map."
+- Two features assist with distance: grid scale and bar scale.
+- Grid scale — the numeric scale, a ratio of map distance to the corresponding
+  distance on the Earth's surface, a.k.a. representative fraction. Worked
+  example here reads correctly: 2 cm on a 1:25,000 map = 2 cm × 25,000 =
+  50,000 cm = 0.5 km. (So batch 2's swapped examples are the odd ones out —
+  this slide is the one to trust.)
+- Bar scale — rulers printed on the map, usually more than three, in different
+  units of measurement.
+- Map grid reference as a click-each-button slide over the same 66–68 / 32–35
+  extract from batch 2.
+- Takeaway card gathers grid scale, bar scale, measuring distance (three steps
+  straight-line, five curved) and map grid reference.
+- Closing panel: "now that I'm a topographic map pro, who needs a phone?",
+  pointing on to the *Preparation of Map* playbook.
+
+### Series shape, now visible
+
+Across the three batches the source is one series — **Military Topography
+Map** — of playbooks that each run: comic cold open → taught slides → drill
+questions → takeaway card → pointer to the next playbook. The ones seen so far:
+
+1. Distance measurement (scale, measuring, grid reference)
+2. Preparation of map (folding, waterproofing, overlays, securing)
+3. Navigation colour code and overlays
+4. Types of north and the prismatic compass
+5. Setting the map using a prismatic compass (referenced, not captured)
+
+Marginal information sits under the topographic-map fundamentals rather than in
+any one of those. Worth keeping that spine in mind: whatever gets built can
+follow the same order without inheriting the delivery.
+
 ## Open questions for when the specs start
 
 - Does this live under Personal → Archive as its own module, or does it want to
