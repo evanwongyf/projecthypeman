@@ -55,7 +55,6 @@ const QuantBlock = lazy(() => import('../lab/QuantBlock'))
 const GamesBlock = lazy(() => import('../games/GamesBlock'))
 const MedBlock = lazy(() => import('../medicine/MedBlock'))
 const MilBlock = lazy(() => import('../military/MilBlock'))
-const NavBlock = lazy(() => import('../navigation/NavBlock'))
 const CardHand = lazy(() => import('../games/CardHand').then((m) => ({ default: m.CardHand })))
 const TileHand = lazy(() => import('../games/CardHand').then((m) => ({ default: m.TileHand })))
 const TexBlock = lazy(() => import('../finance/Tex'))
@@ -547,13 +546,6 @@ export function GuideBlock({ block, color }: { block: Block; color: string }) {
       return (
         <Suspense fallback={<div className="h-72 animate-pulse rounded-[var(--radius)]" style={{ background: 'var(--paper-2)' }} aria-busy />}>
           <MilBlock block={block} color={color} />
-        </Suspense>
-      )
-
-    case 'nav-viz':
-      return (
-        <Suspense fallback={<div className="h-72 animate-pulse rounded-[var(--radius)]" style={{ background: 'var(--paper-2)' }} aria-busy />}>
-          <NavBlock block={block} color={color} />
         </Suspense>
       )
 
