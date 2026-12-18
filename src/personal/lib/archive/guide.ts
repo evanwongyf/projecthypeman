@@ -356,6 +356,9 @@ export type Block =
         | 'three-norths' | 'bearing-convert' | 'compass-dial' | 'compass-holds' | 'calibration' | 'setting-map' | 'protractor'
         | 'nav-aids' | 'pace' | 'time-distance' | 'datum'
         | 'resection' | 'intersection' | 'techniques' | 'error-growth' | 'route-card' | 'lost-drill'
+        | 'grid-anatomy' | 'grid-counting' | 'grid-precision' | 'grid-margin' | 'indicators'
+        | 'fold' | 'weatherproof' | 'terrain-3d' | 'landmarks' | 'map-families'
+        | 'star-finder' | 'sky-latitude' | 'shadow-stick'
     }
 
   // Grammar systems: a constituency tree explorer and a dependency parse of the same

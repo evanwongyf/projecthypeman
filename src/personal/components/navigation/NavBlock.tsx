@@ -6,6 +6,12 @@ import { ContourIdea, LandformDrill, LandformLab, ProfileCutter, ReliefLayers, S
 import { MapPrep, MarginDrill, MarginTour, OverlayLab, SheetCard } from './Prep'
 import { DatumNote, NavAids, PaceLab, TimeDistance } from './Aids'
 import { ErrorGrowth, Intersection, LostDrill, Resection, RouteCard, Techniques } from './Fixing'
+import { GridAnatomy, GridCounting, GridMarginRead, GridPrecision } from './Grid'
+import { MapIndicators } from './Indicators'
+import { FoldLab, WeatherProof } from './Field'
+import { LandmarkPairs, MapFamilies } from './Ground'
+import { ShadowStick, SkyAtLatitude, StarFinder } from './Celestial'
+import Terrain3D from './Terrain3D'
 import { Card } from '../military/shared'
 
 type NavVizBlock = Extract<Block, { t: 'nav-viz' }>
@@ -103,6 +109,34 @@ export default function NavBlock({ block, color }: { block: NavVizBlock; color: 
       return <RouteCard color={color} />
     case 'lost-drill':
       return <LostDrill color={color} />
+
+    // Beyond the syllabus
+    case 'grid-anatomy':
+      return <GridAnatomy color={color} />
+    case 'grid-counting':
+      return <GridCounting color={color} />
+    case 'grid-precision':
+      return <GridPrecision color={color} />
+    case 'grid-margin':
+      return <GridMarginRead color={color} />
+    case 'indicators':
+      return <MapIndicators color={color} />
+    case 'fold':
+      return <FoldLab color={color} />
+    case 'weatherproof':
+      return <WeatherProof color={color} />
+    case 'terrain-3d':
+      return <Terrain3D color={color} />
+    case 'landmarks':
+      return <LandmarkPairs color={color} />
+    case 'map-families':
+      return <MapFamilies color={color} />
+    case 'star-finder':
+      return <StarFinder color={color} />
+    case 'sky-latitude':
+      return <SkyAtLatitude color={color} />
+    case 'shadow-stick':
+      return <ShadowStick color={color} />
     default:
       return null
   }
