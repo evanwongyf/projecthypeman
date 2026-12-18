@@ -35,6 +35,8 @@ const LessonsPage = lazy(() => import('./pages/LessonsPage').then((m) => ({ defa
 const ArchivePage = lazy(() => import('./pages/ArchivePage').then((m) => ({ default: m.ArchivePage })))
 // The personal archive is ~1,400 guides plus 3D, maths and audio engines; every guide loads on its own.
 const PersonalArchivePage = lazy(() => import('./pages/PersonalArchivePage').then((m) => ({ default: m.PersonalArchivePage })))
+// Teaching's own shelf of the same archive: learning theory, facilitation, e-pedagogy, gamification.
+const TeachingArchivePage = lazy(() => import('./pages/TeachingArchivePage').then((m) => ({ default: m.TeachingArchivePage })))
 
 /**
  * Every page inside the terminal. Each tab renders these against its own
@@ -71,6 +73,14 @@ export const pageRoutes = (
       element={
         <Suspense fallback={<p className="label p-8">loading lessons…</p>}>
           <LessonsPage />
+        </Suspense>
+      }
+    />
+    <Route
+      path="/archive/*"
+      element={
+        <Suspense fallback={<p className="label p-8">loading archive…</p>}>
+          <TeachingArchivePage />
         </Suspense>
       }
     />

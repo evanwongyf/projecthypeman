@@ -7,7 +7,7 @@ import { ObjectiveBuilder } from './tools/ObjectiveBuilder'
 import { RevisionPlanner } from './tools/RevisionPlanner'
 import { BarChart } from './BarChart'
 import { DiagramBlock, MindmapBlock } from './DiagramBlocks'
-import { archiveHref, archivePath, resolvePath } from '../../lib/archive/topics'
+import { SHELF_BASE, archiveHref, archivePath, resolvePath, shelfOf } from '../../lib/archive/topics'
 import { useReadGuides } from '../../lib/archive/progress'
 import { loadExplain, texKey } from '../../lib/archive/explain'
 import type { Explain } from '../../lib/archive/explain'
@@ -96,7 +96,7 @@ export function Rich({ text }: { text: string }) {
       )
     else if (m[5].startsWith('@'))
       out.push(
-        <Link key={key} to={`/personal/archive/${m[5].slice(1)}`} className="font-bold underline decoration-2 underline-offset-2">
+        <Link key={key} to={`${SHELF_BASE[shelfOf(m[5].slice(1).split('/')[0])]}/${m[5].slice(1)}`} className="font-bold underline decoration-2 underline-offset-2">
           {m[4]}
         </Link>,
       )

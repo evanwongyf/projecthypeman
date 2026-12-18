@@ -24,6 +24,7 @@ const NAV = {
     { to: '/additionals', label: 'Additionals', Icon: IconStar },
     { to: '/drive', label: 'Drive', Icon: IconFolder },
     { to: '/lessons', label: 'Lessons', Icon: IconLessons },
+    { to: '/archive', label: 'Archive', Icon: IconBook },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
   ],
   personal: [
