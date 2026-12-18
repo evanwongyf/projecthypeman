@@ -342,6 +342,25 @@ export type Block =
       viz: 'fire-movement' | 'imt-sequence' | 'contact-drill' | 'overrun-response' | 'sitrep-builder' | 'casualty-triage'
     }
 
+  // Map and compass: one invented topographic sheet, generated from a single height field,
+  // with every diagram on this shelf reading off it. The sheet and its margin, the four
+  // symbol families, the grid, scale and distance, relief, direction and the compass, the
+  // five basic aids, and fixing a position on the ground.
+  | {
+      t: 'nav-viz'
+      viz:
+        | 'sheet' | 'margin' | 'margin-drill' | 'map-prep' | 'overlays'
+        | 'colour-rule' | 'symbol-key' | 'confusables' | 'symbol-drill'
+        | 'grid-ref' | 'grid-ref-drill' | 'scale' | 'distance' | 'bar-scale'
+        | 'contour-idea' | 'landforms' | 'landform-drill' | 'slope' | 'profile' | 'relief-layers'
+        | 'three-norths' | 'bearing-convert' | 'compass-dial' | 'compass-holds' | 'calibration' | 'setting-map' | 'protractor'
+        | 'nav-aids' | 'pace' | 'time-distance' | 'datum'
+        | 'resection' | 'intersection' | 'techniques' | 'error-growth' | 'route-card' | 'lost-drill'
+        | 'grid-anatomy' | 'grid-counting' | 'grid-precision' | 'grid-margin' | 'indicators'
+        | 'fold' | 'weatherproof' | 'terrain-3d' | 'landmarks' | 'map-families'
+        | 'star-finder' | 'sky-latitude' | 'shadow-stick'
+    }
+
   // Grammar systems: a constituency tree explorer and a dependency parse of the same
   // sentences, a systemic-functional clause analyser across the three metafunctions, a
   // morpheme splitter and word builder, the verb group machine (tense, aspect, modality,
