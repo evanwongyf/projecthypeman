@@ -7,7 +7,7 @@ import { ObjectiveBuilder } from './tools/ObjectiveBuilder'
 import { RevisionPlanner } from './tools/RevisionPlanner'
 import { BarChart } from './BarChart'
 import { DiagramBlock, MindmapBlock } from './DiagramBlocks'
-import { archiveHref, archivePath, resolvePath } from '../../lib/archive/topics'
+import { SHELF_BASE, archiveHref, archivePath, resolvePath, shelfOf } from '../../lib/archive/topics'
 import { useReadGuides } from '../../lib/archive/progress'
 import { loadExplain, texKey } from '../../lib/archive/explain'
 import type { Explain } from '../../lib/archive/explain'
@@ -55,7 +55,6 @@ const QuantBlock = lazy(() => import('../lab/QuantBlock'))
 const GamesBlock = lazy(() => import('../games/GamesBlock'))
 const MedBlock = lazy(() => import('../medicine/MedBlock'))
 const MilBlock = lazy(() => import('../military/MilBlock'))
-const NavBlock = lazy(() => import('../navigation/NavBlock'))
 const CardHand = lazy(() => import('../games/CardHand').then((m) => ({ default: m.CardHand })))
 const TileHand = lazy(() => import('../games/CardHand').then((m) => ({ default: m.TileHand })))
 const TexBlock = lazy(() => import('../finance/Tex'))
@@ -97,7 +96,7 @@ export function Rich({ text }: { text: string }) {
       )
     else if (m[5].startsWith('@'))
       out.push(
-        <Link key={key} to={`/personal/archive/${m[5].slice(1)}`} className="font-bold underline decoration-2 underline-offset-2">
+        <Link key={key} to={`${SHELF_BASE[shelfOf(m[5].slice(1).split('/')[0])]}/${m[5].slice(1)}`} className="font-bold underline decoration-2 underline-offset-2">
           {m[4]}
         </Link>,
       )
@@ -547,13 +546,6 @@ export function GuideBlock({ block, color }: { block: Block; color: string }) {
       return (
         <Suspense fallback={<div className="h-72 animate-pulse rounded-[var(--radius)]" style={{ background: 'var(--paper-2)' }} aria-busy />}>
           <MilBlock block={block} color={color} />
-        </Suspense>
-      )
-
-    case 'nav-viz':
-      return (
-        <Suspense fallback={<div className="h-72 animate-pulse rounded-[var(--radius)]" style={{ background: 'var(--paper-2)' }} aria-busy />}>
-          <NavBlock block={block} color={color} />
         </Suspense>
       )
 

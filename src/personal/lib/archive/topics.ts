@@ -64,7 +64,29 @@ export type ArchiveNode = {
 // The archive is a shelf of guides on studying, teaching, sign language, fitness and finance, nested as deep as a topic
 // needs. A guide opens when it has content; a collection opens when anything inside it
 // does. Everything else is shown as coming soon so the shelf still makes sense.
-export const ARCHIVE_TOPICS: ArchiveNode[] = [TEACHING, FACILITATION, E_PEDAGOGY, GAMIFICATION, RESEARCH, NOTE_TAKING, MEMORY, ATTENTION, WRITING, GRAMMAR, DEBATE, EXAMS, THINKING, HABITS, SIGN_LANGUAGE, CHINESE_DIALECTS, FITNESS, FIRST_AID, SPORTS, GAMES, MUSIC, GAME_THEORY, TAROT, MEDICINE, FOOD_THERAPY, PARENTING, PERSONALITY, MILITARY, SURVIVAL, ANTHROPOLOGY, CRIMINOLOGY, FORENSICS, MATHEMATICS, QUANTUM, ASTROPHYSICS, ECONOMICS, FINANCE, AI, AGENTIC_AI, CYBER, CLOUD, NETWORKING, BANKING, ACCOUNTING, WEATHER]
+export type Shelf = 'teaching' | 'personal'
+
+// The shelves a teacher opens for their own practice. They live in Teaching mode, under
+// /archive; everything else is Personal, under /personal/archive.
+export const TEACHING_TOPICS: ArchiveNode[] = [TEACHING, FACILITATION, E_PEDAGOGY, GAMIFICATION]
+
+export const PERSONAL_TOPICS: ArchiveNode[] = [RESEARCH, NOTE_TAKING, MEMORY, ATTENTION, WRITING, GRAMMAR, DEBATE, EXAMS, THINKING, HABITS, SIGN_LANGUAGE, CHINESE_DIALECTS, FITNESS, FIRST_AID, SPORTS, GAMES, MUSIC, GAME_THEORY, TAROT, MEDICINE, FOOD_THERAPY, PARENTING, PERSONALITY, MILITARY, SURVIVAL, ANTHROPOLOGY, CRIMINOLOGY, FORENSICS, MATHEMATICS, QUANTUM, ASTROPHYSICS, ECONOMICS, FINANCE, AI, AGENTIC_AI, CYBER, CLOUD, NETWORKING, BANKING, ACCOUNTING, WEATHER]
+
+// Every shelf, in one list. Paths resolve against this whatever mode you are in, so a
+// cross-link from a personal guide into a teaching one still finds its target; the link
+// is then addressed to the mode that shelf lives in.
+export const ARCHIVE_TOPICS: ArchiveNode[] = [...TEACHING_TOPICS, ...PERSONAL_TOPICS]
+
+export const SHELF_TOPICS: Record<Shelf, ArchiveNode[]> = { teaching: TEACHING_TOPICS, personal: PERSONAL_TOPICS }
+
+export const SHELF_BASE: Record<Shelf, string> = { teaching: '/archive', personal: '/personal/archive' }
+
+const TEACHING_ROOTS = new Set(TEACHING_TOPICS.map((t) => t.slug))
+
+/** Which mode a top-level shelf is served from. */
+export function shelfOf(rootSlug?: string): Shelf {
+  return rootSlug && TEACHING_ROOTS.has(rootSlug) ? 'teaching' : 'personal'
+}
 
 // A guide's text lives in content/<its archive path>.ts, one file per guide, so each is
 // downloaded only when opened. A planned guide goes live as soon as its file exists.
@@ -111,8 +133,11 @@ export function archivePath(trail: ArchiveNode[]) {
   return trail.map((n) => n.slug).join('/')
 }
 
-export function archiveHref(trail: ArchiveNode[]) {
-  return ['/personal/archive', ...trail.map((n) => n.slug)].join('/')
+// Addressed by the shelf it is on, so a link written once resolves into whichever mode
+// now serves that shelf. An empty trail goes to the shelf you are already reading.
+export function archiveHref(trail: ArchiveNode[], fallback: Shelf = 'personal') {
+  const base = trail.length ? SHELF_BASE[shelfOf(trail[0].slug)] : SHELF_BASE[fallback]
+  return [base, ...trail.map((n) => n.slug)].join('/')
 }
 
 // How many of the guides under a node (at `path`) are in `read`.

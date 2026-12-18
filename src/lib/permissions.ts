@@ -13,6 +13,7 @@ export type ModuleKey =
   | 'additionals'
   | 'drive'
   | 'lessons'
+  | 'teachingArchive'
   | 'runs'
   | 'raceLab'
   | 'runningArchive'
@@ -34,6 +35,7 @@ export const MODULE_LIST: { id: ModuleKey; mode: ModeKey; label: string }[] = [
   { id: 'additionals', mode: 'teaching', label: 'Additionals' },
   { id: 'drive', mode: 'teaching', label: 'Drive' },
   { id: 'lessons', mode: 'teaching', label: 'Lessons' },
+  { id: 'teachingArchive', mode: 'teaching', label: 'Teaching Archive' },
   { id: 'runs', mode: 'running', label: 'Runs' },
   { id: 'raceLab', mode: 'running', label: 'Race Lab' },
   { id: 'runningArchive', mode: 'running', label: 'Running Archive' },
@@ -89,6 +91,7 @@ export function moduleForPath(path: string): ModuleKey | null {
   if (p.startsWith('/additionals')) return 'additionals'
   if (p.startsWith('/drive')) return 'drive'
   if (p.startsWith('/lessons')) return 'lessons'
+  if (p.startsWith('/archive')) return 'teachingArchive'
   return null
 }
 

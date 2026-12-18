@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { usePageBreadcrumb } from '../lib/breadcrumbContext'
 import { norm, tokenize } from '../lib/search'
-import { ARCHIVE_TOPICS, archiveHref, archivePath, countGuides, countRead, isGuide, isReady, resolvePath, trailColor, trailGlyph } from '../lib/archive/topics'
+import { SHELF_BASE, SHELF_TOPICS, archiveHref, archivePath, countGuides, countRead, isGuide, isReady, resolvePath, shelfOf, trailColor, trailGlyph } from '../lib/archive/topics'
+import type { Shelf } from '../lib/archive/topics'
 import { useReadGuides, useRecentGuides } from '../lib/archive/progress'
 import type { ArchiveNode } from '../lib/archive/topics'
 import { GuideView } from '../components/archive/GuideView'
@@ -10,35 +11,55 @@ import { ReferencesWalkthrough } from '../components/archive/ReferencesWalkthrou
 import { ReadTick } from '../components/archive/MarkRead'
 import { SearchField } from '../../components/SearchField'
 
+// The two shelves differ only in which topics they list and what they are addressed as.
+const SHELF_INTRO: Record<Shelf, { title: string; blurb: string; placeholder: string }> = {
+  teaching: {
+    title: 'Teaching and learning',
+    blurb: 'Guides on how people learn and how to teach so they do: learning theory, facilitation, teaching with technology, and game design in the classroom. Pick a topic to start, or search every guide.',
+    placeholder: 'Search the archive… try “cognitive load” or “tuckman”',
+  },
+  personal: {
+    title: 'Skills and techniques',
+    blurb: 'Guides on how to study and on everything else worth knowing, from the theory behind learning to step by step techniques. Pick a topic to start, or search every guide.',
+    placeholder: 'Search the archive… try “feynman” or “dyslexia”',
+  },
+}
+
 // Serves every archive address: the shelf of topics, any collection inside it however
-// deep, and the guides at the ends.
-export function ArchivePage() {
+// deep, and the guides at the ends. The same page serves both shelves; `shelf` decides
+// which topics are listed at the root and what the page is addressed as.
+export function ArchivePage({ shelf = 'personal' }: { shelf?: Shelf }) {
   const splat = useParams()['*'] ?? ''
   const slugs = splat.split('/').filter(Boolean)
   const navigate = useNavigate()
+  const base = SHELF_BASE[shelf]
   // Formula 1 used to be its own shelf at /archive/f1; it now lives under Sports.
   const moved = slugs[0] === 'f1'
   const trail = slugs.length ? resolvePath(slugs) : []
+  // Teaching's shelves moved out of Personal, so an address for the other mode is
+  // redirected rather than 404'd: old links and bookmarks keep working.
+  const elsewhere = !moved && trail?.length ? shelfOf(trail[0].slug) !== shelf : false
 
   const crumbs = useMemo(
     () =>
       trail && trail.length
         ? [
-            { label: 'Archive', onClick: () => navigate('/personal/archive') },
-            ...trail.map((n, i) => (i === trail.length - 1 ? { label: n.title } : { label: n.title, onClick: () => navigate(archiveHref(trail.slice(0, i + 1))) })),
+            { label: 'Archive', onClick: () => navigate(base) },
+            ...trail.map((n, i) => (i === trail.length - 1 ? { label: n.title } : { label: n.title, onClick: () => navigate(archiveHref(trail.slice(0, i + 1), shelf)) })),
           ]
         : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [splat, navigate],
+    [splat, navigate, base],
   )
   usePageBreadcrumb(crumbs)
 
   const node = trail?.[trail.length - 1]
 
-  if (moved) return <Navigate to={`/personal/archive/sports/${slugs.join('/')}`} replace />
+  if (moved) return <Navigate to={`${SHELF_BASE.personal}/sports/${slugs.join('/')}`} replace />
+  if (elsewhere) return <Navigate to={archiveHref(trail!, shelf)} replace />
 
   if (!trail || (node && !isReady(node))) {
-    const back = trail ? archiveHref(trail.slice(0, -1)) : '/personal/archive'
+    const back = trail ? archiveHref(trail.slice(0, -1), shelf) : base
     return (
       <div className="card-surface rounded-[var(--radius)] p-6 text-center">
         <p className="text-sm" style={{ color: 'var(--ink-soft)' }}>
@@ -53,38 +74,40 @@ export function ArchivePage() {
 
   if (node?.custom === 'references') return <ReferencesWalkthrough />
   if (node && isGuide(node)) return <GuideView key={splat} trail={trail} />
-  return <CollectionView key={splat} trail={trail} />
+  return <CollectionView key={splat} trail={trail} shelf={shelf} />
 }
 
-function CollectionView({ trail }: { trail: ArchiveNode[] }) {
+function CollectionView({ trail, shelf }: { trail: ArchiveNode[]; shelf: Shelf }) {
   const node = trail[trail.length - 1]
-  const children = node ? (node.children ?? []) : ARCHIVE_TOPICS
+  const roots = SHELF_TOPICS[shelf]
+  const intro = SHELF_INTRO[shelf]
+  const children = node ? (node.children ?? []) : roots
   const [query, setQuery] = useState('')
   // The whole tree is a few hundred nodes, so filtering on every keystroke is cheap.
   const matches = findGuides(children, trail, query)
 
   const shelves = children.filter((c) => !isGuide(c) && (c.children?.length || !node))
   const guides = children.filter((c) => isGuide(c) || (!c.children && node))
-  const total = node ? countGuides(node) : ARCHIVE_TOPICS.reduce((n, t) => n + countGuides(t), 0)
+  const total = node ? countGuides(node) : roots.reduce((n, t) => n + countGuides(t), 0)
   const readSet = useReadGuides()
-  const done = node ? countRead(node, archivePath(trail), readSet) : ARCHIVE_TOPICS.reduce((n, t) => n + countRead(t, t.slug, readSet), 0)
+  const done = node ? countRead(node, archivePath(trail), readSet) : roots.reduce((n, t) => n + countRead(t, t.slug, readSet), 0)
   const parent = trail.slice(0, -1)
 
   return (
     <div className="flex flex-col gap-6">
       <div>
         {node ? (
-          <Link to={archiveHref(parent)} className="eyebrow font-bold">
+          <Link to={archiveHref(parent, shelf)} className="eyebrow font-bold">
             ← {parent.length ? parent[parent.length - 1].title.toLowerCase() : 'archive'}
           </Link>
         ) : (
           <span className="eyebrow font-bold">archive</span>
         )}
         <h1 className="mt-1 text-3xl sm:text-4xl" style={{ fontFamily: 'var(--font-hero)' }}>
-          {node ? node.title : 'Skills and techniques'}
+          {node ? node.title : intro.title}
         </h1>
         <p className="mt-2 max-w-2xl text-sm sm:text-base" style={{ color: 'var(--ink-soft)' }}>
-          {node ? node.blurb : 'Guides on how to study and how to teach, from the theory behind learning to step by step techniques. Pick a topic to start, or search every guide.'}
+          {node ? node.blurb : intro.blurb}
         </p>
         <p className="eyebrow mt-2 font-bold">
           {total} guide{total === 1 ? '' : 's'} ready{done > 0 ? ` · ${done} read` : ''}
@@ -96,7 +119,7 @@ function CollectionView({ trail }: { trail: ArchiveNode[] }) {
         <SearchField
           value={query}
           onChange={setQuery}
-          placeholder={node ? `Search ${node.title.toLowerCase()}…` : 'Search the archive… try “feynman” or “dyslexia”'}
+          placeholder={node ? `Search ${node.title.toLowerCase()}…` : intro.placeholder}
           className="input-field w-full"
         />
       </label>
@@ -105,7 +128,7 @@ function CollectionView({ trail }: { trail: ArchiveNode[] }) {
         <SearchResults matches={matches} />
       ) : (
         <>
-          {!node && <StartHere />}
+          {!node && <StartHere shelf={shelf} />}
           {/* Loose guides at a level are usually introductions, so they come first. */}
           {guides.length > 0 && (
             <ol className="flex flex-col gap-3">
@@ -149,17 +172,26 @@ function CollectionView({ trail }: { trail: ArchiveNode[] }) {
 const soft = { color: 'var(--ink-soft)' }
 
 // A few entry points on the archive's front page, for learners and for teachers.
-const STARTERS = [
-  { path: 'exams/revision-methods', who: 'for learners' },
-  { path: 'memory/active-recall', who: 'for learners' },
-  { path: 'habits/procrastination', who: 'for learners' },
-  { path: 'teaching/start-here', who: 'for teachers' },
-]
+const STARTERS: Record<Shelf, { path: string; who: string }[]> = {
+  teaching: [
+    { path: 'teaching/start-here', who: 'the whole shelf' },
+    { path: 'teaching/theories/cognitive-load', who: 'most useful first' },
+    { path: 'facilitation/start-here', who: 'running sessions' },
+    { path: 'e-pedagogy/start-here', who: 'teaching with tech' },
+  ],
+  personal: [
+    { path: 'exams/revision-methods', who: 'for learners' },
+    { path: 'memory/active-recall', who: 'for learners' },
+    { path: 'habits/procrastination', who: 'for learners' },
+    { path: 'research/reading-papers', who: 'for learners' },
+  ],
+}
 
-function StartHere() {
-  const recent = useRecentGuides()
+function StartHere({ shelf }: { shelf: Shelf }) {
+  // Recent reading is kept across both shelves, so show only what belongs to this one.
+  const recent = useRecentGuides().filter((path) => shelfOf(path.split('/')[0]) === shelf)
   // Once someone has been reading, their recent guides replace the generic suggestions.
-  const items = recent.length ? recent.map((path) => ({ path, who: '' })) : STARTERS
+  const items = recent.length ? recent.map((path) => ({ path, who: '' })) : STARTERS[shelf]
   return (
     <section aria-label={recent.length ? 'Continue reading' : 'Good places to start'}>
       <p className="eyebrow mb-2 font-bold">{recent.length ? 'continue reading' : 'good places to start'}</p>
