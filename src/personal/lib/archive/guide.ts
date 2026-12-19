@@ -214,6 +214,24 @@ export type Block =
       t: 'law-lab'
       viz: 'goodhart-sim' | 'goodhart-cases' | 'slodr-scatter' | 'flynn-timeline' | 'dk-plot' | 'dk-noise' | 'ioed-phases' | 'hypercorrection-curve'
     }
+  // Seven more teaching theories: contextual interference, the Zeigarnik effect, cognitive
+  // dissonance, Bernstein's classification and framing, semantic waves, Boudon's primary and
+  // secondary effects, and the 4C/ID model.
+  | {
+      t: 'practice-lab'
+      viz:
+        | 'ci-crossover'
+        | 'ci-forest'
+        | 'ci-schedule'
+        | 'zeigarnik-measures'
+        | 'zeigarnik-conditions'
+        | 'dissonance-bars'
+        | 'dissonance-dial'
+        | 'bernstein-grid'
+        | 'semantic-profile'
+        | 'boudon-decomp'
+        | 'fourcid-blueprint'
+    }
   // Cybersecurity: labs for the arithmetic of passwords, hashes, public-key crypto, risk
   // scoring and detection. Educational and defensive: nothing here attacks a real system.
   | {
