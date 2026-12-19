@@ -201,6 +201,12 @@ export type Block =
   // Learning labs: spacing and forgetting, attention across a lesson, agent reliability over many
   // steps, and an audit against Mayer's multimedia principles (illustrative models).
   | { t: 'learn-lab'; viz: 'forgetting-curve' | 'attention-lesson' | 'agent-reliability' | 'multimedia-audit' }
+  // Memory laws: Jost's law of forgetting, transfer-appropriate processing, retrieval-induced
+  // forgetting and the fan effect. Published data and published models, each labelled.
+  | {
+      t: 'mem-lab'
+      viz: 'jost-curves' | 'jost-degree' | 'tap-crossover' | 'tap-diagnosticity' | 'rif-paradigm' | 'rif-moderators' | 'fan-network' | 'fan-model'
+    }
   // Cybersecurity: labs for the arithmetic of passwords, hashes, public-key crypto, risk
   // scoring and detection. Educational and defensive: nothing here attacks a real system.
   | {
