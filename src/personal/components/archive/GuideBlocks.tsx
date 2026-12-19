@@ -22,6 +22,7 @@ const F1Block = lazy(() => import('../sports/f1/F1Block'))
 const TeachBlock = lazy(() => import('../lab/TeachBlock'))
 const LearnBlock = lazy(() => import('../lab/LearnBlock'))
 const MemBlock = lazy(() => import('../lab/MemBlock'))
+const LawBlock = lazy(() => import('../lab/LawBlock'))
 const SecBlock = lazy(() => import('../lab/SecBlock'))
 const GrammarBlock = lazy(() => import('../lab/GrammarBlock'))
 const DebateBlock = lazy(() => import('../lab/DebateBlock'))
@@ -387,6 +388,7 @@ export function GuideBlock({ block, color }: { block: Block; color: string }) {
     case 'teach-viz':
     case 'learn-lab':
     case 'mem-lab':
+    case 'law-lab':
     case 'sec-viz':
     case 'cloud-viz':
     case 'quant-viz':
@@ -402,7 +404,7 @@ export function GuideBlock({ block, color }: { block: Block; color: string }) {
     case 'debate-lab':
     case 'facil-lab':
     case 'ftbl-viz': {
-      const labs = { 'grammar-lab': GrammarBlock, 'debate-lab': DebateBlock, 'facil-lab': FacilBlock, 'teach-viz': TeachBlock, 'learn-lab': LearnBlock, 'mem-lab': MemBlock, 'sec-viz': SecBlock, 'cloud-viz': CloudBlock, 'quant-viz': QuantBlock, 'wx-viz': WxBlock, 'bank-viz': BankBlock, 'acct-viz': AcctBlock, 'econ-viz': EconBlock, 'fit-lab': FitLab, pitch: FootballBlock, 'wx-chart': WxChartBlock, 'fin-lab': FinLab, 'ftbl-viz': FootballBlock }
+      const labs = { 'grammar-lab': GrammarBlock, 'debate-lab': DebateBlock, 'facil-lab': FacilBlock, 'teach-viz': TeachBlock, 'learn-lab': LearnBlock, 'mem-lab': MemBlock, 'law-lab': LawBlock, 'sec-viz': SecBlock, 'cloud-viz': CloudBlock, 'quant-viz': QuantBlock, 'wx-viz': WxBlock, 'bank-viz': BankBlock, 'acct-viz': AcctBlock, 'econ-viz': EconBlock, 'fit-lab': FitLab, pitch: FootballBlock, 'wx-chart': WxChartBlock, 'fin-lab': FinLab, 'ftbl-viz': FootballBlock }
       const Lab = labs[block.t] as ComponentType<{ block: never; color: string }>
       return (
         <Suspense fallback={<div className="h-72 animate-pulse rounded-[var(--radius)]" style={{ background: 'var(--paper-2)' }} aria-busy />}>

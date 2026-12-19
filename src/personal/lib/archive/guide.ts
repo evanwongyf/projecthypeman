@@ -207,6 +207,13 @@ export type Block =
       t: 'mem-lab'
       viz: 'jost-curves' | 'jost-degree' | 'tap-crossover' | 'tap-diagnosticity' | 'rif-paradigm' | 'rif-moderators' | 'fan-network' | 'fan-model'
     }
+  // Six teaching laws and effects: Goodhart and Campbell on measurement, Spearman's law of
+  // diminishing returns, the Flynn effect, Dunning-Kruger, the illusion of explanatory depth
+  // and hypercorrection. Published data where it exists, labelled models where it does not.
+  | {
+      t: 'law-lab'
+      viz: 'goodhart-sim' | 'goodhart-cases' | 'slodr-scatter' | 'flynn-timeline' | 'dk-plot' | 'dk-noise' | 'ioed-phases' | 'hypercorrection-curve'
+    }
   // Cybersecurity: labs for the arithmetic of passwords, hashes, public-key crypto, risk
   // scoring and detection. Educational and defensive: nothing here attacks a real system.
   | {
