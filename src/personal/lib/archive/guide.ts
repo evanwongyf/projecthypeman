@@ -232,6 +232,26 @@ export type Block =
         | 'boudon-decomp'
         | 'fourcid-blueprint'
     }
+  // Eleven classroom-practice guides: grades versus comments, feedback timing, opportunities to
+  // respond, the Good Behavior Game, behavioural momentum, precorrection, greetings at the door,
+  // successive relearning, implementation intentions, utility value and interpolated testing.
+  | {
+      t: 'class-lab'
+      viz:
+        | 'butler-lines'
+        | 'butler-targeting'
+        | 'butler-praise'
+        | 'timing-tally'
+        | 'timing-spacing'
+        | 'otr-rate'
+        | 'gbg-outcomes'
+        | 'momentum-sequence'
+        | 'greetings-bars'
+        | 'relearn-schedule'
+        | 'intentions-forest'
+        | 'utility-gap'
+        | 'interpolated-bars'
+    }
   // Cybersecurity: labs for the arithmetic of passwords, hashes, public-key crypto, risk
   // scoring and detection. Educational and defensive: nothing here attacks a real system.
   | {

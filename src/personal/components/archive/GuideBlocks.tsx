@@ -24,6 +24,7 @@ const LearnBlock = lazy(() => import('../lab/LearnBlock'))
 const MemBlock = lazy(() => import('../lab/MemBlock'))
 const LawBlock = lazy(() => import('../lab/LawBlock'))
 const PracticeBlock = lazy(() => import('../lab/PracticeBlock'))
+const ClassBlock = lazy(() => import('../lab/ClassBlock'))
 const SecBlock = lazy(() => import('../lab/SecBlock'))
 const GrammarBlock = lazy(() => import('../lab/GrammarBlock'))
 const DebateBlock = lazy(() => import('../lab/DebateBlock'))
@@ -391,6 +392,7 @@ export function GuideBlock({ block, color }: { block: Block; color: string }) {
     case 'mem-lab':
     case 'law-lab':
     case 'practice-lab':
+    case 'class-lab':
     case 'sec-viz':
     case 'cloud-viz':
     case 'quant-viz':
@@ -406,7 +408,7 @@ export function GuideBlock({ block, color }: { block: Block; color: string }) {
     case 'debate-lab':
     case 'facil-lab':
     case 'ftbl-viz': {
-      const labs = { 'grammar-lab': GrammarBlock, 'debate-lab': DebateBlock, 'facil-lab': FacilBlock, 'teach-viz': TeachBlock, 'learn-lab': LearnBlock, 'mem-lab': MemBlock, 'law-lab': LawBlock, 'practice-lab': PracticeBlock, 'sec-viz': SecBlock, 'cloud-viz': CloudBlock, 'quant-viz': QuantBlock, 'wx-viz': WxBlock, 'bank-viz': BankBlock, 'acct-viz': AcctBlock, 'econ-viz': EconBlock, 'fit-lab': FitLab, pitch: FootballBlock, 'wx-chart': WxChartBlock, 'fin-lab': FinLab, 'ftbl-viz': FootballBlock }
+      const labs = { 'grammar-lab': GrammarBlock, 'debate-lab': DebateBlock, 'facil-lab': FacilBlock, 'teach-viz': TeachBlock, 'learn-lab': LearnBlock, 'mem-lab': MemBlock, 'law-lab': LawBlock, 'practice-lab': PracticeBlock, 'class-lab': ClassBlock, 'sec-viz': SecBlock, 'cloud-viz': CloudBlock, 'quant-viz': QuantBlock, 'wx-viz': WxBlock, 'bank-viz': BankBlock, 'acct-viz': AcctBlock, 'econ-viz': EconBlock, 'fit-lab': FitLab, pitch: FootballBlock, 'wx-chart': WxChartBlock, 'fin-lab': FinLab, 'ftbl-viz': FootballBlock }
       const Lab = labs[block.t] as ComponentType<{ block: never; color: string }>
       return (
         <Suspense fallback={<div className="h-72 animate-pulse rounded-[var(--radius)]" style={{ background: 'var(--paper-2)' }} aria-busy />}>
