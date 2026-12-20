@@ -232,6 +232,42 @@ export type Block =
         | 'boudon-decomp'
         | 'fourcid-blueprint'
     }
+  // Ten guides on expectations, group work, variation, thresholds, fixation and measurement:
+  // Pygmalion, expectation effects in practice, stereotype threat, social loafing, the Kohler
+  // effect, positive interdependence, variation theory, threshold concepts, Einstellung and
+  // regression to the mean.
+  | {
+      t: 'social-lab'
+      viz:
+        | 'pygmalion-grades'
+        | 'pygmalion-outliers'
+        | 'expectancy-asymmetry'
+        | 'threat-funnel'
+        | 'loafing-curve'
+        | 'kohler-structure'
+        | 'interdependence-bars'
+        | 'variation-grid'
+        | 'einstellung-skill'
+        | 'rtm-scatter'
+        | 'rtm-bands'
+    }
+  // Ten guides on expertise, transience, spacing and metacognition: expertise reversal, transient
+  // information, the redundancy effect, concreteness fading, cognitive apprenticeship, the forward
+  // testing effect, the lag effect, foresight bias, underconfidence with practice and MCQ lures.
+  | {
+      t: 'mind-lab'
+      viz:
+        | 'reversal-slopes'
+        | 'reversal-rapid'
+        | 'transience-window'
+        | 'fading-ladder'
+        | 'lag-surface'
+        | 'lag-ratio'
+        | 'foresight-bars'
+        | 'uwp-curves'
+        | 'lures-tradeoff'
+        | 'apprenticeship-grid'
+    }
   // Eleven classroom-practice guides: grades versus comments, feedback timing, opportunities to
   // respond, the Good Behavior Game, behavioural momentum, precorrection, greetings at the door,
   // successive relearning, implementation intentions, utility value and interpolated testing.

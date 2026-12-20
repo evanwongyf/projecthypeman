@@ -1,92 +1,148 @@
 import type { Guide } from '../../../guide'
+import { EXPECTATIONS } from '../../../../teaching/social'
 
 const guide: Guide = {
   intro:
-    'In 1968 Robert Rosenthal and Lenore Jacobson reported that when teachers were told that certain children were “about to bloom”, those children made greater gains in IQ over the year, even though they had been chosen at random. The claim that what a teacher expects shapes what a student achieves, a self-fulfilling prophecy, has been one of the most famous and most argued-over ideas in education. This page summarises the original study, what later research found, how expectations are transmitted in the classroom, and what teachers can do to hold high expectations without bias.',
+    'Strip away the Pygmalion study and a better question remains: when teachers form their own expectations, from real evidence, do those expectations change what pupils achieve? The naturalistic literature says yes, by a little — correlations of about .1 to .2 — and then says three further things that almost nobody repeats. Positive expectations are the more powerful ones. They help low achievers most. And the effects dissipate over time rather than compounding.',
   nutshell: [
-    'A **self-fulfilling prophecy** (Merton, 1948) is a false expectation that leads to behaviour that makes it come true.',
-    'The **Pygmalion study** (Rosenthal and Jacobson, 1968) claimed that teacher expectations raised pupils’ IQ gains; it was **criticised** on method, and later studies found **smaller effects**.',
-    'A careful review (Jussim and Harber, 2005) concluded that **self-fulfilling prophecies in classrooms are real but usually small**, and **larger for stereotyped groups**; most expectations are largely **accurate**.',
-    'Expectations are transmitted through **climate**, **input** (what is taught), **output** (opportunities to respond) and **feedback** (Rosenthal’s four-factor theory).',
-    'The practical response is to **hold high, flexible expectations for everyone**, check for **bias**, and avoid **early fixed labels**.',
+    'Naturalistic self-fulfilling prophecy effects are correlations of about **.1 to .2**.',
+    'Teacher **overestimates** moved pupils about three times as much as underestimates.',
+    'The group most responsive to being overestimated was **low prior achievers**.',
+    'All four studies that have tracked expectancy effects over time found **dissipation**, not accumulation.',
+    'The lever is therefore a deliberately high expectation, expressed in the task set — not the avoidance of a low one.',
   ],
   sections: [
     {
-      id: 'pygmalion',
-      title: 'The Pygmalion study',
+      id: 'the-size',
+      title: 'How big is it, really',
       blocks: [
-        { t: 'p', text: 'At Oak School, an elementary school in California, Rosenthal and Jacobson gave all children a test they said predicted “intellectual blooming”. They then told teachers which children, about one in five, were likely to bloom, but the children had been chosen at random. At the end of the year, the children labelled as bloomers had gained more on an IQ test than the others (about 12 points against 8 overall, with the largest differences in the first two grades, where the reported gains were about 27 points against 12 in grade 1 and 17 against 7 in grade 2). The authors concluded that teachers’ expectations had influenced pupils’ performance. The book, *Pygmalion in the Classroom*, caught the public imagination.' },
-        { t: 'links', items: [{ path: 'teaching/case-studies/pygmalion', note: 'The Pygmalion study as a full case study' }] },
-      ],
-    },
-    {
-      id: 'later',
-      title: 'What later research found',
-      blocks: [
+        { t: 'p', text: EXPECTATIONS.typicalSize },
         {
-          t: 'table',
-          head: ['Finding', 'Source'],
-          rows: [
-            ['The original study had weaknesses: a test with unreliable scoring, small samples in some classes and effects that were not found for older children', 'Thorndike (1968) and later critics; Snow (1995)'],
-            ['Many replications found no effect, or an effect only in some conditions', 'Raudenbush (1984): effects larger in the first two weeks of school, when teachers know pupils least'],
-            ['A review of experimental and natural studies found that self-fulfilling prophecies exist but are small, and that expectations are largely accurate (they predict because they reflect real differences)', 'Jussim and Harber (2005)'],
-            ['Effects may be larger for students from stereotyped groups and for those with lower attainment', 'Jussim and colleagues; Papageorge and colleagues (2020) found that teachers’ expectations of Black students’ college completion differed by the teacher’s race, and that expectations were associated with outcomes'],
-            ['Sustained expectations over years can accumulate', 'Studies tracking teachers’ judgement and later attainment'],
-          ],
+          t: 'callout',
+          tone: 'warn',
+          title: 'The confound that will not go away',
+          text:
+            'In a naturalistic study, a teacher whose expectations predict outcomes may be influencing those outcomes, or may simply be reading their pupils accurately. Separating accuracy from influence is the central methodological problem of this whole field, and no design has solved it cleanly. Every figure on this page sits on top of that problem.',
         },
-        { t: 'callout', tone: 'note', title: 'A fair summary', text: 'Expectations do matter, but the effect is modest for most students and most of the time. Where it can matter more is for those whom teachers are quick to underestimate. The practical stakes lie less in a single act of labelling than in thousands of small daily interactions.' },
       ],
     },
     {
-      id: 'how',
-      title: 'How expectations are transmitted',
+      id: 'the-asymmetry',
+      title: 'The asymmetry nobody expects',
+      lead: 'Madon, Jussim & Eccles (1997): 98 teachers, 1,539 pupils, sixth-grade mathematics.',
       blocks: [
-        { t: 'p', text: 'Rosenthal’s four-factor theory of how teachers communicate expectations, and Brophy and Good’s studies of classroom interaction, point to the same set of behaviours.' },
+        { t: 'p', text: EXPECTATIONS.madon.design },
+        { t: 'social-lab', viz: 'expectancy-asymmetry' },
         {
           t: 'table',
-          head: ['Factor', 'With high expectations', 'With low expectations'],
-          rows: [
-            ['Climate', 'Warmer: more smiling, eye contact, nodding, closer seating', 'Cooler, more distant'],
-            ['Input', 'Teach more material, and harder', 'Teach less, simplify, repeat basics'],
-            ['Output', 'Give more chances to respond, more wait time, more challenging questions', 'Call on less, give less time, ask easier questions'],
-            ['Feedback', 'More specific, more praise for good answers, more detail on errors', 'Less feedback, praise for poor work, criticise failures more or ignore them'],
-          ],
-          caption: 'Brophy and Good (1970) found teachers gave less response time and feedback to students they thought were low achievers.',
+          caption: 'Approximate slopes relating teacher inaccuracy to later mathematics achievement, as reported in Jussim & Harber (2005).',
+          head: ['Pupils', 'Teacher underestimates', 'Teacher overestimates'],
+          rows: EXPECTATIONS.madon.rows.map((r) => [r.group, r.under, r.over]),
+        },
+        { t: 'p', text: EXPECTATIONS.madon.overall },
+        {
+          t: 'callout',
+          tone: 'fact',
+          title: 'Which way the moral runs',
+          text:
+            'The standard framing — be careful not to have low expectations of disadvantaged pupils — assumes negative expectancies are the powerful ones. This study found the opposite, and found it most strongly among exactly the pupils the standard framing is about. The practical instruction is active rather than cautionary: deliberately overestimate your weakest pupils.',
+        },
+        { t: 'p', text: EXPECTATIONS.negativity },
+      ],
+    },
+    {
+      id: 'accumulation',
+      title: 'Do they compound?',
+      blocks: [
+        { t: 'p', text: EXPECTATIONS.accumulation },
+        {
+          t: 'p',
+          text:
+            'This matters more than the effect size. A correlation of .15 that compounds over eleven years of schooling and across several teachers a year would be an enormous social force; a correlation of .15 that washes out by the following summer is a classroom fact of modest interest. The four studies that have looked all point to the second.',
+        },
+        { t: 'p', text: EXPECTATIONS.exception },
+        {
+          t: 'callout',
+          tone: 'note',
+          title: 'Where accumulation is plausible',
+          text:
+            'Jussim and Harber\u2019s exception is structural, not psychological: where resources are distributed unequally and persistently, prophecies can accumulate because the resources do. In a school the equivalent is fixed setting — an expectation encoded in a timetable rather than held in a head, and renewed every year by the same mechanism that created it.',
         },
       ],
     },
     {
       id: 'practice',
-      title: 'Holding high expectations without bias',
+      title: 'What to do on Monday',
       blocks: [
+        { t: 'cards', cols: 2, items: EXPECTATIONS.practice.map((p) => ({ title: p.move, body: p.why })) },
         {
-          t: 'steps',
+          t: 'checklist',
           items: [
-            { title: 'Treat expectations as hypotheses', body: 'Predictions about a student are provisional: “this is how she has been performing”, not “this is what she can do”.' },
-            { title: 'Check your interactions', body: 'Ask a colleague to count, or record a lesson: whom do I call on, wait for, challenge and praise? Is there a pattern?' },
-            { title: 'Give everyone the hard questions', body: 'Use cold calling and random selection so that opportunities are even.' },
-            { title: 'Give specific, honest feedback', body: 'Say what is good and what to improve. Vague praise for weak work signals low expectations.' },
-            { title: 'Look for growth, not a ceiling', body: 'Use flexible grouping and revisit placement often. Do not fix a label early.' },
-            { title: 'Know your own biases', body: 'Reflect on assumptions linked to gender, race, language, class, appearance and previous teachers’ notes.' },
+            'Who in this class got asked the hardest question this week?',
+            'Who did I wait longest for after asking?',
+            'Whose work did I scaffold before they had tried it?',
+            'Which pupils am I setting a different task for, and is it different in difficulty or only in support?',
+            'If a pupil\u2019s prior data says one thing and the first fortnight says another, which am I acting on?',
           ],
         },
         {
-          t: 'dodont',
-          do: ['Set challenging, achievable goals for every student.', 'Give students strategies and support to meet them.', 'Be wary of passing on labels from one teacher to the next.', 'Notice and celebrate surprising progress.'],
-          dont: ['Do not equate high expectations with pressure; support must match the standard.', 'Do not reduce challenge to protect a struggling student.', 'Do not assume that a lack of response means a lack of ability.', 'Do not rely on first impressions.'],
+          t: 'example',
+          title: 'The same belief, two ways of showing it',
+          lines: [
+            { label: 'Stated', text: '"I know you can do this. I believe in you."' },
+            { label: 'Followed by', text: 'A worksheet with the first three steps filled in, and a check-in every four minutes.' },
+            { label: 'What is communicated', text: 'The task says the opposite of the sentence, and the task is the message. Support given before any attempt is a statement about what you expect the attempt to produce.' },
+            { label: 'The alternative', text: 'The full problem, four minutes of silence, then: "Where did you get stuck?" Help arrives after the attempt, in response to it.' },
+            { label: 'Why it is the harder option', text: 'It requires tolerating four minutes of a pupil not succeeding, in public, which is the thing most scaffolding exists to avoid.' },
+          ],
         },
-        { t: 'links', items: [{ path: 'teaching/equity/motivation-equity', note: 'Stereotype threat and belonging' }, { path: 'teaching/concepts/streaming-and-tracking', note: 'Grouping and labels' }, { path: 'teaching/techniques/questioning/questioning', note: 'Questioning techniques' }] },
+      ],
+    },
+    {
+      id: 'critique',
+      title: 'Critiques and limits',
+      blocks: [
+        { t: 'list', items: [...EXPECTATIONS.caveats] },
+        {
+          t: 'p',
+          text:
+            'A fair summary of the field, as its own most careful reviewers put it: self-fulfilling prophecies are "generally small, fragile, and fleeting", with the qualification that "in certain contexts and among certain groups, they are indeed consistently powerful and pervasive" — and the identification of those contexts is the open research question, not a solved one.',
+        },
+      ],
+    },
+    {
+      id: 'simply',
+      title: 'Put simply',
+      blocks: [
+        {
+          t: 'callout',
+          tone: 'tip',
+          title: 'One sentence',
+          text:
+            'Expectations move pupils a little, positive ones move them more than negative ones, and low achievers respond most of all — so the thing to do is deliberately set your weakest pupils work you are not sure they can do, and wait.',
+        },
+        {
+          t: 'links',
+          items: [
+            { path: 'teaching/concepts/pygmalion-effect', note: 'The study everyone cites, read properly' },
+            { path: 'teaching/concepts/streaming-and-tracking', note: 'Expectation encoded in a timetable' },
+            { path: 'teaching/differentiation/scaffolding', note: 'Support as a statement about what you expect' },
+            { path: 'teaching/techniques/questioning/questioning', note: 'Where expectations are actually transmitted' },
+          ],
+        },
       ],
     },
   ],
   sources: [
-    'Rosenthal, R., and Jacobson, L. (1968). Pygmalion in the Classroom. Holt, Rinehart and Winston.',
-    'Jussim, L., and Harber, K. D. (2005). Teacher expectations and self-fulfilling prophecies: knowns and unknowns, resolved and unresolved controversies. Personality and Social Psychology Review.',
-    'Brophy, J. E., and Good, T. L. (1970). Teachers’ communication of differential expectations for children’s classroom performance. Journal of Educational Psychology.',
-    'Papageorge, N. W., Gershenson, S., and Kang, K. M. (2020). Teacher expectations matter. Review of Economics and Statistics.',
-    'Merton, R. K. (1948). The self-fulfilling prophecy. Antioch Review.',
+    'Jussim, L., & Harber, K. D. (2005). Teacher expectations and self-fulfilling prophecies: knowns and unknowns, resolved and unresolved controversies. Personality and Social Psychology Review, 9(2), 131-155. — read in full; the source of every figure on this page.',
+    'Madon, S., Jussim, L., & Eccles, J. (1997). In search of the powerful self-fulfilling prophecy. Journal of Personality and Social Psychology, 72, 791-809. — NOT obtained; reported as Jussim & Harber describe it.',
+    'Jussim, L., Eccles, J., & Madon, S. (1996). Social perception, social stereotypes, and teacher expectations. Advances in Experimental Social Psychology, 28, 281-388. — background.',
   ],
-  related: ['teaching/case-studies/pygmalion', 'teaching/equity/motivation-equity', 'teaching/concepts/hidden-curriculum'],
+  related: [
+    'teaching/concepts/pygmalion-effect',
+    'teaching/concepts/streaming-and-tracking',
+    'teaching/differentiation/scaffolding',
+  ],
 }
 
 export default guide
