@@ -201,6 +201,93 @@ export type Block =
   // Learning labs: spacing and forgetting, attention across a lesson, agent reliability over many
   // steps, and an audit against Mayer's multimedia principles (illustrative models).
   | { t: 'learn-lab'; viz: 'forgetting-curve' | 'attention-lesson' | 'agent-reliability' | 'multimedia-audit' }
+  // Memory laws: Jost's law of forgetting, transfer-appropriate processing, retrieval-induced
+  // forgetting and the fan effect. Published data and published models, each labelled.
+  | {
+      t: 'mem-lab'
+      viz: 'jost-curves' | 'jost-degree' | 'tap-crossover' | 'tap-diagnosticity' | 'rif-paradigm' | 'rif-moderators' | 'fan-network' | 'fan-model'
+    }
+  // Six teaching laws and effects: Goodhart and Campbell on measurement, Spearman's law of
+  // diminishing returns, the Flynn effect, Dunning-Kruger, the illusion of explanatory depth
+  // and hypercorrection. Published data where it exists, labelled models where it does not.
+  | {
+      t: 'law-lab'
+      viz: 'goodhart-sim' | 'goodhart-cases' | 'slodr-scatter' | 'flynn-timeline' | 'dk-plot' | 'dk-noise' | 'ioed-phases' | 'hypercorrection-curve'
+    }
+  // Seven more teaching theories: contextual interference, the Zeigarnik effect, cognitive
+  // dissonance, Bernstein's classification and framing, semantic waves, Boudon's primary and
+  // secondary effects, and the 4C/ID model.
+  | {
+      t: 'practice-lab'
+      viz:
+        | 'ci-crossover'
+        | 'ci-forest'
+        | 'ci-schedule'
+        | 'zeigarnik-measures'
+        | 'zeigarnik-conditions'
+        | 'dissonance-bars'
+        | 'dissonance-dial'
+        | 'bernstein-grid'
+        | 'semantic-profile'
+        | 'boudon-decomp'
+        | 'fourcid-blueprint'
+    }
+  // Ten guides on expectations, group work, variation, thresholds, fixation and measurement:
+  // Pygmalion, expectation effects in practice, stereotype threat, social loafing, the Kohler
+  // effect, positive interdependence, variation theory, threshold concepts, Einstellung and
+  // regression to the mean.
+  | {
+      t: 'social-lab'
+      viz:
+        | 'pygmalion-grades'
+        | 'pygmalion-outliers'
+        | 'expectancy-asymmetry'
+        | 'threat-funnel'
+        | 'loafing-curve'
+        | 'kohler-structure'
+        | 'interdependence-bars'
+        | 'variation-grid'
+        | 'einstellung-skill'
+        | 'rtm-scatter'
+        | 'rtm-bands'
+    }
+  // Ten guides on expertise, transience, spacing and metacognition: expertise reversal, transient
+  // information, the redundancy effect, concreteness fading, cognitive apprenticeship, the forward
+  // testing effect, the lag effect, foresight bias, underconfidence with practice and MCQ lures.
+  | {
+      t: 'mind-lab'
+      viz:
+        | 'reversal-slopes'
+        | 'reversal-rapid'
+        | 'transience-window'
+        | 'fading-ladder'
+        | 'lag-surface'
+        | 'lag-ratio'
+        | 'foresight-bars'
+        | 'uwp-curves'
+        | 'lures-tradeoff'
+        | 'apprenticeship-grid'
+    }
+  // Eleven classroom-practice guides: grades versus comments, feedback timing, opportunities to
+  // respond, the Good Behavior Game, behavioural momentum, precorrection, greetings at the door,
+  // successive relearning, implementation intentions, utility value and interpolated testing.
+  | {
+      t: 'class-lab'
+      viz:
+        | 'butler-lines'
+        | 'butler-targeting'
+        | 'butler-praise'
+        | 'timing-tally'
+        | 'timing-spacing'
+        | 'otr-rate'
+        | 'gbg-outcomes'
+        | 'momentum-sequence'
+        | 'greetings-bars'
+        | 'relearn-schedule'
+        | 'intentions-forest'
+        | 'utility-gap'
+        | 'interpolated-bars'
+    }
   // Cybersecurity: labs for the arithmetic of passwords, hashes, public-key crypto, risk
   // scoring and detection. Educational and defensive: nothing here attacks a real system.
   | {
