@@ -18,24 +18,57 @@ import {
   summary,
   type ScoreRow,
 } from '../../lib/items'
-import { ITEM_CONCEPT_MAX, ITEM_MAX_QUESTIONS, type Homework, type Student } from '../../lib/types'
+import { ITEM_CONCEPT_MAX, ITEM_MAX_QUESTIONS, type Homework, type HomeworkQuestion, type Student } from '../../lib/types'
 import { BarChart } from '../charts/Charts'
 import { ConfirmModal } from '../ConfirmModal'
 import { Field } from '../Field'
 import { IconCheck, IconEdit, IconTrash } from '../Icons'
+import { worksheetCode } from '../../lib/codes'
+import { loadPaper, samePaper } from '../../lib/worksheet-paper'
+
+/** The paper of the worksheet a homework is linked to, once it has loaded. */
+function useLinkedPaper(worksheetId: string | undefined) {
+  const [paper, setPaper] = useState<HomeworkQuestion[] | null>(null)
+  useEffect(() => {
+    setPaper(null)
+    if (!worksheetId) return
+    let alive = true
+    loadPaper(worksheetId)
+      .then((p) => alive && setPaper(p))
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [worksheetId])
+  return paper
+}
 
 /**
  * Question-by-question marking for one piece of homework: set up the paper,
  * key in each student's marks, and read the item analysis.
  */
 export function ItemAnalysis({ hw, roster }: { hw: Homework; roster: Student[] }) {
-  const [editing, setEditing] = useState(false)
+  const [editing, setEditing] = useState<false | 'edit' | 'sync'>(false)
   const [removing, setRemoving] = useState(false)
   const { reload } = useData()
+  const paper = useLinkedPaper(hw.worksheetId)
+  const linkName = hw.worksheetId ? `${worksheetCode(hw.worksheetId)} · ${hw.worksheetName ?? 'worksheet'}` : ''
 
   if (!hw.questions?.length || editing) {
-    return <ItemSetup hw={hw} onDone={() => setEditing(false)} onCancel={hw.questions?.length ? () => setEditing(false) : undefined} />
+    return (
+      <ItemSetup
+        key={`${editing}-${paper ? 'paper' : ''}`}
+        hw={hw}
+        paper={paper}
+        linkName={linkName}
+        // Set up from the worksheet straight away when there is nothing yet, or when asked to sync.
+        seed={paper && (!hw.questions?.length || editing === 'sync') ? paper : undefined}
+        onDone={() => setEditing(false)}
+        onCancel={hw.questions?.length ? () => setEditing(false) : undefined}
+      />
+    )
   }
+  const outOfStep = paper && !samePaper(hw.questions, paper)
 
   const questions = hw.questions
   const total = round2(questions.reduce((a, q) => a + q.marks, 0))
@@ -58,12 +91,24 @@ export function ItemAnalysis({ hw, roster }: { hw: Homework; roster: Student[] }
             <IconTrash />
             Remove
           </button>
-          <button type="button" className="btn" onClick={() => setEditing(true)}>
+          <button type="button" className="btn" onClick={() => setEditing('edit')}>
             <IconEdit />
             Edit questions
           </button>
         </div>
       </div>
+
+      {outOfStep && (
+        <div className="panel flex flex-wrap items-center justify-between gap-3 p-4" style={{ borderColor: 'var(--accent)' }}>
+          <p className="text-sm">
+            The worksheet <span className="font-semibold">{linkName}</span> now has <span className="mono font-semibold">{paper.length}</span> question{paper.length === 1 ? '' : 's'} and{' '}
+            <span className="mono font-semibold">{fmtMark(round2(paper.reduce((a, q) => a + q.marks, 0)))}</span> marks, which differs from this paper.
+          </p>
+          <button type="button" className="btn btn-primary" onClick={() => setEditing('sync')}>
+            Sync from worksheet
+          </button>
+        </div>
+      )}
 
       <MarkingGrid hw={hw} roster={roster} />
       <Report hw={hw} roster={roster} />
@@ -88,12 +133,29 @@ export function ItemAnalysis({ hw, roster }: { hw: Homework; roster: Student[] }
 
 type DraftQ = { marks: string; concept: string }
 
-function ItemSetup({ hw, onDone, onCancel }: { hw: Homework; onDone: () => void; onCancel?: () => void }) {
+const draftOf = (qs: HomeworkQuestion[]): DraftQ[] => qs.map((q) => ({ marks: fmtMark(q.marks), concept: q.concept ?? '' }))
+
+function ItemSetup({
+  hw,
+  paper,
+  linkName,
+  seed,
+  onDone,
+  onCancel,
+}: {
+  hw: Homework
+  /** The linked worksheet's paper, when there is one. */
+  paper: HomeworkQuestion[] | null
+  linkName: string
+  /** Questions to start from instead of the saved ones: the worksheet's, for a sync. */
+  seed?: HomeworkQuestion[]
+  onDone: () => void
+  onCancel?: () => void
+}) {
   const { reload } = useData()
-  const [rows, setRows] = useState<DraftQ[]>(() =>
-    hw.questions?.length ? hw.questions.map((q) => ({ marks: fmtMark(q.marks), concept: q.concept ?? '' })) : [],
-  )
-  const [count, setCount] = useState(String(hw.questions?.length ?? ''))
+  const start = seed ?? hw.questions ?? []
+  const [rows, setRows] = useState<DraftQ[]>(() => draftOf(start))
+  const [count, setCount] = useState(start.length ? String(start.length) : '')
   const [allMarks, setAllMarks] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -154,6 +216,26 @@ function ItemSetup({ hw, onDone, onCancel }: { hw: Homework; onDone: () => void;
             Say how many questions there are, the full marks for each and, if you like, the concept each one tests. Then mark scripts question by question and the analysis builds itself.
           </p>
         </div>
+        {paper && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded border px-3 py-2 text-sm hairline">
+            <span>
+              {seed ? 'Filled in from' : 'Linked to'} <span className="font-semibold">{linkName}</span>: {paper.length} question{paper.length === 1 ? '' : 's'},{' '}
+              {fmtMark(round2(paper.reduce((a, q) => a + q.marks, 0)))} marks.{seed ? ' Check them, then save.' : ''}
+            </span>
+            {!seed && (
+              <button
+                type="button"
+                className="btn btn-ghost !py-1 text-xs"
+                onClick={() => {
+                  setRows(draftOf(paper))
+                  setCount(String(paper.length))
+                }}
+              >
+                Fill from worksheet
+              </button>
+            )}
+          </div>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Number of questions" required hint={`1 to ${ITEM_MAX_QUESTIONS}`}>
             <input

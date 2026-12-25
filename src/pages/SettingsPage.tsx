@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { useDesign } from '../lib/design-context'
@@ -18,17 +19,22 @@ import { AccentSwatch, Picker, ThemeSwatch } from '../components/design/Picker'
 import { DesignPreview } from '../components/design/DesignPreview'
 import { PageHeader } from '../components/PageHeader'
 import { EffectsEditor } from '../components/points/EffectsEditor'
+import { LogoSettings } from '../components/worksheets/LogoSettings'
 
-type Tab = 'design' | 'effects' | 'account'
+type Tab = 'design' | 'effects' | 'worksheets' | 'account'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'design', label: 'Design' },
   { id: 'effects', label: 'Effects' },
+  { id: 'worksheets', label: 'Worksheets' },
   { id: 'account', label: 'Account' },
 ]
 
 export function SettingsPage() {
-  const [tab, setTab] = useState<Tab>('design')
+  // A link can open a tab straight away, e.g. /settings?tab=worksheets.
+  const [params] = useSearchParams()
+  const asked = params.get('tab')
+  const [tab, setTab] = useState<Tab>(TABS.some((t) => t.id === asked) ? (asked as Tab) : 'design')
 
   return (
     <>
@@ -55,7 +61,7 @@ export function SettingsPage() {
         </div>
       </div>
 
-      {tab === 'design' ? <DesignTab /> : tab === 'effects' ? <EffectsEditor /> : <AccountTab />}
+      {tab === 'design' ? <DesignTab /> : tab === 'effects' ? <EffectsEditor /> : tab === 'worksheets' ? <LogoSettings /> : <AccountTab />}
     </>
   )
 }

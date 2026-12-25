@@ -202,6 +202,21 @@ export type RemarkSample = {
   createdAt: string
 }
 
+/** How a student gets to school or home. */
+export const COMMUTE_MODES = ['parent', 'school-bus', 'public-bus', 'mrt', 'walk', 'cycle', 'student-care', 'private', 'other'] as const
+export type CommuteMode = (typeof COMMUTE_MODES)[number]
+/** One way a student comes or goes: the mode, the weekdays it is used on, and any notes such as a bus number. */
+export type CommuteLeg = {
+  id: string
+  mode: CommuteMode
+  /** Weekdays it is used on, 0 for Monday to 4 for Friday. Unset or empty: every day. */
+  days?: number[]
+  /** As many as needed: bus number, who picks up, a phone number, where to wait. */
+  notes: string[]
+}
+/** How a student arrives at school and leaves it; more than one way when it differs by day. */
+export type Commute = { arrival: CommuteLeg[]; dismissal: CommuteLeg[] }
+
 export type Student = {
   id: string
   /** Full name is the only mandatory field. */
@@ -224,6 +239,8 @@ export type Student = {
   address?: Address
   /** Journeys to the address, unique by path, newest first. */
   routes: SavedRoute[]
+  /** How they arrive at school and how they go home. */
+  commute?: Commute
   createdAt: string
 }
 
@@ -274,6 +291,8 @@ export type Settings = {
   /** Set once the starting effect catalogue has been written, so a teacher
    *  who deletes an effect does not get it handed back on the next read. */
   behavioursSeeded?: boolean
+  /** When the school logo for worksheet headers was uploaded; unset when there is none. */
+  logoAt?: string
 }
 
 export type BehaviourKind = 'positive' | 'negative'

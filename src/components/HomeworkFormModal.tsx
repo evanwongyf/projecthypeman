@@ -10,6 +10,7 @@ import type { Homework } from '../lib/types'
 import { Field } from './Field'
 import { Modal } from './Modal'
 import { rosterOf } from '../lib/roster'
+import { loadPaper } from '../lib/worksheet-paper'
 
 export function HomeworkFormModal({
   classId,
@@ -58,8 +59,15 @@ export function HomeworkFormModal({
         worksheetId: worksheetId || null,
         worksheetName: linked?.projectName ?? homework?.worksheetName,
       }
+      let id = homework?.id
       if (homework) await api.updateHomework(homework.id, body)
-      else await api.createHomework({ classId, ...body })
+      else id = (await api.createHomework({ classId, ...body })).id
+      // A linked worksheet brings its questions and their marks into item
+      // analysis, unless the paper is already set up (it then offers a sync).
+      if (id && worksheetId && !homework?.questions?.length) {
+        const paper = await loadPaper(worksheetId).catch(() => null)
+        if (paper) await api.setHomeworkQuestions(id, paper, false).catch(() => undefined)
+      }
       await reload()
       onClose()
     } catch (err) {
@@ -117,7 +125,7 @@ export function HomeworkFormModal({
           />
         </Field>
 
-        <Field label="Worksheet" hint="optional, from the Worksheet Studio">
+        <Field label="Worksheet" hint="optional; its questions and marks set up item analysis">
           <Select
             ariaLabel="Linked worksheet"
             value={worksheetId}

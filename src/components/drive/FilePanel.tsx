@@ -4,8 +4,9 @@ import { IconDownload, IconTrash } from '../Icons'
 import { Modal } from '../Modal'
 import { drive, formatSize, previewKind, typeLabel, type DriveFile, type DriveFolder } from '../../lib/drive'
 import { formatStamp } from '../../lib/format'
-import { worksheetHtml, type Worksheet, type WorksheetSpec } from '../../lib/worksheet'
+import { printOpts, worksheetHtml, type Worksheet, type WorksheetSpec } from '../../lib/worksheet'
 import { NativeSelect } from '../NativeSelect'
+import { useData } from '../../lib/data-context'
 
 /**
  * One file, opened: a preview on the left; on the right its name, description,
@@ -197,6 +198,7 @@ function Preview({ file }: { file: DriveFile }) {
   const [text, setText] = useState<string | null>(null)
   const [html, setHtml] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
+  const logoAt = useData().data.settings.logoAt
 
   useEffect(() => {
     if (kind !== 'text' && kind !== 'worksheet') return
@@ -208,14 +210,14 @@ function Preview({ file }: { file: DriveFile }) {
         if (kind === 'text') setText(t.length > 200_000 ? `${t.slice(0, 200_000)}\n…` : t)
         else {
           const w = JSON.parse(t) as { title?: string; subtitle?: string; spec?: WorksheetSpec; worksheet: Worksheet }
-          setHtml(worksheetHtml(w.worksheet, w.title ?? 'Worksheet', w.subtitle ?? '', `${w.spec?.level ?? 'P6'} · MATHS`, { marks: w.spec?.marks !== false, font: w.spec?.font }))
+          setHtml(worksheetHtml(w.worksheet, w.title ?? 'Worksheet', w.subtitle ?? '', `${w.spec?.level ?? 'P6'} · MATHS`, printOpts(w.spec, logoAt)))
         }
       })
       .catch(() => alive && setFailed(true))
     return () => {
       alive = false
     }
-  }, [kind, url])
+  }, [kind, url, logoAt])
 
   const box = 'drive-preview'
   if (failed) return <div className={`${box} empty`}>Could not load a preview.</div>

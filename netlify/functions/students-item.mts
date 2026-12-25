@@ -2,8 +2,40 @@ import type { Config } from '@netlify/functions'
 import { requireSession } from './_shared/auth.js'
 import { search } from './_shared/onemap.js'
 import { deletePhoto, mutate } from './_shared/store.js'
-import type { Address } from './_shared/types.js'
+import { COMMUTE_MODES, type Address, type Commute, type CommuteLeg } from './_shared/types.js'
 import { checkIndexNo } from './_shared/index-no.js'
+
+/** At most this many ways each for arrival and dismissal, notes on each, and characters in a note. */
+const MAX_LEGS = 6
+const MAX_NOTES = 12
+const NOTE_MAX = 120
+
+/** One direction's ways, kept only where they make sense; null when it is not a list. */
+function legsOf(raw: unknown): CommuteLeg[] | null {
+  if (!Array.isArray(raw)) return null
+  const legs: CommuteLeg[] = []
+  for (const r of raw.slice(0, MAX_LEGS)) {
+    if (!r || typeof r !== 'object') return null
+    const { id, mode, days, notes } = r as Record<string, unknown>
+    if (!COMMUTE_MODES.includes(mode as CommuteLeg['mode'])) return null
+    const leg: CommuteLeg = {
+      id: typeof id === 'string' && /^[\w-]{1,64}$/.test(id) ? id : crypto.randomUUID(),
+      mode: mode as CommuteLeg['mode'],
+      notes: Array.isArray(notes)
+        ? notes
+            .filter((n): n is string => typeof n === 'string')
+            .map((n) => n.trim().slice(0, NOTE_MAX))
+            .filter(Boolean)
+            .slice(0, MAX_NOTES)
+        : [],
+    }
+    const d = Array.isArray(days) ? [...new Set(days.filter((x): x is number => Number.isInteger(x) && x >= 0 && x <= 4))].sort() : []
+    // Every weekday is the same as no days at all.
+    if (d.length && d.length < 5) leg.days = d
+    legs.push(leg)
+  }
+  return legs
+}
 
 export default async (req: Request, context: { params: { id: string } }) => {
   const guard = await requireSession(req)
@@ -62,6 +94,17 @@ export default async (req: Request, context: { params: { id: string } }) => {
     characteristics?: string[]
     /** null clears it. */
     address?: { line1?: string; line2?: string; postal?: string } | null
+    /** How they arrive and go home; null clears it. */
+    commute?: { arrival?: unknown; dismissal?: unknown } | null
+  }
+
+  let commute: Commute | null | undefined
+  if (body.commute === null) commute = null
+  else if (body.commute !== undefined) {
+    const arrival = legsOf(body.commute?.arrival ?? [])
+    const dismissal = legsOf(body.commute?.dismissal ?? [])
+    if (!arrival || !dismissal) return Response.json({ error: 'That way of getting to school or home could not be read.' }, { status: 400 })
+    commute = arrival.length || dismissal.length ? { arrival, dismissal } : null
   }
 
   // An address is looked up before the write, so the slow call to OneMap
@@ -112,6 +155,8 @@ export default async (req: Request, context: { params: { id: string } }) => {
     if (body.characteristics !== undefined) student.characteristics = tags(body.characteristics)
     if (address === null) delete student.address
     else if (address) student.address = address
+    if (commute === null) delete student.commute
+    else if (commute) student.commute = commute
     if (body.birthday !== undefined) student.birthday = body.birthday.trim() || undefined
     if (body.classId !== undefined) {
       if (body.classId !== null && !data.classes.some((c) => c.id === body.classId)) return { error: 'class' as const }
