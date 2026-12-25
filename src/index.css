@@ -1525,6 +1525,26 @@ textarea.field {
 .seg > button.on { background: var(--ink); color: var(--panel); }
 /* A segmented toggle in a row of form fields: as tall as a .field beside it. */
 .seg.seg-field > button { padding-top: 0.6rem; padding-bottom: 0.6rem; font-family: var(--font-display); font-size: 14px; line-height: inherit; }
+/* One of several things that can each be on or off, e.g. the blanks in a worksheet's header. */
+.chip-toggle { padding: 0.3rem 0.75rem; font-size: 0.8rem; font-weight: 600; border: var(--border-w) solid var(--line); border-radius: var(--radius); background: var(--panel); transition: background 0.15s; }
+.chip-toggle:hover:not(.on):not(:disabled) { background: var(--panel-2); }
+.chip-toggle.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.chip-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Moving and removing a worksheet's questions by hand. */
+.arr-sec { border: var(--border-w) dashed transparent; border-radius: var(--radius); padding: 0.25rem; }
+.arr-sec.drop { border-color: var(--ink-faint); background: var(--panel-2); }
+.arr-q { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; padding: 0.35rem 0.4rem; border: var(--border-w) solid var(--line); border-radius: var(--radius); background: var(--panel); cursor: grab; font-size: 0.8rem; }
+.arr-q + .arr-q { margin-top: 0.3rem; }
+.arr-q.dragging { opacity: 0.4; }
+.arr-q.over { box-shadow: 0 -3px 0 var(--ink); }
+.arr-q .n { font-family: var(--font-mono, monospace); font-weight: 700; font-size: 0.75rem; }
+.arr-q .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arr-q .t small { display: block; color: var(--ink-faint); font-size: 0.7rem; }
+.arr-q .act { display: flex; gap: 0.15rem; }
+.arr-q .act button { width: 1.6rem; height: 1.6rem; border-radius: var(--radius); font-size: 0.75rem; display: grid; place-items: center; }
+.arr-q .act button:hover:not(:disabled) { background: var(--panel-2); }
+.arr-q .act button:disabled { opacity: 0.3; }
 
 .ws-progress { width: 35%; animation: ws-slide 1.4s ease-in-out infinite; }
 @keyframes ws-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(290%); } }

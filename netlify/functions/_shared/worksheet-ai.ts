@@ -44,6 +44,22 @@ export const SpecSchema = z.object({
   marks: z.boolean().optional(),
   /** Typeface of the printout; only the renderer uses it. */
   font: z.enum(['pixel', 'arial', 'calibri']).optional(),
+  /** A box round each question; unset is boxed for maths, open for English. Only the renderer uses it. */
+  boxes: z.boolean().optional(),
+  /** The subtitle line in the worksheet's header (default on). Only the renderer uses it. */
+  showSubtitle: z.boolean().optional(),
+  /** Which blanks the header prints, and any of the teacher's own. Only the renderer uses it. */
+  fields: z
+    .object({
+      name: z.boolean().optional(),
+      class: z.boolean().optional(),
+      date: z.boolean().optional(),
+      score: z.boolean().optional(),
+      extra: z.array(z.string().max(24)).max(3).optional(),
+    })
+    .optional(),
+  /** The school logo from Settings in the header (default on). Only the renderer uses it. */
+  logo: z.boolean().optional(),
   /** Maths (default) or English from the TSS books. */
   subject: z.enum(['maths', 'english']).optional(),
 })

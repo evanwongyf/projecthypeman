@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { normUid, refs, type RefQuestion } from '../../lib/references'
 import { loadPsleArchive, psleAsRef } from '../../lib/psle'
 import { Field } from '../Field'
 import { IconPlus, IconTrash } from '../Icons'
 import { Select } from '../Select'
+import { useData } from '../../lib/data-context'
+import { HeaderFieldsPicker } from './HeaderFields'
 import {
   CHAPTERS,
   qtypes,
   LEVELS,
   TYPE_LABEL,
   WORKSHEET_FONTS,
+  type HeaderFields,
   type WorksheetFont,
   type Difficulty,
   type QType,
@@ -78,6 +81,12 @@ export function Generator({
   const [diagrams, setDiagrams] = useState(true)
   const [marks, setMarks] = useState(true)
   const [font, setFont] = useState<WorksheetFont>('pixel')
+  /** Unset until chosen: maths questions are boxed, English ones are not. */
+  const [boxChoice, setBoxes] = useState<boolean | null>(null)
+  const [showSubtitle, setShowSubtitle] = useState(true)
+  const [fields, setFields] = useState<HeaderFields>({})
+  const [logo, setLogo] = useState(true)
+  const logoAt = useData().data.settings.logoAt
   // English worksheets are written section by section from the TSS books.
   const [subject, setSubject] = useState<'maths' | 'english'>('maths')
   const [tss, setTss] = useState<TssSection[]>([])
@@ -213,6 +222,7 @@ export function Generator({
   }
 
   const english = subject === 'english'
+  const boxes = boxChoice ?? !english
   const total = english ? enParts.reduce((n, p) => n + p.count, 0) : mode === 'custom' ? parts.reduce((n, p) => n + p.rows.length, 0) : parts.reduce((n, p) => n + p.count, 0)
   const ready = english ? total > 0 && total <= 80 && enParts.every((p) => p.chapter || p.ref) : total > 0 && total <= 40 && (mode !== 'mixed' || topics.length >= 2)
   const busy = job?.status === 'pending' || job?.status === 'running'
@@ -230,6 +240,10 @@ export function Generator({
             diagrams,
             marks,
             font,
+            boxes,
+            showSubtitle,
+            fields,
+            logo,
             subject: 'english' as const,
           }
         : {
@@ -251,9 +265,13 @@ export function Generator({
       diagrams,
       marks,
       font,
+      boxes,
+      showSubtitle,
+      fields,
+      logo,
           },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [english, enParts, level, mode, topic, topics, difficulty, modular, topicDiff, parts, notes, diagrams, marks, font]
+    [english, enParts, level, mode, topic, topics, difficulty, modular, topicDiff, parts, notes, diagrams, marks, font, boxes, showSubtitle, fields, logo]
   )
 
   /** Several chapters with a difficulty each: those, and the overall one they add up to. */
@@ -392,6 +410,45 @@ export function Generator({
                 </div>
               </div>
               <div>
+                <p className="label mb-1.5">question boxes</p>
+                <div className="seg">
+                  <button type="button" className={boxes ? 'on' : ''} onClick={() => setBoxes(true)}>
+                    On
+                  </button>
+                  <button type="button" className={boxes ? '' : 'on'} onClick={() => setBoxes(false)}>
+                    Off
+                  </button>
+                </div>
+              </div>
+              <div>
+                <p className="label mb-1.5">subtitle in header</p>
+                <div className="seg">
+                  <button type="button" className={showSubtitle ? 'on' : ''} onClick={() => setShowSubtitle(true)}>
+                    On
+                  </button>
+                  <button type="button" className={showSubtitle ? '' : 'on'} onClick={() => setShowSubtitle(false)}>
+                    Off
+                  </button>
+                </div>
+              </div>
+              <div>
+                <p className="label mb-1.5">school logo</p>
+                {logoAt ? (
+                  <div className="seg">
+                    <button type="button" className={logo ? 'on' : ''} onClick={() => setLogo(true)}>
+                      On
+                    </button>
+                    <button type="button" className={logo ? '' : 'on'} onClick={() => setLogo(false)}>
+                      Off
+                    </button>
+                  </div>
+                ) : (
+                  <Link to="/settings?tab=worksheets" className="text-xs underline" style={{ color: 'var(--ink-soft)' }}>
+                    Upload one in Settings
+                  </Link>
+                )}
+              </div>
+              <div>
                 <p className="label mb-1.5">font</p>
                 <div className="seg">
                   {WORKSHEET_FONTS.map((f) => (
@@ -402,8 +459,12 @@ export function Generator({
                 </div>
               </div>
             </div>
+            <div>
+              <p className="label mb-1.5">header blanks</p>
+              <HeaderFieldsPicker value={fields} marks={marks} onChange={setFields} />
+            </div>
             <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
-              Name, class and date blanks are always printed under the title. {english ? 'Drawings on: sections get pictures and diagrams where their model has them. Off: words, posters and tables only.' : 'Diagrams are drawn where a question needs one.'} With marks off, the score box and every question's marks are left out. Marks and font can be changed later on the project in the Library.
+              Header blanks are the lines pupils fill in under the title; add your own, such as Register No. {english ? 'Drawings on: sections get pictures and diagrams where their model has them. Off: words, posters and tables only.' : 'Diagrams are drawn where a question needs one.'} With marks off, the score box and every question's marks are left out. Question boxes off prints each question open on the page; subtitle off leaves the header as just the title. All of these can be changed later on the project in the Library.
             </p>
           </section>
 

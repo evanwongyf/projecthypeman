@@ -24,6 +24,14 @@ export type WorksheetSpec = {
   marks?: boolean
   /** Typeface of the printout: the house pixel font, Arial or Calibri. */
   font?: WorksheetFont
+  /** A box round each question. Unset: boxed for maths, open for English. */
+  boxes?: boolean
+  /** The subtitle line under the title in the worksheet's header (default on). */
+  showSubtitle?: boolean
+  /** The blanks under the header. Any left unset are printed. */
+  fields?: HeaderFields
+  /** The school logo from Settings, in the header (default on, when there is one). */
+  logo?: boolean
   /** Maths (the default) or English, written from the TSS books. */
   subject?: 'maths' | 'english'
 }
@@ -364,10 +372,96 @@ function keyHtml(q: Question, n: number): string {
   return `<div class="k"><div class="khead"><span class="qn">${String(n).padStart(2, '0')}</span><span class="kq">${fr(stemOf(q))}</span><span class="kc">${esc(q.concept)}</span></div>${body}</div>`
 }
 
+export type HeaderFields = { name?: boolean; class?: boolean; date?: boolean; score?: boolean; /** Blanks of the teacher's own, e.g. Register No. */ extra?: string[] }
+/** At most this many blanks of the teacher's own, each this long. */
+export const EXTRA_FIELDS = 3
+export const EXTRA_FIELD_MAX = 24
+
+/** How a worksheet is printed; every option is kept on the project's spec. */
+export type PrintOpts = {
+  marks?: boolean
+  font?: WorksheetFont
+  boxes?: boolean
+  showSubtitle?: boolean
+  fields?: HeaderFields
+  /** Address of the school logo to print in the header, if any. */
+  logo?: string
+}
+
+/** Where the school logo is served, versioned by when it was uploaded. */
+export const logoUrl = (logoAt: string) => `${location.origin}/api/settings/logo?v=${encodeURIComponent(logoAt)}`
+
+/** The print options a saved spec asks for; `logoAt` is the teacher's logo, from Settings. */
+export const printOpts = (spec?: Partial<WorksheetSpec>, logoAt?: string): PrintOpts => ({
+  marks: spec?.marks !== false,
+  font: spec?.font,
+  boxes: spec?.boxes,
+  showSubtitle: spec?.showSubtitle !== false,
+  fields: spec?.fields,
+  logo: logoAt && spec?.logo !== false ? logoUrl(logoAt) : undefined,
+})
+
+/** The header: tag and title, the logo at the far end, and the subtitle line under them unless it is left out. */
+const header = (tag: string, title: string, sub: string | null, logo?: string) =>
+  `<header class="top"><div class="title"><span class="px">${esc(tag)}</span><span class="tt">${esc(title || 'WORKSHEET')}</span>${logo ? `<span class="logo"><img src="${esc(logo)}" alt=""></span>` : ''}</div>${sub === null ? '' : `<div class="sub">${esc(sub)}</div>`}</header>`
+
+/** The blanks under the header, and the score box when marks are printed. Nothing at all when every one is off. */
+function whoHtml(opts: PrintOpts, total: number): string {
+  const f = opts.fields ?? {}
+  const blank = (label: string, cls = '') => `<span${cls ? ` class="${cls}"` : ''}>${esc(label)} <i></i></span>`
+  const items = [
+    f.name !== false ? blank('NAME', 'name') : '',
+    f.class !== false ? blank('CLASS') : '',
+    f.date !== false ? blank('DATE') : '',
+    ...(f.extra ?? []).map((x) => x.trim().slice(0, EXTRA_FIELD_MAX)).filter(Boolean).slice(0, EXTRA_FIELDS).map((x) => blank(x.toUpperCase())),
+  ].filter(Boolean)
+  const score = opts.marks !== false && f.score !== false
+  if (!items.length && !score) return ''
+  return `<div class="who"><div class="fields">${items.join('')}</div>${score ? `<span class="score"><b>SCORE</b><span class="out"><i></i>/ ${total}</span></span>` : ''}</div>`
+}
+
+/** The marks a question is worth: its own, or its parts' added up when it has none. */
+export const marksOf = (q: Question) => q.marks || q.subparts.reduce((m, s) => m + (s.marks || 0), 0)
+
+/**
+ * The paper for item analysis: one entry per numbered question, with its full
+ * marks and the concept it tests (an English question takes its section's kind).
+ */
+export function paperOf(ws: Worksheet): { marks: number; concept?: string }[] {
+  return ws.parts.flatMap((p) =>
+    p.questions.map((q) => {
+      const concept = (q.concept || p.title || '').trim().slice(0, 80)
+      // Item analysis needs full marks above 0; a question with none counts as 1.
+      return { marks: Math.round(marksOf(q) * 100) / 100 || 1, ...(concept ? { concept } : {}) }
+    }),
+  )
+}
+
+/**
+ * A worksheet's questions moved and removed by hand: for each section, in
+ * order, which questions it now holds, as [section, question] in the
+ * original. Sections left empty are dropped. Sections with a shared passage
+ * (English) keep their questions as they are. The server applies the same
+ * rules to its own copy, so a plan can only rearrange, never add.
+ */
+export type Arrangement = [number, number][][]
+
+export function arrange(ws: Worksheet, plan: Arrangement): Worksheet {
+  const parts = ws.parts
+    .map((p, i) => (p.stimulus?.length ? p : { ...p, questions: (plan[i] ?? []).map(([s, q]) => ws.parts[s]?.questions[q]).filter((q): q is Question => !!q) }))
+    .filter((p) => p.questions.length || p.stimulus?.length)
+  return { ...ws, parts }
+}
+
+/** The arrangement a worksheet has before anything is moved. */
+export const asArranged = (ws: Worksheet): Arrangement => ws.parts.map((p, s) => p.questions.map((_, q) => [s, q] as [number, number]))
+
 /** The whole printable document: worksheet pages, then the answer key from a new page. */
-export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: { marks?: boolean; font?: WorksheetFont } = {}): string {
+export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: PrintOpts = {}): string {
   if (ws.subject === 'english' || ws.parts.some((p) => p.stimulus?.length)) return englishWorksheetHtml(ws, title, subtitle, tag.replace(/MATHS/, 'ENGLISH'), opts)
   const showMarks = opts.marks !== false
+  // Maths questions are boxed unless asked otherwise.
+  const open = opts.boxes === false ? ' class="open"' : ''
   const total = ws.parts.reduce((n, p) => n + p.questions.reduce((m, q) => m + q.marks, 0), 0)
   let n = 0
   const parts = ws.parts
@@ -379,20 +473,18 @@ export function worksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
     .join('')
   n = 0
   const keys = ws.parts.map((p) => `<h2 class="sec"><span>${esc(p.label.toUpperCase())}</span></h2>${p.questions.map((q) => keyHtml(q, ++n)).join('')}`).join('')
-  const head = (sub: string) =>
-    `<header class="top"><div class="title"><span class="px">${esc(tag)}</span><span class="tt">${esc(title || 'WORKSHEET')}</span></div><div class="sub">${esc(sub)}</div></header>`
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title || 'Worksheet')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap">
-<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}</style>${fontCss(opts.font)}</head><body>
+<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}</style>${fontCss(opts.font)}</head><body${open}>
 <div class="flow" data-label="${esc((title || 'Worksheet').toUpperCase())}">
-${head(subtitle || 'WORKSHEET')}
-<div class="who${showMarks ? '' : ' nomarks'}"><span class="name">NAME <i></i></span><span class="cls">CLASS <i></i></span><span class="date">DATE <i></i></span>${showMarks ? `<span class="score"><b>SCORE</b><span class="out"><i></i>/ ${total}</span></span>` : ''}</div>
+${header(tag, title, opts.showSubtitle === false ? null : subtitle || 'WORKSHEET', opts.logo)}
+${whoHtml(opts, total)}
 <div class="tip">▶ Show your working clearly, one step per line. Give fractions in their simplest form.</div>
 ${parts}
 <div class="end">★ GAME OVER · CHECK YOUR ANSWERS ★</div>
 </div>
 <div class="flow key" data-label="${esc((title || 'Worksheet').toUpperCase())}">
-${head('ANSWER KEY · STEP BY STEP')}
+${header(tag, title, 'ANSWER KEY · STEP BY STEP', opts.logo)}
 <div class="tip">One step per line. Each "=" sits under the one above it. Notes on the right say why.</div>
 ${keys}
 </div>
@@ -609,14 +701,15 @@ body { font-family: 'Lx Digits', 'Pixelify Sans', monospace; font-size: 12pt; fo
 .title .px { background: #000; color: #fff; font-size: 16px; padding: 3.2mm 3.5mm; display: flex; align-items: center; white-space: nowrap; }
 .title .tt { font-family: 'Press Start 2P', monospace; font-size: 16px; padding: 3mm 4mm; display: flex; align-items: center; line-height: 1.5; text-transform: uppercase; }
 .sub { border-top: 3px solid #000; padding: 1.4mm 3.5mm; font-size: 10.5pt; letter-spacing: 0.1em; font-weight: 700; text-transform: uppercase; }
-.who { display: grid; grid-template-columns: 1fr 1fr 46mm; grid-template-areas: "name name score" "cls date score"; gap: 3.2mm 6mm; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.08em; align-items: end; margin-top: 1mm; }
-.who.nomarks { grid-template-columns: 1fr 1fr; grid-template-areas: "name name" "cls date"; }
-.who > span { display: flex; align-items: flex-end; gap: 2mm; min-width: 0; }
-.who .name { grid-area: name; }
-.who .cls { grid-area: cls; }
-.who .date { grid-area: date; }
+.title .logo { margin-left: auto; display: flex; align-items: center; padding: 1.2mm 3mm; }
+/* A fixed height, so the page is laid out the same whether or not the image has arrived. */
+.title .logo img { display: block; height: 11mm; max-width: 48mm; object-fit: contain; }
+.who { display: flex; gap: 6mm; font-weight: 700; font-size: 10.5pt; letter-spacing: 0.08em; margin-top: 1mm; }
+.who .fields { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 6mm; align-content: end; align-items: end; }
+.who .fields > span { display: flex; align-items: flex-end; gap: 2mm; min-width: 0; white-space: nowrap; }
+.who .fields > .name { grid-column: 1 / -1; }
 .who i { flex: 1; min-width: 0; border-bottom: 1.5px solid #000; height: 1.1em; }
-.who .score { grid-area: score; align-self: stretch; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 2mm; border: 2px solid #000; padding: 1.6mm 2.4mm 2mm; }
+.who .score { flex: none; width: 46mm; display: flex; flex-direction: column; justify-content: space-between; gap: 2mm; border: 2px solid #000; padding: 1.6mm 2.4mm 2mm; }
 .who .score b { font-weight: 700; }
 .who .score .out { display: flex; align-items: flex-end; gap: 1.5mm; white-space: nowrap; font-size: 12pt; }
 .tip { border: 2px dashed #000; padding: 1.6mm 3mm; font-size: 10.5pt; }
@@ -645,6 +738,8 @@ body { font-family: 'Lx Digits', 'Pixelify Sans', monospace; font-size: 12pt; fo
 .fr > span:first-child { border-bottom: 1.6px solid currentColor; padding: 0 0.15em; }
 .fr > span:last-child { padding: 0 0.15em; }
 .mx { white-space: nowrap; }
+/* Boxes off: questions and key entries sit open on the page, apart by their spacing and number badges. */
+.open .q, .open .k { border: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
 .end { text-align: center; font-size: 8px; border: 3px solid #000; padding: 3mm; letter-spacing: 0.1em; margin-top: 2mm; break-inside: avoid; }
 .k { border: 2px solid #000; padding: 1.6mm 3mm 1.8mm; break-inside: avoid; }
 .khead { display: flex; gap: 2.5mm; align-items: flex-start; margin-bottom: 0.8mm; }
@@ -783,7 +878,7 @@ function englishQuestionRows(q: Question, n: number, marks: boolean, num: (k: st
   return [head, ...rest]
 }
 
-function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: { marks?: boolean; font?: WorksheetFont }): string {
+function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, tag: string, opts: PrintOpts): string {
   const showMarks = opts.marks !== false
   const total = ws.parts.reduce((n, p) => n + p.questions.reduce((m, q) => m + q.marks, 0), 0)
   let n = 0
@@ -829,19 +924,19 @@ function englishWorksheetHtml(ws: Worksheet, title: string, subtitle: string, ta
       keys.push(`<div class="ek"><span class="qn">${String(k++).padStart(2, '0')}</span><div><div class="ea">${opt}${inline(q.answer, num)}</div>${q.explanation ? `<div class="ex"><b>Why:</b> ${inline(q.explanation.replace(/^Why:\s*/, ''), num)}</div>` : ''}</div></div>`)
     }
   }
-  const head = (sub: string) =>
-    `<header class="top"><div class="title"><span class="px">${esc(tag)}</span><span class="tt">${esc(title || 'WORKSHEET')}</span></div><div class="sub">${esc(sub)}</div></header>`
+  // English questions sit open on the page unless boxes are asked for.
+  const boxed = opts.boxes === true ? ' class="boxed"' : ''
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(title || 'Worksheet')}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap">
-<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}${englishCss()}${EN_CSS}</style>${fontCss(opts.font === 'calibri' ? 'calibri' : 'arial')}</head><body>
+<style>${CSS.replace('DIGITS_URL', new URL(digitsUrl, location.href).href).replace('MINUS_URL', new URL(minusUrl, location.href).href)}${englishCss()}${EN_CSS}</style>${fontCss(opts.font === 'calibri' ? 'calibri' : 'arial')}</head><body${boxed}>
 <div class="flow en" data-plain data-label="${esc((title || 'Worksheet').toUpperCase())}">
-${head(subtitle || 'ENGLISH WORKSHEET')}
-<div class="who${showMarks ? '' : ' nomarks'}"><span class="name">NAME <i></i></span><span class="cls">CLASS <i></i></span><span class="date">DATE <i></i></span>${showMarks ? `<span class="score"><b>SCORE</b><span class="out"><i></i>/ ${total}</span></span>` : ''}</div>
+${header(tag, title, opts.showSubtitle === false ? null : subtitle || 'ENGLISH WORKSHEET', opts.logo)}
+${whoHtml(opts, total)}
 ${rows.join('\n')}
 <div class="end">★ THE END · CHECK YOUR WORK ★</div>
 </div>
 <div class="flow key en" data-label="${esc((title || 'Worksheet').toUpperCase())}">
-${head('ANSWER KEY')}
+${header(tag, title, 'ANSWER KEY', opts.logo)}
 ${keys.join('\n')}
 </div>
 <div id="pages"></div>
@@ -850,6 +945,8 @@ ${keys.join('\n')}
 }
 
 const EN_CSS = `
+/* Boxes asked for: each question in its own frame, like the maths sheets. */
+.boxed .e-q { border: 2px solid #000; padding: 2mm 3mm; }
 .en { font-weight: 400; font-size: 11.5pt; line-height: 1.5; }
 .en .flow, .en .page .body { gap: 4.2mm; }
 .en .e-q { grid-template-columns: 8mm 1fr 9mm; }

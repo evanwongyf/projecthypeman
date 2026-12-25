@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Field } from '../Field'
-import { worksheetHtml, WORKSHEET_FONTS, type WorksheetFont, type WorksheetJob } from '../../lib/worksheet'
+import { arrange, printOpts, worksheetHtml, WORKSHEET_FONTS, type Arrangement, type HeaderFields, type WorksheetFont, type WorksheetJob } from '../../lib/worksheet'
+import { useData } from '../../lib/data-context'
+import { ArrangeQuestions } from './ArrangeQuestions'
+import { HeaderFieldsPicker } from './HeaderFields'
 import { ChefScene } from './ChefScene'
 import { clock, Elapsed, took } from './timer'
 import { worksheetCode } from '../../lib/codes'
@@ -15,6 +19,10 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
   const [error, setError] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
   const [localStart, setLocalStart] = useState<number | null>(null)
+  // Questions moved or removed but not yet saved: the preview shows them.
+  const [plan, setPlan] = useState<Arrangement | null>(null)
+  const [arranging, setArranging] = useState(false)
+  const logoAt = useData().data.settings.logoAt
   const poll = useRef<number | null>(null)
   const alive = useRef(true)
 
@@ -42,6 +50,8 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
     alive.current = true
     setJob(null)
     setError(null)
+    setPlan(null)
+    setArranging(false)
     check(id)
     return () => {
       alive.current = false
@@ -49,7 +59,7 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
     }
   }, [id, check])
 
-  async function patch(body: Record<string, unknown>) {
+  async function patch(body: Record<string, unknown>): Promise<boolean> {
     const res = await fetch(`/api/worksheets/${id}`, {
       method: 'PATCH',
       credentials: 'same-origin',
@@ -59,7 +69,11 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
     if (res.ok) {
       setJob((await res.json()) as WorksheetJob)
       onChanged()
-    } else setError('Could not save that change.')
+      return true
+    }
+    const data = (await res.json().catch(() => ({}))) as { error?: string }
+    setError(data.error ?? 'Could not save that change.')
+    return false
   }
 
   async function ask() {
@@ -79,15 +93,22 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
     poll.current = window.setTimeout(() => check(id), 3500)
   }
 
-  const marks = job?.spec?.marks !== false
-  const font: WorksheetFont = job?.spec?.font ?? 'pixel'
+  const look = printOpts(job?.spec, logoAt)
+  const marks = look.marks !== false
+  const font: WorksheetFont = look.font ?? 'pixel'
+  const english = job?.spec?.subject === 'english' || job?.worksheet?.subject === 'english'
+  // Unset, maths questions are boxed and English ones are not.
+  const boxes = look.boxes ?? !english
+  const showSubtitle = look.showSubtitle !== false
+  const logo = job?.spec?.logo !== false
   const busy = job?.status === 'pending' || job?.status === 'running'
   const editing = busy && job?.task === 'edit'
   const tag = `${job?.spec?.level ?? 'P6'} · MATHS`
-  const preview = job?.worksheet ? worksheetHtml(job.worksheet, job.title ?? '', job.subtitle ?? '', tag, { marks, font }) : null
+  const shown = job?.worksheet && plan ? arrange(job.worksheet, plan) : job?.worksheet
+  const preview = shown ? worksheetHtml(shown, job?.title ?? '', job?.subtitle ?? '', tag, look) : null
 
   // Print options are applied straight away on screen and saved with the project.
-  function setDisplay(next: { marks?: boolean; font?: WorksheetFont }) {
+  function setDisplay(next: { marks?: boolean; font?: WorksheetFont; boxes?: boolean; showSubtitle?: boolean; fields?: HeaderFields; logo?: boolean }) {
     if (!job) return
     setJob({ ...job, spec: { ...job.spec!, ...next } })
     patch({ display: next })
@@ -97,7 +118,7 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
     if (!job?.worksheet) return
     const w = window.open('', '_blank')
     if (!w) return setError('Allow pop-ups for this site to open the worksheet.')
-    w.document.write(worksheetHtml(job.worksheet, job.title ?? 'Worksheet', job.subtitle ?? '', tag, { marks, font }))
+    w.document.write(worksheetHtml(shown ?? job.worksheet, job.title ?? 'Worksheet', job.subtitle ?? '', tag, look))
     w.document.close()
     // The page splits itself onto A4 sheets once its fonts load; print after that.
     if (print) {
@@ -134,8 +155,8 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
           <section className="panel overflow-hidden">
             <div className="flex items-center justify-between border-b px-4 py-2 hairline">
               <h3 className="label">preview</h3>
-              <span className="text-xs" style={{ color: 'var(--ink-faint)' }}>
-                worksheet first, answer key after
+              <span className="text-xs" style={{ color: plan ? 'var(--accent)' : 'var(--ink-faint)' }}>
+                {plan ? 'new order, not saved yet' : 'worksheet first, answer key after'}
               </span>
             </div>
             <iframe title="Worksheet preview" srcDoc={preview} className="block h-[80vh] w-full" style={{ background: '#e9e9e9' }} />
@@ -180,6 +201,45 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
               </div>
             </div>
             <div>
+              <p className="label mb-1.5">question boxes</p>
+              <div className="seg">
+                <button type="button" className={boxes ? 'on' : ''} onClick={() => setDisplay({ boxes: true })}>
+                  On
+                </button>
+                <button type="button" className={boxes ? '' : 'on'} onClick={() => setDisplay({ boxes: false })}>
+                  Off
+                </button>
+              </div>
+            </div>
+            <div>
+              <p className="label mb-1.5">subtitle in header</p>
+              <div className="seg">
+                <button type="button" className={showSubtitle ? 'on' : ''} onClick={() => setDisplay({ showSubtitle: true })}>
+                  On
+                </button>
+                <button type="button" className={showSubtitle ? '' : 'on'} onClick={() => setDisplay({ showSubtitle: false })}>
+                  Off
+                </button>
+              </div>
+            </div>
+            <div>
+              <p className="label mb-1.5">school logo</p>
+              {logoAt ? (
+                <div className="seg">
+                  <button type="button" className={logo ? 'on' : ''} onClick={() => setDisplay({ logo: true })}>
+                    On
+                  </button>
+                  <button type="button" className={logo ? '' : 'on'} onClick={() => setDisplay({ logo: false })}>
+                    Off
+                  </button>
+                </div>
+              ) : (
+                <Link to="/settings?tab=worksheets" className="text-xs underline" style={{ color: 'var(--ink-soft)' }}>
+                  Upload one in Settings
+                </Link>
+              )}
+            </div>
+            <div>
               <p className="label mb-1.5">font</p>
               <div className="seg">
                 {WORKSHEET_FONTS.map((f) => (
@@ -189,6 +249,10 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
                 ))}
               </div>
             </div>
+          </div>
+          <div>
+            <p className="label mb-1.5">header blanks</p>
+            <HeaderFieldsPicker value={job.spec?.fields} marks={marks} onChange={(fields) => setDisplay({ fields })} />
           </div>
           {job.worksheet && (
             <div className="grid grid-cols-2 gap-2">
@@ -202,6 +266,28 @@ export function ProjectPanel({ id, onChanged }: { id: string; onChanged: () => v
           )}
           {error && <p className="font-mono text-xs" style={{ color: 'var(--overdue)' }}>{error}</p>}
         </section>
+
+        {job.worksheet && (
+          <section className="panel space-y-3 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="label">questions</h3>
+              <button type="button" className="btn btn-ghost !py-1 text-xs" aria-expanded={arranging} onClick={() => {
+                  // Closing leaves any unsaved order behind.
+                  if (arranging) setPlan(null)
+                  setArranging(!arranging)
+                }}>
+                {arranging ? 'Close' : 'Move or remove'}
+              </button>
+            </div>
+            {arranging ? (
+              <ArrangeQuestions ws={job.worksheet} disabled={busy} onPreview={setPlan} onSave={(p) => patch({ arrange: p })} />
+            ) : (
+              <p className="text-xs" style={{ color: 'var(--ink-faint)' }}>
+                Reorder questions, move them between sections or take some out. The numbering, marks and answer key follow.
+              </p>
+            )}
+          </section>
+        )}
 
         {job.worksheet && (
           <section className="panel flex flex-col p-4">

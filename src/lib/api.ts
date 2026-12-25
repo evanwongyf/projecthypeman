@@ -22,6 +22,7 @@ import type {
   Student,
   TravelMode,
   SubmissionState,
+  Commute,
   TerminalData,
 } from './types'
 
@@ -108,6 +109,8 @@ export const api = {
       characteristics: string[]
       /** null clears it; the server looks the postal code up on OneMap. */
       address: { line1: string; line2?: string; postal: string } | null
+      /** null clears it. */
+      commute: Commute | null
     }>
   ) => send<Student & { geocodeError?: string }>(`/api/students/${id}`, json('PATCH', body)),
 
@@ -134,6 +137,11 @@ export const api = {
       body: file,
     }),
   deletePhoto: (studentId: string) => send<{ ok: true }>(`/api/students/${studentId}/photo`, { method: 'DELETE' }),
+
+  /** The school logo printed in worksheet headers. */
+  uploadLogo: (image: Blob) =>
+    send<{ logoAt: string }>('/api/settings/logo', { method: 'PUT', headers: { 'Content-Type': image.type }, body: image }),
+  deleteLogo: () => send<{ ok: true }>('/api/settings/logo', { method: 'DELETE' }),
 
   createHomework: (body: { classId: string; title: string; description: string; dueDate: string; worksheetId?: string | null; worksheetName?: string }) =>
     send<Homework>('/api/homework', json('POST', body)),
