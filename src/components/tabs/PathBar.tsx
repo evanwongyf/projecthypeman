@@ -75,6 +75,11 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
       if (b) out.push({ label: b === 'race-lab' ? 'Race Lab' : humanise(b), to: to(2) })
       break
     case 'personal':
+      if (b === 'time-capsule' || b === 'reflections') {
+        out.push({ label: b === 'reflections' ? 'Reflections' : 'Time Capsules', to: to(2) })
+        if (c) out.push({ label: b === 'reflections' ? 'Typewriter' : 'Capsule', to: to(3) })
+        break
+      }
       parts.slice(1).forEach((p, i) => out.push({ label: humanise(p), to: to(i + 2) }))
       break
     case 'admin':

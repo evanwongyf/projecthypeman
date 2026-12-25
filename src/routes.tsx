@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, type ReactNode } from 'react'
 import { Navigate, Route } from 'react-router-dom'
 import { StudentsPage } from './pages/StudentsPage'
 import { StudentSectionPage } from './pages/StudentSectionPage'
@@ -37,6 +37,13 @@ const ArchivePage = lazy(() => import('./pages/ArchivePage').then((m) => ({ defa
 const PersonalArchivePage = lazy(() => import('./pages/PersonalArchivePage').then((m) => ({ default: m.PersonalArchivePage })))
 // Teaching's own shelf of the same archive: learning theory, facilitation, e-pedagogy, gamification.
 const TeachingArchivePage = lazy(() => import('./pages/TeachingArchivePage').then((m) => ({ default: m.TeachingArchivePage })))
+
+// Time capsules bring three.js with them; the typewriter brings its fonts and paper.
+const CapsuleVaultPage = lazy(() => import('./pages/CapsuleVaultPage').then((m) => ({ default: m.CapsuleVaultPage })))
+const CapsulePage = lazy(() => import('./pages/CapsulePage').then((m) => ({ default: m.CapsulePage })))
+const ReflectionsPage = lazy(() => import('./pages/ReflectionsPage').then((m) => ({ default: m.ReflectionsPage })))
+const ReflectionPage = lazy(() => import('./pages/ReflectionPage').then((m) => ({ default: m.ReflectionPage })))
+const personal = (page: ReactNode) => <Suspense fallback={<p className="label p-8">loading…</p>}>{page}</Suspense>
 
 /**
  * Every page inside the terminal. Each tab renders these against its own
@@ -104,6 +111,10 @@ export const pageRoutes = (
         </Suspense>
       }
     />
+    <Route path="/personal/time-capsule" element={personal(<CapsuleVaultPage />)} />
+    <Route path="/personal/time-capsule/:capsuleId" element={personal(<CapsulePage />)} />
+    <Route path="/personal/reflections" element={personal(<ReflectionsPage />)} />
+    <Route path="/personal/reflections/:reflectionId" element={personal(<ReflectionPage />)} />
     <Route path="/settings" element={<SettingsPage />} />
     <Route path="/admin/users" element={<UsersPage />} />
     <Route path="/admin/remarks" element={<RemarksStudioPage />} />

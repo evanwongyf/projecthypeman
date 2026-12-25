@@ -318,3 +318,17 @@ export const IconClock = (p: Props) => (
     <path d="M10 6.5V10l2.5 1.5" />
   </Svg>
 )
+
+export const IconCapsule = (p: Props) => (
+  <Svg {...p}>
+    <path d="M6.5 7a3.5 3.5 0 0 1 7 0v6a3.5 3.5 0 0 1-7 0z" />
+    <path d="M6.5 8h7M6.5 12h7M10 9.2v1.6" />
+  </Svg>
+)
+
+export const IconTypewriter = (p: Props) => (
+  <Svg {...p}>
+    <path d="M6 8V3h8v5M3 8h14M4.5 8v2.5L3 16.5h14l-1.5-6V8" />
+    <path d="M6.5 11.5h.01M10 11.5h.01M13.5 11.5h.01M7 14h6" />
+  </Svg>
+)
