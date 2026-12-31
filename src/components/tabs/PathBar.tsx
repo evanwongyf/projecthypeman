@@ -82,6 +82,9 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
       }
       parts.slice(1).forEach((p, i) => out.push({ label: humanise(p), to: to(i + 2) }))
       break
+    case 'play':
+      out.push({ label: 'Culinary Studio', to: '/play/culinary-studio' })
+      break
     case 'admin':
       out.push(
         b === 'remarks'

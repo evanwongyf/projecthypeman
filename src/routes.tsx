@@ -44,6 +44,8 @@ const CapsulePage = lazy(() => import('./pages/CapsulePage').then((m) => ({ defa
 const ReflectionsPage = lazy(() => import('./pages/ReflectionsPage').then((m) => ({ default: m.ReflectionsPage })))
 const ReflectionPage = lazy(() => import('./pages/ReflectionPage').then((m) => ({ default: m.ReflectionPage })))
 const personal = (page: ReactNode) => <Suspense fallback={<p className="label p-8">loading…</p>}>{page}</Suspense>
+// The cooking game brings three.js and its kitchen with it.
+const CulinaryStudioPage = lazy(() => import('./pages/CulinaryStudioPage').then((m) => ({ default: m.CulinaryStudioPage })))
 
 /**
  * Every page inside the terminal. Each tab renders these against its own
@@ -115,6 +117,15 @@ export const pageRoutes = (
     <Route path="/personal/time-capsule/:capsuleId" element={personal(<CapsulePage />)} />
     <Route path="/personal/reflections" element={personal(<ReflectionsPage />)} />
     <Route path="/personal/reflections/:reflectionId" element={personal(<ReflectionPage />)} />
+    <Route path="/play" element={<Navigate to="/play/culinary-studio" replace />} />
+    <Route
+      path="/play/culinary-studio"
+      element={
+        <Suspense fallback={<p className="label p-8">opening the kitchen…</p>}>
+          <CulinaryStudioPage />
+        </Suspense>
+      }
+    />
     <Route path="/settings" element={<SettingsPage />} />
     <Route path="/admin/users" element={<UsersPage />} />
     <Route path="/admin/remarks" element={<RemarksStudioPage />} />
