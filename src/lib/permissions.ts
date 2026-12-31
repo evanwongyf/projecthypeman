@@ -1,9 +1,9 @@
 /**
- * What an account may open: the modes (teaching, running, personal) and the
+ * What an account may open: the modes (teaching, running, personal, play) and the
  * modules inside them. Shared by the app (to hide what is off) and the server
  * (to refuse it), so the two can never disagree.
  */
-export type ModeKey = 'teaching' | 'running' | 'personal'
+export type ModeKey = 'teaching' | 'running' | 'personal' | 'play'
 
 export type ModuleKey =
   | 'students'
@@ -18,6 +18,7 @@ export type ModuleKey =
   | 'raceLab'
   | 'runningArchive'
   | 'personalArchive'
+  | 'culinary'
 
 export type Permissions = { modes: Record<ModeKey, boolean>; modules: Record<ModuleKey, boolean> }
 
@@ -25,6 +26,7 @@ export const MODE_LIST: { id: ModeKey; label: string }[] = [
   { id: 'teaching', label: 'Teaching' },
   { id: 'running', label: 'Running' },
   { id: 'personal', label: 'Personal' },
+  { id: 'play', label: 'Play' },
 ]
 
 export const MODULE_LIST: { id: ModuleKey; mode: ModeKey; label: string }[] = [
@@ -40,12 +42,13 @@ export const MODULE_LIST: { id: ModuleKey; mode: ModeKey; label: string }[] = [
   { id: 'raceLab', mode: 'running', label: 'Race Lab' },
   { id: 'runningArchive', mode: 'running', label: 'Running Archive' },
   { id: 'personalArchive', mode: 'personal', label: 'Personal Archive' },
+  { id: 'culinary', mode: 'play', label: 'Culinary Studio' },
 ]
 
 /** A new account: teaching on with all of its modules, the other modes off. */
 export function defaultPermissions(): Permissions {
   return {
-    modes: { teaching: true, running: false, personal: false },
+    modes: { teaching: true, running: false, personal: false, play: false },
     modules: Object.fromEntries(MODULE_LIST.map((m) => [m.id, true])) as Record<ModuleKey, boolean>,
   }
 }
@@ -53,7 +56,7 @@ export function defaultPermissions(): Permissions {
 /** Everything on: the admin account. */
 export function fullPermissions(): Permissions {
   return {
-    modes: { teaching: true, running: true, personal: true },
+    modes: { teaching: true, running: true, personal: true, play: true },
     modules: Object.fromEntries(MODULE_LIST.map((m) => [m.id, true])) as Record<ModuleKey, boolean>,
   }
 }
@@ -81,6 +84,7 @@ export function moduleForPath(path: string): ModuleKey | null {
   if (p.startsWith('/running/archive')) return 'runningArchive'
   if (p.startsWith('/running')) return 'runs'
   if (p.startsWith('/personal')) return 'personalArchive'
+  if (p === '/play' || p.startsWith('/play/')) return 'culinary'
   // The parent contact log and message wizard sit under Admin in the rail but work on students.
   if (p.startsWith('/admin/contact-log') || p.startsWith('/admin/message-wizard')) return 'students'
   if (p.startsWith('/admin/timetable')) return 'classes'

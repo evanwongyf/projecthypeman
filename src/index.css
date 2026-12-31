@@ -806,7 +806,9 @@ textarea.field {
 [data-mode-medal="teaching"] { --medal: var(--accent); }
 [data-mode-medal="running"] { --medal: #d9a400; }
 [data-mode-medal="personal"] { --medal: #2f9e8f; }
+[data-mode-medal="play"] { --medal: #d1495b; }
 [data-mode="dark"] [data-mode-medal="running"] { --medal: #ffd93b; }
+[data-mode="dark"] [data-mode-medal="play"] { --medal: #ff8a94; }
 
 /* ---------- browser-style tabs (components/tabs) ---------- */
 

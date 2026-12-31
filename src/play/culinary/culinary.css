@@ -1,0 +1,69 @@
+/* The kitchen keeps its own look, whatever theme the app is in. */
+.cul { --cream: #f7efe0; --ink2: #2a1d14; --leaf: #7fbf6a; --chilli: #e2563a; --glass: rgb(31 22 16 / 0.8); position: relative; overflow: hidden; background: #1d1510; color: var(--cream); font-family: var(--font-display); min-height: 460px; }
+.cul:fullscreen { height: 100% !important; width: 100%; }
+.cul-host { position: absolute; inset: 0; outline: none; touch-action: none; user-select: none; cursor: crosshair; }
+.cul-host:focus-visible { box-shadow: inset 0 0 0 2px var(--cream); }
+.cul-host canvas { display: block; }
+.cul p, .cul h1, .cul h2 { margin: 0; }
+.cul button { font: inherit; cursor: pointer; }
+.cul button:focus-visible, .cul-knob:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+.cul-cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.1rem; padding: 1.5rem; text-align: center; background: #1d1510; }
+.cul-title { font-size: clamp(1.7rem, 4.2vw, 3.1rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+.cul-lead { max-width: 27rem; font-size: 0.98rem; line-height: 1.55; opacity: 0.88; }
+.cul-load { width: min(17rem, 70vw); height: 4px; border-radius: 4px; background: rgb(247 239 224 / 0.16); overflow: hidden; }
+.cul-load i, .cul-steps i { display: block; height: 100%; background: var(--cream); transform-origin: left; transition: transform 0.25s ease-out; }
+
+.cul-intro { position: absolute; inset: auto 0 0; padding: 7rem clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem); background: linear-gradient(transparent, rgb(24 16 11 / 0.88) 58%); display: grid; gap: 0.75rem; justify-items: start; pointer-events: none; }
+.cul-intro > button { pointer-events: auto; }
+.cul-studio { font-size: 1rem; font-weight: 500; }
+.cul-best { font-size: 0.86rem; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.cul-go { margin-top: 0.4rem; padding: 0.75rem 1.5rem; border: 0; border-radius: 999px; background: var(--cream); color: var(--ink2); font-weight: 600 !important; transition: transform 0.15s ease; }
+.cul-go:hover { transform: translateY(-1px); }
+
+.cul-card { position: absolute; top: 1rem; left: 1rem; width: min(19rem, calc(100% - 2rem)); padding: 0.95rem 1.1rem 1.05rem; border-radius: 14px; background: var(--glass); display: grid; gap: 0.35rem; pointer-events: none; }
+.cul-card h2 { font-size: 1.22rem; font-weight: 600; line-height: 1.2; }
+.cul-card p { font-size: 0.9rem; line-height: 1.45; }
+.cul-card .cul-count { font-size: 0.8rem; opacity: 0.72; font-variant-numeric: tabular-nums; }
+.cul-card .cul-why { opacity: 0.72; font-size: 0.83rem; }
+
+.cul-tools { position: absolute; top: 1rem; right: 1rem; display: flex; gap: 0.4rem; }
+.cul-tools button { padding: 0.5rem 0.9rem; border: 0; border-radius: 999px; background: var(--glass); color: var(--cream); font-size: 0.82rem; }
+.cul-tools button:hover { background: rgb(31 22 16 / 0.95); }
+.cul-tools button:disabled { opacity: 0.55; cursor: default; }
+
+.cul-steps { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0; padding: 0; list-style: none; display: flex; gap: 5px; pointer-events: none; }
+.cul-steps li { flex: 1; height: 5px; border-radius: 5px; background: rgb(31 22 16 / 0.5); overflow: hidden; }
+.cul-steps li[aria-current] { background: rgb(31 22 16 / 0.75); }
+
+.cul-tag { position: absolute; transform: translate(14px, -50%); padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--glass); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+.cul-tag[data-good='true'] { background: var(--leaf); color: #12240c; }
+.cul-toast { position: absolute; left: 50%; bottom: 2.6rem; padding: 0.55rem 1.15rem; border-radius: 999px; background: var(--cream); color: var(--ink2); font-weight: 600; font-size: 0.95rem; pointer-events: none; animation: cul-pop 1.9s ease both; }
+.cul-toast[data-good='false'] { background: var(--chilli); color: #fff; }
+@keyframes cul-pop { 0% { opacity: 0; transform: translate(-50%, 12px); } 10%, 82% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -6px); } }
+
+.cul-stove { position: absolute; right: 1rem; bottom: 2.4rem; display: flex; align-items: center; gap: 1.1rem; padding: 0.95rem 1.1rem; border-radius: 16px; background: var(--glass); }
+.cul-temp { width: 10rem; display: grid; gap: 0.5rem; }
+.cul-temp b { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cul-temp[data-good='true'] b { color: #a6dc92; }
+.cul-temp div { position: relative; height: 10px; border-radius: 10px; background: rgb(247 239 224 / 0.16); }
+.cul-temp i { position: absolute; inset-block: 0; border-radius: 10px; background: var(--leaf); }
+.cul-temp u { position: absolute; top: -4px; width: 4px; height: 18px; margin-left: -2px; border-radius: 4px; background: var(--cream); transition: left 0.12s linear; }
+.cul-knob { position: relative; width: 82px; height: 82px; border-radius: 50%; cursor: grab; touch-action: none; background: radial-gradient(circle at 50% 50%, #55504a 0 56%, #2c2824 58%); box-shadow: 0 3px 10px rgb(0 0 0 / 0.45), inset 0 0 0 2px rgb(255 255 255 / 0.09); }
+.cul-knob:active { cursor: grabbing; }
+.cul-knob::after { content: ''; position: absolute; left: 50%; top: 8px; width: 5px; height: 22px; margin-left: -2.5px; border-radius: 4px; background: #ff7b45; }
+
+.cul-result { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); width: min(20rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.35rem 1.4rem; border-radius: 18px; background: var(--cream); color: var(--ink2); display: grid; gap: 0.6rem; }
+.cul-result h2 { font-size: 1.5rem; font-weight: 600; }
+.cul-stars { font-size: 1.7rem; line-height: 1; letter-spacing: 0.08em; }
+.cul-stars span { color: #dccfb8; } .cul-stars span[data-on='true'] { color: #d98a1c; }
+.cul-result ul { margin: 0.2rem 0; padding: 0; list-style: none; display: grid; gap: 0.28rem; font-size: 0.84rem; }
+.cul-result li { display: flex; justify-content: space-between; gap: 1rem; } .cul-result li b { font-weight: 600; }
+.cul-result .cul-go { background: var(--ink2); color: var(--cream); }
+
+@media (max-width: 640px) {
+  .cul-card { top: 3.6rem; padding: 0.75rem 0.9rem; } .cul-card .cul-why { display: none; }
+  .cul-stove { left: 1rem; justify-content: space-between; }
+  .cul-result { top: auto; bottom: 1rem; transform: none; max-height: 62%; }
+}
+@media (prefers-reduced-motion: reduce) { .cul-toast { animation: none; transform: translateX(-50%); } .cul-go, .cul-load i, .cul-steps i { transition: none; } }

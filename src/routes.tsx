@@ -38,6 +38,9 @@ const PersonalArchivePage = lazy(() => import('./pages/PersonalArchivePage').the
 // Teaching's own shelf of the same archive: learning theory, facilitation, e-pedagogy, gamification.
 const TeachingArchivePage = lazy(() => import('./pages/TeachingArchivePage').then((m) => ({ default: m.TeachingArchivePage })))
 
+// The cooking game brings three.js and its kitchen with it.
+const CulinaryStudioPage = lazy(() => import('./pages/CulinaryStudioPage').then((m) => ({ default: m.CulinaryStudioPage })))
+
 /**
  * Every page inside the terminal. Each tab renders these against its own
  * address (`<Routes location={tab.path}>`), so several pages can stay mounted
@@ -101,6 +104,15 @@ export const pageRoutes = (
       element={
         <Suspense fallback={<p className="label p-8">loading archive…</p>}>
           <PersonalArchivePage />
+        </Suspense>
+      }
+    />
+    <Route path="/play" element={<Navigate to="/play/culinary-studio" replace />} />
+    <Route
+      path="/play/culinary-studio"
+      element={
+        <Suspense fallback={<p className="label p-8">opening the kitchen…</p>}>
+          <CulinaryStudioPage />
         </Suspense>
       }
     />

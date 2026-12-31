@@ -40,6 +40,7 @@ export function tabTitle(path: string, data: TerminalData): string {
   if (a === 'worksheets') return b === 'library' ? (c ? 'Worksheet' : 'Worksheet Library') : 'Worksheet Studio'
   if (a === 'running') return b === 'race-lab' ? 'Race Lab' : b === 'archive' ? 'Running archive' : 'Runs'
   if (a === 'personal') return parts.length > 2 ? humanise(parts[parts.length - 1]) : 'Archive'
+  if (a === 'play') return 'Culinary Studio'
   if (a === 'settings') return 'Settings'
   return 'Page'
 }
