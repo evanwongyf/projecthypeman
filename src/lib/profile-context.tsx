@@ -7,7 +7,7 @@ export type ProfileMode = 'teaching' | 'running' | 'personal' | 'play'
 export const PROFILE_MODES: { id: ProfileMode; label: string; hint: string; home: string }[] = [
   { id: 'teaching', label: 'Teaching', hint: 'Students, classes, homework and points', home: '/students' },
   { id: 'running', label: 'Running', hint: 'Log runs, track distance and pace', home: '/running' },
-  { id: 'personal', label: 'Personal', hint: 'Your archive of guides, maths and diagrams', home: '/personal/archive' },
+  { id: 'personal', label: 'Personal', hint: 'Your archive, time capsules and typewritten reflections', home: '/personal/archive' },
   { id: 'play', label: 'Play', hint: 'Games: cook a dish in the Culinary Studio', home: '/play/culinary-studio' },
 ]
 

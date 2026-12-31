@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, type ReactNode } from 'react'
 import { Navigate, Route } from 'react-router-dom'
 import { StudentsPage } from './pages/StudentsPage'
 import { StudentSectionPage } from './pages/StudentSectionPage'
@@ -38,6 +38,12 @@ const PersonalArchivePage = lazy(() => import('./pages/PersonalArchivePage').the
 // Teaching's own shelf of the same archive: learning theory, facilitation, e-pedagogy, gamification.
 const TeachingArchivePage = lazy(() => import('./pages/TeachingArchivePage').then((m) => ({ default: m.TeachingArchivePage })))
 
+// Time capsules bring three.js with them; the typewriter brings its fonts and paper.
+const CapsuleVaultPage = lazy(() => import('./pages/CapsuleVaultPage').then((m) => ({ default: m.CapsuleVaultPage })))
+const CapsulePage = lazy(() => import('./pages/CapsulePage').then((m) => ({ default: m.CapsulePage })))
+const ReflectionsPage = lazy(() => import('./pages/ReflectionsPage').then((m) => ({ default: m.ReflectionsPage })))
+const ReflectionPage = lazy(() => import('./pages/ReflectionPage').then((m) => ({ default: m.ReflectionPage })))
+const personal = (page: ReactNode) => <Suspense fallback={<p className="label p-8">loading…</p>}>{page}</Suspense>
 // The cooking game brings three.js and its kitchen with it.
 const CulinaryStudioPage = lazy(() => import('./pages/CulinaryStudioPage').then((m) => ({ default: m.CulinaryStudioPage })))
 
@@ -107,6 +113,10 @@ export const pageRoutes = (
         </Suspense>
       }
     />
+    <Route path="/personal/time-capsule" element={personal(<CapsuleVaultPage />)} />
+    <Route path="/personal/time-capsule/:capsuleId" element={personal(<CapsulePage />)} />
+    <Route path="/personal/reflections" element={personal(<ReflectionsPage />)} />
+    <Route path="/personal/reflections/:reflectionId" element={personal(<ReflectionPage />)} />
     <Route path="/play" element={<Navigate to="/play/culinary-studio" replace />} />
     <Route
       path="/play/culinary-studio"

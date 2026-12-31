@@ -18,6 +18,8 @@ export type ModuleKey =
   | 'raceLab'
   | 'runningArchive'
   | 'personalArchive'
+  | 'timeCapsule'
+  | 'reflections'
   | 'culinary'
 
 export type Permissions = { modes: Record<ModeKey, boolean>; modules: Record<ModuleKey, boolean> }
@@ -42,6 +44,8 @@ export const MODULE_LIST: { id: ModuleKey; mode: ModeKey; label: string }[] = [
   { id: 'raceLab', mode: 'running', label: 'Race Lab' },
   { id: 'runningArchive', mode: 'running', label: 'Running Archive' },
   { id: 'personalArchive', mode: 'personal', label: 'Personal Archive' },
+  { id: 'timeCapsule', mode: 'personal', label: 'Time Capsules' },
+  { id: 'reflections', mode: 'personal', label: 'Reflections' },
   { id: 'culinary', mode: 'play', label: 'Culinary Studio' },
 ]
 
@@ -83,6 +87,8 @@ export function moduleForPath(path: string): ModuleKey | null {
   if (p.startsWith('/running/race-lab')) return 'raceLab'
   if (p.startsWith('/running/archive')) return 'runningArchive'
   if (p.startsWith('/running')) return 'runs'
+  if (p.startsWith('/personal/time-capsule')) return 'timeCapsule'
+  if (p.startsWith('/personal/reflections')) return 'reflections'
   if (p.startsWith('/personal')) return 'personalArchive'
   if (p === '/play' || p.startsWith('/play/')) return 'culinary'
   // The parent contact log and message wizard sit under Admin in the rail but work on students.
@@ -108,5 +114,7 @@ export function moduleForApi(pathname: string): ModuleKey | null {
   if (/^\/worksheet/.test(p)) return 'worksheets'
   if (/^\/references\b/.test(p)) return 'references'
   if (/^\/drive\b/.test(p)) return 'drive'
+  if (/^\/capsules\b/.test(p)) return 'timeCapsule'
+  if (/^\/reflections\b/.test(p)) return 'reflections'
   return null
 }
