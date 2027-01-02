@@ -28,7 +28,8 @@ function Chamber({ id }: { id: string }) {
   const [capsule, setCapsule] = useState<CapsuleView | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [log, setLog] = useState<string[] | null>(null)
+  /** The ceremony's current line, and how far through it is. */
+  const [step, setStep] = useState<{ text: string; n: number; of: number } | null>(null)
   const [asking, setAsking] = useState<'delete' | 'early' | null>(null)
   const [sound, setSoundState] = useState(soundOn)
 
@@ -104,6 +105,13 @@ function Chamber({ id }: { id: string }) {
   useEffect(() => () => void flush(), [flush])
 
   // ---- the two ceremonies ----
+  function perform<B extends string>(play: (onBeat: (b: B) => void) => Promise<void>, lines: Record<B, string>) {
+    const order = Object.keys(lines) as B[]
+    const show = (b: B) => setStep({ text: lines[b], n: order.indexOf(b), of: order.length })
+    show(order[0])
+    return play(show)
+  }
+
   async function seal() {
     if (!capsule) return
     setBusy(true)
@@ -113,7 +121,6 @@ function Chamber({ id }: { id: string }) {
     try {
       const sealed = await capsules.seal(id)
       playing.current = true
-      setLog([])
       const lines: Record<SealBeat, string> = {
         gather: `Gathering ${contents(sealed.manifest)}`,
         hatch: 'Closing the hatch',
@@ -122,13 +129,13 @@ function Chamber({ id }: { id: string }) {
         lock: `Locking until ${longDate(sealed.unlockAt!)}`,
         send: 'Sending it forward',
       }
-      await stage.current!.seal((b) => setLog((l) => [...(l ?? []), lines[b]]))
+      await perform((on) => stage.current!.seal(on), lines)
       setCapsule(sealed)
     } catch (e) {
       setError((e as Error).message)
     } finally {
       playing.current = false
-      setLog(null)
+      setStep(null)
       setBusy(false)
     }
   }
@@ -140,21 +147,20 @@ function Chamber({ id }: { id: string }) {
       const opened = await capsules.open(id, early)
       playing.current = true
       setAsking(null)
-      setLog([])
       const lines: Record<OpenBeat, string> = {
         wake: 'Waking it up',
         unlock: `Sealed ${gap(Date.parse(opened.sealedAt!), Date.now())} ago`,
         shield: 'Lowering the shield',
         bloom: 'Welcome back',
       }
-      await stage.current!.open((b) => setLog((l) => [...(l ?? []), lines[b]]))
+      await perform((on) => stage.current!.open(on), lines)
       setCapsule(opened)
       document.getElementById('workspace')?.scrollTo({ top: 0 })
     } catch (e) {
       setError((e as Error).message)
     } finally {
       playing.current = false
-      setLog(null)
+      setStep(null)
       setBusy(false)
     }
   }
@@ -180,7 +186,7 @@ function Chamber({ id }: { id: string }) {
     )
 
   const { status } = capsule
-  const full = log !== null
+  const full = step !== null
 
   return (
     <div className="px-4 py-5 sm:px-8 sm:py-7">
@@ -235,19 +241,20 @@ function Chamber({ id }: { id: string }) {
       {/* The stage keeps its place in the tree through every state, so the 3D scene is never rebuilt mid-ceremony. */}
       <div className="ks-layout" data-status={status}>
         <CapsuleStage ref={stage} design={capsule.design} pose={status === 'draft' ? 'loading' : status === 'sealed' ? 'sealed' : 'open'} items={status === 'draft' ? (capsule.items ?? []).map((i) => i.type) : []} full={full}>
-          {full && (
-            <>
-              <ol className="ks-log" aria-live="polite">
-                {log.map((l, i) => (
-                  <li key={i} data-now={i === log.length - 1}>
-                    {l}
-                  </li>
+          {step && (
+            <div className="ks-panel ks-caption">
+              <div className="ks-line" aria-live="polite">
+                <p key={step.n}>{step.text}</p>
+              </div>
+              <div className="ks-ticks" aria-hidden="true">
+                {Array.from({ length: step.of }, (_, i) => (
+                  <i key={i} data-on={i <= step.n} />
                 ))}
-              </ol>
-              <button type="button" className="ks-skip" onClick={() => stage.current?.skip()}>
+              </div>
+              <button type="button" className="ks-quiet" onClick={() => stage.current?.skip()}>
                 Skip
               </button>
-            </>
+            </div>
           )}
           {status === 'sealed' && !full && <SealedPanel capsule={capsule} busy={busy} onOpen={() => open()} onBreak={() => setAsking('early')} />}
         </CapsuleStage>
@@ -305,11 +312,14 @@ function SealedPanel({ capsule, busy, onOpen, onBreak }: { capsule: CapsuleView;
               </div>
             ))}
           </div>
-          <p>
-            Opens {longTime(capsule.unlockAt!)}. Holding {contents(capsule.manifest)}, sealed {longDate(capsule.sealedAt!)}.
-          </p>
+          <div>
+            <p className="ks-lead">Opens {longTime(capsule.unlockAt!)}</p>
+            <p className="ks-note">
+              Sealed {longDate(capsule.sealedAt!)} with {contents(capsule.manifest)}
+            </p>
+          </div>
           {capsule.strict ? (
-            <p className="opacity-70">Time-locked until then.</p>
+            <p className="ks-note">Time-locked until then.</p>
           ) : (
             <button type="button" className="ks-quiet" disabled={busy} onClick={onBreak}>
               Break the seal early
