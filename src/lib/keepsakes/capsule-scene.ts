@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
@@ -49,6 +48,31 @@ function curve(r: number, half: number): Profile {
   })
 }
 
+/** Even spacing without repeats: the golden ratio's multiples never bunch up. */
+const even = (i: number) => (i * 0.618034) % 1
+const GOLDEN = Math.PI * (3 - Math.sqrt(5))
+/** Turned this far, the engraving faces the viewer. It is cut twice, so half a turn on does too. */
+const FRONT = -Math.PI / 2
+
+/** What the metal reflects: a dark studio with a tall light either side and one overhead, so every highlight is a clean line. */
+function studio(): THREE.Scene {
+  const s = new THREE.Scene()
+  s.background = new THREE.Color('#353c4b')
+  const lamp = (w: number, h: number, power: number, x: number, y: number, z: number) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color('#e6eeff').multiplyScalar(power), side: THREE.DoubleSide }))
+    m.position.set(x, y, z)
+    m.lookAt(0, 0, 0)
+    s.add(m)
+  }
+  lamp(2.2, 14, 5, -8, 1, 3.5)
+  lamp(1.2, 14, 3.5, 8, 1, 2.5)
+  lamp(9, 9, 1.6, 0, 10, 0)
+  // Soft fill from the front and below, or a flat side facing the viewer has nothing to reflect.
+  lamp(16, 12, 0.5, 0, 2, 10)
+  lamp(12, 12, 0.35, 0, -10, 4)
+  return s
+}
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 /** Eased 0 to 1 as t goes from a to b. */
 const ease = (t: number, a: number, b: number) => {
@@ -61,14 +85,14 @@ attribute float seed; uniform float time; uniform float size; uniform float gath
 varying float vA;
 void main() {
   vec3 p = position;
-  float t = time * (0.35 + seed * 0.4);
+  float t = time * 0.45;
   if (mode < 0.5) { float a = t; p.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * p.xz; }
   else if (mode < 1.5) { float a = time * 0.9; p.xz = mat2(cos(a), -sin(a), sin(a), cos(a)) * p.xz; }
   else { p.y += sin(time + seed * 40.0) * 0.06; }
   p *= 1.0 - gather * 0.75;
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = size * (0.4 + seed) * (6.0 / -mv.z);
+  gl_PointSize = size * (0.7 + seed * 0.4) * (6.0 / -mv.z);
   vA = 0.35 + 0.65 * fract(seed * 7.0 + time * 0.12);
 }`
 const POINT_FRAG = /* glsl */ `
@@ -78,12 +102,12 @@ void main() { float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0
 const PLASMA_VERT = /* glsl */ `
 uniform float time; varying vec3 vN; varying vec3 vV; varying float vW;
 float w(vec3 p) { return sin(p.x * 6.0 + time * 1.7) * sin(p.y * 5.0 - time * 1.3) * sin(p.z * 6.5 + time); }
-void main() { float d = w(position) + 0.5 * w(position * 2.1 + 3.0); vW = d; vec3 p = position * (1.0 + d * 0.13);
+void main() { float d = w(position) + 0.5 * w(position * 2.1 + 3.0); vW = d; vec3 p = position * (1.0 + d * 0.05);
   vec4 mv = modelViewMatrix * vec4(p, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`
 const PLASMA_FRAG = /* glsl */ `
 uniform vec3 color; uniform float power; varying vec3 vN; varying vec3 vV; varying float vW;
 // Held at zero: a negative base gives an invalid pixel, which the bloom would smear over everything.
-void main() { float f = pow(max(0.0, 1.0 - abs(dot(normalize(vN), normalize(vV)))), 1.6); vec3 c = mix(color * 0.35, vec3(1.0), smoothstep(0.1, 0.9, vW)); c = mix(c, color * 1.5, f); gl_FragColor = vec4(c * power, 0.92); }`
+void main() { float f = pow(max(0.0, 1.0 - abs(dot(normalize(vN), normalize(vV)))), 1.6); vec3 c = mix(color * 0.45, mix(color, vec3(1.0), 0.5), smoothstep(-0.5, 1.1, vW)); c = mix(c, color * 1.5, f); gl_FragColor = vec4(c * power, 0.92); }`
 
 type Move = { from: number; len: number; step: (t: number) => void; beats: { at: number; run: () => void }[]; done: () => void }
 
@@ -110,23 +134,26 @@ export class CapsuleScene {
   private metal = new THREE.MeshPhysicalMaterial()
   private glassMat = new THREE.MeshPhysicalMaterial()
   private glowMat = new THREE.MeshBasicMaterial({ toneMapped: false })
-  private bandMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false })
+  private plateMat = new THREE.MeshBasicMaterial({ toneMapped: false })
   private rings: THREE.Mesh[] = []
   private scanner: THREE.Mesh
   private shock: THREE.Mesh
   private beam: THREE.Mesh
   private light: THREE.PointLight
   private stars: THREE.LineSegments
+  private orbit: THREE.Mesh
   private motes: THREE.Points
   private moteData: { a: number; r: number; y: number; v: number }[] = []
   private pad = new THREE.Group()
   private items: { mesh: THREE.Mesh; type: ItemType; a: number; born: number }[] = []
+  private round = 0
   private design: CapsuleDesign | null = null
   private clock = 0
   private last = 0
   private raf = 0
   private active = false
-  private spin = 0
+  private spin = FRONT
+  private held = false
   private spinV = 0
   private move: Move | null = null
   private ro: ResizeObserver
@@ -134,7 +161,7 @@ export class CapsuleScene {
   private reduced: boolean
 
   /** What the parts are doing. */
-  private s = { hatch: 1, shield: 0, engrave: 0, core: 1, gather: 0, lock: 0, scan: -1, shock: 0, warp: 0, rise: 0, frost: 0, flash: 0, zoom: 0, beam: 0, lift: 0 }
+  private s = { hatch: 1, shield: 0, engrave: 0, core: 1, gather: 0, lock: 0, scan: -1, shock: 0, warp: 0, rise: 0, frost: 0, flash: 0, zoom: 0, beam: 0, lift: 0, turn: 0 }
 
   constructor(host: HTMLElement, reduced: boolean) {
     this.host = host
@@ -148,15 +175,15 @@ export class CapsuleScene {
     this.scene.fog = new THREE.Fog('#05070d', 12, 60)
 
     const pm = new THREE.PMREMGenerator(this.renderer)
-    this.env = pm.fromScene(new RoomEnvironment(), 0.03).texture
+    this.env = pm.fromScene(studio(), 0.02).texture
     pm.dispose()
     this.scene.environment = this.env
-    this.scene.environmentIntensity = 0.42
+    this.scene.environmentIntensity = 0.8
 
     const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })
     this.composer = new EffectComposer(this.renderer, target)
     this.composer.addPass(new RenderPass(this.scene, this.camera))
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.55, 0.55, 0.95)
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.4, 0.45, 1)
     this.composer.addPass(this.bloom)
     this.composer.addPass(new OutputPass())
 
@@ -169,14 +196,19 @@ export class CapsuleScene {
     const flat = (o: object = {}) => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false, ...o })
     this.scanner = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.012, 8, 96), flat())
     this.scanner.rotation.x = Math.PI / 2
-    this.shock = new THREE.Mesh(new THREE.RingGeometry(0.93, 1, 96), flat())
+    this.shock = new THREE.Mesh(new THREE.RingGeometry(0.97, 1, 128), flat())
     this.shock.rotation.x = -Math.PI / 2
+    this.shock.position.y = -1.94
     this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.75, 14, 48, 1, true), flat())
     this.beam.position.y = 6
-    this.rig.add(this.scanner, this.shock, this.beam)
+    this.rig.add(this.scanner, this.beam)
+    this.scene.add(this.shock)
+    this.orbit = new THREE.Mesh(new THREE.TorusGeometry(1, 0.0035, 6, 160), flat())
+    this.orbit.rotation.x = Math.PI / 2
+    this.rig.add(this.orbit)
 
     // The pad it floats above: rings and ticks of light.
-    for (const [r, w] of [[1.5, 0.012], [1.95, 0.03], [2.5, 0.008], [3.6, 0.006]]) {
+    for (const [r, w] of [[1.5, 0.012], [1.95, 0.03]]) {
       const m = new THREE.Mesh(new THREE.RingGeometry(r, r + w, 128), flat({ opacity: 0.55 }))
       m.rotation.x = -Math.PI / 2
       this.pad.add(m)
@@ -192,24 +224,27 @@ export class CapsuleScene {
     this.pad.position.y = -1.95
 
     // Each star is a short line, so going to warp only has to lengthen it.
-    const n = 900
+    // Set out like seeds in a sunflower: evenly spread, never clumped.
+    const n = 420
     const pos = new Float32Array(n * 6)
     for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2
-      const r = 5 + Math.random() * 34
-      const z = -50 + Math.random() * 56
+      const a = i * GOLDEN
+      const r = 6 + Math.sqrt(i / n) * 32
+      // Its own ratio: sharing the angle's would put every star at one depth on the same side.
+      const z = -50 + ((i * 0.754878) % 1) * 56
       pos.set([Math.cos(a) * r, Math.sin(a) * r, z, Math.cos(a) * r, Math.sin(a) * r, z + 0.04], i * 6)
     }
     this.stars = new THREE.LineSegments(
       new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)),
-      new THREE.LineBasicMaterial({ color: '#b9cdf5', transparent: true, opacity: 0.75, fog: false, blending: THREE.AdditiveBlending })
+      new THREE.LineBasicMaterial({ color: '#b9cdf5', transparent: true, opacity: 0.5, fog: false, blending: THREE.AdditiveBlending })
     )
     this.stars.frustumCulled = false
     this.scene.add(this.stars)
 
-    const mn = 260
+    // Dust rises in six even strands.
+    const mn = 96
     const mg = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(mn * 3), 3))
-    for (let i = 0; i < mn; i++) this.moteData.push({ a: Math.random() * 6.28, r: 1.3 + Math.random() * 1.8, y: Math.random(), v: 0.4 + Math.random() })
+    for (let i = 0; i < mn; i++) this.moteData.push({ a: ((i % 6) / 6) * Math.PI * 2 + Math.floor(i / 6) * 0.16, r: 1.95, y: Math.floor(i / 6) / 16, v: 1 })
     this.motes = new THREE.Points(mg, new THREE.PointsMaterial({ size: 0.028, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }))
     this.motes.frustumCulled = false
     this.rig.add(this.motes)
@@ -227,6 +262,7 @@ export class CapsuleScene {
     el.style.cursor = 'grab'
     el.addEventListener('pointerdown', (e) => {
       x = e.clientX
+      this.held = true
       el.setPointerCapture(e.pointerId)
       el.style.cursor = 'grabbing'
     })
@@ -238,6 +274,7 @@ export class CapsuleScene {
     })
     const up = () => {
       x = null
+      this.held = false
       el.style.cursor = 'grab'
     }
     el.addEventListener('pointerup', up)
@@ -256,7 +293,7 @@ export class CapsuleScene {
   }
 
   private clearHull() {
-    const keep = new Set<unknown>([this.metal, this.glassMat, this.glowMat, this.bandMat])
+    const keep = new Set<unknown>([this.metal, this.glassMat, this.glowMat, this.plateMat])
     this.hull.traverse((o) => {
       const m = o as THREE.Mesh
       m.geometry?.dispose()
@@ -275,11 +312,11 @@ export class CapsuleScene {
     this.design = d
     const glow = new THREE.Color(d.glow)
     if (!old || old.shape !== d.shape || old.finish !== d.finish || old.core !== d.core) this.build(d)
-    if (!old || old.engraving !== d.engraving || old.shape !== d.shape || old.glow !== d.glow) this.engrave(d)
+    if (!old || old.engraving !== d.engraving || old.shape !== d.shape || old.finish !== d.finish || old.core !== d.core || old.glow !== d.glow) this.engrave(d)
     this.glowMat.color.copy(glow).multiplyScalar(1.9)
     this.light.color.copy(glow)
     this.glassMat.color.copy(glow).lerp(new THREE.Color('#fff'), 0.7)
-    for (const m of [this.scanner, this.shock, this.beam]) (m.material as THREE.MeshBasicMaterial).color.copy(glow)
+    for (const m of [this.scanner, this.shock, this.beam, this.orbit]) (m.material as THREE.MeshBasicMaterial).color.copy(glow)
     ;(this.motes.material as THREE.PointsMaterial).color.copy(glow).lerp(new THREE.Color('#fff'), 0.4)
     this.pad.children.forEach((c) => ((c as THREE.Mesh).material as THREE.MeshBasicMaterial).color.copy(glow).multiplyScalar(0.7))
     this.coreGroup.traverse((o) => {
@@ -361,7 +398,7 @@ export class CapsuleScene {
     const points = (n: number, size: number, mode: number, at: (i: number) => [number, number, number]) => {
       const g = new THREE.BufferGeometry()
       g.setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, i) => at(i)).flat(), 3))
-      g.setAttribute('seed', new THREE.Float32BufferAttribute(Array.from({ length: n }, () => Math.random()), 1))
+      g.setAttribute('seed', new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, i) => even(i)), 1))
       const m = new THREE.ShaderMaterial({
         vertexShader: POINT_VERT,
         fragmentShader: POINT_FRAG,
@@ -376,15 +413,20 @@ export class CapsuleScene {
     }
     const orb = (r: number) =>
       new THREE.Mesh(new THREE.IcosahedronGeometry(r, 24), new THREE.ShaderMaterial({ vertexShader: PLASMA_VERT, fragmentShader: PLASMA_FRAG, uniforms: this.uniforms(), transparent: true }))
-    const rnd = () => Math.random() - 0.5
-
-    if (core === 'plasma') return [orb(0.36), points(260, 5, 0, () => [rnd() * 1.1, rnd() * 1.3, rnd() * 1.1])]
+    if (core === 'plasma') return [orb(0.36), points(180, 4, 0, (i) => {
+      // A shell of sparks, evenly spaced over a sphere.
+      const y = 1 - ((i + 0.5) / 180) * 2
+      const r = Math.sqrt(1 - y * y) * 0.56
+      return [Math.cos(i * GOLDEN) * r, y * 0.56, Math.sin(i * GOLDEN) * r]
+    })]
     if (core === 'galaxy')
       return [
         points(2600, 4, 0, (i) => {
-          const r = Math.sqrt(Math.random()) * 0.62
-          const a = r * 9 + (i % 3) * 2.094 + rnd() * 0.55
-          return [Math.cos(a) * r, rnd() * 0.16 * (1 - r), Math.sin(a) * r]
+          const r = Math.sqrt((i + 0.5) / 2600) * 0.62
+          // Three arms, each thickest along its middle.
+          const off = even(i) * 2 - 1
+          const a = r * 9 + (i % 3) * 2.094 + off * Math.abs(off) * 0.5
+          return [Math.cos(a) * r, (even(i * 7) - 0.5) * 0.12 * (1 - r), Math.sin(a) * r]
         }),
         orb(0.1),
       ]
@@ -394,8 +436,9 @@ export class CapsuleScene {
           const y = (Math.floor(i / 2) / 750) * 1.4 - 0.7
           const a = y * 6 + (i % 2) * Math.PI
           // Every so often a rung joins the two strands.
-          const r = Math.floor(i / 2) % 25 < 5 ? Math.random() * 0.36 : 0.36
-          return [Math.cos(a) * r + rnd() * 0.03, y, Math.sin(a) * r + rnd() * 0.03]
+          const k = Math.floor(i / 2) % 25
+          const r = k < 5 ? ((k + 1) / 6) * 0.36 : 0.36
+          return [Math.cos(a) * r, y, Math.sin(a) * r]
         }),
       ]
     const hoops = [0.52, 0.42, 0.32].map((r) => {
@@ -410,26 +453,49 @@ export class CapsuleScene {
     return [orb(0.14), ...hoops]
   }
 
-  /** The words cut into the hull, wrapped round the shield. */
+  /** The words, on a dark nameplate round the foot of the hull: below the core, clear of the rings. */
   private engrave(d: CapsuleDesign) {
     const text = d.engraving.trim().toUpperCase()
-    this.bandMat.map?.dispose()
-    this.hull.getObjectByName('band')?.removeFromParent()
+    this.plateMat.map?.dispose()
+    this.plateMat.map = null
+    const old = this.hull.getObjectByName('plate') as THREE.Mesh | undefined
+    old?.geometry.dispose()
+    old?.removeFromParent()
     if (!text) return
+
+    // A strip of the glass's own outline, so the plate follows the orb's curve too.
+    const sh = SHAPES[d.shape]
+    const from = -sh.half + 0.05
+    const to = -sh.half * 0.567 - 0.05
+    const edge = Array.from({ length: 9 }, (_, i) => {
+      const y = from + ((to - from) * i) / 8
+      return new THREE.Vector2((d.shape === 'orb' ? Math.sqrt(1.12 ** 2 - y * y) : sh.glass[0][0]) + 0.04, y)
+    })
+    const geo = new THREE.LatheGeometry(edge, sh.sides)
+    if (sh.turn) geo.rotateY(sh.turn)
+
     const c = document.createElement('canvas')
-    c.width = 2048
-    c.height = 128
+    c.width = 4096
+    // Drawn to the plate's true proportions, so the letters are never stretched.
+    c.height = Math.round((4096 * (to - from)) / (Math.PI * 2 * edge[4].x))
     const g = c.getContext('2d')!
-    g.font = '600 74px "Space Grotesk", "Segoe UI", sans-serif'
+    g.fillStyle = '#0a0d15'
+    g.fillRect(0, 0, c.width, c.height)
+    g.fillStyle = new THREE.Color(d.glow).lerp(new THREE.Color('#fff'), 0.55).getStyle()
+    g.fillRect(0, 0, c.width, 3)
+    g.fillRect(0, c.height - 3, c.width, 3)
+    g.font = `600 ${Math.round(c.height * 0.5)}px "Space Grotesk", "Segoe UI", sans-serif`
     g.textAlign = 'center'
     g.textBaseline = 'middle'
-    g.fillStyle = '#fff'
-    if ('letterSpacing' in g) g.letterSpacing = '10px'
-    const k = Math.min(1, 940 / g.measureText(text).width)
-    // Twice round, so it can be read from either side.
-    for (const x of [512, 1536]) {
+    if ('letterSpacing' in g) g.letterSpacing = `${Math.round(c.height * 0.05)}px`
+    // Kept to what shows from the front: one face of a faceted hull, or a third of a round one.
+    const room = sh.sides < 12 ? (4096 / sh.sides) * 0.86 : 4096 * 0.29
+    const k = Math.min(1, room / g.measureText(text).width)
+    // Cut on opposite sides, so it can be read from either.
+    const at = sh.turn ? 0.125 : 0.25
+    for (const x of [at, at + 0.5]) {
       g.save()
-      g.translate(x, 66)
+      g.translate(x * c.width, c.height * 0.53)
       g.scale(k, k)
       g.fillText(text, 0, 0)
       g.restore()
@@ -437,20 +503,11 @@ export class CapsuleScene {
     const map = new THREE.CanvasTexture(c)
     map.colorSpace = THREE.SRGBColorSpace
     map.anisotropy = 8
-    this.bandMat.map = map
-    this.bandMat.color.set(d.glow).multiplyScalar(1.5)
-    this.bandMat.needsUpdate = true
-    const sh = SHAPES[d.shape]
-    const y = sh.half * 0.29
-    const r = (d.shape === 'orb' ? Math.sqrt(1.12 ** 2 - y * y) : sh.glass[0][0]) + 0.04
-    const h = (Math.PI * 2 * r) / 16
-    const geo = new THREE.CylinderGeometry(r, r, h, sh.sides, 1, true)
-    if (sh.turn) geo.rotateY(sh.turn)
-    const band = new THREE.Mesh(geo, this.bandMat)
-    band.name = 'band'
-    band.position.y = -y
-    band.renderOrder = 4
-    this.hull.add(band)
+    this.plateMat.map = map
+    this.plateMat.needsUpdate = true
+    const plate = new THREE.Mesh(geo, this.plateMat)
+    plate.name = 'plate'
+    this.hull.add(plate)
   }
 
   /** One light circling the open capsule for each thing inside. New ones fly in. */
@@ -469,10 +526,13 @@ export class CapsuleScene {
     })
     const first = !this.items.length && want.length > 1
     for (const type of want) {
-      const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.055), new THREE.MeshBasicMaterial({ color: new THREE.Color(ITEM_COLOURS[type]).multiplyScalar(1.5), toneMapped: false }))
+      const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.055), new THREE.MeshBasicMaterial({ color: new THREE.Color(ITEM_COLOURS[type]).multiplyScalar(1.15), toneMapped: false }))
       this.rig.add(mesh)
-      this.items.push({ mesh, type, a: Math.random() * 6.28, born: first ? this.clock - 5 : this.clock })
+      this.items.push({ mesh, type, a: NaN, born: first ? this.clock - 5 : this.clock })
     }
+    // Kinds sit together on the ring.
+    const order = Object.keys(ITEM_COLOURS)
+    this.items.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type))
     if (!first && want.length && this.pose === 'loading') capsuleSound.absorb()
     this.draw(0)
   }
@@ -482,7 +542,7 @@ export class CapsuleScene {
     if (this.move) return
     this.pose = p
     const shut = p === 'sealed'
-    Object.assign(this.s, { hatch: shut ? 0 : 1, shield: shut ? 1 : 0, engrave: shut ? 1 : 0.55, core: p === 'open' ? 1.5 : 1, gather: 0, lock: shut ? 1 : 0, scan: -1, shock: 0, warp: 0, rise: 0, frost: 0, flash: 0, zoom: 0, beam: p === 'open' ? 0.12 : 0, lift: shut ? 1 : 0 })
+    Object.assign(this.s, { hatch: shut ? 0 : 1, shield: shut ? 1 : 0, engrave: 1, core: p === 'open' ? 1.5 : 1, gather: 0, lock: shut ? 1 : 0, scan: -1, shock: 0, warp: 0, rise: 0, frost: 0, flash: 0, zoom: 0, beam: p === 'open' ? 0.12 : 0, lift: shut ? 1 : 0, turn: 0 })
     this.draw(0)
   }
 
@@ -513,14 +573,16 @@ export class CapsuleScene {
       11.2,
       (t) => {
         s.gather = ease(t, 0, 1.6)
+        // One full turn while it closes, ending with the engraving to the front.
+        s.turn = fx * ease(t, 0, 4.5) * Math.PI * 2
         s.core = 1 + ease(t, 0, 1.8) * 1.4 - ease(t, 3.2, 4.6) * 1.2
         s.hatch = 1 - ease(t, 1.7, 2.7)
         s.shield = ease(t, 3, 4.4)
         s.scan = t > 4.6 && t < 6.5 ? ((t - 4.6) / 1.9) * 2 - 1 : -1
-        s.engrave = 0.55 * (1 - ease(t, 2.8, 3.4)) + ease(t, 4.9, 6.2)
+        s.engrave = 1 - ease(t, 2.8, 3.4) + ease(t, 4.9, 6.2)
         s.lock = ease(t, 6.6, 7.1)
         s.shock = t > 7.05 ? clamp((t - 7.05) / 1.3) : 0
-        s.flash = fx * Math.max(0, 1 - Math.abs(t - 7.15) / 0.35) * 0.55
+        s.flash = fx * Math.max(0, 1 - Math.abs(t - 7.15) / 0.35) * 0.25
         const go = ease(t, 7.9, 9) * (1 - ease(t, 9.7, 11.1)) * fx
         s.warp = off === 'warp' ? go : off === 'launch' ? go * 0.12 : 0
         s.zoom = off === 'warp' ? go * 0.55 : ease(t, 4.4, 6) * (1 - ease(t, 9.7, 11.1)) * 0.15
@@ -557,10 +619,10 @@ export class CapsuleScene {
         s.scan = t < 1.5 ? 1 - (t / 1.5) * 2 : -1
         s.lock = 1 - ease(t, 1.6, 2.3)
         s.shield = 1 - ease(t, 2.6, 4.1)
-        s.engrave = 1 - ease(t, 2.6, 3.6) * 0.45
+        s.engrave = 1
         s.hatch = ease(t, 4.3, 5.5)
         s.shock = t > 5 ? clamp((t - 5) / 1.4) : 0
-        s.flash = fx * Math.max(0, 1 - Math.abs(t - 5.4) / 0.7) * 0.6
+        s.flash = fx * Math.max(0, 1 - Math.abs(t - 5.4) / 0.7) * 0.2
         s.beam = ease(t, 4.5, 5.6) - ease(t, 6.2, 7.4) * 0.88
         s.zoom = (ease(t, 1, 4.6) - ease(t, 5.6, 7.4)) * 0.28 * fx
       },
@@ -637,16 +699,20 @@ export class CapsuleScene {
     }
     const sh = SHAPES[this.design.shape]
 
-    // Drifts round slowly; a drag throws it, and it settles.
+    // Faces the viewer with a slow sway; a drag throws it, and it settles on its nearest front.
     this.spinV *= Math.pow(0.12, dt)
     const still = this.reduced ? 0 : 1
-    this.spin += dt * (0.22 * still + this.spinV + s.warp * 3 + s.gather * (1 - s.lock) * 1.2 * still)
-    this.hull.rotation.y = this.spin
+    this.spin += dt * this.spinV
+    if (!this.held && Math.abs(this.spinV) < 0.6) {
+      const front = FRONT + Math.round((this.spin - FRONT) / Math.PI) * Math.PI
+      this.spin += (front - this.spin) * (1 - Math.exp(-dt * 1.8))
+    }
+    this.hull.rotation.y = this.spin + s.turn + Math.sin(clock * 0.45) * 0.14 * still
     this.rig.position.y = Math.sin(clock * 0.8) * 0.05 * still + s.rise
-    this.rig.rotation.z = Math.sin(clock * 0.5) * 0.018 * still
 
     this.top.position.y = s.hatch * 0.72
-    this.top.rotation.y = s.hatch * 0.9
+    // Faceted caps turn by exactly one face, so raised edges still line up.
+    this.top.rotation.y = s.hatch * (sh.sides < 12 ? (Math.PI * 2) / sh.sides : 0.9)
     this.rig.updateMatrixWorld()
     const gap = (1 - s.shield) * sh.half * 1.02 + 0.011
     this.planes[0].set(new THREE.Vector3(0, 1, 0), -gap).applyMatrix4(this.hull.matrixWorld)
@@ -672,7 +738,7 @@ export class CapsuleScene {
     this.glassMat.opacity = 0.16 + s.frost * 0.5
     this.metal.emissive.set('#bfe6ff').multiplyScalar(s.frost * 0.45)
     if (this.shield) (this.shield.material as THREE.MeshPhysicalMaterial).emissive.copy(this.metal.emissive)
-    this.bandMat.opacity = s.engrave
+    if (this.plateMat.map) this.plateMat.color.setScalar(s.engrave)
 
     const set = (m: THREE.Mesh, o: number) => {
       ;(m.material as THREE.MeshBasicMaterial).opacity = o
@@ -681,17 +747,24 @@ export class CapsuleScene {
     this.scanner.position.y = s.scan * (sh.half + 0.5)
     this.scanner.scale.setScalar(sh.radius)
     set(this.scanner, s.scan > -1 ? 0.95 * (1 - Math.abs(s.scan) ** 6) : 0)
-    this.shock.scale.setScalar(0.8 + s.shock * 7)
+    this.shock.scale.setScalar(0.75 + s.shock * 1.6)
     set(this.shock, s.shock > 0 ? (1 - s.shock) * 0.8 : 0)
     set(this.beam, s.beam * 0.16)
 
+    // Evenly spaced on one ring; when something joins or leaves, the rest close ranks.
+    this.round += dt * 0.25 * still
+    const ring = sh.radius + 0.55
+    this.orbit.scale.set(ring * (1 - s.gather), ring * (1 - s.gather), 1)
+    set(this.orbit, this.items.length && s.shield < 0.5 ? 0.35 * (1 - s.gather) : 0)
     this.items.forEach((it, i) => {
+      const slot = (i / this.items.length) * Math.PI * 2
+      it.a = Number.isNaN(it.a) ? slot : it.a + (slot - it.a) * (1 - Math.exp(-dt * 3))
       const age = clock - it.born
       const fly = 1 - ease(age, 0, 1.3)
-      const a = it.a + clock * (0.35 + (i % 4) * 0.05)
-      const r = (sh.radius + 0.5 + (i % 3) * 0.14 + fly * 4) * (1 - s.gather)
-      it.mesh.position.set(Math.cos(a) * r, (Math.sin(clock * 0.6 + i) * 0.5 + fly * 2) * (1 - s.gather), Math.sin(a) * r)
-      it.mesh.rotation.set(clock, clock * 1.3, 0)
+      const a = it.a + this.round
+      const r = (ring + fly * 4) * (1 - s.gather)
+      it.mesh.position.set(Math.cos(a) * r, fly * 2 * (1 - s.gather), Math.sin(a) * r)
+      it.mesh.rotation.set(0, clock * 0.8, 0)
       it.mesh.visible = s.gather < 0.98 && s.shield < 0.5
     })
 
@@ -717,14 +790,13 @@ export class CapsuleScene {
     sp.needsUpdate = true
 
     this.pad.rotation.y = clock * 0.05 * still
-    // Narrow stages step back so the whole capsule still fits.
-    const far = Math.max(1, 1.02 / this.camera.aspect) * 7.9
-    this.camera.position.set(0, 0.75 - s.lift * 0.5, far * (1 - s.zoom * 0.45) * (1 + s.lift * 0.3))
-    // Raised in the frame while sealed, leaving room for the countdown.
-    this.camera.lookAt(0, 0.12 + s.hatch * 0.12 - s.lift * 0.95, 0)
+    // Narrow stages step back so the whole capsule and its pad still fit.
+    const far = Math.max(1, 1.08 / this.camera.aspect) * 8.6
+    this.camera.position.set(0, 0.75 - s.lift * 0.3, far * (1 - s.zoom * 0.45))
+    this.camera.lookAt(0, -0.12 + s.hatch * 0.3, 0)
     this.camera.fov = 34 + s.warp * 22
     this.camera.updateProjectionMatrix()
-    this.bloom.strength = 0.5 + s.flash * 1.6
+    this.bloom.strength = 0.36 + s.flash * 1.6
     this.renderer.toneMappingExposure = 1 + s.flash * 1.2
     this.composer.render()
   }
@@ -738,8 +810,8 @@ export class CapsuleScene {
       m.geometry?.dispose()
       ;(m.material as THREE.Material | undefined)?.dispose?.()
     })
-    this.bandMat.map?.dispose()
-    for (const m of [this.metal, this.glassMat, this.glowMat, this.bandMat]) m.dispose()
+    this.plateMat.map?.dispose()
+    for (const m of [this.metal, this.glassMat, this.glowMat, this.plateMat]) m.dispose()
     this.env.dispose()
     this.composer.dispose()
     this.renderer.dispose()

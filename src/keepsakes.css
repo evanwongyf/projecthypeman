@@ -110,13 +110,14 @@
 @keyframes ks-float { 50% { translate: 0 -7px; } }
 
 .ks-layout { display: grid; gap: 1.25rem; align-items: start; }
-.ks-stage { position: relative; overflow: hidden; height: min(58vh, 520px); background: #05070d; color: #eaf2ff; border-radius: var(--radius); }
+/* Two rows: the scene, then any words. They never share space, so nothing is written over the capsule. */
+.ks-stage { position: relative; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); overflow: hidden; height: min(58vh, 520px); background: #05070d; color: #eaf2ff; border-radius: var(--radius); }
 .ks-stage[data-full="true"] { position: fixed; inset: 0; z-index: 60; height: 100dvh; border-radius: 0; }
-.ks-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms; }
+.ks-canvas { position: relative; grid-area: 1 / 1; min-height: 0; overflow: hidden; opacity: 0; transition: opacity 700ms; }
 .ks-canvas[data-ready="true"] { opacity: 1; }
-.ks-canvas canvas { display: block; }
-.ks-flat { position: absolute; inset: 22% 0 auto; height: 42%; width: 100%; }
-.ks-layout[data-status="sealed"] .ks-stage { height: calc(100dvh - 210px); min-height: 520px; }
+.ks-canvas canvas { position: absolute; inset: 0; display: block; }
+.ks-flat { grid-area: 1 / 1; place-self: center; height: 60%; width: 100%; }
+.ks-layout[data-status="sealed"] .ks-stage:not([data-full="true"]) { height: calc(100dvh - 210px); min-height: 600px; }
 @media (min-width: 64rem) {
   .ks-layout[data-status="draft"] { grid-template-columns: minmax(0, 1fr) minmax(360px, 430px); }
   .ks-layout[data-status="open"] { grid-template-columns: minmax(280px, 34%) minmax(0, 1fr); gap: 2rem; }
@@ -137,22 +138,25 @@
 .ks-stage .ks-hold::before { background: var(--glow); }
 .ks-stage .ks-hold[data-held="true"] { color: #05070d; }
 
-.ks-panel { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: 12px; padding: 70px 20px 24px; text-align: center; font-size: 14px; line-height: 1.5; background: linear-gradient(transparent, rgb(5 7 13 / .88) 45%); pointer-events: none; }
-.ks-panel > * { max-width: 34rem; }
-.ks-panel button { pointer-events: auto; }
-.ks-count { display: flex; gap: clamp(14px, 4vw, 34px); font-variant-numeric: tabular-nums; }
-.ks-count b { display: block; font: 500 clamp(30px, 6vw, 58px)/1 var(--font-mono); letter-spacing: -.03em; text-shadow: 0 0 28px var(--glow); }
-.ks-count span { display: block; margin-top: 6px; font-size: 12px; opacity: .7; }
-.ks-ready { font-size: clamp(30px, 5vw, 46px); font-weight: 600; line-height: 1; letter-spacing: -.02em; text-shadow: 0 0 30px var(--glow); }
-.ks-quiet { font-size: 13px; opacity: .7; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ks-panel { grid-row: 2; display: grid; justify-items: center; gap: 24px; padding: 28px 24px 32px; text-align: center; line-height: 1.5; border-top: 1px solid rgb(234 242 255 / .12); }
+.ks-panel > * { max-width: 40rem; }
+.ks-count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 4vw, 40px); font-variant-numeric: tabular-nums; }
+.ks-count b { display: block; font: 500 clamp(28px, 5vw, 48px)/1 var(--font-mono); letter-spacing: -.03em; }
+.ks-count span { display: block; margin-top: 8px; font-size: 13px; opacity: .72; }
+.ks-lead { font-size: 16px; font-weight: 600; text-wrap: balance; }
+.ks-note { margin-top: 4px; font-size: 14px; opacity: .72; text-wrap: balance; }
+.ks-ready { font-size: clamp(30px, 5vw, 46px); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.ks-quiet { padding: 4px 12px; font-size: 13px; opacity: .72; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .ks-quiet:hover { opacity: 1; }
 
-.ks-log { position: absolute; left: clamp(20px, 5vw, 64px); bottom: clamp(28px, 8vh, 80px); display: grid; gap: 6px; font-size: 15px; }
-.ks-log li { opacity: .4; animation: ks-line 500ms cubic-bezier(.2, .8, .2, 1); transition: opacity 400ms; }
-.ks-log li[data-now="true"] { opacity: 1; font-size: clamp(20px, 3vw, 30px); font-weight: 600; letter-spacing: -.01em; text-shadow: 0 0 24px var(--glow); }
-@keyframes ks-line { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
-.ks-skip { position: absolute; right: 24px; top: 22px; padding: 8px 14px; font-size: 13px; opacity: .65; cursor: pointer; }
-.ks-skip:hover { opacity: 1; }
+/* The ceremony's caption. Always two lines tall, so the scene above never shifts as the words change. */
+.ks-caption { gap: 16px; padding-block: 24px max(24px, env(safe-area-inset-bottom)); }
+.ks-line { display: grid; place-items: center; width: 100%; height: 2.5em; font-size: clamp(18px, 2.4vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.ks-line p { animation: ks-line 400ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes ks-line { from { opacity: 0; translate: 0 8px; } }
+.ks-ticks { display: flex; gap: 8px; }
+.ks-ticks i { width: 32px; height: 3px; border-radius: 3px; background: rgb(234 242 255 / .18); transition: background 300ms; }
+.ks-ticks i[data-on="true"] { background: var(--glow); }
 
 .ks-reveal { animation: ks-reveal 900ms cubic-bezier(.2, .8, .2, 1) backwards; }
 @keyframes ks-reveal { from { opacity: 0; translate: 0 34px; filter: blur(8px); } }
