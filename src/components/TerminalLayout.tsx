@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconCapsule, IconTypewriter, IconChat, IconPot, IconCoins, IconIncome, IconReceipt, IconRepeat, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
+import { IconArchive, IconBook, IconCapsule, IconTypewriter, IconChat, IconCompass, IconPace, IconProtractor, IconSheet, IconTarget, IconPot, IconCoins, IconIncome, IconReceipt, IconRepeat, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -39,6 +39,14 @@ const NAV = {
     { to: '/finance/income', label: 'Income', Icon: IconIncome },
     { to: '/finance/subscriptions', label: 'Subscriptions', Icon: IconRepeat },
     { to: '/finance/archive', label: 'Archive', Icon: IconArchive },
+    { to: '/settings', label: 'Settings', Icon: IconSettings },
+  ],
+  navigation: [
+    { to: '/navigation', label: 'Compass', Icon: IconCompass, end: true },
+    { to: '/navigation/protractor', label: 'Protractor', Icon: IconProtractor },
+    { to: '/navigation/pacing', label: 'Pacing', Icon: IconPace },
+    { to: '/navigation/drills', label: 'Drills', Icon: IconTarget },
+    { to: '/navigation/data-sheets', label: 'Data Sheets', Icon: IconSheet },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
   ],
   play: [

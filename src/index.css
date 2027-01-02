@@ -808,9 +808,11 @@ textarea.field {
 [data-mode-medal="personal"] { --medal: #2f9e8f; }
 [data-mode-medal="finance"] { --medal: #4a5fd0; }
 [data-mode-medal="play"] { --medal: #d1495b; }
+[data-mode-medal="navigation"] { --medal: #7a5c2e; }
 [data-mode="dark"] [data-mode-medal="running"] { --medal: #ffd93b; }
 [data-mode="dark"] [data-mode-medal="finance"] { --medal: #9dabff; }
 [data-mode="dark"] [data-mode-medal="play"] { --medal: #ff8a94; }
+[data-mode="dark"] [data-mode-medal="navigation"] { --medal: #d8b178; }
 
 /* ---------- browser-style tabs (components/tabs) ---------- */
 

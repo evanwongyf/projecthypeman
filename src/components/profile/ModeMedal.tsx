@@ -1,6 +1,6 @@
 import type { ProfileMode } from '../../lib/profile-context'
 
-const LABELS: Record<ProfileMode, string> = { teaching: 'Teaching', running: 'Running', personal: 'Personal', finance: 'Finance', play: 'Play' }
+const LABELS: Record<ProfileMode, string> = { teaching: 'Teaching', running: 'Running', personal: 'Personal', finance: 'Finance', navigation: 'Navigation', play: 'Play' }
 
 /** A small medal: ribbon, disc, then the mode's name. */
 export function ModeMedal({ mode }: { mode: ProfileMode }) {

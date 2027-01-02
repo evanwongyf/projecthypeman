@@ -50,6 +50,13 @@ const FinanceSpendingPage = lazy(() => import('./pages/finance/FinanceLedgerPage
 const FinanceIncomePage = lazy(() => import('./pages/finance/FinanceLedgerPages').then((m) => ({ default: m.FinanceIncomePage })))
 const FinanceSubscriptionsPage = lazy(() => import('./pages/finance/FinanceSubscriptionsPage').then((m) => ({ default: m.FinanceSubscriptionsPage })))
 const FinanceArchivePage = lazy(() => import('./pages/finance/FinanceArchivePage').then((m) => ({ default: m.FinanceArchivePage })))
+// The navigation instruments carry the drawn map sheet and its relief model.
+const NavigationCompassPage = lazy(() => import('./pages/navigation/NavigationCompassPage').then((m) => ({ default: m.NavigationCompassPage })))
+const NavigationProtractorPage = lazy(() => import('./pages/navigation/NavigationProtractorPage').then((m) => ({ default: m.NavigationProtractorPage })))
+const NavigationPacingPage = lazy(() => import('./pages/navigation/NavigationPacingPage').then((m) => ({ default: m.NavigationPacingPage })))
+const NavigationDrillsPage = lazy(() => import('./pages/navigation/NavigationDrillsPage').then((m) => ({ default: m.NavigationDrillsPage })))
+const NavigationSheetsPage = lazy(() => import('./pages/navigation/NavigationSheetPages').then((m) => ({ default: m.NavigationSheetsPage })))
+const NavigationSheetPage = lazy(() => import('./pages/navigation/NavigationSheetPages').then((m) => ({ default: m.NavigationSheetPage })))
 // The cooking game brings three.js and its kitchen with it.
 const CulinaryStudioPage = lazy(() => import('./pages/CulinaryStudioPage').then((m) => ({ default: m.CulinaryStudioPage })))
 
@@ -128,6 +135,12 @@ export const pageRoutes = (
     <Route path="/finance/income" element={later(<FinanceIncomePage />)} />
     <Route path="/finance/subscriptions" element={later(<FinanceSubscriptionsPage />)} />
     <Route path="/finance/archive" element={later(<FinanceArchivePage />)} />
+    <Route path="/navigation" element={later(<NavigationCompassPage />)} />
+    <Route path="/navigation/protractor" element={later(<NavigationProtractorPage />)} />
+    <Route path="/navigation/pacing" element={later(<NavigationPacingPage />)} />
+    <Route path="/navigation/drills" element={later(<NavigationDrillsPage />)} />
+    <Route path="/navigation/data-sheets" element={later(<NavigationSheetsPage />)} />
+    <Route path="/navigation/data-sheets/:sheetId" element={later(<NavigationSheetPage />)} />
     <Route path="/play" element={<Navigate to="/play/culinary-studio" replace />} />
     <Route
       path="/play/culinary-studio"

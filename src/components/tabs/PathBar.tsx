@@ -86,6 +86,11 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
       out.push({ label: 'Financial Tracker', to: to(1) })
       if (b) out.push({ label: humanise(b), to: to(2) })
       break
+    case 'navigation':
+      out.push({ label: 'Navigation', to: to(1) })
+      if (b) out.push({ label: b === 'data-sheets' ? 'Data sheets' : humanise(b), to: to(2) })
+      if (c) out.push({ label: 'Data sheet', to: to(3) })
+      break
     case 'play':
       out.push({ label: 'Culinary Studio', to: '/play/culinary-studio' })
       break

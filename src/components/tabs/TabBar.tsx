@@ -43,6 +43,9 @@ export function tabTitle(path: string, data: TerminalData): string {
   if (a === 'personal' && b === 'reflections') return c ? 'Reflection' : 'Reflections'
   if (a === 'personal') return parts.length > 2 ? humanise(parts[parts.length - 1]) : 'Archive'
   if (a === 'finance') return b ? humanise(b) : 'Financial Tracker'
+  // The navigation book is its own store, not the terminal blob, so a data
+  // sheet's name is not here to read; the page itself carries it.
+  if (a === 'navigation') return b === 'data-sheets' ? (c ? 'Data sheet' : 'Data sheets') : b ? humanise(b) : 'Compass'
   if (a === 'play') return 'Culinary Studio'
   if (a === 'settings') return 'Settings'
   return 'Page'

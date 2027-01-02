@@ -365,3 +365,40 @@ export const IconTypewriter = (p: Props) => (
     <path d="M6.5 11.5h.01M10 11.5h.01M13.5 11.5h.01M7 14h6" />
   </Svg>
 )
+
+export const IconCompass = (p: Props) => (
+  <Svg {...p}>
+    <circle cx="10" cy="10" r="7.5" />
+    <path d="M12.6 7.4 8.9 8.9 7.4 12.6 11.1 11.1 Z" />
+  </Svg>
+)
+
+export const IconProtractor = (p: Props) => (
+  <Svg {...p}>
+    <rect x="2.5" y="2.5" width="15" height="15" />
+    <circle cx="10" cy="10" r="4.5" />
+    <path d="M10 10 16 4.5" />
+  </Svg>
+)
+
+export const IconPace = (p: Props) => (
+  <Svg {...p}>
+    <path d="M6.5 16.5c-1.5-1.2-1-3 0-4s1.5-2 1-3.5 0-3 1.5-3.5 2.5.8 2.5 2.2-1 2.3-.3 3.3 2.3 1.6 2.3 3.3-1.5 2.7-3 2.7" />
+    <path d="M3 17.5h14" />
+  </Svg>
+)
+
+export const IconTarget = (p: Props) => (
+  <Svg {...p}>
+    <circle cx="10" cy="10" r="7" />
+    <circle cx="10" cy="10" r="3" />
+    <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" />
+  </Svg>
+)
+
+export const IconSheet = (p: Props) => (
+  <Svg {...p}>
+    <rect x="3.5" y="2.5" width="13" height="15" />
+    <path d="M6 6h8M6 9h8M6 12h5" />
+  </Svg>
+)

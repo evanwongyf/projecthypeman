@@ -40,6 +40,8 @@ projects1/
     auth/users.json          # this app's own login list
     data/<username>.json     # classes, students, homework
     photos/<username>/<id>   # student profile photos
+    finance/<username>/book.json     # the finance book
+    navigation/<username>/book.json  # pace runs, data sheets, drill record
   studytubby/…
   onesecstudio/…
 ```
@@ -185,9 +187,10 @@ overdue to the top, then assigned, then collected.
 
 ## Tabs
 
-The terminal works like a browser. Each mode (Teaching, Running, Personal) has
-its own row of tabs; the mode badge under the wordmark is a dropdown that
-switches mode and brings that mode's tabs back as they were.
+The terminal works like a browser. Each mode (Teaching, Running, Personal,
+Finance, Navigation, Play) has its own row of tabs; the mode badge under the
+wordmark is a dropdown that switches mode and brings that mode's tabs back as
+they were.
 
 - Clicking a link navigates the tab in front. **+** opens a new tab;
   Ctrl/Cmd-click or middle-click on a rail link opens it in one; × or a
@@ -625,6 +628,86 @@ phone and the rest), and panels can place objects from the cartoon sprite set.
 Episodes are plain data in `cce/episodes/`, loaded on demand; `cce/types.ts`
 is the shape, and it is the shape that enforces the two rules above — an
 option must list gains as well as costs, and an episode must have a debrief.
+
+## Navigation
+
+Navigation is its own mode, switched on per account like any other. It is a
+place to learn and practise the four things a map-and-compass lesson actually
+turns on, and every page works on the **same invented sheet**, TANJONG MERBAU —
+1:50 000, eastings 60–68, northings 30–38, generated relief. Nothing here is a
+real place and nothing here is for navigating by.
+
+The sheet matters more than it sounds. The skyline you sight through the
+compass is ray-marched from the same height field the contours are drawn from,
+so a bearing you read off a feature through the prism and the same bearing
+measured on the sheet with the protractor agree. That is the whole point of the
+mode: the instrument and the map are two views of one world, and a mistake
+shows up as a disagreement between them rather than as a mark out of ten.
+
+### Prismatic compass
+
+Pick a standing point, drag the view or hold the arrow keys to turn, and read
+the card through the prism. The card is drawn the way a real one reads —
+figures are hundreds of mils, graduations every twenty — and the readouts
+beside it carry the reading through the two corrections that actually bite:
+
+- **Compass error**, yours, taken off the card. Calibrate against a known line,
+  write what it reads on tape on the back, and put it in Settings; the
+  instrument then shows the card with the error on it and the corrected figure
+  beside it, exactly as the real one does.
+- **Grid magnetic angle**. Magnetic to grid, **add**; grid to magnetic,
+  **subtract**. The mode never writes the converted figure anywhere — it shows
+  the arithmetic each time, because that is the bit people get backwards in the
+  dark.
+
+The vertical scale of the view is fitted to the ground you are standing on,
+not to the bearing, so the relief does not breathe as you turn.
+
+### Square protractor, with thread
+
+The plate is translucent, draggable and rotatable, and the thread swings from
+the centre hole on a bead. Lay the hole on the start, square the plate to the
+grid — it says so when you are within a mil or two — swing the thread along the
+leg and read the azimuth off the ring. The readout gives the card reading, the
+grid reference under the hole, the grid and magnetic bearings, the back
+bearing, and the distance along the thread at 1:50 000.
+
+### Pacing
+
+Your pace is not a constant and nobody else's will do. Tap or press space to
+count, say how far you walked and on what, and the run goes in the pace book.
+A measured run on a going defines it outright; other goings are estimated from
+it by factor, and anything estimated is **marked as estimated**, on the pacing
+page and again on every data sheet leg that leans on one. Slope, load and
+darkness are factors on top. Single or double paces makes no difference to the
+arithmetic — a measured run defines the unit either way — but it matters when
+you tell someone else your count, so it is recorded.
+
+### Data sheets
+
+The NDS is the deliverable. Click the sheet to drop checkpoints; each leg gets
+a grid reference, grid and magnetic bearings, the back bearing, distance, a
+pace count taken from *your* pace book for that going, and a time. Totals are
+summed from the legs and never stored. A sheet prints without the rail, the
+tabs or the controls — `.nav-noprint` — so the thing that goes in the map case
+is the table.
+
+### Drills
+
+Six of them: read the prism, convert grid and magnetic, turn a bearing round,
+read a six-figure reference off the sheet, measure a leg with the protractor,
+and turn a leg into a pace count. One question at a time, nothing timed, and
+**a reason with every answer, including the right one**. The record is kept as
+a running count of answers, capped, not as a score.
+
+### Where it lives
+
+`src/lib/navigation/model.ts` is shared by the browser and the function, and
+holds every piece of arithmetic in the mode — mils, conversions, pace factors,
+grid references, leg rows. The function at `netlify/functions/navigation.mts`
+reads and writes one book per account with the same optimistic-concurrency
+retry the finance book uses, so a pace run recorded on a phone and a leg added
+on a laptop are both kept.
 
 ## Path bar
 

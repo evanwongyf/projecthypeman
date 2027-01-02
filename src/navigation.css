@@ -1,0 +1,70 @@
+/* Navigation. The instruments are drawn, not photographed, and everything they
+   show comes from the same height field the map's contours come from — so a
+   bearing sighted through the prism and a bearing measured on the sheet agree. */
+
+.nav-sub { display: block; font-size: 13px; line-height: 1.45; color: var(--ink-soft); overflow-wrap: anywhere; }
+.nav-none { padding: 12px 0; font-size: 14px; color: var(--ink-soft); }
+.nav-title { margin-bottom: 12px; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.nav-hint { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--ink-soft); }
+.nav-search { width: auto; flex: 1 1 14rem; max-width: 22rem; }
+
+/* A reading, in the figures it is said in. */
+.nav-readout { display: grid; gap: 2px; min-width: 7.5rem; padding: 10px 14px; border: var(--border-w) solid var(--line); border-radius: var(--radius-sm, var(--radius)); background: var(--panel); }
+.nav-readout span { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.nav-readout b { font-family: var(--font-mono, monospace); font-size: 21px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.nav-readout[data-tone="warn"] { border-color: var(--overdue); }
+.nav-readout[data-tone="warn"] b { color: var(--overdue); }
+.nav-readout[data-tone="go"] b { color: var(--accent); }
+.nav-readouts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* The sighting view through the lid. */
+.nav-compass { display: grid; gap: 0; }
+.nav-view { position: relative; overflow: hidden; border-radius: var(--radius-sm, var(--radius)) var(--radius-sm, var(--radius)) 0 0; cursor: grab; touch-action: none; user-select: none; }
+.nav-view[data-turning="true"] { cursor: grabbing; }
+.nav-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav-prism { border: var(--border-w) solid var(--line); border-top: 0; border-radius: 0 0 var(--radius-sm, var(--radius)) var(--radius-sm, var(--radius)); overflow: hidden; background: #11130f; }
+.nav-prism-note { padding: 7px 12px 9px; font-size: 11.5px; line-height: 1.45; color: #b9b2a1; border-top: 1px solid #2a2c26; }
+.nav-prism-note b { font-family: var(--font-mono, monospace); color: #e9e4d4; }
+
+/* The protractor lies over the map and must not select text while it is dragged. */
+.nav-protractor { touch-action: none; }
+.nav-map { display: flex; justify-content: center; border: var(--border-w) solid var(--line); border-radius: var(--radius-sm, var(--radius)); overflow: hidden; background: var(--panel-2); }
+.nav-map > svg { display: block; }
+
+/* The pace counter: one big target, because in the field you are not aiming. */
+.nav-tap { display: grid; place-items: center; gap: 4px; width: 100%; min-height: 168px; padding: 20px; border: var(--border-w) solid var(--line); border-radius: var(--radius-sm, var(--radius)); background: var(--panel-2); cursor: pointer; text-align: center; transition: background 120ms; touch-action: manipulation; user-select: none; }
+.nav-tap:hover { background: var(--panel-3, var(--panel-2)); }
+.nav-tap:active { background: var(--panel); }
+.nav-tap b { font-family: var(--font-mono, monospace); font-size: clamp(44px, 9vw, 72px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* The data sheet: a table meant to be read on a wet page by torchlight. */
+.nav-nds { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.nav-nds th, .nav-nds td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line-soft); }
+.nav-nds th { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); white-space: nowrap; }
+.nav-nds th:nth-child(-n+3), .nav-nds td:nth-child(-n+3) { text-align: left; }
+.nav-nds tbody tr:hover { background: var(--panel-2); }
+.nav-nds tbody tr[data-on="true"] { background: var(--panel-2); }
+.nav-nds tfoot td { font-weight: 700; border-top: var(--border-w) solid var(--line); border-bottom: 0; }
+.nav-nds .nav-mono { font-family: var(--font-mono, monospace); font-weight: 700; }
+.nav-nds-wrap { overflow-x: auto; }
+.nav-est { font-size: 11px; color: var(--ink-soft); }
+
+/* Drills. */
+.nav-drill-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.nav-drill-grid button { display: grid; gap: 4px; width: 100%; height: 100%; padding: 16px; text-align: left; cursor: pointer; transition: border-color 120ms; }
+.nav-drill-grid button:hover { border-color: var(--ink-faint); }
+.nav-verdict { padding: 12px 14px; border: var(--border-w) solid var(--line); border-left-width: 5px; border-radius: var(--radius-sm, var(--radius)); background: var(--panel); font-size: 14px; line-height: 1.5; }
+.nav-verdict[data-ok="true"] { border-left-color: var(--accent); }
+.nav-verdict[data-ok="false"] { border-left-color: var(--overdue); }
+.nav-verdict b { font-family: var(--font-mono, monospace); }
+
+/* The legs list beside the map. */
+.nav-legs { display: grid; gap: 8px; }
+.nav-legs li > div { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: var(--border-w) solid var(--line); border-radius: var(--radius-sm, var(--radius)); background: var(--panel); }
+.nav-legs li[data-on="true"] > div { border-color: var(--accent); }
+.nav-legs .nav-no { font-family: var(--font-mono, monospace); font-weight: 700; color: var(--ink-soft); }
+
+@media print {
+  .nav-noprint { display: none !important; }
+  .nav-nds { font-size: 11px; }
+}
