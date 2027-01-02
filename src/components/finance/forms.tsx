@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { CATEGORIES, CYCLES, SOURCES, nextCharge, type CategoryId, type Company, type CycleId, type Expense, type FinanceBook, type Income, type SourceId, type Subscription } from '../../lib/finance/model'
+import { CATEGORIES, COMPANY_KINDS, CYCLES, DEFAULT_CATEGORY, SOURCES, categoriesFor, companyKindOf, isCategoryId, isSourceId, nextCharge, type CategoryId, type Company, type CompanyKind, type CycleId, type Expense, type FinanceBook, type Income, type SourceId, type Subscription } from '../../lib/finance/model'
 import { money, moneyInput, parseMoney } from '../../lib/finance/stats'
 import { finance, shrinkLogo } from '../../lib/finance/store'
-import { Field } from '../Field'
+import { Field, FieldGroup } from '../Field'
 import { IconTrash, IconUpload } from '../Icons'
 import { Modal } from '../Modal'
 import { Select } from '../Select'
@@ -194,7 +194,7 @@ export function ExpenseModal({ book, expense, day, onClose }: { book: FinanceBoo
           companies={book.companies}
           onPick={(c) => {
             setCompany(c.name)
-            if (!expense) setCategory(c.category)
+            if (!expense && isCategoryId(c.category)) setCategory(c.category)
           }}
         />
       </Field>
@@ -253,7 +253,7 @@ export function SubscriptionModal({ book, sub, today, onClose }: { book: Finance
           autoFocus={!sub}
           onPick={(c) => {
             setCompany(c.name)
-            if (!sub) setCategory(c.category)
+            if (!sub && isCategoryId(c.category)) setCategory(c.category)
           }}
         />
       </Field>
@@ -318,7 +318,16 @@ export function IncomeModal({ book, income, today, onClose }: { book: FinanceBoo
       </div>
       {cycle && price.question}
       <Field label="From" hint="optional">
-        <CompanyInput value={company} onChange={setCompany} companies={book.companies} onPick={(c) => setCompany(c.name)} placeholder="Your employer, a client, a bank" />
+        <CompanyInput
+          value={company}
+          onChange={setCompany}
+          companies={book.companies}
+          onPick={(c) => {
+            setCompany(c.name)
+            if (!income && isSourceId(c.category)) setSource(c.category)
+          }}
+          placeholder="Your employer, a client, a bank"
+        />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="How often">
@@ -342,9 +351,10 @@ export function IncomeModal({ book, income, today, onClose }: { book: FinanceBoo
 }
 
 /** A company's entry in the archive: its name, usual category and logo. */
-export function CompanyModal({ company, summary, onClose }: { company?: Company; summary?: ReactNode; onClose: () => void }) {
+export function CompanyModal({ company, kind: startKind = 'expense', summary, onClose }: { company?: Company; kind?: CompanyKind; summary?: ReactNode; onClose: () => void }) {
   const [name, setName] = useState(company?.name ?? '')
-  const [category, setCategory] = useState<CategoryId>(company?.category ?? 'food')
+  const [kind, setKind] = useState<CompanyKind>(company ? companyKindOf(company) : startKind)
+  const [category, setCategory] = useState<CategoryId | SourceId>(company?.category ?? DEFAULT_CATEGORY[startKind])
   /** A picture chosen but not saved yet; null means the saved one is to be removed. */
   const [logo, setLogo] = useState<Blob | null | undefined>(undefined)
   const [preview, setPreview] = useState<string | null>(null)
@@ -381,7 +391,7 @@ export function CompanyModal({ company, summary, onClose }: { company?: Company;
   }, [])
 
   async function save() {
-    const book = await finance.saveCompany(company?.id ?? null, { name, category })
+    const book = await finance.saveCompany(company?.id ?? null, { name, kind, category })
     const saved = company ?? book.companies[book.companies.length - 1]
     if (logo) await finance.saveLogo(saved.id, logo)
     else if (logo === null && company?.logoAt) await finance.removeLogo(saved.id)
@@ -450,8 +460,26 @@ export function CompanyModal({ company, summary, onClose }: { company?: Company;
       <Field label="Name" required>
         <input className="field" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} autoFocus={!company} />
       </Field>
-      <Field label="Usual category" hint="filled in for you when you add an expense">
-        <Select value={category} onChange={(v) => setCategory(v as CategoryId)} options={CATEGORY_OPTIONS} ariaLabel="Usual category" />
+      <FieldGroup label="Which part of the archive" hint={COMPANY_KINDS.find((k) => k.id === kind)!.blurb}>
+        <div className="seg seg-field">
+          {COMPANY_KINDS.map((k) => (
+            <button
+              key={k.id}
+              type="button"
+              className={kind === k.id ? 'on' : ''}
+              onClick={() => {
+                setKind(k.id)
+                // Keep a category that still fits the new kind; otherwise start from its usual one.
+                setCategory((c) => (categoriesFor(k.id).some((x) => x.id === c) ? c : DEFAULT_CATEGORY[k.id]))
+              }}
+            >
+              {k.label}
+            </button>
+          ))}
+        </div>
+      </FieldGroup>
+      <Field label={kind === 'income' ? 'Usual source' : 'Usual category'} hint={kind === 'income' ? 'filled in for you when you add income' : 'filled in for you when you add an expense'}>
+        <Select value={category} onChange={(v) => setCategory(v as CategoryId | SourceId)} options={categoriesFor(kind).map((c) => ({ value: c.id, label: c.label }))} ariaLabel={kind === 'income' ? 'Usual source' : 'Usual category'} />
       </Field>
     </FormModal>
   )

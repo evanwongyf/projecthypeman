@@ -2,7 +2,7 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import { useAuth } from '../auth-context'
 import { useTabVisible } from '../tabs-context'
 import { useNow } from '../useNow'
-import type { CategoryId, CycleId, FinanceBook, SourceId } from './model'
+import type { CategoryId, CompanyKind, CycleId, FinanceBook, SourceId } from './model'
 import { dayFrom, incomeLedger, ledger } from './stats'
 
 /**
@@ -60,7 +60,7 @@ export const finance = {
   saveExpense: save('expenses') as (id: string | null, body: ExpenseBody) => Promise<FinanceBook>,
   saveSubscription: save('subscriptions') as (id: string | null, body: SubscriptionBody) => Promise<FinanceBook>,
   saveIncome: save('income') as (id: string | null, body: IncomeBody) => Promise<FinanceBook>,
-  saveCompany: save('companies') as (id: string | null, body: { name: string; category: CategoryId }) => Promise<FinanceBook>,
+  saveCompany: save('companies') as (id: string | null, body: { name: string; kind: CompanyKind; category: CategoryId | SourceId }) => Promise<FinanceBook>,
   remove: (kind: 'expenses' | 'subscriptions' | 'income' | 'companies', id: string) => call(`/${kind}/${id}`, 'DELETE'),
   setBudget: (budget: number | null) => call('/settings', 'PUT', { budget }),
   saveLogo: (companyId: string, image: Blob) => call(`/logos/${companyId}`, 'PUT', image),

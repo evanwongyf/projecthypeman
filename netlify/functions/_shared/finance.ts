@@ -1,5 +1,5 @@
 import { GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3'
-import { emptyBook, type FinanceBook } from '../../../src/lib/finance/model.js'
+import { emptyBook, settleBook, type FinanceBook } from '../../../src/lib/finance/model.js'
 import { r2, R2_BUCKET, r2Key } from './r2.js'
 
 /** One finance book per account, kept apart from the teaching data. */
@@ -12,7 +12,7 @@ async function load(u: string): Promise<{ book: FinanceBook; etag: string | unde
   try {
     const res = await r2.send(new GetObjectCommand({ Bucket: R2_BUCKET, Key: bookKey(u) }))
     const saved = JSON.parse(await res.Body!.transformToString()) as Partial<FinanceBook>
-    return { book: { ...emptyBook(), ...saved }, etag: res.ETag }
+    return { book: settleBook({ ...emptyBook(), ...saved }), etag: res.ETag }
   } catch (err) {
     if ((err instanceof Error && err.name === 'NoSuchKey') || statusOf(err) === 404) return { book: emptyBook(), etag: undefined }
     throw err

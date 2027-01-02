@@ -9,9 +9,11 @@ import {
   sameName,
   type CategoryId,
   type Company,
+  type CompanyKind,
   type Expense,
   type FinanceBook,
   type Income,
+  type SourceId,
   type Subscription,
 } from '../../src/lib/finance/model.js'
 import { requireSession } from './_shared/auth.js'
@@ -42,14 +44,17 @@ const find = <T extends { id: string }>(list: T[], id: string | undefined): T =>
   return hit
 }
 
-/** The company a record names: by id, by name, or a new one made on the spot. */
-function companyFor(book: FinanceBook, body: Record<string, unknown>, category: CategoryId): string | null {
+/**
+ * The company a record names: by id, by name, or a new one made on the spot.
+ * A new one joins the part of the archive the record itself belongs to.
+ */
+function companyFor(book: FinanceBook, body: Record<string, unknown>, kind: CompanyKind, category: CategoryId | SourceId): string | null {
   if (typeof body.companyId === 'string' && body.companyId) return find(book.companies, body.companyId).id
   const name = cleanCompanyName(body.companyName)
   if (!name) return null
   const known = book.companies.find((c) => sameName(c.name, name))
   if (known) return known.id
-  const made: Company = { id: newId(), name, category, createdAt: nowIso() }
+  const made: Company = { id: newId(), name, kind, category, createdAt: nowIso() }
   book.companies.push(made)
   return made.id
 }
@@ -126,7 +131,7 @@ export default async (req: Request, context: { params: { kind?: string; id?: str
       const next = need(cleanExpense(body))
       return await change((b) => {
         const row = adding ? null : find(b.expenses, id)
-        const companyId = companyFor(b, body, next.category)
+        const companyId = companyFor(b, body, 'expense', next.category)
         if (!companyId && !next.note) throw new Refused('Say where it was spent, or add a note.')
         if (row) Object.assign(row, next, { companyId })
         else b.expenses.push({ id: newId(), ...next, companyId, createdAt: nowIso() } satisfies Expense)
@@ -138,7 +143,7 @@ export default async (req: Request, context: { params: { kind?: string; id?: str
       return await change((b) => {
         const row = adding ? undefined : find(b.subscriptions, id)
         const next = need(cleanSubscription(body, row))
-        const companyId = companyFor(b, body, next.category)
+        const companyId = companyFor(b, body, 'subscription', next.category)
         if (!companyId && !next.name) throw new Refused('Say who it is paid to.')
         if (row) Object.assign(row, next, { companyId })
         else b.subscriptions.push({ id: newId(), ...next, companyId, createdAt: nowIso() } satisfies Subscription)
@@ -150,7 +155,7 @@ export default async (req: Request, context: { params: { kind?: string; id?: str
       return await change((b) => {
         const row = adding ? undefined : find(b.income, id)
         const next = need(cleanIncome(body, row))
-        const companyId = companyFor(b, body, 'other')
+        const companyId = companyFor(b, body, 'income', next.source)
         if (row) Object.assign(row, next, { companyId })
         else b.income.push({ id: newId(), ...next, companyId, createdAt: nowIso() } satisfies Income)
       }, adding ? 201 : 200)

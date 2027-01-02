@@ -36,6 +36,30 @@ export const SOURCES = [
 ] as const
 export type SourceId = (typeof SOURCES)[number]['id']
 export const categoryLabel = (id: CategoryId | SourceId): string => [...CATEGORIES, ...SOURCES].find((c) => c.id === id)?.label ?? 'Other'
+export const isCategoryId = (v: unknown): v is CategoryId => CATEGORIES.some((c) => c.id === v)
+export const isSourceId = (v: unknown): v is SourceId => SOURCES.some((s) => s.id === v)
+
+/**
+ * What a company is in the archive for. The archive is kept in these three
+ * parts, so a shop's logo never sits among the places money comes from.
+ */
+export const COMPANY_KINDS = [
+  { id: 'expense', label: 'Expense', plural: 'Expenses', blurb: 'Somewhere money is spent' },
+  { id: 'subscription', label: 'Subscription', plural: 'Subscriptions', blurb: 'Something that charges again and again' },
+  { id: 'income', label: 'Income', plural: 'Income', blurb: 'Somewhere money comes from' },
+] as const
+export type CompanyKind = (typeof COMPANY_KINDS)[number]['id']
+export const isCompanyKind = (v: unknown): v is CompanyKind => COMPANY_KINDS.some((k) => k.id === v)
+export const companyKindOf = (c: Pick<Company, 'kind'>): CompanyKind => (isCompanyKind(c.kind) ? c.kind : 'expense')
+
+/** What money going to or coming from a company of this kind can be called. */
+export const categoriesFor = (kind: CompanyKind) => (kind === 'income' ? SOURCES : CATEGORIES)
+/** The category a company of this kind starts with. */
+export const DEFAULT_CATEGORY: Record<CompanyKind, CategoryId | SourceId> = { expense: 'food', subscription: 'entertainment', income: 'salary' }
+/** The one it falls back to when the kind changes and the chosen one no longer fits. */
+const SPARE_CATEGORY: Record<CompanyKind, CategoryId | SourceId> = { expense: 'other', subscription: 'other', income: 'income' }
+export const categoryFor = (kind: CompanyKind, category: unknown): CategoryId | SourceId =>
+  categoriesFor(kind).some((c) => c.id === category) ? (category as CategoryId | SourceId) : SPARE_CATEGORY[kind]
 
 /** `months` or `days` between charges, and how many fall in an average year. */
 export const CYCLES = [
@@ -52,7 +76,10 @@ export const cycleOf = (id: CycleId) => CYCLES.find((c) => c.id === id) ?? CYCLE
 export type Company = {
   id: string
   name: string
-  category: CategoryId
+  /** Which part of the archive it belongs to. Books saved before this read as an expense. */
+  kind: CompanyKind
+  /** Its usual category, or — for an income company — where the money comes from. */
+  category: CategoryId | SourceId
   /** When the logo was uploaded; versions its URL. Absent when there is none. */
   logoAt?: string
   createdAt: string
@@ -168,7 +195,6 @@ export function nextCharge(s: Schedule, today: string): string | null {
 export const MAX_CENTS = 100_000_000
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, max) : '')
 const isCents = (v: unknown): v is number => Number.isInteger(v) && (v as number) > 0 && (v as number) <= MAX_CENTS
-const isCategory = (v: unknown): v is CategoryId => CATEGORIES.some((c) => c.id === v)
 type Body = Record<string, unknown>
 type Checked<T> = { value: T } | { error: string }
 
@@ -176,16 +202,33 @@ const AMOUNT = 'Enter an amount from 0.01 to 1,000,000.'
 
 export const cleanCompanyName = (v: unknown) => str(v, 60)
 
-export function cleanCompany(b: Body): Checked<Pick<Company, 'name' | 'category'>> {
+export function cleanCompany(b: Body): Checked<Pick<Company, 'name' | 'kind' | 'category'>> {
   const name = cleanCompanyName(b.name)
   if (!name) return { error: 'Give the company a name.' }
-  return { value: { name, category: isCategory(b.category) ? b.category : 'other' } }
+  const kind = isCompanyKind(b.kind) ? b.kind : 'expense'
+  return { value: { name, kind, category: categoryFor(kind, b.category) } }
+}
+
+/**
+ * Fills in what a book saved before a company had a kind has not got: the part
+ * of the archive each company belongs to, worked out from what it is used for.
+ */
+export function settleBook(book: FinanceBook): FinanceBook {
+  for (const c of book.companies) {
+    if (isCompanyKind(c.kind)) continue
+    const spent = book.expenses.some((e) => e.companyId === c.id)
+    const charges = book.subscriptions.some((s) => s.companyId === c.id)
+    const earned = book.income.some((i) => i.companyId === c.id)
+    c.kind = spent ? 'expense' : charges ? 'subscription' : earned ? 'income' : 'expense'
+    c.category = categoryFor(c.kind, c.category)
+  }
+  return book
 }
 
 export function cleanExpense(b: Body): Checked<Pick<Expense, 'date' | 'amount' | 'category' | 'note'>> {
   if (!isCents(b.amount)) return { error: AMOUNT }
   if (!isDay(b.date)) return { error: 'Choose a date.' }
-  return { value: { date: b.date, amount: b.amount, category: isCategory(b.category) ? b.category : 'other', note: str(b.note, 200) } }
+  return { value: { date: b.date, amount: b.amount, category: isCategoryId(b.category) ? b.category : 'other', note: str(b.note, 200) } }
 }
 
 /**
@@ -215,7 +258,7 @@ export function cleanSubscription(b: Body, old?: Subscription): Checked<Pick<Sub
   if ('error' in due) return due
   const cycle = CYCLES.find((c) => c.id === b.cycle)
   if (!cycle) return { error: 'Choose how often it charges.' }
-  return { value: { name: str(b.name, 60), category: isCategory(b.category) ? b.category : 'other', cycle: cycle.id, ...due.value } }
+  return { value: { name: str(b.name, 60), category: isCategoryId(b.category) ? b.category : 'other', cycle: cycle.id, ...due.value } }
 }
 
 export function cleanIncome(b: Body, old?: Income): Checked<Omit<Income, 'id' | 'companyId' | 'createdAt'>> {
