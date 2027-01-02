@@ -312,6 +312,32 @@ export const IconChat = (p: Props) => (
   </Svg>
 )
 
+export const IconCoins = (p: Props) => (
+  <Svg {...p}>
+    <circle cx="8" cy="8" r="4.75" />
+    <path d="M13.6 7.6a4.75 4.75 0 1 1-6 6M8 5.8v4.4" />
+  </Svg>
+)
+
+export const IconIncome = (p: Props) => (
+  <Svg {...p}>
+    <path d="M10 3v9M6.5 8.5L10 12l3.5-3.5M3.5 12.5V15a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-2.5" />
+  </Svg>
+)
+
+export const IconReceipt = (p: Props) => (
+  <Svg {...p}>
+    <path d="M4.5 3v14l1.8-1.2L8.2 17l1.8-1.2 1.8 1.2 1.9-1.2 1.8 1.2V3z" />
+    <path d="M7.5 7h5M7.5 10.5h5" />
+  </Svg>
+)
+
+export const IconRepeat = (p: Props) => (
+  <Svg {...p}>
+    <path d="M4 9.5V8a2.5 2.5 0 0 1 2.5-2.5H16M13.5 3L16 5.5 13.5 8M16 10.5V12a2.5 2.5 0 0 1-2.5 2.5H4M6.5 17L4 14.5 6.5 12" />
+  </Svg>
+)
+
 export const IconPot = (p: Props) => (
   <Svg {...p}>
     <path d="M4.5 9h11v5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2zM2.5 10.5h2M15.5 10.5h2" />

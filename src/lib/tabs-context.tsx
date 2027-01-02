@@ -27,6 +27,7 @@ const homeOf = (mode: ProfileMode) => PROFILE_MODES.find((m) => m.id === mode)?.
 export function modeForPath(pathname: string): ProfileMode | null {
   if (pathname.startsWith('/running')) return 'running'
   if (pathname.startsWith('/personal')) return 'personal'
+  if (pathname === '/finance' || pathname.startsWith('/finance/')) return 'finance'
   if (pathname === '/play' || pathname.startsWith('/play/')) return 'play'
   if (pathname.startsWith('/settings') || pathname.startsWith('/admin') || pathname === '/') return null
   return 'teaching'
