@@ -42,6 +42,7 @@ export function tabTitle(path: string, data: TerminalData): string {
   if (a === 'personal' && b === 'time-capsule') return c ? 'Capsule' : 'Time Capsules'
   if (a === 'personal' && b === 'reflections') return c ? 'Reflection' : 'Reflections'
   if (a === 'personal') return parts.length > 2 ? humanise(parts[parts.length - 1]) : 'Archive'
+  if (a === 'finance') return b ? humanise(b) : 'Financial Tracker'
   if (a === 'play') return 'Culinary Studio'
   if (a === 'settings') return 'Settings'
   return 'Page'

@@ -2,12 +2,13 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 import type { ReactNode } from 'react'
 
 /** Which side of Hypeman is in front. Each mode has its own pages and nav. */
-export type ProfileMode = 'teaching' | 'running' | 'personal' | 'play'
+export type ProfileMode = 'teaching' | 'running' | 'personal' | 'finance' | 'play'
 
 export const PROFILE_MODES: { id: ProfileMode; label: string; hint: string; home: string }[] = [
   { id: 'teaching', label: 'Teaching', hint: 'Students, classes, homework and points', home: '/students' },
   { id: 'running', label: 'Running', hint: 'Log runs, track distance and pace', home: '/running' },
   { id: 'personal', label: 'Personal', hint: 'Your archive, time capsules and typewritten reflections', home: '/personal/archive' },
+  { id: 'finance', label: 'Finance', hint: 'What comes in, what goes out, and your profit', home: '/finance' },
   { id: 'play', label: 'Play', hint: 'Games: cook a dish in the Culinary Studio', home: '/play/culinary-studio' },
 ]
 
@@ -16,7 +17,7 @@ const STORAGE_KEY = 'hypeman.profile.mode'
 function readMode(): ProfileMode {
   try {
     const v = localStorage.getItem(STORAGE_KEY)
-    return v === 'running' || v === 'personal' || v === 'play' ? v : 'teaching'
+    return v === 'running' || v === 'personal' || v === 'finance' || v === 'play' ? v : 'teaching'
   } catch {
     return 'teaching'
   }

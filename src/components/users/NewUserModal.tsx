@@ -201,7 +201,7 @@ export function NewUserModal({ onClose, onCreated }: { onClose: () => void; onCr
 
         <div>
           <button type="button" className="label underline" onClick={() => setShowPerms((v) => !v)}>
-            {showPerms ? 'hide' : 'set'} starting permissions · {permissions.modes.teaching && !permissions.modes.running && !permissions.modes.personal ? 'teaching only' : 'custom'}
+            {showPerms ? 'hide' : 'set'} starting permissions · {Object.entries(permissions.modes).every(([m, on]) => on === (m === 'teaching')) ? 'teaching only' : 'custom'}
           </button>
           {showPerms && (
             <div className="mt-3">
