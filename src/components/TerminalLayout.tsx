@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth-context'
 import { useData } from '../lib/data-context'
 import { ConfirmModal } from './ConfirmModal'
 import { Logo } from './Logo'
-import { IconArchive, IconBook, IconCapsule, IconTypewriter, IconChat, IconPot, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
+import { IconArchive, IconBook, IconCapsule, IconTypewriter, IconChat, IconPot, IconCoins, IconIncome, IconReceipt, IconRepeat, IconClock, IconNote, IconPhone, IconClass, IconHomework, IconFolder, IconScan, IconLab, IconLessons, IconLogout, IconRoster, IconRun, IconSettings, IconStar, IconUsers } from './Icons'
 import { TabsProvider, useTabs } from '../lib/tabs-context'
 import { ModeSwitcher } from './profile/ModeSwitcher'
 import { TabBar } from './tabs/TabBar'
@@ -31,6 +31,14 @@ const NAV = {
     { to: '/personal/archive', label: 'Archive', Icon: IconBook },
     { to: '/personal/time-capsule', label: 'Time Capsules', Icon: IconCapsule },
     { to: '/personal/reflections', label: 'Reflections', Icon: IconTypewriter },
+    { to: '/settings', label: 'Settings', Icon: IconSettings },
+  ],
+  finance: [
+    { to: '/finance', label: 'Tracker', Icon: IconCoins, end: true },
+    { to: '/finance/spending', label: 'Spending', Icon: IconReceipt },
+    { to: '/finance/income', label: 'Income', Icon: IconIncome },
+    { to: '/finance/subscriptions', label: 'Subscriptions', Icon: IconRepeat },
+    { to: '/finance/archive', label: 'Archive', Icon: IconArchive },
     { to: '/settings', label: 'Settings', Icon: IconSettings },
   ],
   play: [

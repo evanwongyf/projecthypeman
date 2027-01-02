@@ -82,6 +82,10 @@ export function crumbsFor(path: string, data: TerminalData): Crumb[] {
       }
       parts.slice(1).forEach((p, i) => out.push({ label: humanise(p), to: to(i + 2) }))
       break
+    case 'finance':
+      out.push({ label: 'Financial Tracker', to: to(1) })
+      if (b) out.push({ label: humanise(b), to: to(2) })
+      break
     case 'play':
       out.push({ label: 'Culinary Studio', to: '/play/culinary-studio' })
       break

@@ -43,7 +43,13 @@ const CapsuleVaultPage = lazy(() => import('./pages/CapsuleVaultPage').then((m) 
 const CapsulePage = lazy(() => import('./pages/CapsulePage').then((m) => ({ default: m.CapsulePage })))
 const ReflectionsPage = lazy(() => import('./pages/ReflectionsPage').then((m) => ({ default: m.ReflectionsPage })))
 const ReflectionPage = lazy(() => import('./pages/ReflectionPage').then((m) => ({ default: m.ReflectionPage })))
-const personal = (page: ReactNode) => <Suspense fallback={<p className="label p-8">loading…</p>}>{page}</Suspense>
+/** A page fetched the first time it is opened. */
+const later = (page: ReactNode) => <Suspense fallback={<p className="label p-8">loading…</p>}>{page}</Suspense>
+const FinanceTrackerPage = lazy(() => import('./pages/finance/FinanceTrackerPage').then((m) => ({ default: m.FinanceTrackerPage })))
+const FinanceSpendingPage = lazy(() => import('./pages/finance/FinanceLedgerPages').then((m) => ({ default: m.FinanceSpendingPage })))
+const FinanceIncomePage = lazy(() => import('./pages/finance/FinanceLedgerPages').then((m) => ({ default: m.FinanceIncomePage })))
+const FinanceSubscriptionsPage = lazy(() => import('./pages/finance/FinanceSubscriptionsPage').then((m) => ({ default: m.FinanceSubscriptionsPage })))
+const FinanceArchivePage = lazy(() => import('./pages/finance/FinanceArchivePage').then((m) => ({ default: m.FinanceArchivePage })))
 // The cooking game brings three.js and its kitchen with it.
 const CulinaryStudioPage = lazy(() => import('./pages/CulinaryStudioPage').then((m) => ({ default: m.CulinaryStudioPage })))
 
@@ -113,10 +119,15 @@ export const pageRoutes = (
         </Suspense>
       }
     />
-    <Route path="/personal/time-capsule" element={personal(<CapsuleVaultPage />)} />
-    <Route path="/personal/time-capsule/:capsuleId" element={personal(<CapsulePage />)} />
-    <Route path="/personal/reflections" element={personal(<ReflectionsPage />)} />
-    <Route path="/personal/reflections/:reflectionId" element={personal(<ReflectionPage />)} />
+    <Route path="/personal/time-capsule" element={later(<CapsuleVaultPage />)} />
+    <Route path="/personal/time-capsule/:capsuleId" element={later(<CapsulePage />)} />
+    <Route path="/personal/reflections" element={later(<ReflectionsPage />)} />
+    <Route path="/personal/reflections/:reflectionId" element={later(<ReflectionPage />)} />
+    <Route path="/finance" element={later(<FinanceTrackerPage />)} />
+    <Route path="/finance/spending" element={later(<FinanceSpendingPage />)} />
+    <Route path="/finance/income" element={later(<FinanceIncomePage />)} />
+    <Route path="/finance/subscriptions" element={later(<FinanceSubscriptionsPage />)} />
+    <Route path="/finance/archive" element={later(<FinanceArchivePage />)} />
     <Route path="/play" element={<Navigate to="/play/culinary-studio" replace />} />
     <Route
       path="/play/culinary-studio"
